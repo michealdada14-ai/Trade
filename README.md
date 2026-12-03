@@ -20,10 +20,15 @@ pip install -r requirements.txt
 ant auth login        # or: export ANTHROPIC_API_KEY=...
 streamlit run app.py  # web UI; each analysis is appended to journal.jsonl
 # or
-python cli.py --h1 h1.png --m15 m15.png --m5 m5.png --context "XAUUSD, London, risk 1%"
+python cli.py MNQ --h1 h1.png --m15 m15.png --m5 m5.png --context "NY open" --account 50000 --risk 0.5
 ```
 
 ## Screenshot tips
 Keep the price axis and the timeframe label visible, include enough history to show the last 2–3 swings, and use the same instrument in all three screenshots.
 
 Decision support only. Not financial advice.
+
+## Futures (Tradovate/TradingView)
+- Contract specs for ES/MES, NQ/MNQ, YM/MYM, RTY/M2K, GC/MGC, SI, CL/MCL, NG and 6E, used to size positions from account size and risk %
+- Delayed data from yfinance (ATR, EMAs, VWAP) cross-checks the screenshot levels
+- Warns if the stop is on the wrong side of entry, the entry is far from market price, or the stop is tighter than half the M5 ATR. TP1 under 1.5R caps the rating at 6, and under 1R at 4.

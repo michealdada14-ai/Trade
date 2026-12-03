@@ -45,9 +45,12 @@ def apply_guardrails(a: MTFAnalysis) -> MTFAnalysis:
     return a
 
 
-def analyze(images: Dict[str, Optional[tuple]], context: str = "", client: Optional[anthropic.Anthropic] = None) -> MTFAnalysis:
+def analyze(images: Dict[str, Optional[tuple]], context: str = "", client: Optional[anthropic.Anthropic] = None,
+            market_data: str = "") -> MTFAnalysis:
     """images: {"H1": (bytes, filename) or None, "M15": ..., "M5": ...}"""
     client = client or anthropic.Anthropic()
+    if market_data:
+        context = f"{context}\n\n{market_data}".strip()
     content = []
     for tf in ("H1", "M15", "M5"):
         item = images.get(tf)

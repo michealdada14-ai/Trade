@@ -5,6 +5,16 @@ def _bullets(items):
     return "\n".join(f"- {i}" for i in items) if items else "- None"
 
 
+def risk_markdown(r, symbol: str) -> str:
+    if r.stop_ticks is None and not r.warnings:
+        return ""
+    rr = ", ".join(f"{k} {v}R" for k, v in r.rr.items())
+    s = f"## Position size ({symbol})\n"
+    if r.stop_ticks is not None:
+        s += f"- Stop: {r.stop_ticks:.0f} ticks = ${r.risk_per_contract:.2f}/contract\n- Contracts: **{r.contracts}**\n- R:R: {rr}\n"
+    return s + "".join(f"- ⚠️ {w}\n" for w in r.warnings)
+
+
 def to_markdown(a: MTFAnalysis) -> str:
     p, tm, r = a.final_plan, a.trade_management, a.rating
     charts = "\n".join(

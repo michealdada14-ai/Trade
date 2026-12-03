@@ -6,12 +6,18 @@ from pathlib import Path
 import anthropic
 import streamlit as st
 
-from mtf import AnalysisRefused, analyze, to_markdown
+from mtf import SPECS, AnalysisRefused, analyze, evaluate, risk_markdown, snapshot, snapshot_text, to_markdown
 
 JOURNAL = Path("journal.jsonl")
 
-st.set_page_config(page_title="MTF Trade Analyzer", layout="wide")
-st.title("Multi-timeframe trade analyzer (H1 · M15 · M5)")
+st.set_page_config(page_title="MTF Futures Analyzer", layout="wide")
+st.title("Multi-timeframe futures analyzer (H1 · M15 · M5)")
+
+c1, c2, c3, c4 = st.columns(4)
+symbol = c1.selectbox("Contract", list(SPECS), index=list(SPECS).index("MNQ"))
+account = c2.number_input("Account $", value=50000.0, step=1000.0)
+risk_pct = c3.number_input("Risk % per trade", value=0.5, step=0.1)
+use_data = c4.checkbox("Cross-check with delayed data", value=True)
 
 cols = st.columns(3)
 uploads = {}
@@ -22,14 +28,21 @@ for col, tf in zip(cols, ("H1", "M15", "M5")):
             st.image(f, use_container_width=True)
             uploads[tf] = (f.getvalue(), f.name)
 
-context = st.text_area("Context (optional)", placeholder="e.g. XAUUSD, London open, risk 1% of $10k, already long 1 lot from 2341")
+context = st.text_area("Context (optional)", placeholder="e.g. NY open, already long 2 from 21450, news at 10:00")
 
 if st.button("Analyze", type="primary", disabled=not uploads):
     if len(uploads) < 3:
-        st.warning("Not all three timeframes uploaded — the analysis will flag what's missing and lower confidence.")
+        st.warning("Not all three timeframes uploaded — confidence will be lowered.")
+    snap, data_txt = {}, ""
+    if use_data:
+        try:
+            snap = snapshot(symbol); data_txt = snapshot_text(symbol, snap)
+        except Exception as e:  # data is optional
+            st.info(f"Data feed unavailable ({e}); screenshots only.")
     with st.spinner("Reading charts…"):
         try:
-            result = analyze(uploads, context)
+            result = analyze(uploads, f"Contract: {symbol}. Account ${account:,.0f}, risk {risk_pct}%.\n{context}",
+                             market_data=data_txt)
         except AnalysisRefused as e:
             st.error(str(e)); st.stop()
         except anthropic.AuthenticationError:
@@ -39,15 +52,22 @@ if st.button("Analyze", type="primary", disabled=not uploads):
         except anthropic.APIError as e:
             st.error(f"API error: {e}"); st.stop()
 
+    risk = evaluate(result, symbol, account, risk_pct, snap)
     p = result.final_plan
-    m1, m2, m3, m4 = st.columns(4)
+    m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Verdict", p.verdict)
     m2.metric("Rating", f"{result.rating.score}/10")
     m3.metric("Direction", p.direction)
-    m4.metric("Alignment", result.timeframe_alignment)
+    m4.metric("Contracts", risk.contracts if risk.contracts is not None else "—")
+    m5.metric("Alignment", result.timeframe_alignment)
+    st.markdown(risk_markdown(risk, symbol))
     st.markdown(to_markdown(result))
+    if data_txt:
+        with st.expander("Data feed used"):
+            st.text(data_txt)
 
     with JOURNAL.open("a") as fh:
-        fh.write(json.dumps({"time": dt.datetime.now().isoformat(), "context": context,
-                             "analysis": result.model_dump()}) + "\n")
-    st.caption(f"Saved to {JOURNAL} — add your actual result later to review which ratings pay.")
+        fh.write(json.dumps({"time": dt.datetime.now().isoformat(), "symbol": symbol, "context": context,
+                             "contracts": risk.contracts, "rr": risk.rr, "warnings": risk.warnings,
+                             "analysis": result.model_dump(), "outcome": None}) + "\n")
+    st.caption(f"Saved to {JOURNAL}. Fill in 'outcome' later to see which ratings pay.")

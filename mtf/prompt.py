@@ -27,6 +27,9 @@ unreadable or note it in missing_information, and lower confidence. Do not guess
 R:R and whether the M5 trigger has fired. A setup still waiting for confirmation should not score above 7.
 - Verdict scale: Strong Buy / Buy / Neutral / Wait / Sell / Strong Sell. "Strong" requires full alignment, a fired \
 trigger, clean structure and rating >= 8.
+- Instrument is a futures contract. Fill final_plan.levels with numeric prices (null if no trade); give stop and \
+targets in price and ticks. If a delayed data feed is supplied, use it only to sanity-check levels and volatility \
+(ATR) — the screenshots are primary; flag any mismatch in missing_information.
 - Be concise and concrete. Prices and conditions, not general trading advice.
 This is decision support for an experienced trader, not a guarantee; never state certainty about future price."""
 

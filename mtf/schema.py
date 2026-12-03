@@ -44,7 +44,16 @@ class Rating(BaseModel):
     avoid_when: List[str] = Field(description="Conditions under which this trade should not be taken (news, session, spread, conflict...).")
 
 
+class PriceLevels(BaseModel):
+    entry: Optional[float] = Field(description="Numeric entry price; null if no trade.")
+    stop: Optional[float]
+    tp1: Optional[float]
+    tp2: Optional[float]
+    final_tp: Optional[float]
+
+
 class FinalPlan(BaseModel):
+    levels: PriceLevels
     h1_bias: str
     m15_setup: str
     m5_confirmation: str = Field(description="The M5 trigger required before entry, and whether it is already present.")
