@@ -1,37 +1,392 @@
 {
-  "title": "I opened a lemonade stand during a heatwave… by the end of summer I had $30,000",
-  "hook": "I started with $10 and a lemonade stand",
-  "music": "upbeat",
-  "bpm": 124,
-  "school": { "letter": "C", "color": "#e0a21a", "name": "CEDAR PARK MIDDLE", "trim": "#2a2a2a" },
-  "cast": {
-    "me":     { "hair": "curly", "hairColor": "#b8432e", "eyeColor": "#3f7a4a", "skin": "#f7dcc6", "outfit": "tshirt", "color": "#f2d21a" },
-    "sis":    { "hair": "ponytail", "hairColor": "#b8432e", "skin": "#f7dcc6", "outfit": "tshirt", "color": "#ff7aa8", "voice": "af_bella" },
-    "rival":  { "hair": "slick", "hairColor": "#141414", "skin": "#f1cfae", "outfit": "vest", "color": "#2a4a8a", "voice": "am_liam" },
-    "boss":   { "hair": "slick", "hairColor": "#8a8a8a", "skin": "#c68a5f", "outfit": "suit", "color": "#1d2a4a", "tie": "#f2d21a", "voice": "bm_george" }
+ "title": "I opened a lemonade stand during a heatwave… by the end of summer I had $30,000",
+ "hook": "I started with $10 and a lemonade stand",
+ "music": "upbeat",
+ "bpm": 124,
+ "school": {
+  "letter": "C",
+  "color": "#e0a21a",
+  "name": "CEDAR PARK MIDDLE",
+  "trim": "#2a2a2a"
+ },
+ "cast": {
+  "me": {
+   "hair": "curly",
+   "hairColor": "#b8432e",
+   "eyeColor": "#3f7a4a",
+   "skin": "#f7dcc6",
+   "outfit": "tshirt",
+   "color": "#f2d21a"
   },
-  "beats": [
-    { "line": "It was a hundred and four degrees. The hottest summer in fifty years.", "set": "street", "rain": false, "actors": ["me:sleepy:idle"], "cam": "wide", "popups": [{"text": "104°F", "color": "red", "size": 130, "at": 0.3}], "label": "JULY" },
-    { "line": "I had ten dollars. So I bought lemons, sugar, and a folding table.", "set": "street", "rain": false, "actors": ["me:determined:hold"], "props": [{"type": "stand"}], "cam": ["med:me", "prop:0"], "money": 10 },
-    { "line": "Day one, I sold forty cups. At a dollar each.", "set": "street", "rain": false, "actors": ["me:excited:counting"], "props": [{"type": "stand"}], "cam": "close:me", "money": 50, "moneySfx": "cash", "label": "DAY 1" },
-    { "line": "My little sister made a sign. Coldest lemonade in town.", "set": "street", "rain": false, "actors": ["sis:happy:present"], "props": [{"type": "sign", "text": "COLDEST LEMONADE"}], "cam": ["close:sis", "prop:0"] },
-    { "line": "Then a construction crew across the street saw it.", "set": "street", "rain": false, "actors": [], "crowd": {"n": 8, "mood": "happy"}, "cam": "wide" },
-    { "line": "Twelve workers. Three cups each. Every single day.", "set": "street", "rain": false, "actors": ["me:excited:cheer"], "crowd": {"n": 10, "mood": "happy"}, "cam": "close:me", "money": 400, "moneySfx": "cash", "label": "WEEK 1" },
-    { "line": "But then, a kid named Tanner opened a stand right next to mine.", "set": "street", "rain": false, "actors": ["rival:smirk:crossed"], "props": [{"type": "stand"}], "cam": "close:rival", "fx": ["redflash"] },
-    { "line": "Lemonade, fifty cents. Half price. Good luck, loser.", "set": "street", "rain": false, "speaker": "rival", "actors": ["rival:smirk:point"], "cam": "face:rival", "sfx": ["fail@0.6"] },
-    { "line": "My customers disappeared overnight.", "set": "street", "rain": false, "actors": ["me:sad:sad"], "cam": "face:me", "pause": 0.3 },
-    { "line": "So I didn't lower my price. I changed the game.", "set": "bedroom", "night": true, "actors": ["me:smirk:think"], "cam": "close:me", "fx": ["dark"] },
-    { "line": "Frozen lemonade slushies. Delivered by bike, straight to the job sites.", "set": "street", "rain": false, "actors": ["me:excited:run"], "cam": "med:me", "fx": ["flash"], "sfx": ["whoosh@0.2"] },
-    { "line": "Three dollars a cup. And they ordered by text.", "set": "street", "rain": false, "actors": ["me:smirk:phone"], "props": [{"type": "phone", "at": "hand:me", "text": "20 slushies to site B pls", "from": "Foreman Rick"}], "cam": "close:me", "money": 2100, "moneySfx": "cash" },
-    { "line": "Soon I had five job sites. Then twelve.", "set": "office", "actors": ["sis:excited:counting"], "props": [{"type": "cash", "at": "table", "n": 10}], "cam": ["prop:0", "close:sis"], "money": 9800, "fx": ["coins"], "label": "WEEK 5" },
-    { "line": "I hired my friends. Six bikes. Six coolers.", "set": "courtyard", "actors": ["me:happy:present"], "crowd": {"n": 6, "mood": "happy"}, "cam": "wide" },
-    { "line": "Tanner's stand closed by August.", "set": "street", "rain": false, "actors": ["rival:cry:facepalm"], "cam": "face:rival", "label": "AUGUST" },
-    { "line": "Then, a man in a suit showed up at my table.", "set": "street", "rain": false, "actors": ["boss:smile:idle"], "props": [{"type": "stand"}], "cam": "med:boss", "sfx": ["ding@0.5"] },
-    { "line": "I own the construction company. My workers say your slushies keep them alive.", "set": "street", "rain": false, "speaker": "boss", "actors": ["boss:smile:present"], "cam": "face:boss" },
-    { "line": "I want them on every site I own. All forty.", "set": "street", "rain": false, "speaker": "boss", "actors": ["boss:excited:point"], "cam": "close:boss", "popups": [{"text": "40 SITES", "target": "boss", "color": "gold", "size": 100, "at": 0.5}] },
-    { "line": "He paid for the whole season up front.", "set": "office", "actors": ["boss:smile:hold"], "props": [{"type": "envelope", "at": "hand:boss"}], "cam": "close:boss", "pause": 0.3 },
-    { "line": "By the end of summer, I had thirty thousand dollars.", "set": "bedroom", "actors": ["me:shock:celebrate"], "props": [{"type": "cash", "at": "table", "n": 14}], "cam": ["prop:0", "face:me"], "money": 30000, "moneySfx": "cash", "fx": ["confetti", "coins"] },
-    { "line": "And Tanner? He asked me for a job.", "set": "street", "rain": false, "actors": ["rival:sad:shrug", "me:smirk:crossed"], "cam": "two" },
-    { "line": "I hired him. Fifty cents an hour. Just kidding.", "set": "street", "rain": false, "actors": ["me:laugh:laugh", "rival:happy:cheer"], "cam": "two", "fx": ["confetti"], "label": "THE END" }
-  ]
+  "sis": {
+   "hair": "ponytail",
+   "hairColor": "#b8432e",
+   "skin": "#f7dcc6",
+   "outfit": "tshirt",
+   "color": "#ff7aa8",
+   "voice": "af_bella"
+  },
+  "rival": {
+   "hair": "slick",
+   "hairColor": "#141414",
+   "skin": "#f1cfae",
+   "outfit": "vest",
+   "color": "#2a4a8a",
+   "voice": "am_liam"
+  },
+  "boss": {
+   "hair": "slick",
+   "hairColor": "#8a8a8a",
+   "skin": "#c68a5f",
+   "outfit": "suit",
+   "color": "#1d2a4a",
+   "tie": "#f2d21a",
+   "voice": "bm_george"
+  }
+ },
+ "beats": [
+  {
+   "line": "It was a hundred and four degrees. The hottest summer in fifty years.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:sleepy:idle"
+   ],
+   "cam": "wide",
+   "popups": [
+    {
+     "text": "104°F",
+     "color": "red",
+     "size": 130,
+     "at": 0.3
+    }
+   ],
+   "label": "JULY"
+  },
+  {
+   "line": "I had ten dollars. So I bought lemons, sugar, and a folding table.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:determined:hold"
+   ],
+   "props": [
+    {
+     "type": "stand",
+     "text": "LEMONADE $1"
+    }
+   ],
+   "cam": [
+    "med:me",
+    "prop:0"
+   ],
+   "money": 10
+  },
+  {
+   "line": "Day one, I sold forty cups. At a dollar each.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:excited:counting"
+   ],
+   "props": [
+    {
+     "type": "stand",
+     "text": "LEMONADE $1"
+    }
+   ],
+   "cam": "close:me",
+   "money": 50,
+   "moneySfx": "cash",
+   "label": "DAY 1"
+  },
+  {
+   "line": "My little sister made a sign. Coldest lemonade in town.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "sis:happy:present"
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "COLDEST LEMONADE",
+     "w": 2
+    }
+   ],
+   "cam": [
+    "close:sis",
+    "prop:0"
+   ]
+  },
+  {
+   "line": "Then a construction crew across the street saw it.",
+   "set": "street",
+   "rain": false,
+   "actors": [],
+   "crowd": {
+    "n": 8,
+    "mood": "happy"
+   },
+   "cam": "wide"
+  },
+  {
+   "line": "Twelve workers. Three cups each. Every single day.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:excited:cheer"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "happy"
+   },
+   "cam": "close:me",
+   "money": 400,
+   "moneySfx": "cash",
+   "label": "WEEK 1"
+  },
+  {
+   "line": "But then, a kid named Tanner opened a stand right next to mine.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "rival:smirk:crossed"
+   ],
+   "props": [
+    {
+     "type": "stand",
+     "text": "LEMONADE 50¢"
+    }
+   ],
+   "cam": "close:rival",
+   "fx": [
+    "redflash"
+   ]
+  },
+  {
+   "line": "Lemonade, fifty cents. Half price. Good luck, loser.",
+   "set": "street",
+   "rain": false,
+   "speaker": "rival",
+   "actors": [
+    "rival:smirk:point"
+   ],
+   "cam": "face:rival",
+   "sfx": [
+    "fail@0.6"
+   ]
+  },
+  {
+   "line": "My customers disappeared overnight.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:sad:sad"
+   ],
+   "cam": "face:me",
+   "pause": 0.3
+  },
+  {
+   "line": "So I didn't lower my price. I changed the game.",
+   "set": "bedroom",
+   "night": true,
+   "actors": [
+    "me:smirk:think"
+   ],
+   "cam": "close:me",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "line": "Frozen lemonade slushies. Delivered by bike, straight to the job sites.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:excited:run"
+   ],
+   "cam": "med:me",
+   "fx": [
+    "flash"
+   ],
+   "sfx": [
+    "whoosh@0.2"
+   ]
+  },
+  {
+   "line": "Three dollars a cup. And they ordered by text.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:smirk:phone"
+   ],
+   "props": [
+    {
+     "type": "phone",
+     "at": "hand:me",
+     "text": "20 slushies to site B pls",
+     "from": "Foreman Rick"
+    }
+   ],
+   "cam": "close:me",
+   "money": 2100,
+   "moneySfx": "cash"
+  },
+  {
+   "line": "Soon I had five job sites. Then twelve.",
+   "set": "office",
+   "actors": [
+    "sis:excited:counting"
+   ],
+   "props": [
+    {
+     "type": "cash",
+     "at": "table",
+     "n": 10
+    }
+   ],
+   "cam": [
+    "prop:0",
+    "close:sis"
+   ],
+   "money": 9800,
+   "fx": [
+    "coins"
+   ],
+   "label": "WEEK 5"
+  },
+  {
+   "line": "I hired my friends. Six bikes. Six coolers.",
+   "set": "courtyard",
+   "actors": [
+    "me:happy:present"
+   ],
+   "crowd": {
+    "n": 6,
+    "mood": "happy"
+   },
+   "cam": "wide"
+  },
+  {
+   "line": "Tanner's stand closed by August.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "rival:cry:facepalm"
+   ],
+   "cam": "face:rival",
+   "label": "AUGUST"
+  },
+  {
+   "line": "Then, a man in a suit showed up at my table.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "boss:smile:idle"
+   ],
+   "props": [
+    {
+     "type": "stand",
+     "text": "LEMONADE $1"
+    }
+   ],
+   "cam": "med:boss",
+   "sfx": [
+    "ding@0.5"
+   ]
+  },
+  {
+   "line": "I own the construction company. My workers say your slushies keep them alive.",
+   "set": "street",
+   "rain": false,
+   "speaker": "boss",
+   "actors": [
+    "boss:smile:present"
+   ],
+   "cam": "face:boss"
+  },
+  {
+   "line": "I want them on every site I own. All forty.",
+   "set": "street",
+   "rain": false,
+   "speaker": "boss",
+   "actors": [
+    "boss:excited:point"
+   ],
+   "cam": "close:boss",
+   "popups": [
+    {
+     "text": "40 SITES",
+     "target": "boss",
+     "color": "gold",
+     "size": 100,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": "He paid for the whole season up front.",
+   "set": "office",
+   "actors": [
+    "boss:smile:hold"
+   ],
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:boss"
+    }
+   ],
+   "cam": "close:boss",
+   "pause": 0.3
+  },
+  {
+   "line": "By the end of summer, I had thirty thousand dollars.",
+   "set": "bedroom",
+   "actors": [
+    "me:shock:celebrate"
+   ],
+   "props": [
+    {
+     "type": "cash",
+     "at": "table",
+     "n": 14
+    }
+   ],
+   "cam": [
+    "prop:0",
+    "face:me"
+   ],
+   "money": 30000,
+   "moneySfx": "cash",
+   "fx": [
+    "confetti",
+    "coins"
+   ]
+  },
+  {
+   "line": "And Tanner? He asked me for a job.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "rival:sad:shrug",
+    "me:smirk:crossed"
+   ],
+   "cam": "two"
+  },
+  {
+   "line": "I hired him. Fifty cents an hour. Just kidding.",
+   "set": "street",
+   "rain": false,
+   "actors": [
+    "me:laugh:laugh",
+    "rival:happy:cheer"
+   ],
+   "cam": "two",
+   "fx": [
+    "confetti"
+   ],
+   "label": "THE END"
+  }
+ ]
 }
