@@ -5,8 +5,10 @@ import { buildSet, drawScreen } from './sets.js';
 import { makeProp } from './props.js';
 import { rng } from './textures.js';
 
-const OUT_W = 1080, OUT_H = 1920;
+// OUT_W/OUT_H = virtual overlay space (1080 wide); REAL_* = pixels of the output video.
+let OUT_W = 1080, OUT_H = 1920, REAL_W = 1080, REAL_H = 1920, SCALE = 1, TOP = 0;
 let GL_W = 720, GL_H = 1280;
+const FORMATS = { tiktok: [1080, 1920], iphone17pro: [1206, 2622] };
 
 const state = {
   story: null, tl: null, school: null,
@@ -16,8 +18,10 @@ const state = {
   comp: null, ctx: null, moneyHistory: [],
 };
 
-function setupRenderer(quality) {
-  if (quality === 'draft') { GL_W = 405; GL_H = 720; }
+function setupRenderer(quality, format) {
+  [REAL_W, REAL_H] = FORMATS[format] || FORMATS.iphone17pro;
+  SCALE = REAL_W / 1080; OUT_H = Math.round(REAL_H / SCALE); TOP = Math.round((OUT_H - 1920) / 2);
+  GL_W = quality === 'draft' ? 405 : 720; GL_H = Math.round(GL_W * REAL_H / REAL_W / 2) * 2;
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   r.setSize(GL_W, GL_H, false);
   r.setPixelRatio(1);
@@ -29,7 +33,7 @@ function setupRenderer(quality) {
   state.scene = new THREE.Scene();
   state.camera = new THREE.PerspectiveCamera(42, GL_W / GL_H, 0.1, 200);
   state.fill = new THREE.PointLight('#fff2e0', 14, 30, 1.2); state.scene.add(state.fill);
-  const comp = document.createElement('canvas'); comp.width = OUT_W; comp.height = OUT_H;
+  const comp = document.createElement('canvas'); comp.width = REAL_W; comp.height = REAL_H;
   document.body.appendChild(comp);
   state.comp = comp; state.ctx = comp.getContext('2d');
 }
@@ -298,7 +302,8 @@ function updateCamera(lt, T) {
   state.camera.position.copy(pos);
   state.fill.position.copy(pos).add(new THREE.Vector3(0.5, 1.5, 0));
   state.fill.intensity = state.set.fill ?? 14;
-  state.camera.fov = s.fov; state.camera.updateProjectionMatrix();
+  const hf = Math.atan(Math.tan(s.fov * Math.PI / 360) * 0.5625);
+  state.camera.fov = 2 * Math.atan(Math.tan(hf) / state.camera.aspect) * 180 / Math.PI; state.camera.updateProjectionMatrix();
   state.camera.lookAt(s.look);
   state.lookAt = s.look;
 }
@@ -328,7 +333,7 @@ function drawMoney(g, t) {
   const m = moneyAt(t); if (!m) return;
   const txt = fmtMoney(m.v);
   g.font = '64px "Lilita One"';
-  const w = g.measureText(txt).width + 56, x = 48, y = 130, h = 92;
+  const w = g.measureText(txt).width + 56, x = 48, y = 130 + TOP, h = 92;
   const pulse = m.k < 1 && m.dir ? 1 + 0.08 * Math.sin(m.k * Math.PI) : 1;
   g.save(); g.translate(x, y); g.scale(pulse, pulse);
   roundRect(g, 0, 0, w, h, 22);
@@ -359,7 +364,7 @@ function drawPopups(g, lt, dur) {
     }
     const size0 = pu.size || 96; g.font = `${size0}px "Lilita One"`; const half = g.measureText(pu.text).width / 2 + 40;
     const x = anchor && !anchor.behind ? Math.max(half, Math.min(OUT_W - half, anchor.x)) : OUT_W / 2;
-    const y = anchor && !anchor.behind ? Math.max(340, anchor.y - 170) : OUT_H * 0.3;
+    const y = anchor && !anchor.behind ? Math.max(340 + TOP, anchor.y - 170) : OUT_H * 0.3;
     const col = { gold: ['#ffe08a', '#7a4a00'], red: ['#ff4d4d', '#4a0000'], green: ['#6dff8e', '#003a12'], white: ['#ffffff', '#222'] }[pu.color || 'gold'];
     const size = pu.size || 96;
     g.save();
@@ -416,27 +421,27 @@ function drawLabel(g, lt) {
   const a = Math.min(1, lt / 0.2);
   g.save(); g.globalAlpha = a;
   g.font = '72px "Lilita One"'; const w = g.measureText(lab).width + 80;
-  roundRect(g, (OUT_W - w) / 2, 260, w, 112, 56); g.fillStyle = 'rgba(10,6,20,0.82)'; g.fill();
+  roundRect(g, (OUT_W - w) / 2, 260 + TOP, w, 112, 56); g.fillStyle = 'rgba(10,6,20,0.82)'; g.fill();
   g.lineWidth = 5; g.strokeStyle = '#ffd93b'; g.stroke();
-  g.fillStyle = '#ffd93b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lab, OUT_W / 2, 320);
+  g.fillStyle = '#ffd93b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lab, OUT_W / 2, 320 + TOP);
   g.restore();
 }
 
 function drawBubble(g, lt) {
   const b = state.beat.bubble; if (!b) return;
   const k = Math.min(1, lt / 0.2), s = 0.85 + 0.15 * k;
-  g.save(); g.globalAlpha = k; g.translate(OUT_W / 2, 560); g.scale(s, s);
-  g.font = '54px sans-serif';
+  g.save(); g.globalAlpha = k; g.translate(OUT_W / 2, 560 + TOP); g.scale(s, s);
+  g.font = 'bold 68px sans-serif';
   const words = b.text.split(' '), lines = []; let line = '';
-  for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > 760) { lines.push(line); line = w; } else line = test; }
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > 800) { lines.push(line); line = w; } else line = test; }
   lines.push(line);
-  const w = 860, h = lines.length * 66 + 150;
+  const w = 940, h = lines.length * 82 + 165;
   roundRect(g, -w / 2, -h / 2, w, h, 40); g.fillStyle = 'rgba(18,20,26,0.95)'; g.fill();
-  g.fillStyle = '#9aa3b5'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center';
+  g.fillStyle = '#9aa3b5'; g.font = 'bold 46px sans-serif'; g.textAlign = 'center';
   g.fillText(b.from || 'Unknown Number', 0, -h / 2 + 62);
-  roundRect(g, -w / 2 + 40, -h / 2 + 95, w - 80, lines.length * 66 + 30, 30); g.fillStyle = '#2b6cf6'; g.fill();
-  g.fillStyle = '#fff'; g.font = '54px sans-serif'; g.textAlign = 'left';
-  lines.forEach((l, i) => g.fillText(l, -w / 2 + 75, -h / 2 + 160 + i * 66));
+  roundRect(g, -w / 2 + 35, -h / 2 + 95, w - 70, lines.length * 82 + 40, 34); g.fillStyle = '#2b6cf6'; g.fill();
+  g.fillStyle = '#fff'; g.font = 'bold 68px sans-serif'; g.textAlign = 'left';
+  lines.forEach((l, i) => g.fillText(l, -w / 2 + 70, -h / 2 + 170 + i * 82));
   g.restore();
 }
 
@@ -450,7 +455,7 @@ function drawHook(g, t) {
   const words = hook.split(' '), lines = []; let line = '';
   for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > OUT_W - 140) { lines.push(line); line = w; } else line = test; }
   lines.push(line);
-  const lh = 80, h = lines.length * lh + 50, y0 = 270;
+  const lh = 80, h = lines.length * lh + 50, y0 = 270 + TOP;
   roundRect(g, 50, y0, OUT_W - 100, h, 28); g.fillStyle = 'rgba(255,255,255,0.94)'; g.fill();
   g.fillStyle = '#111';
   lines.forEach((l, i) => g.fillText(l, OUT_W / 2, y0 + 25 + lh / 2 + i * lh));
@@ -459,7 +464,9 @@ function drawHook(g, t) {
 
 function composite(t, lt, dur) {
   const g = state.ctx;
-  g.drawImage(state.renderer.domElement, 0, 0, OUT_W, OUT_H);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(state.renderer.domElement, 0, 0, REAL_W, REAL_H);
+  g.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   // vignette
   const dark = state.fx.has('dark');
   const vg = g.createRadialGradient(OUT_W / 2, OUT_H / 2, OUT_H * 0.3, OUT_W / 2, OUT_H / 2, OUT_H * 0.75);
@@ -511,7 +518,7 @@ window.API = {
   async load(story, timeline, quality) {
     state.story = story; state.tl = timeline;
     state.school = { letter: 'W', color: '#14523f', name: 'WESTBROOK ACADEMY', trim: '#e8c25a', ...(story.school || {}) };
-    setupRenderer(quality);
+    setupRenderer(quality, story.format);
     await document.fonts.load('64px "Lilita One"'); await document.fonts.load('40px Cinzel');
     // prebuild all sets & cast so frame timing is stable
     for (const b of story.beats) getSet(b.set, b);

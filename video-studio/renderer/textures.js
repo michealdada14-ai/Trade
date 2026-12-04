@@ -283,8 +283,9 @@ export function torsoFront(o) {
       buttons('#ccc', [0.43, 0.57], [0.6, 0.75, 0.9]);
       break;
     case 'hoodie':
-      g.fillStyle = shade(main, -0.1);
+      g.fillStyle = shade(main, -0.035);
       g.fillRect(S * 0.22, S * 0.6, S * 0.56, S * 0.3);
+      g.strokeStyle = shade(main, 0.08); g.lineWidth = 3; g.strokeRect(S * 0.22, S * 0.6, S * 0.56, S * 0.3);
       g.fillStyle = shade(main, -0.15);
       g.beginPath(); g.ellipse(S * 0.5, 0, S * 0.3, S * 0.12, 0, 0, Math.PI); g.fill();
       g.strokeStyle = '#eee'; g.lineWidth = 4;

@@ -6,7 +6,7 @@ price pop-ups, music and sound effects. **One story file in → finished MP4 out
 ```
 ./setup.sh                                   # first time in a fresh machine (~350 MB voice model)
 ./make_video.sh stories/ep01_the_1_dollar_locker.json
-# -> output/ep01_the_1_dollar_locker.mp4  (1080x1920, 30 fps, H.264 + AAC, -14 LUFS)
+# -> output/ep01_the_1_dollar_locker.mp4  (1206x2622 iPhone full-screen by default, 30 fps, H.264 + AAC, -14 LUFS)
 ```
 
 `--draft` renders at low resolution for a quick check.
@@ -26,8 +26,10 @@ price pop-ups, music and sound effects. **One story file in → finished MP4 out
 ```jsonc
 {
   "title": "...",
-  "voice": "am_fenrir*0.6+am_puck*0.4",  // narrator: one Kokoro voice or a blend (default). Others: am_michael, bm_george, af_bella, af_heart...
-  "speed": 1.15,               // base pace; "pace": "auto" (default) slows punchy lines and speeds up long ones
+  "format": "iphone17pro",     // 1206x2622 full-screen (default) | "tiktok" 1080x1920
+  "voice": "am_fenrir",        // narrator (default: Fenrir pitched up to match the reference style). Blends: "am_fenrir*0.6+am_puck*0.4"
+  "pitch": 1.55,               // narrator pitch shift (default 1.55; 1.03 = natural)
+  "speed": 1.3,                // base pace; "pace": "auto" (default) slows punchy lines and speeds up long ones
   "voicePost": true,           // brighten/compress the narration (default on)
   "hook": "Title shown at the top for the first seconds",
   "music": "tense",            // tense | upbeat | mystery

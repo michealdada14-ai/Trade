@@ -81,9 +81,10 @@ def auto_pace(text, base):
     return speed, pause
 
 
-POST = ("asetrate=24000*1.03,aresample=24000,atempo=0.9708737864,highpass=f=80,"
-        "equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.2:g=4,equalizer=f=7500:t=q:w=1:g=1.5,"
-        "acompressor=threshold=0.08:ratio=3:attack=5:release=80:makeup=2")
+def post_chain(pitch=1.03):
+    return (f"asetrate={int(24000 * pitch)},aresample=24000,atempo={1 / pitch:.10f},highpass=f=80,"
+            "equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.2:g=4,equalizer=f=7500:t=q:w=1:g=1.5,"
+            "acompressor=threshold=0.08:ratio=3:attack=5:release=80:makeup=2")
 
 
 def main(story_path, out_dir):
@@ -91,8 +92,8 @@ def main(story_path, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     story = json.load(open(story_path))
     k = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'))
-    narrator = story.get('voice', 'am_fenrir*0.6+am_puck*0.4')
-    speed = story.get('speed', 1.15)
+    narrator = story.get('voice', 'am_fenrir')
+    speed = story.get('speed', 1.3)
     pace = story.get('pace', 'auto')
     cast = story.get('cast', {})
     lead_in = 0.35
@@ -124,7 +125,7 @@ def main(story_path, out_dir):
     sf.write(raw, full, SR)
     if story.get('voicePost', True):
         import subprocess
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', POST, '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', post_chain(story.get('pitch', 1.55)), '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
     else:
         os.replace(raw, os.path.join(out_dir, 'voice.wav'))
     json.dump({'duration': round(len(full) / SR, 3), 'beats': beats, 'words': words},

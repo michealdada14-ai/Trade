@@ -214,7 +214,7 @@ def main(story_path, out_dir):
         for s in b.get('sfx', []):
             name, _, frac = s.partition('@')
             put(name, st + (float(frac) if frac else 0.0) * d)
-        if 'rain' in fx or b['set'] == 'street':
+        if 'rain' in fx or (b['set'] == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
             rain = bp(rng.standard_normal(n1 - n0), 1500, 8000) * 0.06
             rain *= np.minimum(1, np.minimum(np.arange(n1 - n0), np.arange(n1 - n0)[::-1]) / (0.2 * SR))

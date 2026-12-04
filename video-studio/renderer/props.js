@@ -214,6 +214,15 @@ const builders = {
     const door = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 5.0), M({ map: tex(c), metalness: 0.4, roughness: 0.8 })); door.position.set(0, 2.6, 0.71); g.add(door);
     g.userData.top = 5.4; return g;
   },
+  pizza() {
+    const g = new THREE.Group();
+    const crust = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.08, 3, 1, false, 0, Math.PI / 3), M({ color: '#e0a64e' }));
+    crust.position.y = 0.04; g.add(crust);
+    const cheese = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.03, 3, 1, false, 0.04, Math.PI / 3 - 0.08), M({ color: '#f6d04d', roughness: 0.5 }));
+    cheese.position.y = 0.095; g.add(cheese);
+    for (const [x, z] of [[0.25, 0.35], [0.45, 0.2], [0.2, 0.6]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 12), M({ color: '#b8322a' })); p.position.set(x, 0.12, z); g.add(p); }
+    g.userData.top = 0.4; return g;
+  },
   sandwich(o) {
     const g = new THREE.Group(); const s = o.size || 1;
     const layers = [['#d9a45a', 0.14], ['#7cc24a', 0.05], ['#f2c94c', 0.05], ['#d2443a', 0.06], ['#b5523b', 0.08], ['#d9a45a', 0.16]];
