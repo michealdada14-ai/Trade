@@ -7,7 +7,7 @@
   "cast": {
     "me":    { "hair": "spiky", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "outfit": "hoodie", "color": "#3a6a3a" },
     "nate":  { "hair": "curly", "hairColor": "#d9b25f", "skin": "#f7dcc6", "outfit": "hoodie", "color": "#d84a4a", "glasses": true, "voice": "am_echo" },
-    "guard": { "hair": "bald", "skin": "#9a6440", "outfit": "coverall", "color": "#1d2a4a", "patch": "SECURITY", "voice": "am_onyx" }
+    "guard": { "hair": "bald", "skin": "#9a6440", "outfit": "coverall", "color": "#1d2a4a", "patch": "SEC", "voice": "am_onyx" }
   },
   "beats": [
     { "line": "I fell asleep in the library after school. When I woke up, it was pitch black.", "set": "hallway", "night": true, "actors": ["me:sleepy:idle"], "cam": "close:me", "fx": ["dark"], "label": "9:47 PM" },
