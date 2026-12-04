@@ -1,0 +1,39 @@
+{
+  "title": "The rich kid bet $10,000 I'd lose the talent show… he didn't know my secret",
+  "hook": "The rich kid bet $10,000 I'd lose the talent show",
+  "music": "tense",
+  "school": { "letter": "S", "color": "#0f4c5c", "name": "STERLING ACADEMY", "trim": "#e8c25a" },
+  "cast": {
+    "me":     { "hair": "curly", "hairColor": "#2a1a10", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "outfit": "tshirt", "color": "#e0e0e0", "logo": false },
+    "blake":  { "hair": "slick", "hairColor": "#e6c88a", "eyeColor": "#3b6aa8", "skin": "#f3d2b3", "outfit": "suit", "color": "#7a1f2a", "voice": "am_echo" },
+    "nana":   { "hair": "bun", "hairColor": "#cfcfcf", "eyeColor": "#5a3b1c", "skin": "#9a6440", "outfit": "dress", "color": "#2a5a7a", "glasses": true },
+    "judge":  { "hair": "slick", "hairColor": "#8a8a8a", "skin": "#e8b98f", "outfit": "suit", "color": "#22252e", "glasses": true, "voice": "bm_george" }
+  },
+  "beats": [
+    { "line": "Blake Harrington has won the Sterling talent show three years in a row.", "set": "auditorium", "actors": ["blake:smirk:cheer"], "props": [{"type": "trophy", "at": "hand:blake"}], "crowd": {"n": 12, "mood": "happy"}, "cam": ["wide", "close:blake"] },
+    { "line": "His dad pays for a private vocal coach. And a light show.", "set": "auditorium", "actors": ["blake:smirk:present"], "cam": "close:blake", "money": 0 },
+    { "line": "This year, I signed up. Just me, and my grandma's old guitar.", "set": "hallway", "actors": ["me:determined:hold"], "props": [{"type": "box", "at": "hand:me", "color": "#8a5a32"}], "crowd": {"n": 8, "mood": "laugh"}, "cam": ["med:me", "face:me"] },
+    { "line": "Blake laughed so hard he had to sit down.", "set": "hallway", "actors": ["blake:laugh:laugh"], "crowd": {"n": 10, "mood": "laugh"}, "cam": "face:blake" },
+    { "line": "I'll bet you ten thousand dollars you don't even make the top five.", "set": "hallway", "speaker": "blake", "actors": ["blake:smirk:point"], "cam": "face:blake", "popups": [{"text": "$10,000 BET", "target": "blake", "at": 0.5}] },
+    { "line": "I didn't have ten thousand dollars. I had eleven.", "set": "hallway", "actors": ["me:worried:counting"], "props": [{"type": "bill", "at": "hand:me"}], "cam": "close:me", "money": 11 },
+    { "line": "But I shook his hand anyway.", "set": "hallway", "actors": ["me:determined:present", "blake:smirk:present"], "crowd": {"n": 10, "mood": "shock"}, "cam": "two", "fx": ["flash"], "sfx": ["gasp@0.5"] },
+    { "line": "Every night for a month, I practiced with my grandma.", "set": "bedroom", "actors": ["nana:happy:present", "me:determined"], "cam": ["two", "close:nana"], "label": "1 MONTH" },
+    { "line": "She used to sing in clubs, before she lost her voice.", "set": "bedroom", "actors": ["nana:sad:sad"], "cam": "face:nana" },
+    { "line": "She taught me one rule. Don't sing to the crowd. Sing to one person.", "set": "bedroom", "actors": ["nana:smile:point"], "cam": "close:nana", "pause": 0.3 },
+    { "line": "Show night. Blake went first.", "set": "auditorium", "actors": ["blake:excited:cheer"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "close:blake"], "label": "SHOW NIGHT", "fx": ["confetti"] },
+    { "line": "Fireworks, dancers, a key change. The crowd went crazy.", "set": "auditorium", "actors": ["blake:smirk:cheer"], "crowd": {"n": 14, "mood": "happy"}, "cam": "low:blake", "fx": ["flash"] },
+    { "line": "Then it was my turn. One chair. One spotlight.", "set": "auditorium", "actors": ["me:worried:hold"], "props": [{"type": "box", "at": "hand:me", "color": "#8a5a32"}], "cam": ["wide", "face:me"], "fx": ["dark"], "sfx": ["heartbeat@0.3"] },
+    { "line": "My hands were shaking. Then I saw my grandma in the front row.", "set": "auditorium", "actors": ["nana:smile:wave"], "cam": "close:nana", "pause": 0.3 },
+    { "line": "So I sang the song she used to sing to me. Just for her.", "set": "auditorium", "actors": ["me:sleepy:hold"], "props": [{"type": "box", "at": "hand:me", "color": "#8a5a32"}], "cam": "face:me", "push": true },
+    { "line": "When I finished, nobody clapped.", "set": "auditorium", "actors": [], "crowd": {"n": 14, "mood": "sad"}, "cam": "wide", "pause": 0.5 },
+    { "line": "Because half the room was crying.", "set": "auditorium", "actors": ["nana:cry:sad"], "crowd": {"n": 14, "mood": "sad"}, "cam": ["face:nana", "wide"] },
+    { "line": "Then everybody stood up at once.", "set": "auditorium", "actors": ["me:shock:shocked"], "crowd": {"n": 14, "mood": "happy"}, "cam": "wide", "fx": ["confetti", "flash"] },
+    { "line": "And the winner is.", "set": "auditorium", "speaker": "judge", "actors": ["judge:smile:hold"], "props": [{"type": "envelope", "at": "hand:judge"}], "cam": "close:judge", "sfx": ["heartbeat@0.2"], "pause": 0.4 },
+    { "line": "Me.", "set": "auditorium", "actors": ["me:excited:celebrate"], "props": [{"type": "trophy", "at": "hand:me"}], "crowd": {"n": 14, "mood": "happy"}, "cam": "low:me", "fx": ["confetti"] },
+    { "line": "Blake paid up. Ten thousand dollars.", "set": "auditorium", "actors": ["blake:cry:present"], "props": [{"type": "cash", "at": "hand:blake", "n": 8}], "cam": "close:blake", "money": 10011 },
+    { "line": "But the judge had one more surprise. A music producer was in the audience.", "set": "auditorium", "actors": ["judge:excited:point"], "cam": "close:judge" },
+    { "line": "He offered me a recording contract. One hundred and fifty thousand dollars.", "set": "office", "actors": ["me:shock:hold"], "props": [{"type": "envelope", "at": "hand:me"}], "cam": "face:me", "money": 160011, "fx": ["coins"] },
+    { "line": "The first thing I bought? Surgery, to give my grandma her voice back.", "set": "bedroom", "actors": ["nana:cry:cheer", "me:happy"], "cam": "two" },
+    { "line": "Next year, we're entering the talent show together.", "set": "auditorium", "actors": ["nana:excited:cheer", "me:excited:cheer"], "cam": "two", "fx": ["confetti"], "label": "THE END" }
+  ]
+}

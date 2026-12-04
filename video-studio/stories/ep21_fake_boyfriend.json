@@ -1,0 +1,37 @@
+{
+  "title": "The richest girl in school paid me $500 to be her fake boyfriend… it went horribly wrong",
+  "hook": "The richest girl in school offered me $500 to pretend to date her",
+  "music": "upbeat",
+  "bpm": 114,
+  "school": { "letter": "K", "color": "#7a1f4a", "name": "KENSINGTON PREP", "trim": "#e8c25a" },
+  "cast": {
+    "me":     { "hair": "slick", "hairColor": "#5a3518", "eyeColor": "#3b6aa8", "skin": "#f1cfae", "outfit": "uniform" },
+    "ava":    { "hair": "long", "hairColor": "#d9b25f", "eyeColor": "#3b6aa8", "skin": "#f7dcc6", "skirt": true, "outfit": "uniform", "lashes": true, "voice": "af_bella" },
+    "ex":     { "hair": "slick", "hairColor": "#141414", "skin": "#c68a5f", "outfit": "suit", "color": "#1d2a4a", "voice": "am_echo" },
+    "dad":    { "hair": "slick", "hairColor": "#8a8a8a", "skin": "#f3d2b3", "outfit": "suit", "color": "#141414", "tie": "#7a1f4a", "voice": "bm_george" }
+  },
+  "beats": [
+    { "line": "Ava Sinclair has never spoken to me. Her family owns half the city.", "set": "hallway", "actors": ["ava:smirk:idle"], "crowd": {"n": 10, "mood": "shock"}, "cam": ["wide", "close:ava"] },
+    { "line": "So when she sat down at my lunch table, everyone stared.", "set": "courtyard", "actors": ["ava:neutral:crossed", "me:shock:shocked"], "crowd": {"n": 10, "mood": "shock"}, "cam": "two", "sfx": ["gasp@0.4"] },
+    { "line": "I need a boyfriend. Just for one week. Five hundred dollars.", "set": "courtyard", "speaker": "ava", "actors": ["ava:smirk:counting"], "props": [{"type": "cash", "at": "hand:ava", "n": 4}], "cam": "face:ava", "popups": [{"text": "$500", "target": "ava", "color": "green", "at": 0.6}] },
+    { "line": "Her ex, Preston, was telling everyone she'd never find anyone better.", "set": "hallway", "actors": ["ex:smirk:point"], "cam": "close:ex" },
+    { "line": "She wanted to prove him wrong. With me. The guy who works at the car wash.", "set": "courtyard", "actors": ["me:worried:shrug"], "cam": "face:me", "sfx": ["fail@0.6"] },
+    { "line": "I said yes. Rent was due.", "set": "courtyard", "actors": ["me:determined:present"], "cam": "close:me", "money": 500, "moneySfx": "cash" },
+    { "line": "Day one. We held hands in the hallway. Preston nearly choked.", "set": "hallway", "actors": ["ex:shock:shocked"], "crowd": {"n": 12, "mood": "shock"}, "cam": ["face:ex", "wide"], "label": "DAY 1" },
+    { "line": "Day three. She came to the car wash. Just to keep up the act.", "set": "street", "rain": false, "actors": ["ava:laugh:laugh", "me:laugh"], "props": [{"type": "car", "color": "#d84a4a"}], "cam": ["two", "close:ava"], "label": "DAY 3" },
+    { "line": "She got soaked. And she was actually laughing. For real.", "set": "street", "rain": false, "actors": ["ava:happy:cheer"], "cam": "face:ava", "fx": ["flash"] },
+    { "line": "Day five. Her dad invited me to dinner.", "set": "gala", "actors": ["dad:neutral:crossed"], "cam": "low:dad", "label": "DAY 5", "fx": ["dark"] },
+    { "line": "That's when it went horribly wrong.", "set": "gala", "actors": ["me:worried"], "cam": "face:me", "sfx": ["heartbeat@0.3"], "pause": 0.35 },
+    { "line": "Preston showed up. With a printout of Ava's bank transfer to me.", "set": "gala", "actors": ["ex:smirk:hold"], "props": [{"type": "card", "at": "hand:ex", "text": "$500 TRANSFER"}], "cam": ["close:ex", "prop:0"] },
+    { "line": "She paid him to date her. It's all fake.", "set": "gala", "speaker": "ex", "actors": ["ex:laugh:point"], "crowd": {"n": 10, "mood": "shock"}, "cam": "face:ex", "fx": ["redflash"] },
+    { "line": "The whole room went silent.", "set": "gala", "actors": [], "crowd": {"n": 12, "mood": "shock"}, "cam": "wide", "pause": 0.5 },
+    { "line": "Ava looked like she was about to cry.", "set": "gala", "actors": ["ava:cry:sad"], "cam": "face:ava" },
+    { "line": "So I stood up. I took out the five hundred dollars. And put it on the table.", "set": "gala", "actors": ["me:determined:present"], "props": [{"type": "cash", "at": "table", "n": 4}], "cam": ["close:me", "prop:0"], "money": 0, "fx": ["flash"] },
+    { "line": "He's right. It started fake. But it's not anymore.", "set": "gala", "speaker": "me", "actors": ["me:determined:point"], "cam": "face:me", "push": true },
+    { "line": "Ava stared at me. Then she grabbed my hand.", "set": "gala", "actors": ["ava:shock:shocked"], "cam": "face:ava", "sfx": ["gasp@0.4"] },
+    { "line": "Her dad didn't say a word. Then he started clapping.", "set": "gala", "actors": ["dad:smile:cheer"], "crowd": {"n": 12, "mood": "happy"}, "cam": "close:dad", "fx": ["confetti"] },
+    { "line": "Young man, anyone who gives back money for my daughter can stay for dessert.", "set": "gala", "speaker": "dad", "actors": ["dad:happy:point"], "cam": "face:dad" },
+    { "line": "Preston left before the cake.", "set": "gala", "actors": ["ex:cry:facepalm"], "cam": "face:ex", "sfx": ["fail@0.4"] },
+    { "line": "That was six months ago. She still comes to the car wash every Saturday.", "set": "street", "rain": false, "actors": ["ava:happy:wave", "me:happy:wave"], "props": [{"type": "car", "color": "#2a6cff"}], "cam": "two", "fx": ["confetti"], "label": "THE END" }
+  ]
+}

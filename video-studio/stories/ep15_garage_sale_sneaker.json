@@ -1,0 +1,39 @@
+{
+  "title": "I bought old sneakers at a garage sale for $2… they were worth $40,000",
+  "hook": "I paid $2 for these sneakers at a garage sale…",
+  "music": "upbeat",
+  "bpm": 118,
+  "school": { "letter": "R", "color": "#a8321e", "name": "RIVERSIDE HIGH", "trim": "#f2f2f2" },
+  "cast": {
+    "me":     { "hair": "afro", "hairColor": "#1e140e", "eyeColor": "#5a3b1c", "skin": "#7a4a2c", "outfit": "tshirt", "color": "#2a6a4a" },
+    "lady":   { "hair": "bob", "hairColor": "#cfcfcf", "skin": "#f3d2b3", "outfit": "dress", "color": "#6a8ab8", "glasses": true, "voice": "af_sarah" },
+    "jaden":  { "hair": "slick", "hairColor": "#141414", "skin": "#f1cfae", "outfit": "hoodie", "color": "#111111", "voice": "am_liam" },
+    "buyer":  { "hair": "curly", "hairColor": "#2a1a10", "skin": "#c68a5f", "outfit": "vest", "color": "#2a2a3a", "hat": "cap", "hatColor": "#c9a23c", "voice": "am_michael" }
+  },
+  "beats": [
+    { "line": "Every Saturday, I go to garage sales with two dollars in my pocket.", "set": "street", "rain": false, "actors": ["me:happy:walk"], "cam": "med:me", "money": 2, "label": "SATURDAY" },
+    { "line": "This week, an old lady was selling a box of her son's stuff.", "set": "street", "rain": false, "actors": ["lady:smile:present"], "props": [{"type": "box", "at": "table"}], "cam": ["close:lady", "prop:0"] },
+    { "line": "At the bottom, there was a pair of dusty white sneakers.", "set": "street", "rain": false, "actors": [], "props": [{"type": "sneaker", "at": "table", "color": "#e8e8e8"}], "cam": "prop:0", "push": true },
+    { "line": "Two dollars, sweetie. They're just old shoes.", "set": "street", "rain": false, "speaker": "lady", "actors": ["lady:smile:hold"], "props": [{"type": "sneaker", "at": "hand:lady", "color": "#e8e8e8"}], "cam": "face:lady" },
+    { "line": "I wore them to school on Monday.", "set": "hallway", "actors": ["me:smile:walk"], "crowd": {"n": 10, "mood": "neutral"}, "cam": "wide", "label": "MONDAY" },
+    { "line": "Jaden, the biggest sneakerhead in school, stopped dead in his tracks.", "set": "hallway", "actors": ["jaden:shock:shocked"], "cam": "face:jaden", "fx": ["shake"], "sfx": ["gasp@0.6"] },
+    { "line": "Bro. Where did you get those?", "set": "hallway", "speaker": "jaden", "actors": ["jaden:shock:point"], "cam": "close:jaden" },
+    { "line": "He grabbed my shoe and looked at the tongue. His hands were shaking.", "set": "hallway", "actors": ["jaden:shock:hold"], "props": [{"type": "sneaker", "at": "hand:jaden", "color": "#e8e8e8"}], "cam": ["prop:0", "face:jaden"] },
+    { "line": "These are a sample pair. Only five were ever made.", "set": "hallway", "speaker": "jaden", "actors": ["jaden:excited:present"], "cam": "face:jaden", "popups": [{"text": "ONLY 5 EXIST", "target": "jaden", "color": "gold", "at": 0.5}] },
+    { "line": "I'll give you five hundred dollars right now.", "set": "hallway", "speaker": "jaden", "actors": ["jaden:smirk:counting"], "props": [{"type": "cash", "at": "hand:jaden", "n": 3}], "cam": "close:jaden", "popups": [{"text": "$500?", "target": "jaden", "at": 0.5}] },
+    { "line": "If he was offering five hundred, they were worth a lot more.", "set": "hallway", "actors": ["me:smirk:think"], "cam": "face:me", "pause": 0.3 },
+    { "line": "That night, I looked them up.", "set": "bedroom", "night": true, "actors": ["me:worried:phone"], "props": [{"type": "laptop", "at": "table"}], "cam": ["prop:0", "close:me"], "fx": ["dark"] },
+    { "line": "The last pair sold for forty thousand dollars.", "set": "bedroom", "night": true, "actors": ["me:shock:shocked"], "cam": "face:me", "fx": ["shake", "flash"], "sfx": ["boom@0.2"], "popups": [{"text": "$40,000", "target": "me", "color": "green", "size": 120, "at": 0.4}] },
+    { "line": "And I had been wearing them in the rain.", "set": "bedroom", "night": true, "actors": ["me:cry:facepalm"], "cam": "face:me", "sfx": ["fail@0.5"] },
+    { "line": "But something felt wrong. That lady had no idea what she sold me.", "set": "bedroom", "actors": ["me:sad:sad"], "cam": "close:me", "pause": 0.3 },
+    { "line": "So I went back to her house.", "set": "street", "rain": false, "actors": ["me:determined:walk"], "cam": "med:me", "label": "NEXT DAY" },
+    { "line": "I told her everything. She just smiled.", "set": "street", "rain": false, "actors": ["lady:smile:idle", "me:worried"], "cam": ["two", "face:lady"] },
+    { "line": "My son designed those shoes. He passed away two years ago.", "set": "street", "rain": false, "speaker": "lady", "actors": ["lady:sad:sad"], "cam": "face:lady", "pause": 0.4 },
+    { "line": "He'd want them worn. Not sitting in a box.", "set": "street", "rain": false, "speaker": "lady", "actors": ["lady:smile:present"], "cam": "close:lady" },
+    { "line": "She refused to take them back. So I made her a deal.", "set": "street", "rain": false, "actors": ["me:determined:point"], "cam": "face:me" },
+    { "line": "We'd auction them together, and split the money. Fifty fifty.", "set": "gala", "actors": ["buyer:excited:point"], "props": [{"type": "sneaker", "at": "table", "color": "#e8e8e8"}], "crowd": {"n": 14, "mood": "shock"}, "cam": ["prop:0", "wide"], "label": "AUCTION" },
+    { "line": "The final bid? Sixty-two thousand dollars.", "set": "gala", "actors": ["buyer:excited:celebrate"], "crowd": {"n": 14, "mood": "happy"}, "cam": "close:buyer", "money": 31002, "moneySfx": "cash", "fx": ["confetti", "coins"], "popups": [{"text": "$62,000", "target": "buyer", "color": "green", "size": 110, "at": 0.4}] },
+    { "line": "She used her half to start a scholarship. In her son's name.", "set": "auditorium", "actors": ["lady:cry:cheer"], "crowd": {"n": 12, "mood": "happy"}, "cam": "close:lady" },
+    { "line": "And Jaden? He still begs me to tell him where the other four pairs are.", "set": "hallway", "actors": ["jaden:cry:kneel", "me:laugh:laugh"], "cam": "two", "label": "THE END" }
+  ]
+}

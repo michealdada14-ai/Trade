@@ -1,0 +1,38 @@
+{
+  "title": "I found my grandma's old voicemail… it was a treasure map",
+  "hook": "My grandma left me one last voicemail. It was a treasure map",
+  "music": "mystery",
+  "bpm": 90,
+  "school": { "letter": "D", "color": "#5a3a1a", "name": "DRIFTWOOD HIGH", "trim": "#7fc0e0" },
+  "cast": {
+    "me":    { "hair": "long", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "outfit": "hoodie", "color": "#2a6a7a" },
+    "bro":   { "hair": "buzz", "hairColor": "#141414", "skin": "#c68a5f", "outfit": "tshirt", "color": "#e07a2a", "voice": "am_michael" },
+    "gran":  { "hair": "bun", "hairColor": "#e0e0e0", "skin": "#9a6440", "outfit": "dress", "color": "#7a3a6a", "glasses": true, "voice": "af_heart" },
+    "uncle": { "hair": "slick", "hairColor": "#2a1a10", "skin": "#c68a5f", "outfit": "suit", "color": "#3a3a3a", "voice": "am_onyx" }
+  },
+  "beats": [
+    { "line": "My grandma passed away last winter. I still had one voicemail from her.", "set": "bedroom", "night": true, "actors": ["me:sad:phone"], "props": [{"type": "phone", "at": "hand:me", "text": "1 new voicemail", "from": "Grandma"}], "cam": "close:me", "fx": ["dark"] },
+    { "line": "I never listened to it. I couldn't.", "set": "bedroom", "night": true, "actors": ["me:cry:sad"], "cam": "face:me", "pause": 0.4 },
+    { "line": "Then, on her birthday, I finally pressed play.", "set": "bedroom", "night": true, "actors": [], "props": [{"type": "phone", "at": "table"}], "cam": "prop:0", "push": true, "sfx": ["ding@0.6"] },
+    { "line": "Sweetheart. Under the third apple tree, past the old well. Count twelve steps north.", "set": "bedroom", "speaker": "gran", "actors": ["gran:smile:present"], "cam": "close:gran", "bubble": {"text": "3rd apple tree… 12 steps north", "from": "Grandma (voicemail)"} },
+    { "line": "Don't let your uncle find it first.", "set": "bedroom", "speaker": "gran", "actors": ["gran:smirk:point"], "cam": "face:gran", "fx": ["redflash"], "sfx": ["heartbeat@0.3"] },
+    { "line": "My uncle Ray. The one who sold grandma's house the week after the funeral.", "set": "office", "actors": ["uncle:smirk:counting"], "props": [{"type": "cash", "at": "hand:uncle", "n": 6}], "cam": "close:uncle" },
+    { "line": "The new owners were tearing down the orchard. On Saturday.", "set": "office", "actors": ["me:shock:shocked"], "cam": "face:me", "fx": ["shake"], "label": "3 DAYS LEFT" },
+    { "line": "I called my brother. We drove out there that night.", "set": "street", "night": true, "rain": false, "actors": ["bro:determined:crossed", "me:determined"], "props": [{"type": "car", "color": "#3a5a3a"}], "cam": ["wide", "two"] },
+    { "line": "Third apple tree. Past the well. Twelve steps north.", "set": "courtyard", "night": true, "actors": [{"id": "me", "face": "determined", "pose": "walk", "pos": [0, 3], "move": [0, 0]}], "cam": "wide", "fx": ["dark"], "sfx": ["heartbeat@0.5"] },
+    { "line": "We dug for two hours. Nothing.", "set": "courtyard", "night": true, "actors": ["bro:sleepy:kneel"], "cam": "med:bro", "sfx": ["fail@0.6"] },
+    { "line": "Then my shovel hit metal.", "set": "courtyard", "night": true, "actors": ["me:shock:shocked"], "cam": "face:me", "fx": ["shake", "flash"], "sfx": ["boom@0.2"] },
+    { "line": "It was an old metal chest. Locked.", "set": "courtyard", "night": true, "actors": [], "props": [{"type": "chest", "at": "table"}], "cam": "prop:0", "push": true },
+    { "line": "Headlights. Someone was coming up the driveway.", "set": "courtyard", "night": true, "actors": ["bro:shock:shocked"], "cam": "face:bro", "fx": ["flash", "redflash"] },
+    { "line": "It was uncle Ray.", "set": "courtyard", "night": true, "actors": ["uncle:angry:crossed"], "cam": "low:uncle", "sfx": ["gasp@0.3"] },
+    { "line": "That belongs to me. I'm the oldest. Hand it over.", "set": "courtyard", "night": true, "speaker": "uncle", "actors": ["uncle:angry:point"], "cam": "face:uncle" },
+    { "line": "But grandma was one step ahead. The chest needed a key.", "set": "courtyard", "night": true, "actors": ["me:smirk:crossed"], "cam": "face:me", "pause": 0.3 },
+    { "line": "And she'd mailed it to me. On my sixteenth birthday.", "set": "courtyard", "night": true, "actors": ["me:smirk:hold"], "props": [{"type": "key", "at": "hand:me"}], "cam": ["prop:0", "close:me"], "sfx": ["sparkle@0.4"] },
+    { "line": "We opened it right there.", "set": "courtyard", "night": true, "actors": [], "props": [{"type": "chest", "at": "table", "open": true}], "cam": "prop:0", "fx": ["flash"] },
+    { "line": "Gold coins. Two hundred of them. My great grandpa's savings, hidden since nineteen thirty.", "set": "courtyard", "night": true, "actors": [], "props": [{"type": "goldpile", "at": "table"}], "cam": "prop:0", "money": 380000, "moneySfx": "cash", "fx": ["coins"], "popups": [{"text": "200 GOLD COINS", "color": "gold", "size": 90, "at": 0.4}] },
+    { "line": "And a will. Written in her handwriting. Leaving it all to me and my brother.", "set": "courtyard", "night": true, "actors": ["bro:shock:hold"], "props": [{"type": "envelope", "at": "hand:bro"}], "cam": "close:bro" },
+    { "line": "Uncle Ray didn't say a word. He just got back in his car.", "set": "street", "night": true, "rain": false, "actors": ["uncle:sad:sad"], "props": [{"type": "car", "color": "#141414"}], "cam": "med:uncle" },
+    { "line": "We bought back grandma's house. The apple trees are still standing.", "set": "courtyard", "actors": ["me:happy:cheer", "bro:happy:cheer"], "cam": "two", "fx": ["confetti"], "label": "6 MONTHS LATER" },
+    { "line": "And I saved her voicemail. Forever.", "set": "bedroom", "actors": ["me:smile:phone"], "props": [{"type": "phone", "at": "hand:me"}], "cam": "face:me", "label": "THE END" }
+  ]
+}

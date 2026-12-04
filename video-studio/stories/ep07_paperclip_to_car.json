@@ -1,0 +1,43 @@
+{
+  "title": "I traded a paperclip for a car in 7 days",
+  "hook": "I traded one paperclip for a car in 7 days",
+  "music": "upbeat",
+  "bpm": 108,
+  "school": { "letter": "M", "color": "#2a3f7a", "name": "MAPLE RIDGE HIGH", "trim": "#f0c94a" },
+  "cast": {
+    "me":    { "hair": "afro", "hairColor": "#1e140e", "eyeColor": "#5a3b1c", "skin": "#6e4428", "outfit": "hoodie", "color": "#e0a030", "pants": "#2a2a33" },
+    "jay":   { "hair": "spiky", "hairColor": "#d9b25f", "eyeColor": "#3b6aa8", "skin": "#f3d2b3", "voice": "am_echo" },
+    "nina":  { "hair": "ponytail", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#e8b98f", "skirt": true },
+    "gus":   { "hair": "buzz", "hairColor": "#e0e0e0", "eyeColor": "#5a3b1c", "skin": "#9a6440", "outfit": "vest", "color": "#6f7078" },
+    "chef":  { "hair": "buzz", "hairColor": "#2b1b12", "skin": "#e8b98f", "outfit": "coverall", "color": "#f2f2f2", "patch": "CHEF", "hat": "chef" },
+    "rich":  { "hair": "slick", "hairColor": "#8a8a8a", "skin": "#f3d2b3", "outfit": "suit", "color": "#0f1424", "tie": "#c9a23c", "watchChain": true }
+  },
+  "beats": [
+    { "line": "My friend Jay bet me I couldn't trade a paperclip for a car.", "set": "courtyard", "actors": ["jay:smirk:point", "me:determined:crossed"], "crowd": {"n": 6, "mood": "laugh"}, "cam": ["two", "close:jay"] },
+    { "line": "If I lose, I do his homework for a year.", "set": "courtyard", "speaker": "jay", "actors": ["jay:laugh:laugh"], "cam": "face:jay" },
+    { "line": "I had seven days. And one paperclip.", "set": "courtyard", "actors": ["me:determined:hold"], "props": [{"type": "key", "at": "hand:me", "scale": 0.6}], "cam": "close:me", "label": "DAY 1" },
+    { "line": "Nina needed something to hold her papers together. She traded me a pen.", "set": "hallway", "actors": ["nina:happy:present", "me:smile:hold"], "cam": ["two", "close:nina"], "popups": [{"text": "PAPERCLIP FOR A PEN", "target": "nina", "color": "white", "size": 70, "at": 0.6}] },
+    { "line": "The pen was signed by a famous astronaut. She had no idea.", "set": "hallway", "actors": ["me:shock:hold"], "cam": "face:me", "push": true, "sfx": ["sparkle@0.5"] },
+    { "line": "I traded it to a collector, for a pair of limited sneakers.", "set": "pawnshop", "actors": [{"id": "gus", "face": "excited", "pose": "present", "pos": "counter"}], "props": [{"type": "sneaker", "at": "table", "color": "#2a6cff"}], "cam": ["close:gus", "prop:0"], "label": "DAY 2", "popups": [{"text": "$400", "target": "prop0", "at": 0.6}] },
+    { "line": "The sneakers became a laptop.", "set": "bedroom", "actors": ["me:happy:present"], "props": [{"type": "laptop", "at": "table"}], "cam": "prop:0", "label": "DAY 3", "money": 900 },
+    { "line": "The laptop became a gold watch, from a guy moving overseas.", "set": "street", "rain": false, "actors": ["me:excited:hold"], "props": [{"type": "watch", "at": "hand:me"}], "cam": "close:me", "label": "DAY 4", "money": 3000, "popups": [{"text": "$3,000", "target": "me", "at": 0.5}] },
+    { "line": "Jay stopped laughing.", "set": "courtyard", "actors": ["jay:worried:idle"], "cam": "face:jay", "push": true },
+    { "line": "On day five, everything went wrong.", "set": "pawnshop", "actors": [{"id": "gus", "face": "sad", "pose": "shrug", "pos": "counter"}], "cam": "close:gus", "label": "DAY 5", "fx": ["dark"] },
+    { "line": "The watch was a fake.", "set": "pawnshop", "actors": ["me:shock:shocked"], "cam": "face:me", "money": 0, "fx": ["redflash", "shake"], "popups": [{"text": "FAKE", "target": "me", "color": "red", "size": 110, "at": 0.4}] },
+    { "line": "Worth exactly nothing.", "set": "pawnshop", "actors": ["me:cry:sad"], "cam": "med:me" },
+    { "line": "I was walking home, when I smelled smoke.", "set": "street", "actors": [{"id": "me", "face": "worried", "pos": [2, 2], "move": [0, 0]}], "cam": "wide", "rain": false },
+    { "line": "The kitchen of a restaurant was on fire. The chef was panicking.", "set": "street", "rain": false, "actors": ["chef:shock:shocked"], "cam": "close:chef", "fx": ["shake", "redflash"] },
+    { "line": "I ran inside and grabbed the fire extinguisher.", "set": "street", "rain": false, "actors": [{"id": "me", "face": "determined", "pose": "run", "pos": [3, 2], "move": [-1, -1]}], "cam": "wide", "sfx": ["whoosh@0.3"] },
+    { "line": "Thirty seconds later, the fire was out.", "set": "street", "rain": false, "actors": ["me:smile:cheer", "chef:cry:cheer"], "cam": "two", "fx": ["flash"] },
+    { "line": "The chef said, you saved my restaurant. Take anything you want.", "set": "street", "rain": false, "speaker": "chef", "actors": ["chef:happy:present"], "cam": "close:chef" },
+    { "line": "So I asked him, for one fake watch.", "set": "street", "rain": false, "actors": ["me:smirk:hold"], "props": [{"type": "watch", "at": "hand:me"}], "cam": "face:me" },
+    { "line": "He laughed, and gave me his catering contract instead. A wedding worth twenty thousand dollars.", "set": "street", "rain": false, "actors": ["chef:laugh:laugh"], "props": [{"type": "envelope", "at": "hand:chef"}], "cam": ["close:chef", "face:chef"], "money": 20000, "label": "DAY 6" },
+    { "line": "The bride's father owned a car dealership.", "set": "gala", "actors": ["rich:smile:present"], "crowd": {"n": 12, "mood": "happy"}, "cam": ["wide", "close:rich"] },
+    { "line": "The food was so good, he asked what I wanted for it.", "set": "gala", "actors": ["rich:happy:present", "me:smirk"], "cam": ["two", "close:me"] },
+    { "line": "I said, just one car.", "set": "gala", "actors": ["me:smirk:point"], "cam": "face:me", "push": true, "pause": 0.35 },
+    { "line": "On day seven, I drove into school.", "set": "courtyard", "actors": ["me:smirk:wave"], "props": [{"type": "car", "color": "#d62828", "scale": 2.4, "x": -1.5, "z": 1.2, "rot": 20}], "crowd": {"n": 14, "mood": "shock"}, "cam": ["prop:0", "close:me"], "label": "DAY 7", "money": 35000, "fx": ["flash", "confetti"], "popups": [{"text": "$35,000", "target": "prop0", "color": "green", "at": 0.5}] },
+    { "line": "Jay dropped his backpack.", "set": "courtyard", "actors": ["jay:shock:shocked"], "cam": "face:jay", "sfx": ["gasp@0.4"] },
+    { "line": "From a paperclip, to a car. Seven trades.", "set": "courtyard", "actors": ["me:excited:cheer", "jay:cry:sad"], "crowd": {"n": 12, "mood": "happy"}, "cam": ["two", "close:me"] },
+    { "line": "And Jay? He's doing my homework until graduation.", "set": "courtyard", "actors": ["jay:cry:hold"], "props": [{"type": "box", "at": "hand:jay", "color": "#f2f2f2"}], "cam": "close:jay", "label": "THE END" }
+  ]
+}

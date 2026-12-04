@@ -1,0 +1,42 @@
+{
+  "title": "I bought a $5 jacket at a pawn shop… there was a winning lottery ticket inside",
+  "hook": "I bought a $5 jacket at a pawn shop… there was a winning lottery ticket inside",
+  "music": "upbeat",
+  "school": { "letter": "B", "color": "#1f4a3a", "name": "BRIGHTON HIGH", "trim": "#e8c25a" },
+  "cast": {
+    "me":    { "hair": "spiky", "hairColor": "#6a3a1a", "eyeColor": "#3f7a4a", "skin": "#f1cfae", "outfit": "tshirt", "color": "#c0392b", "patches": true },
+    "rosa":  { "hair": "bun", "hairColor": "#d8d8d8", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "outfit": "vest", "color": "#7a5a8a", "glasses": true, "voice": "af_heart" },
+    "owner": { "hair": "bald", "eyeColor": "#5a3b1c", "skin": "#e8b98f", "outfit": "suit", "color": "#3a2a1a", "glasses": true, "voice": "bm_george" }
+  },
+  "beats": [
+    { "line": "It was minus ten degrees, and I didn't own a winter coat.", "set": "street", "actors": ["me:sad:sad"], "cam": ["wide", "face:me"], "money": 6 },
+    { "line": "I had exactly six dollars.", "set": "street", "actors": ["me:worried:counting"], "props": [{"type": "bill", "at": "hand:me"}], "cam": "close:me", "popups": [{"text": "$6", "target": "me", "color": "green", "at": 0.5}] },
+    { "line": "So I walked into Rosa's pawn shop, just to get warm.", "set": "pawnshop", "actors": [{"id": "me", "face": "sad", "pos": [-2, 3], "move": [0, 0.5]}, {"id": "rosa", "face": "smile", "pos": "counter"}], "cam": "wide" },
+    { "line": "In the back, there was an old brown jacket. Five dollars.", "set": "pawnshop", "actors": ["me:shock"], "props": [{"type": "sign", "text": "JACKET $5", "bg": "#fff3d6", "fg": "#3a1a0a", "w": 2.4, "x": 0, "z": 1}], "cam": ["prop:0", "close:me"] },
+    { "line": "Rosa looked at me, and said, take it for free, kid.", "set": "pawnshop", "speaker": "rosa", "actors": [{"id": "rosa", "face": "happy", "pose": "present", "pos": "counter"}], "cam": "close:rosa" },
+    { "line": "But I paid anyway. My mom taught me that.", "set": "pawnshop", "actors": ["me:smile:hold"], "props": [{"type": "bill", "at": "hand:me"}], "cam": "close:me", "money": 1, "moneySfx": "pop" },
+    { "line": "That night, I found something in the inside pocket.", "set": "bedroom", "actors": ["me:shock:hold"], "props": [{"type": "envelope", "at": "hand:me", "color": "#f2e6b0"}], "cam": ["med:me", "face:me"], "label": "THAT NIGHT", "sfx": ["heartbeat@0.5"] },
+    { "line": "An old lottery ticket. Dated three weeks ago.", "set": "bedroom", "actors": [], "props": [{"type": "card", "at": "table", "color": "#f2e6b0", "scale": 2}], "cam": "prop:0", "push": true },
+    { "line": "I checked the numbers on my phone, just for fun.", "set": "bedroom", "actors": ["me:neutral:phone"], "props": [{"type": "phone", "at": "hand:me"}], "cam": "close:me" },
+    { "line": "Seven. Fourteen. Twenty-one.", "set": "bedroom", "actors": ["me:worried:phone"], "cam": "face:me", "sfx": ["ding@0.1", "ding@0.5", "ding@0.9"] },
+    { "line": "Every. Single. Number.", "set": "bedroom", "actors": ["me:shock:shocked"], "cam": "face:me", "push": true, "fx": ["shake"] },
+    { "line": "The jackpot was three point four million dollars.", "set": "bedroom", "actors": ["me:excited:celebrate"], "cam": "close:me", "fx": ["coins", "flash"], "popups": [{"text": "$3,400,000", "target": "me", "color": "green", "at": 0.5}] },
+    { "line": "I could pay off everything. Mom's hospital bills. The rent. All of it.", "set": "bedroom", "actors": ["me:happy:cheer"], "cam": ["close:me", "face:me"] },
+    { "line": "But then I saw the name, written on the back of the ticket.", "set": "bedroom", "actors": ["me:worried:hold"], "props": [{"type": "card", "at": "hand:me", "color": "#f2e6b0"}], "cam": "face:me", "fx": ["dark"], "pause": 0.4 },
+    { "line": "Harold Pemberton.", "set": "bedroom", "actors": ["me:shock"], "cam": "face:me", "push": true, "sfx": ["boom@0.2"] },
+    { "line": "Somebody had lost this. And they were probably looking for it.", "set": "bedroom", "actors": ["me:sad:sad"], "cam": "med:me" },
+    { "line": "I barely slept. In the morning, I went back to Rosa.", "set": "pawnshop", "actors": [{"id": "rosa", "face": "neutral", "pos": "counter"}, {"id": "me", "face": "worried", "pos": [0, 0], "facing": "rosa"}], "cam": "ots:me>rosa", "label": "NEXT MORNING" },
+    { "line": "She told me Harold was an old man. He sold the jacket after his wife passed away.", "set": "pawnshop", "actors": [{"id": "rosa", "face": "sad", "pose": "sad", "pos": "counter"}], "cam": "close:rosa" },
+    { "line": "He lived in a tiny apartment, two streets away.", "set": "street", "actors": [{"id": "me", "face": "determined", "pos": [3, 2], "move": [-1, 0]}], "cam": "wide", "rain": false },
+    { "line": "When he opened the door, I just handed him the ticket.", "set": "office", "actors": [{"id": "owner", "face": "neutral", "pos": [1.6, 0]}, {"id": "me", "face": "smile", "pose": "present", "pos": [-1.6, 0]}], "props": [{"type": "card", "at": "hand:me", "color": "#f2e6b0"}], "cam": ["two", "close:owner"] },
+    { "line": "He read it. Then he started crying.", "set": "office", "actors": ["owner:cry:hold"], "props": [{"type": "card", "at": "hand:owner", "color": "#f2e6b0"}], "cam": "face:owner", "push": true },
+    { "line": "My wife picked these numbers. Every week, for forty years.", "set": "office", "speaker": "owner", "actors": ["owner:cry:sad"], "cam": "face:owner" },
+    { "line": "Then he asked me why I came back. I told him the truth.", "set": "office", "actors": ["me:shy"], "cam": "close:me" },
+    { "line": "Because it wasn't mine.", "set": "office", "actors": ["me:smile"], "cam": "face:me", "pause": 0.4 },
+    { "line": "A week later, a letter came to our door.", "set": "bedroom", "actors": ["me:shock:hold"], "props": [{"type": "envelope", "at": "hand:me"}], "cam": "close:me", "label": "1 WEEK LATER" },
+    { "line": "Inside was a check, for one million dollars.", "set": "bedroom", "actors": [], "props": [{"type": "envelope", "at": "table"}], "cam": "prop:0", "money": 1000001, "fx": ["coins", "flash"], "popups": [{"text": "$1,000,000", "target": "prop0", "color": "green", "at": 0.4}] },
+    { "line": "And a note. It said, for the only honest person I've met in years.", "set": "bedroom", "actors": ["me:cry:hold"], "props": [{"type": "envelope", "at": "hand:me"}], "cam": "face:me", "bubble": {"text": "For the only honest person I've met in years. - Harold", "from": "Note"} },
+    { "line": "Mom's surgery was paid for that Friday.", "set": "bedroom", "actors": ["me:happy:cheer"], "cam": "close:me", "fx": ["confetti"] },
+    { "line": "And every Sunday now, I have lunch with Harold.", "set": "gala", "actors": ["me:laugh:laugh", "owner:happy:laugh"], "cam": "two", "label": "THE END" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "They blamed me for stealing the championship trophy… the cameras showed who really did it",
+  "hook": "The whole school thinks I stole the trophy. I have 48 hours to prove them wrong",
+  "music": "tense",
+  "bpm": 102,
+  "school": { "letter": "N", "color": "#1a3a6a", "name": "NORTHFIELD HIGH", "trim": "#e8c25a" },
+  "cast": {
+    "me":     { "hair": "buzz", "hairColor": "#1e140e", "eyeColor": "#5a3b1c", "skin": "#6e4428", "outfit": "hoodie", "color": "#7a2a2a" },
+    "priya":  { "hair": "long", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "skirt": true, "glasses": true, "voice": "af_nicole" },
+    "coach":  { "hair": "slick", "hairColor": "#5a3518", "skin": "#f3d2b3", "outfit": "tshirt", "color": "#1a3a6a", "hat": "cap", "hatColor": "#e8c25a", "voice": "am_adam" },
+    "dean":   { "hair": "slick", "hairColor": "#a8a8a8", "skin": "#e8b98f", "outfit": "suit", "color": "#22252e", "glasses": true, "voice": "bm_george" },
+    "kyle":   { "hair": "spiky", "hairColor": "#d9b25f", "skin": "#f3d2b3" }
+  },
+  "beats": [
+    { "line": "The state championship trophy disappeared from the glass case on Monday morning.", "set": "hallway", "actors": [], "props": [{"type": "pedestal"}], "crowd": {"n": 10, "mood": "shock"}, "cam": ["prop:0", "wide"], "label": "MONDAY", "fx": ["redflash"] },
+    { "line": "And by lunchtime, everyone was saying I took it.", "set": "hallway", "actors": ["me:shock:shocked"], "crowd": {"n": 14, "mood": "angry"}, "cam": ["wide", "face:me"] },
+    { "line": "Why me? Because I was the last one in the gym on Friday night. Cleaning up, for my detention.", "set": "auditorium", "actors": ["me:sad:sad"], "cam": "close:me", "label": "FRIDAY NIGHT" },
+    { "line": "The dean called me into his office.", "set": "office", "actors": [{"id": "dean", "face": "angry", "pose": "crossed", "pos": "desk"}, {"id": "me", "face": "worried", "pos": [-1, 0], "facing": "dean"}], "cam": "ots:me>dean" },
+    { "line": "You have forty-eight hours to bring it back. Or you're expelled.", "set": "office", "speaker": "dean", "actors": [{"id": "dean", "face": "angry", "pose": "point", "pos": "desk"}], "cam": "face:dean", "fx": ["shake"], "popups": [{"text": "48 HOURS", "target": "dean", "color": "red", "size": 100, "at": 0.5}] },
+    { "line": "The only person who believed me was Priya. The smartest girl in school.", "set": "hallway", "actors": ["priya:determined:crossed"], "cam": "close:priya" },
+    { "line": "Security cameras. Every hallway has one. Let's see what they recorded.", "set": "hallway", "speaker": "priya", "actors": ["priya:smirk:point"], "cam": "face:priya" },
+    { "line": "But the footage from Friday night had been deleted.", "set": "auditorium", "actors": [], "cam": "screen", "screen": {"title": "NORTHFIELD SECURITY", "lines": [], "headline": "FILE NOT FOUND"}, "sfx": ["fail@0.5"] },
+    { "line": "Whoever did this, had access to the security room.", "set": "auditorium", "actors": ["priya:worried:think", "me:worried"], "cam": ["two", "face:priya"], "fx": ["dark"] },
+    { "line": "Priya found one camera they forgot about. The old one, in the parking lot.", "set": "street", "rain": false, "actors": ["priya:excited:point"], "cam": "close:priya", "label": "24 HOURS LEFT", "sfx": ["sparkle@0.5"] },
+    { "line": "It showed a car pulling up at eleven forty-seven PM.", "set": "auditorium", "actors": [], "cam": "screen", "screen": {"footage": true, "camLabel": "CAM 09  PARKING LOT", "time": "11:47 PM"}, "sfx": ["heartbeat@0.3"] },
+    { "line": "Someone walked out of the school, carrying a big gym bag.", "set": "auditorium", "actors": ["me:shock"], "cam": ["screen", "face:me"], "screen": {"footage": true, "camLabel": "CAM 09  PARKING LOT", "time": "11:49 PM"} },
+    { "line": "We zoomed in on the license plate.", "set": "auditorium", "actors": [], "cam": "screen", "screen": {"footage": true, "reveal": true, "camLabel": "CAM 09  ZOOM 400%", "time": "11:49 PM"}, "push": true },
+    { "line": "It was coach Miller's car.", "set": "auditorium", "actors": ["coach:smirk:crossed"], "cam": "face:coach", "fx": ["shake", "redflash"], "sfx": ["boom@0.2"], "pause": 0.4 },
+    { "line": "The coach who told everyone I was a thief.", "set": "hallway", "actors": ["coach:laugh:point"], "crowd": {"n": 8, "mood": "laugh"}, "cam": "close:coach" },
+    { "line": "But why would a coach steal his own trophy?", "set": "hallway", "actors": ["me:worried:think"], "cam": "face:me" },
+    { "line": "Priya checked online. A trophy just like it, was listed for sale. Twenty thousand dollars.", "set": "bedroom", "actors": ["priya:shock:phone"], "props": [{"type": "laptop", "at": "table"}], "cam": ["prop:0", "face:priya"], "popups": [{"text": "$20,000", "target": "prop0", "color": "red", "at": 0.5}] },
+    { "line": "The seller's name? C. Miller.", "set": "bedroom", "actors": ["priya:smirk"], "cam": "face:priya", "push": true },
+    { "line": "With two hours left, we walked into the dean's office.", "set": "office", "actors": [{"id": "dean", "face": "angry", "pos": "desk"}, {"id": "priya", "face": "determined", "pose": "present", "pos": [-2.4, 0.4]}, {"id": "me", "face": "determined", "pos": [-0.4, 0.6]}], "props": [{"type": "laptop", "at": "table"}], "cam": "wide", "label": "2 HOURS LEFT" },
+    { "line": "Coach Miller was already there. Smiling.", "set": "office", "actors": ["coach:smirk:crossed"], "cam": "face:coach" },
+    { "line": "Then we pressed play.", "set": "office", "actors": [], "props": [{"type": "laptop", "at": "table"}], "cam": "prop:0", "push": true, "sfx": ["heartbeat@0.2"] },
+    { "line": "His smile disappeared.", "set": "office", "actors": ["coach:shock:shocked"], "cam": "face:coach", "fx": ["shake"] },
+    { "line": "He'd been gambling. He owed money. The trophy was his way out.", "set": "office", "actors": ["coach:cry:facepalm"], "cam": "close:coach" },
+    { "line": "The police found the trophy in his garage that afternoon.", "set": "courtyard", "actors": [], "props": [{"type": "trophy", "at": "table", "scale": 1.6}], "crowd": {"n": 12, "mood": "happy"}, "cam": ["prop:0", "wide"], "fx": ["flash"] },
+    { "line": "The dean apologized in front of the entire school.", "set": "auditorium", "actors": ["dean:sad:present"], "crowd": {"n": 14, "mood": "shock"}, "cam": "close:dean" },
+    { "line": "And Priya and I? We started a detective club. We already have our next case.", "set": "hallway", "actors": ["priya:smirk:crossed", "me:smirk:crossed"], "cam": "two", "label": "PART 2?" }
+  ]
+}

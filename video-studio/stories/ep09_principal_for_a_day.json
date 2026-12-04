@@ -1,0 +1,38 @@
+{
+  "title": "I won a contest to be principal for a day… and I fired the meanest teacher",
+  "hook": "I became principal for one day… and changed my school forever",
+  "music": "upbeat",
+  "bpm": 106,
+  "school": { "letter": "O", "color": "#b5541f", "name": "OAKVIEW HIGH", "trim": "#f2e3b0" },
+  "cast": {
+    "me":       { "hair": "bob", "hairColor": "#3b2414", "eyeColor": "#5a3b1c", "skin": "#e8b98f", "glasses": true },
+    "crane":    { "hair": "bun", "hairColor": "#5a5a5a", "eyeColor": "#3b6aa8", "skin": "#f3d2b3", "outfit": "suit", "color": "#2a2a30", "glasses": true, "voice": "bf_emma" },
+    "principal":{ "hair": "bald", "skin": "#9a6440", "outfit": "suit", "color": "#1d2a4a", "tie": "#c9a23c", "voice": "am_michael" },
+    "sam":      { "hair": "curly", "hairColor": "#1e140e", "skin": "#6e4428", "outfit": "hoodie", "color": "#3a7a5a" }
+  },
+  "beats": [
+    { "line": "Every year, Oakview High picks one student to be principal for a day.", "set": "auditorium", "actors": ["principal:smile:present"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "close:principal"], "screen": {"title": "OAKVIEW HIGH", "lines": [], "headline": "PRINCIPAL FOR A DAY: WINNER ANNOUNCED"} },
+    { "line": "Nobody expected it to be me. The quiet kid in the back row.", "set": "auditorium", "actors": ["me:shock:shocked"], "crowd": {"n": 10, "mood": "shock"}, "cam": "face:me", "fx": ["flash"] },
+    { "line": "Most winners just cancel homework and order pizza.", "set": "auditorium", "actors": ["sam:laugh:cheer"], "props": [{"type": "pizza", "at": "table"}], "cam": ["close:sam", "prop:0"] },
+    { "line": "But I had a different plan. Because of Miss Crane.", "set": "hallway", "actors": ["me:determined:crossed"], "cam": "face:me", "push": true },
+    { "line": "Miss Crane was the meanest teacher in the school.", "set": "hallway", "actors": ["crane:angry:point"], "crowd": {"n": 6, "mood": "sad"}, "cam": ["med:crane", "face:crane"], "fx": ["dark"] },
+    { "line": "If you're late, you fail. If you cry, you fail twice.", "set": "hallway", "speaker": "crane", "actors": ["crane:smirk:crossed"], "cam": "face:crane" },
+    { "line": "Last month, she made my friend Sam cry in front of the whole class.", "set": "hallway", "actors": ["sam:cry:sad"], "crowd": {"n": 8, "mood": "laugh"}, "cam": "face:sam" },
+    { "line": "So on Monday, I walked into the principal's office. And sat in the big chair.", "set": "office", "actors": [{"id": "me", "face": "smirk", "pose": "crossed", "pos": "desk"}], "cam": ["wide", "low:me"], "label": "MONDAY" },
+    { "line": "First announcement. Free breakfast for everyone. Forever.", "set": "office", "actors": [{"id": "me", "face": "happy", "pose": "point", "pos": "desk"}], "cam": "close:me", "sfx": ["ding@0.1"] },
+    { "line": "The real principal laughed. Then the cafeteria budget came back. It was possible.", "set": "office", "actors": ["principal:shock:hold"], "props": [{"type": "envelope", "at": "hand:principal"}], "cam": "close:principal" },
+    { "line": "Then I called Miss Crane to my office.", "set": "office", "actors": [{"id": "me", "face": "determined", "pos": "desk"}, {"id": "crane", "face": "smirk", "pose": "crossed", "pos": [-1, 0], "facing": "me"}], "cam": ["ots:crane>me", "close:crane"], "sfx": ["heartbeat@0.4"] },
+    { "line": "You have one day of power, sweetie. Enjoy it.", "set": "office", "speaker": "crane", "actors": ["crane:smirk:crossed"], "cam": "face:crane" },
+    { "line": "I didn't say anything. I just opened my laptop.", "set": "office", "actors": [{"id": "me", "face": "smirk", "pos": "desk"}], "props": [{"type": "laptop", "at": "table"}], "cam": "prop:0", "pause": 0.3 },
+    { "line": "For three months, I had been collecting anonymous messages from students.", "set": "office", "actors": [{"id": "me", "face": "determined", "pose": "present", "pos": "desk"}], "cam": "close:me", "bubble": {"text": "She called me worthless in front of everyone.", "from": "Anonymous Student"} },
+    { "line": "Two hundred and twelve of them.", "set": "office", "actors": ["crane:shock:shocked"], "cam": "face:crane", "push": true, "popups": [{"text": "212 REPORTS", "target": "crane", "color": "red", "size": 90, "at": 0.4}], "fx": ["shake"] },
+    { "line": "Her face went completely white.", "set": "office", "actors": ["crane:worried:sad"], "cam": "face:crane" },
+    { "line": "I couldn't fire her. I'm fifteen. But I could do something better.", "set": "office", "actors": [{"id": "me", "face": "smirk", "pose": "point", "pos": "desk"}], "cam": "close:me" },
+    { "line": "I sent every single message to the school board.", "set": "office", "actors": [{"id": "me", "face": "determined", "pose": "phone", "pos": "desk"}], "props": [{"type": "phone", "at": "hand:me"}], "cam": "close:me", "sfx": ["whoosh@0.6"] },
+    { "line": "By Friday, there was an emergency meeting.", "set": "auditorium", "actors": ["principal:determined:present"], "crowd": {"n": 14, "mood": "shock"}, "cam": ["screen", "close:principal"], "label": "FRIDAY", "screen": {"title": "OAKVIEW HIGH", "lines": [], "headline": "EMERGENCY SCHOOL BOARD MEETING"} },
+    { "line": "Miss Crane was removed from the classroom. Effective immediately.", "set": "auditorium", "actors": ["crane:cry:sad"], "crowd": {"n": 12, "mood": "happy"}, "cam": "face:crane", "fx": ["redflash"], "popups": [{"text": "REMOVED", "target": "crane", "color": "red", "size": 100, "at": 0.5}] },
+    { "line": "The whole school stood up and cheered.", "set": "auditorium", "actors": ["sam:excited:cheer", "me:happy:cheer"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "two"], "fx": ["confetti"] },
+    { "line": "And Sam? He's top of the class now. With a teacher who actually believes in him.", "set": "hallway", "actors": ["sam:happy:wave"], "cam": "close:sam" },
+    { "line": "One day as principal. That's all it took.", "set": "hallway", "actors": ["me:smirk:crossed"], "cam": "face:me", "push": true, "label": "THE END" }
+  ]
+}

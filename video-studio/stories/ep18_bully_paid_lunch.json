@@ -1,0 +1,39 @@
+{
+  "title": "The school bully took my lunch money every day… then I found out why",
+  "hook": "The biggest bully in school took my lunch money every single day",
+  "music": "mystery",
+  "bpm": 86,
+  "school": { "letter": "E", "color": "#3a5a2a", "name": "ELMWOOD HIGH", "trim": "#e8c25a" },
+  "cast": {
+    "me":    { "hair": "bob", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#f7dcc6", "outfit": "hoodie", "color": "#8a6ab8", "glasses": true },
+    "brick": { "hair": "buzz", "hairColor": "#5a3518", "skin": "#c68a5f", "outfit": "hoodie", "color": "#2a2a2a", "height": 1.12, "voice": "am_onyx" },
+    "lunch": { "hair": "bun", "hairColor": "#8a8a8a", "skin": "#e8b98f", "outfit": "coverall", "color": "#e8e8e8", "hat": "chef", "voice": "af_heart" }
+  },
+  "beats": [
+    { "line": "Every day at twelve o'clock, Brick found me in the hallway.", "set": "hallway", "actors": ["brick:angry:crossed"], "crowd": {"n": 8, "mood": "neutral"}, "cam": ["wide", "low:brick"], "label": "12:00 PM" },
+    { "line": "Lunch money. Now.", "set": "hallway", "speaker": "brick", "actors": ["brick:angry:point"], "cam": "face:brick", "fx": ["shake"] },
+    { "line": "Five dollars. Every day. For a whole year.", "set": "hallway", "actors": ["me:sad:present"], "props": [{"type": "bill", "at": "hand:me"}], "cam": "close:me", "money": 5, "popups": [{"text": "-$5", "target": "me", "color": "red", "at": 0.5}] },
+    { "line": "That's nine hundred dollars.", "set": "hallway", "actors": ["me:cry:sad"], "cam": "face:me", "money": 900, "fx": ["redflash"] },
+    { "line": "Everyone saw. Nobody did anything.", "set": "hallway", "actors": [], "crowd": {"n": 12, "mood": "laugh"}, "cam": "wide" },
+    { "line": "So one day, I followed him.", "set": "hallway", "actors": [{"id": "brick", "face": "neutral", "pose": "walk", "pos": [0, -2], "move": [0, -4]}], "cam": "wide", "fx": ["dark"], "sfx": ["heartbeat@0.3"] },
+    { "line": "He didn't go to the store. He went straight to the cafeteria.", "set": "courtyard", "actors": ["brick:neutral:walk"], "cam": "med:brick" },
+    { "line": "And handed my five dollars to the lunch lady.", "set": "courtyard", "actors": ["brick:neutral:present", "lunch:smile:idle"], "props": [{"type": "bill", "at": "hand:brick"}], "cam": ["two", "prop:0"] },
+    { "line": "I was so confused.", "set": "courtyard", "actors": ["me:worried:shrug"], "cam": "face:me", "pause": 0.3 },
+    { "line": "After he left, I asked her what was going on.", "set": "courtyard", "actors": ["lunch:sad:idle", "me:worried"], "cam": "two" },
+    { "line": "Sweetie, your lunch account was empty. For months.", "set": "courtyard", "speaker": "lunch", "actors": ["lunch:sad:present"], "cam": "face:lunch" },
+    { "line": "I didn't know that. My mom had lost her job. She never told me.", "set": "bedroom", "actors": ["me:shock:shocked"], "cam": "face:me", "fx": ["shake"], "sfx": ["boom@0.2"] },
+    { "line": "Every day, Brick took my money and put it on my account. So I'd never go hungry.", "set": "courtyard", "actors": ["lunch:smile:hold"], "props": [{"type": "sandwich", "at": "hand:lunch"}], "cam": "close:lunch", "push": true },
+    { "line": "And sometimes, he added his own money too.", "set": "courtyard", "actors": ["lunch:cry:sad"], "cam": "face:lunch", "popups": [{"text": "+$340 FROM BRICK", "target": "lunch", "color": "green", "size": 80, "at": 0.5}] },
+    { "line": "But why would he pretend to be a bully?", "set": "hallway", "actors": ["me:worried:think"], "cam": "close:me" },
+    { "line": "The next day at twelve, I was waiting for him.", "set": "hallway", "actors": ["brick:angry:crossed", "me:determined"], "cam": "ots:me>brick", "label": "NEXT DAY" },
+    { "line": "I know what you've been doing.", "set": "hallway", "speaker": "me", "actors": ["me:determined:point"], "cam": "face:me" },
+    { "line": "His face went bright red.", "set": "hallway", "actors": ["brick:shy:facepalm"], "cam": "face:brick", "pause": 0.4 },
+    { "line": "My family was poor too. Kids made fun of me for free lunch.", "set": "hallway", "speaker": "brick", "actors": ["brick:sad:sad"], "cam": "close:brick" },
+    { "line": "If they thought I was stealing from you, they'd never know you needed help.", "set": "hallway", "speaker": "brick", "actors": ["brick:sad:shrug"], "cam": "face:brick" },
+    { "line": "I didn't know what to say. So I hugged him.", "set": "hallway", "actors": ["me:cry:present", "brick:shock"], "cam": "two", "fx": ["flash"] },
+    { "line": "My mom got a new job that spring. The first thing she did was pay Brick back. Every cent.", "set": "bedroom", "actors": ["brick:happy:counting"], "props": [{"type": "envelope", "at": "hand:brick"}], "cam": "close:brick", "money": 0, "label": "SPRING" },
+    { "line": "He tried to refuse. She didn't let him.", "set": "bedroom", "actors": ["brick:laugh:laugh"], "cam": "face:brick" },
+    { "line": "Now Brick and I run a secret lunch fund. Twenty-three kids eat for free.", "set": "courtyard", "actors": ["brick:happy:cheer", "me:happy:cheer"], "crowd": {"n": 12, "mood": "happy"}, "cam": ["two", "wide"], "fx": ["confetti"] },
+    { "line": "And nobody knows it's us. Until now.", "set": "courtyard", "actors": ["me:smirk"], "cam": "face:me", "label": "THE END" }
+  ]
+}
