@@ -27,9 +27,9 @@ price pop-ups, music and sound effects. **One story file in → finished MP4 out
 {
   "title": "...",
   "format": "iphone17pro",     // 1206x2622 full-screen (default) | "tiktok" 1080x1920
-  "voice": "am_fenrir",        // narrator (default: Fenrir pitched up to match the reference style). Blends: "am_fenrir*0.6+am_puck*0.4"
-  "pitch": 1.55,               // narrator pitch shift (default 1.55; 1.03 = natural)
-  "speed": 1.3,                // base pace; "pace": "auto" (default) slows punchy lines and speeds up long ones
+  "voice": "am_fenrir*0.6+am_puck*0.4",  // narrator (default blend). Any Kokoro voice or blend works
+  "pitch": 1.03,               // narrator pitch shift (default 1.03 = natural; 1.55 = chipmunk TikTok style)
+  "speed": 1.15,               // base pace; "pace": "auto" (default) slows punchy lines and speeds up long ones
   "voicePost": true,           // brighten/compress the narration (default on)
   "hook": "Title shown at the top for the first seconds",
   "music": "tense",            // tense | upbeat | mystery
