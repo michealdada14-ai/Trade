@@ -204,7 +204,7 @@ export class Character {
       case 'sad': r = { x: 0.05, z: -0.02 }; l = { x: 0.05, z: 0.02 }; head.x = 0.28; bodyRX = 0.06; break;
       case 'angry': r = { x: -0.3, z: -0.25 }; l = { x: -0.3, z: 0.25 }; bodyRX = 0.05; head.x = 0.05; break;
       case 'laugh': r = { x: -0.4, z: 0.5 }; l = { x: -0.4, z: -0.5 }; bodyRX = Math.sin(T * 14) * 0.06 - 0.05; head.x = -0.15 + Math.sin(T * 14) * 0.05; break;
-      case 'phone': r = { x: -1.9, z: 0.35 }; head.x = 0.2; break;
+      case 'phone': r = { x: -1.25, z: 0.3 }; head.x = 0.3; break;
       case 'walk': {
         const s = Math.sin(T * 8);
         r = { x: s * 0.6, z: -0.05 }; l = { x: -s * 0.6, z: 0.05 }; legs = s * 0.6; bodyY = Math.abs(Math.cos(T * 8)) * 0.1; break;

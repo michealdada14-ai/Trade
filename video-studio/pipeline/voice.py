@@ -52,13 +52,48 @@ def word_times(text, start, dur):
     return out
 
 
+def resolve_voice(k, v):
+    """'am_fenrir*0.6+am_puck*0.4' -> blended style vector; plain name -> name."""
+    if '+' not in v and '*' not in v:
+        return v
+    style = None
+    for part in v.split('+'):
+        name, _, w = part.partition('*')
+        vec = k.get_voice_style(name.strip()) * float(w or 1)
+        style = vec if style is None else style + vec
+    return style
+
+
+def auto_pace(text, base):
+    """Vary delivery: punchy lines slower with a beat after, long lines faster."""
+    n = len(text.split())
+    speed, pause = base, 0.08
+    if n <= 5:
+        speed, pause = base - 0.08, 0.32
+    elif n <= 9:
+        speed, pause = base - 0.03, 0.16
+    elif n >= 18:
+        speed = base + 0.06
+    if text.endswith('!'):
+        speed += 0.03
+    if text.endswith('?'):
+        pause = max(pause, 0.22)
+    return speed, pause
+
+
+POST = ("asetrate=24000*1.03,aresample=24000,atempo=0.9708737864,highpass=f=80,"
+        "equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.2:g=4,equalizer=f=7500:t=q:w=1:g=1.5,"
+        "acompressor=threshold=0.08:ratio=3:attack=5:release=80:makeup=2")
+
+
 def main(story_path, out_dir):
     from kokoro_onnx import Kokoro
     os.makedirs(out_dir, exist_ok=True)
     story = json.load(open(story_path))
     k = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'))
-    narrator = story.get('voice', 'am_puck')
-    speed = story.get('speed', 1.12)
+    narrator = story.get('voice', 'am_fenrir*0.6+am_puck*0.4')
+    speed = story.get('speed', 1.15)
+    pace = story.get('pace', 'auto')
     cast = story.get('cast', {})
     lead_in = 0.35
     chunks = [np.zeros(int(lead_in * SR), dtype=np.float32)]
@@ -67,11 +102,12 @@ def main(story_path, out_dir):
     for i, b in enumerate(story['beats']):
         text = b['line'].strip()
         voice = b.get('voice') or (cast.get(b.get('speaker'), {}).get('voice') if b.get('speaker') else None) or narrator
-        audio, sr = k.create(text, voice=voice, speed=b.get('speed', speed), lang='en-us')
+        sp, pz = auto_pace(text, speed) if pace == 'auto' else (speed, 0.14)
+        audio, sr = k.create(text, voice=resolve_voice(k, voice), speed=b.get('speed', sp), lang='en-us')
         assert sr == SR
         audio = trim(audio.astype(np.float32))
         dur = len(audio) / SR
-        pause = b.get('pause', 0.14)
+        pause = b.get('pause', pz)
         start = t
         words += word_times(text, start, dur)
         chunks.append(audio)
@@ -84,7 +120,13 @@ def main(story_path, out_dir):
     beats[-1]['end'] = round(t + tail, 3)
     full = np.concatenate(chunks)
     full = full / max(1e-6, np.abs(full).max()) * 0.92
-    sf.write(os.path.join(out_dir, 'voice.wav'), full, SR)
+    raw = os.path.join(out_dir, 'voice_raw.wav')
+    sf.write(raw, full, SR)
+    if story.get('voicePost', True):
+        import subprocess
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', POST, '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
+    else:
+        os.replace(raw, os.path.join(out_dir, 'voice.wav'))
     json.dump({'duration': round(len(full) / SR, 3), 'beats': beats, 'words': words},
               open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
     print(f'total {len(full)/SR:.1f}s')

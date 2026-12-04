@@ -26,8 +26,10 @@ price pop-ups, music and sound effects. **One story file in → finished MP4 out
 ```jsonc
 {
   "title": "...",
-  "voice": "am_puck",          // narrator voice (Kokoro). Others: am_michael, am_echo, bm_george, af_bella, af_heart, bf_emma...
-  "speed": 1.12,
+  "voice": "am_fenrir*0.6+am_puck*0.4",  // narrator: one Kokoro voice or a blend (default). Others: am_michael, bm_george, af_bella, af_heart...
+  "speed": 1.15,               // base pace; "pace": "auto" (default) slows punchy lines and speeds up long ones
+  "voicePost": true,           // brighten/compress the narration (default on)
+  "hook": "Title shown at the top for the first seconds",
   "music": "tense",            // tense | upbeat | mystery
   "school": { "letter": "W", "color": "#14523f", "name": "WESTBROOK ACADEMY" },
   "cast": {
@@ -59,9 +61,11 @@ price pop-ups, music and sound effects. **One story file in → finished MP4 out
 | `sfx` | `["boom@0.5", "heartbeat", "sparkle@0.2"]` (whoosh, cash, pop, boom, fail, sparkle, ding, gasp, heartbeat) |
 | `speaker` | character id: line is voiced by that character's voice and their mouth moves |
 | `label` | pill text at top, e.g. "3 DAYS LATER" |
-| `screen` | auditorium big-screen stock board `{lines:[{name, from, to}], headline}` |
+| `bubble` | on-screen text message `{text, from}` |
+| `screen` | auditorium big screen: stock board `{title, lines:[{name, from, to}], headline, ticker}` or CCTV `{footage: true, reveal}` |
 | `push` | stronger slow camera push-in for dramatic lines |
-| `pause` | seconds of silence after the line (default 0.14) |
+| `pause` | seconds of silence after the line (auto by default) |
+| `speed` | per-line voice speed override |
 
 Numbers in `line` should be spelled out ("fifteen thousand") so the voice reads them naturally; use `popups`
 and `money` for the "$15,000" visuals.

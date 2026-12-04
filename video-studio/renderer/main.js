@@ -422,6 +422,41 @@ function drawLabel(g, lt) {
   g.restore();
 }
 
+function drawBubble(g, lt) {
+  const b = state.beat.bubble; if (!b) return;
+  const k = Math.min(1, lt / 0.2), s = 0.85 + 0.15 * k;
+  g.save(); g.globalAlpha = k; g.translate(OUT_W / 2, 560); g.scale(s, s);
+  g.font = '54px sans-serif';
+  const words = b.text.split(' '), lines = []; let line = '';
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > 760) { lines.push(line); line = w; } else line = test; }
+  lines.push(line);
+  const w = 860, h = lines.length * 66 + 150;
+  roundRect(g, -w / 2, -h / 2, w, h, 40); g.fillStyle = 'rgba(18,20,26,0.95)'; g.fill();
+  g.fillStyle = '#9aa3b5'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center';
+  g.fillText(b.from || 'Unknown Number', 0, -h / 2 + 62);
+  roundRect(g, -w / 2 + 40, -h / 2 + 95, w - 80, lines.length * 66 + 30, 30); g.fillStyle = '#2b6cf6'; g.fill();
+  g.fillStyle = '#fff'; g.font = '54px sans-serif'; g.textAlign = 'left';
+  lines.forEach((l, i) => g.fillText(l, -w / 2 + 75, -h / 2 + 160 + i * 66));
+  g.restore();
+}
+
+function drawHook(g, t) {
+  const hook = state.story.hook; if (!hook) return;
+  const until = state.story.hookSeconds || 4.5;
+  if (t > until) return;
+  const a = Math.min(1, t / 0.25, (until - t) / 0.4);
+  g.save(); g.globalAlpha = Math.max(0, a);
+  g.font = '68px "Lilita One"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const words = hook.split(' '), lines = []; let line = '';
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > OUT_W - 140) { lines.push(line); line = w; } else line = test; }
+  lines.push(line);
+  const lh = 80, h = lines.length * lh + 50, y0 = 270;
+  roundRect(g, 50, y0, OUT_W - 100, h, 28); g.fillStyle = 'rgba(255,255,255,0.94)'; g.fill();
+  g.fillStyle = '#111';
+  lines.forEach((l, i) => g.fillText(l, OUT_W / 2, y0 + 25 + lh / 2 + i * lh));
+  g.restore();
+}
+
 function composite(t, lt, dur) {
   const g = state.ctx;
   g.drawImage(state.renderer.domElement, 0, 0, OUT_W, OUT_H);
@@ -434,6 +469,8 @@ function composite(t, lt, dur) {
   drawPopups(g, lt, dur);
   drawMoney(g, t);
   drawLabel(g, lt);
+  drawHook(g, t);
+  drawBubble(g, lt);
   drawCaption(g, t);
   if (state.fx.has('flash') && lt < 0.25) { g.fillStyle = `rgba(255,255,255,${1 - lt / 0.25})`; g.fillRect(0, 0, OUT_W, OUT_H); }
   // fade in/out of whole video

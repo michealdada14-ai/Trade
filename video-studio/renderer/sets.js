@@ -220,6 +220,7 @@ export const SET_NAMES = ['hallway', 'auditorium', 'pawnshop', 'courtyard', 'str
 // Draws the auditorium big screen (stock contest board).
 export function drawScreen(screen, data, t, school) {
   const c = screen.canvas, g = c.getContext('2d'), W = c.width, H = c.height;
+  if (data.footage) { drawFootage(g, W, H, data, t); screen.texture.needsUpdate = true; return; }
   g.fillStyle = '#05060a'; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(80,90,140,0.25)'; g.lineWidth = 1;
   for (let x = 0; x < W; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
@@ -260,4 +261,27 @@ export function drawScreen(screen, data, t, school) {
   const tw = g.measureText(tick).width, off = (t * 120) % tw;
   for (let x = -off; x < W; x += tw) g.fillText(tick, x, H - 35);
   screen.texture.needsUpdate = true;
+}
+
+// Grainy security-camera footage with a silhouette.
+function drawFootage(g, W, H, data, t) {
+  g.fillStyle = '#1c2220'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#2b3330'; g.fillRect(0, H * 0.62, W, H * 0.38);
+  g.fillStyle = '#39443f'; g.fillRect(W * 0.62, H * 0.2, W * 0.22, H * 0.42);
+  g.fillStyle = '#7fe0ff'; g.globalAlpha = 0.25; g.fillRect(W * 0.64, H * 0.24, W * 0.18, H * 0.16); g.globalAlpha = 1;
+  const x = W * (0.3 + Math.min(1, t * 0.08) * 0.25);
+  g.fillStyle = '#060807';
+  g.fillRect(x - 40, H * 0.22, 80, 70);            // head
+  g.fillRect(x - 70, H * 0.33, 140, 150);          // torso
+  g.fillRect(x - 110, H * 0.34, 40, 140); g.fillRect(x + 70, H * 0.34, 40, 140);
+  g.fillRect(x - 70, H * 0.6, 60, 120); g.fillRect(x + 10, H * 0.6, 60, 120);
+  if (data.reveal) { g.strokeStyle = '#ff3b3b'; g.lineWidth = 6; g.strokeRect(x - 130, H * 0.18, 260, H * 0.68); }
+  const img = g.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 40; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
+  g.fillStyle = '#e8ffe8'; g.font = 'bold 32px monospace'; g.textAlign = 'left';
+  g.fillText(data.camLabel || 'CAM 03  SERVER ROOM', 30, 50);
+  g.fillText(data.time || '11:47:' + String(12 + Math.floor(t)).padStart(2, '0') + ' PM', 30, H - 30);
+  if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#ff2a2a'; g.beginPath(); g.arc(W - 110, 40, 12, 0, Math.PI * 2); g.fill(); g.fillText('REC', W - 90, 52); }
 }

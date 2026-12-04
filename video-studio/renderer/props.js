@@ -46,8 +46,30 @@ const builders = {
   wallet() { const g = new THREE.Group(); const b = box(0.7, 0.12, 0.5, M({ color: '#4a2a18' }), 0.05); b.position.y = 0.06; g.add(b); g.userData.top = 0.3; return g; },
   phone(o) {
     const g = new THREE.Group(); const b = box(0.42, 0.06, 0.82, M({ color: '#1a1a1a', metalness: 0.4 }), 0.05); g.add(b);
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.74), M({ color: '#000', emissive: o.screen || '#2a7fff', emissiveIntensity: 1.2 }));
-    s.rotation.x = -Math.PI / 2; s.position.y = 0.035; g.add(s); g.userData.top = 0.3; return g;
+    let mat;
+    if (o.text) {
+      const [c, x] = canvas(256, 512);
+      x.fillStyle = '#0b0d12'; x.fillRect(0, 0, 256, 512);
+      x.fillStyle = '#9aa3b5'; x.font = 'bold 20px sans-serif'; x.textAlign = 'center'; x.fillText(o.from || 'Unknown Number', 128, 48);
+      x.fillStyle = '#2b2f3a'; x.beginPath(); x.roundRect(16, 90, 224, 40 + 30 * Math.ceil(o.text.length / 16), 18); x.fill();
+      x.fillStyle = '#fff'; x.font = '22px sans-serif'; x.textAlign = 'left';
+      const words = o.text.split(' '); let line = '', y = 124;
+      for (const w of words) { if ((line + w).length > 17) { x.fillText(line, 30, y); y += 30; line = ''; } line += w + ' '; }
+      x.fillText(line, 30, y);
+      mat = new THREE.MeshBasicMaterial({ map: tex(c), toneMapped: false });
+    } else mat = M({ color: '#000', emissive: o.screen || '#2a7fff', emissiveIntensity: 1.2 });
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.74), mat);
+    sc.rotation.x = -Math.PI / 2; sc.position.y = 0.035; g.add(sc); g.userData.top = 0.3; return g;
+  },
+  bus(o) {
+    const g = new THREE.Group(); const col = M({ color: o.color || '#f2b134', roughness: 0.5 });
+    const body = box(10, 3.6, 3, col, 0.3); body.position.y = 2.4; g.add(body);
+    const win = M({ color: '#1b2533', metalness: 0.5, roughness: 0.1 });
+    for (let i = 0; i < 6; i++) { const w = box(1.2, 1.1, 0.05, win, 0.02); w.position.set(-3.8 + i * 1.5, 3.3, 1.51); g.add(w); }
+    const door = box(1.1, 2.6, 0.05, win, 0.02); door.position.set(4.2, 2.1, 1.51); g.add(door);
+    const stripe = box(10.02, 0.2, 3.02, M({ color: '#222' }), 0.05); stripe.position.y = 2.2; g.add(stripe);
+    for (const x of [-3.2, 3.2]) for (const z of [-1.5, 1.5]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.4, 18), M({ color: '#111' })); wh.rotation.x = Math.PI / 2; wh.position.set(x, 0.6, z); g.add(wh); }
+    g.userData.top = 4.6; return g;
   },
   rock(o) {
     const g = new THREE.Group(); const s = o.size || 1;
