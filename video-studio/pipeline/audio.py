@@ -1,0 +1,229 @@
+"""Procedural background music + sound effects, timed from the story and timeline.
+
+Usage: python3 pipeline/audio.py stories/x.json build/x/
+Writes music.wav and sfx.wav (44.1 kHz mono) into the build dir.
+"""
+import json, os, sys
+import numpy as np
+import soundfile as sf
+from scipy.signal import butter, sosfilt
+
+SR = 44100
+rng = np.random.default_rng(7)
+
+
+def lp(x, hz, order=2):
+    return sosfilt(butter(order, hz, 'low', fs=SR, output='sos'), x)
+
+
+def hp(x, hz, order=2):
+    return sosfilt(butter(order, hz, 'high', fs=SR, output='sos'), x)
+
+
+def bp(x, lo, hi, order=2):
+    return sosfilt(butter(order, [lo, hi], 'band', fs=SR, output='sos'), x)
+
+
+def t_(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def env(n, a=0.005, d=0.2):
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
+    return e
+
+
+def note_hz(midi):
+    return 440.0 * 2 ** ((midi - 69) / 12)
+
+
+# ------------------------------------------------------------------ SFX
+def sfx_whoosh(d=0.45):
+    n = int(d * SR); x = rng.standard_normal(n)
+    t = np.arange(n) / n
+    sweep = np.zeros(n)
+    for i, (a, b) in enumerate([(300, 900), (900, 2500), (2500, 5000)]):
+        sweep += bp(x, a, b) * np.exp(-((t - (0.3 + i * 0.15)) ** 2) / 0.02)
+    return sweep * np.sin(np.pi * t) * 0.9
+
+
+def sfx_cash():
+    out = np.zeros(int(0.9 * SR))
+    click = hp(rng.standard_normal(int(0.04 * SR)), 2000) * env(int(0.04 * SR), 0.001, 0.01)
+    out[:len(click)] += click * 0.6
+    for start, freqs in [(0.05, [2093, 3136, 4186]), (0.16, [2637, 3951, 5274])]:
+        tt = t_(0.7); s = sum(np.sin(2 * np.pi * f * tt) / (k + 1) for k, f in enumerate(freqs))
+        s *= env(len(tt), 0.002, 0.18)
+        i = int(start * SR); out[i:i + len(s)] += s[:len(out) - i] * 0.5
+    return out
+
+
+def sfx_pop():
+    tt = t_(0.12); f = 900 * np.exp(-tt * 18) + 250
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.001, 0.05) * 0.8
+
+
+def sfx_boom():
+    tt = t_(1.2); f = 90 * np.exp(-tt * 3) + 35
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.003, 0.45)
+    s += lp(rng.standard_normal(len(tt)), 400) * env(len(tt), 0.001, 0.12) * 0.6
+    return s * 0.9
+
+
+def sfx_fail():
+    out = []
+    for i, m in enumerate([62, 61, 60, 59]):
+        d = 0.32 if i < 3 else 0.8
+        tt = t_(d); f = note_hz(m - 12) * (1 - 0.03 * tt / d if i == 3 else 1)
+        s = np.sign(np.sin(2 * np.pi * np.cumsum(np.full(len(tt), f)) / SR)) * 0.3
+        s = lp(s, 1200) * np.minimum(1, tt / 0.02) * np.exp(-tt * (1.5 if i == 3 else 3))
+        out.append(s)
+    return np.concatenate(out) * 0.6
+
+
+def sfx_sparkle():
+    out = np.zeros(int(1.2 * SR))
+    for i, m in enumerate([84, 88, 91, 96, 100, 103]):
+        tt = t_(0.5); s = np.sin(2 * np.pi * note_hz(m) * tt) * env(len(tt), 0.002, 0.12)
+        j = int(i * 0.06 * SR); out[j:j + len(s)] += s * 0.35
+    return out
+
+
+def sfx_ding():
+    tt = t_(1.0)
+    return (np.sin(2 * np.pi * 1318 * tt) + 0.4 * np.sin(2 * np.pi * 2636 * tt)) * env(len(tt), 0.002, 0.3) * 0.4
+
+
+def sfx_gasp():
+    n = int(0.5 * SR); x = bp(rng.standard_normal(n), 800, 3000)
+    t = np.arange(n) / n
+    return x * np.sin(np.pi * np.minimum(1, t * 1.3)) ** 2 * 0.5
+
+
+def sfx_heartbeat():
+    out = np.zeros(int(1.0 * SR))
+    for st in (0.0, 0.25):
+        tt = t_(0.2); s = np.sin(2 * np.pi * 55 * tt) * env(len(tt), 0.002, 0.06)
+        i = int(st * SR); out[i:i + len(s)] += s
+    return out * 0.9
+
+
+SFX = {'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
+       'sparkle': sfx_sparkle, 'ding': sfx_ding, 'gasp': sfx_gasp, 'heartbeat': sfx_heartbeat}
+
+
+# ------------------------------------------------------------------ MUSIC
+PROGS = {
+    'tense': [(57, 'm'), (53, 'M'), (48, 'M'), (55, 'M')],     # Am F C G
+    'upbeat': [(48, 'M'), (55, 'M'), (57, 'm'), (53, 'M')],    # C G Am F
+    'mystery': [(50, 'm'), (46, 'M'), (53, 'M'), (52, 'm')],   # Dm Bb F Em
+}
+
+
+def chord(root, q):
+    return [root, root + (3 if q == 'm' else 4), root + 7]
+
+
+def music(duration, mood='tense', bpm=100):
+    beat = 60 / bpm
+    bar = beat * 4
+    n = int(duration * SR) + SR
+    out = np.zeros(n)
+    prog = PROGS.get(mood, PROGS['tense'])
+    bars = int(duration / bar) + 2
+    kick = np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-t_(0.3) * 30)) / SR) * env(int(0.3 * SR), 0.001, 0.12)
+    snare = bp(rng.standard_normal(int(0.2 * SR)), 1200, 6000) * env(int(0.2 * SR), 0.001, 0.05) * 0.5
+    hat = hp(rng.standard_normal(int(0.05 * SR)), 7000) * env(int(0.05 * SR), 0.001, 0.015) * 0.35
+
+    def put(sig, at, g=1.0):
+        i = int(at * SR)
+        if i >= n:
+            return
+        m = min(len(sig), n - i); out[i:i + m] += sig[:m] * g
+
+    for b in range(bars):
+        t0 = b * bar
+        root, q = prog[b % len(prog)]
+        notes = chord(root, q)
+        drums = b >= 2
+        # pad
+        tt = t_(bar)
+        pad = sum(sum(np.sin(2 * np.pi * note_hz(m) * dt * tt) for dt in (0.997, 1.003)) for m in notes)
+        pad *= np.minimum(1, tt / 0.4) * np.minimum(1, (bar - tt) / 0.3)
+        put(lp(pad, 1500) * 0.05, t0)
+        # bass
+        for k in range(8):
+            bt = t_(beat / 2); f = note_hz(root - 12)
+            bs = (np.sin(2 * np.pi * f * bt) + 0.3 * np.sin(4 * np.pi * f * bt)) * env(len(bt), 0.005, 0.18)
+            put(bs * 0.22, t0 + k * beat / 2)
+        # pluck arpeggio
+        arp = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 12, notes[0] + 24, notes[2] + 12, notes[1] + 12, notes[2] + 12]
+        for k, m in enumerate(arp):
+            pt = t_(0.4); s = (2 * np.abs(2 * ((note_hz(m) * pt) % 1) - 1) - 1) * env(len(pt), 0.002, 0.12)
+            put(s * 0.07, t0 + k * beat / 2)
+        if drums:
+            for k in range(4):
+                if k in (0, 2): put(kick, t0 + k * beat, 0.55)
+                if k in (1, 3): put(snare, t0 + k * beat, 0.35)
+            for k in range(8):
+                put(hat, t0 + k * beat / 2, 0.5 if k % 2 else 0.3)
+    out = out[:int(duration * SR)]
+    fade = int(1.5 * SR)
+    out[-fade:] *= np.linspace(1, 0, fade)
+    return out / max(1e-6, np.abs(out).max()) * 0.8
+
+
+# ------------------------------------------------------------------ EVENTS
+def main(story_path, out_dir):
+    story = json.load(open(story_path))
+    tl = json.load(open(os.path.join(out_dir, 'timeline.json')))
+    dur = tl['duration']
+    m = music(dur, story.get('music', 'tense'), story.get('bpm', 100))
+    sf.write(os.path.join(out_dir, 'music.wav'), m.astype(np.float32), SR)
+
+    out = np.zeros(int((dur + 2) * SR))
+
+    def put(name, at, g=1.0):
+        s = SFX[name]()
+        i = max(0, int(at * SR)); k = min(len(s), len(out) - i)
+        out[i:i + k] += s[:k] * g
+
+    prev_set, prev_money = None, None
+    for b, tb in zip(story['beats'], tl['beats']):
+        st, en = tb['start'], tb['end']; d = en - st
+        if b['set'] != prev_set and prev_set is not None:
+            put('whoosh', st - 0.2, 0.7)
+        prev_set = b['set']
+        if 'money' in b and b['money'] != prev_money:
+            if prev_money is not None:
+                at = st + b.get('moneyAt', 0.15) * d
+                snd = b.get('moneySfx') or ('cash' if b['money'] > prev_money else 'fail')
+                if snd != 'none':
+                    put(snd, at, 0.8)
+            prev_money = b['money']
+        for p in b.get('popups', []):
+            put('pop', st + p.get('at', 0.2) * d, 0.7)
+        fx = set(b.get('fx', []))
+        if fx & {'flash', 'shake', 'redflash'}:
+            put('boom', st, 0.9)
+        if fx & {'confetti', 'coins'}:
+            put('sparkle', st, 0.8)
+        if b.get('label'):
+            put('ding', st, 0.6)
+        for s in b.get('sfx', []):
+            name, _, frac = s.partition('@')
+            put(name, st + (float(frac) if frac else 0.0) * d)
+        if 'rain' in fx or b['set'] == 'street':
+            n0, n1 = int(st * SR), int(en * SR)
+            rain = bp(rng.standard_normal(n1 - n0), 1500, 8000) * 0.06
+            rain *= np.minimum(1, np.minimum(np.arange(n1 - n0), np.arange(n1 - n0)[::-1]) / (0.2 * SR))
+            out[n0:n1] += rain
+    out = out[:int(dur * SR)]
+    out = np.tanh(out * 1.1) * 0.9
+    sf.write(os.path.join(out_dir, 'sfx.wav'), out.astype(np.float32), SR)
+    print('music + sfx written')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

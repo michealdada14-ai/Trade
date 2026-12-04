@@ -1,0 +1,60 @@
+{
+  "title": "Rich kids laughed at my grandma's $2 sandwich",
+  "voice": "am_puck",
+  "speed": 1.12,
+  "music": "upbeat",
+  "bpm": 104,
+  "school": { "letter": "W", "color": "#14523f", "name": "WESTBROOK ACADEMY", "trim": "#e8c25a" },
+  "cast": {
+    "leo":    { "hair": "spiky", "hairColor": "#3b2414", "eyeColor": "#d9a62e", "skin": "#f1cfae" },
+    "nana":   { "hair": "bun", "hairColor": "#cfcfcf", "eyeColor": "#5a3b1c", "skin": "#f1cfae", "outfit": "dress", "color": "#7a4a8a", "pants": "#4a3a5a", "glasses": true, "voice": "af_heart" },
+    "sloane": { "hair": "long", "hairColor": "#1e1410", "eyeColor": "#3f8a5a", "skin": "#f6dcc8", "skirt": true, "voice": "af_bella" },
+    "graves": { "hair": "slick", "hairColor": "#9a9a9a", "eyeColor": "#3b6aa8", "skin": "#e8b98f", "outfit": "suit", "color": "#23232a", "glasses": true, "watchChain": true, "voice": "bm_george" },
+    "okafor": { "hair": "bald", "eyeColor": "#5a3b1c", "skin": "#6e4428", "outfit": "suit", "color": "#1d2a4a", "tie": "#c9a23c", "watchChain": true, "voice": "am_onyx" },
+    "chef":   { "hair": "buzz", "hairColor": "#2b1b12", "skin": "#e8b98f", "outfit": "coverall", "color": "#f2f2f2", "patch": "CHEF", "pants": "#222", "hat": "chef" }
+  },
+  "beats": [
+    { "line": "My grandma makes the best sandwich in the city. She sells them for two dollars.", "set": "bedroom", "actors": ["nana:happy:present", "leo:smile"], "props": [{"type": "sandwich", "at": "table"}], "cam": ["two", "prop:0"], "money": 14, "popups": [{"text": "$2", "target": "prop0", "at": 0.7}] },
+    { "line": "We were three weeks behind on rent.", "set": "bedroom", "actors": ["nana:worried:sad"], "props": [{"type": "envelope", "at": "hand:nana", "color": "#f4d0d0"}], "cam": "close:nana", "popups": [{"text": "RENT DUE: $900", "target": "nana", "color": "red", "size": 72, "at": 0.3}], "sfx": ["heartbeat@0.2"] },
+    { "line": "So I took twenty of her sandwiches to Westbrook Academy.", "set": "courtyard", "actors": [{"id": "leo", "face": "determined", "pose": "hold", "pos": [-3, 3], "move": [0, 0.5]}], "props": [{"type": "box", "at": "hand:leo", "color": "#c49a6c"}], "cam": "wide", "label": "MONDAY" },
+    { "line": "Lunch at Westbrook costs thirty dollars. Mine cost two.", "set": "courtyard", "actors": ["leo:smirk"], "props": [{"type": "stand", "z": -1.6, "x": 0}], "cam": ["prop:0", "close:leo"], "popups": [{"text": "$2", "target": "prop0", "color": "green", "at": 0.6}] },
+    { "line": "By noon, the line went all the way across the courtyard.", "set": "courtyard", "actors": [{"id": "leo", "face": "shock", "pose": "shocked", "pos": [0, -2.6]}], "props": [{"type": "stand", "z": -1.6}], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "close:leo"] },
+    { "line": "I sold out in eleven minutes.", "set": "courtyard", "actors": [{"id": "leo", "face": "excited", "pose": "counting", "pos": [0, -2.6]}], "props": [{"type": "stand", "z": -1.6}, {"type": "cash", "at": "hand:leo", "n": 3}], "cam": "close:leo", "money": 54, "fx": ["coins"] },
+    { "line": "Then Sloane Vance walked up, took one bite, and spat it out.", "set": "courtyard", "actors": ["sloane:angry:hold"], "props": [{"type": "sandwich", "at": "hand:sloane", "size": 0.7}], "crowd": {"n": 8, "mood": "shock"}, "cam": ["med:sloane", "face:sloane"], "sfx": ["gasp@0.75"] },
+    { "line": "Peasant food. My chef could make this better in his sleep.", "set": "courtyard", "speaker": "sloane", "actors": ["sloane:smirk:crossed"], "cam": "close:sloane" },
+    { "line": "The next day, she opened a stand right next to mine.", "set": "courtyard", "actors": [{"id": "sloane", "face": "smirk", "pose": "present", "pos": [0, -2.6]}, {"id": "chef", "face": "smirk", "pose": "crossed", "pos": [2.2, -2.4]}], "props": [{"type": "stand", "z": -1.6, "color": "#1a1a1a", "text": "GOURMET $50", "bg": "#111", "fg": "#e8c25a"}], "cam": ["wide", "two"], "label": "TUESDAY" },
+    { "line": "Truffle sandwiches. Fifty dollars each. With real gold leaf on top.", "set": "courtyard", "actors": [], "props": [{"type": "sandwich", "at": "table", "gold": true, "spin": 0.5}], "cam": "prop:0", "push": true, "popups": [{"text": "$50", "target": "prop0", "at": 0.3}] },
+    { "line": "Everyone went to her stand.", "set": "courtyard", "actors": ["sloane:laugh:laugh"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "close:sloane"] },
+    { "line": "I didn't sell a single sandwich.", "set": "courtyard", "actors": [{"id": "leo", "face": "sad", "pose": "sad", "pos": [0, -2.6]}], "props": [{"type": "stand", "z": -1.6}], "cam": "med:leo", "fx": ["dark"], "money": 54 },
+    { "line": "But here's the thing about gold leaf. It doesn't fill you up.", "set": "courtyard", "actors": ["leo:smirk"], "crowd": {"n": 10, "mood": "sad"}, "cam": ["wide", "face:leo"] },
+    { "line": "By Friday, my line was twice as long. I sold four hundred sandwiches that week.", "set": "courtyard", "actors": [{"id": "leo", "face": "excited", "pose": "cheer", "pos": [0, -2.6]}], "props": [{"type": "stand", "z": -1.6}], "crowd": {"n": 16, "mood": "happy"}, "cam": ["wide", "close:leo"], "money": 854, "label": "FRIDAY" },
+
+    { "line": "Then Principal Graves called me to his office.", "set": "office", "actors": [{"id": "graves", "face": "angry", "pose": "crossed", "pos": "desk"}, {"id": "leo", "face": "worried", "pos": [-1, 0], "facing": "graves"}], "cam": ["wide", "close:graves"] },
+    { "line": "Selling food on campus breaks the rules. Miss Vance filed a complaint.", "set": "office", "speaker": "graves", "actors": [{"id": "graves", "face": "angry", "pose": "point", "pos": "desk"}], "cam": "close:graves", "fx": ["redflash"] },
+    { "line": "I thought I was finished.", "set": "office", "actors": ["leo:sad:sad"], "cam": "face:leo", "sfx": ["fail@0.2"] },
+    { "line": "Then he picked up my last sandwich, and took a bite.", "set": "office", "actors": [{"id": "graves", "face": "neutral", "pose": "hold", "pos": "desk"}], "props": [{"type": "sandwich", "at": "hand:graves", "size": 0.7}], "cam": ["med:graves", "close:graves"] },
+    { "line": "Is this, your grandmother's recipe?", "set": "office", "speaker": "graves", "actors": [{"id": "graves", "face": "shock", "pose": "hold", "pos": "desk"}], "props": [{"type": "sandwich", "at": "hand:graves", "size": 0.7}], "cam": "face:graves", "push": true },
+    { "line": "Turns out, he grew up on grandma's street. He ate her sandwiches every day for ten years.", "set": "office", "actors": ["graves:happy:laugh", "leo:shock"], "cam": ["two", "close:graves"] },
+    { "line": "He didn't shut me down. He signed me up for the Westbrook Startup Pitch.", "set": "office", "actors": [{"id": "graves", "face": "smile", "pose": "present", "pos": "desk"}], "props": [{"type": "envelope", "at": "hand:graves"}], "cam": "close:graves", "sfx": ["sparkle@0.6"] },
+
+    { "line": "First prize was fifty thousand dollars.", "set": "auditorium", "actors": [], "crowd": {"n": 8, "mood": "neutral"}, "cam": "screen", "screen": {"title": "WESTBROOK STARTUP PITCH", "lines": [{"name": "PRIZE", "from": 0, "to": 50000, "curve": 1.2, "noise": 0}], "headline": "FIRST PRIZE: $50,000"}, "label": "PITCH DAY" },
+    { "line": "Sloane was pitching too. Her slides had robots. Mine had a sandwich.", "set": "auditorium", "actors": ["sloane:smirk:crossed", "leo:determined:hold"], "props": [{"type": "sandwich", "at": "hand:leo", "size": 0.7}], "crowd": 6, "cam": ["two", "close:leo"], "screen": {"title": "WESTBROOK STARTUP PITCH", "lines": [{"name": "VANCE ROBOTICS", "from": 20, "to": 90}], "headline": "FIRST PRIZE: $50,000"} },
+    { "line": "Then the judges tasted her gourmet sandwich.", "set": "auditorium", "actors": ["okafor:neutral:hold"], "props": [{"type": "sandwich", "at": "hand:okafor", "gold": true, "size": 0.7}], "cam": "close:okafor", "screen": {"title": "WESTBROOK STARTUP PITCH", "lines": [{"name": "VANCE", "from": 60, "to": 90}]} },
+    { "line": "And one of them stopped chewing.", "set": "auditorium", "actors": ["okafor:shock:shocked"], "cam": "face:okafor", "push": true, "sfx": ["boom@0.5"] },
+    { "line": "It was my grandma's sandwich. Her chef had bought forty from my stand, and changed the wrapper.", "set": "auditorium", "actors": ["chef:worried:shrug", "sloane:shock:shocked"], "crowd": {"n": 10, "mood": "shock"}, "cam": ["two", "face:sloane"], "fx": ["shake"], "screen": {"title": "WESTBROOK STARTUP PITCH", "lines": [{"name": "VANCE", "from": 90, "to": 5, "curve": 0.6}], "headline": "VANCE SANDWICH WAS A COPY"} },
+    { "line": "The whole room burst out laughing.", "set": "auditorium", "actors": ["sloane:cry:sad"], "crowd": {"n": 14, "mood": "laugh"}, "cam": ["wide", "face:sloane"] },
+    { "line": "I won first prize.", "set": "auditorium", "actors": ["leo:excited:cheer"], "props": [{"type": "trophy", "at": "hand:leo"}], "crowd": {"n": 12, "mood": "happy"}, "cam": "close:leo", "money": 50854, "fx": ["confetti"], "popups": [{"text": "+$50,000", "target": "leo", "color": "green", "at": 0.3}] },
+
+    { "line": "After the show, the judge who stopped chewing found me.", "set": "auditorium", "actors": ["okafor:smile", "leo:neutral"], "cam": "two" },
+    { "line": "I own two hundred grocery stores. I want your grandmother's sandwich in every one of them.", "set": "auditorium", "speaker": "okafor", "actors": ["okafor:smile:present"], "cam": ["close:okafor", "face:okafor"] },
+    { "line": "He offered half a million dollars for the recipe.", "set": "auditorium", "actors": ["okafor:smile:present", "leo:shock:shocked"], "props": [{"type": "card", "at": "hand:okafor"}], "cam": ["two", "close:leo"], "popups": [{"text": "$500,000", "target": "okafor", "at": 0.4}] },
+    { "line": "I said no.", "set": "auditorium", "actors": ["leo:determined:crossed"], "cam": "face:leo", "push": true, "sfx": ["gasp@0.6"] },
+    { "line": "Grandma doesn't sell recipes. She sells sandwiches.", "set": "auditorium", "actors": ["leo:smirk:crossed"], "cam": "close:leo" },
+    { "line": "So we made a deal. Ten cents, for every sandwich he sells. Forever.", "set": "auditorium", "actors": ["okafor:laugh:laugh", "leo:smile:hold"], "props": [{"type": "envelope", "at": "hand:leo"}], "cam": ["two", "close:okafor"], "popups": [{"text": "10¢ PER SANDWICH", "target": "leo", "color": "green", "size": 70, "at": 0.5}] },
+
+    { "line": "Six months later, they had sold twelve million sandwiches.", "set": "gala", "actors": ["nana:excited:cheer", "leo:happy:cheer"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "two"], "label": "6 MONTHS LATER", "money": 1250854, "fx": ["coins"], "popups": [{"text": "$1,200,000", "target": "nana", "at": 0.6}] },
+    { "line": "Grandma's new kitchen is bigger than our old apartment.", "set": "gala", "actors": ["nana:happy:present"], "cam": "close:nana" },
+    { "line": "And Sloane? She got a job on the lunch line. At my stand.", "set": "courtyard", "actors": [{"id": "sloane", "face": "cry", "pose": "hold", "pos": [0, -2.6]}], "props": [{"type": "stand", "z": -1.6}, {"type": "sandwich", "at": "hand:sloane", "size": 0.7}], "crowd": {"n": 10, "mood": "laugh"}, "cam": ["wide", "face:sloane"] },
+    { "line": "Two dollars a sandwich. She makes a great tip jar.", "set": "courtyard", "actors": [{"id": "leo", "face": "smirk", "pose": "crossed"}], "cam": "close:leo", "push": true, "label": "PART 2?" }
+  ]
+}
