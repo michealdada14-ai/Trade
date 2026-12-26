@@ -24,7 +24,7 @@ export async function loadEvents(companies: Named[]) {
     return { ...c, fresh, failed: Number(!stories) + Number(notices === null), covered: notices !== "none", events: combine(CHECKED[c.ticker] ?? [], Array.isArray(notices) ? notices : [], keep(old, fresh, today)) };
   }));
   const update = (all: Book): Book => found.reduce((book, f) => { const old = book[f.ticker] ?? []; const now = keep(old, f.fresh, today); return now === old ? book : { ...book, [f.ticker]: now }; }, all);
-  if (canSave() && kept && update(kept) !== kept) after(() => file.change(update).catch((e) => console.error("Events didn't save:", e instanceof Error ? e.name : "unknown")));
+  if (canSave() && kept && update(kept) !== kept) after(() => file.change(update).catch((e) => console.error("Events didn't save:", e instanceof Error ? e.message.slice(0, 200) : "unknown")));
   return found;
 }
 

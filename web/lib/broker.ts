@@ -28,10 +28,30 @@ async function view(path: string): Promise<unknown> {
 
 type Account = { positions: Position[]; cash: number | null; at: string };
 /** Trading 212 limits how often it can be asked, so a reply is shared for a minute. Failures aren't kept. */
-const account = () => unstable_cache(async (): Promise<Account> => {
-  const [positions, cash] = await Promise.all([view("positions").then(parsePositions), view("account/summary").then(parseCash).catch(() => null)]);
+const saved = () => unstable_cache(async (): Promise<Account> => {
+  const [positions, cash] = await Promise.all([view("positions").then(parsePositions), view("account/summary").then(parseCash).catch((error) => { if (error instanceof Failed && error.trouble === "busy") throw error; return null; })]);
   return { positions, cash, at: new Date().toISOString() };
 }, ["t212-2", String(Math.floor(Date.now() / 60_000))], { revalidate: 60 })();
+
+/** Pages opened together share one request. If another server just asked, waiting a moment usually finds its reply saved. */
+let asking: { minute: number; reply: Promise<Account> } | null = null;
+function account(): Promise<Account> {
+  const minute = Math.floor(Date.now() / 60_000);
+  if (asking?.minute === minute) return asking.reply;
+  const mine = { minute, reply: patiently() };
+  asking = mine;
+  mine.reply.catch(() => { if (asking === mine) asking = null; });
+  return mine.reply;
+}
+async function patiently(): Promise<Account> {
+  for (const wait of [1_500, 4_000]) {
+    try { return await saved(); } catch (error) {
+      if (!(error instanceof Error && error.message === "busy")) throw error;
+      await new Promise((done) => setTimeout(done, wait));
+    }
+  }
+  return saved();
+}
 
 async function tickerFor(p: Position): Promise<string | null> {
   const guess = fromCode(p.code);

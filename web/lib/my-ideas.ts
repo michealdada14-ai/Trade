@@ -51,7 +51,7 @@ async function note(list: Suggestion[]): Promise<void> {
   try {
     const now = await ledger.read();
     if (add(now, seen, today) !== now) await ledger.change((latest) => add(latest, seen, today));
-  } catch (error) { console.error("The track record didn't save:", error instanceof Error ? error.name : "unknown"); }
+  } catch (error) { console.error("The track record didn't save:", error instanceof Error ? error.message.slice(0, 200) : "unknown"); }
 }
 
 /** The suggestion for one company. If your portfolio didn't load, it's judged on the company alone and `alone` says so. */

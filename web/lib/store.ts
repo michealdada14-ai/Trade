@@ -1,5 +1,5 @@
 import "server-only";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+import { BlobPreconditionFailedError, BlobServiceNotAvailable, BlobServiceRateLimited, BlobUnknownError, get, put } from "@vercel/blob";
 import { readFile, writeFile } from "node:fs/promises";
 import { cache } from "react";
 import { readHoldings } from "./portfolio";
@@ -8,6 +8,9 @@ import { NOTHING, Saved } from "./saved";
 /** Private files in Vercel's storage. On a computer, LOCAL_STORE can name a file to use instead. */
 const local = (name: string) => { const path = process.env.VERCEL ? undefined : process.env.LOCAL_STORE; return path && (name === "longview.json" ? path : `${path}.${name}`); };
 export const canSave = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || local("longview.json"));
+
+/** Worth another try. The last one also covers two pages creating the same file at once. */
+const AGAIN = [BlobPreconditionFailedError, BlobServiceNotAvailable, BlobServiceRateLimited, BlobUnknownError];
 
 /** `parse` gets null when the file doesn't exist yet, and `write` picks what to keep. A storage failure throws, so it never looks like an empty file. */
 export function storedFile<T>(name: string, parse: (text: string | null) => T, write: (state: T) => unknown = (state) => state) {
@@ -18,7 +21,7 @@ export function storedFile<T>(name: string, parse: (text: string | null) => T, w
     const file = await get(name, { access: "private", useCache: false });
     return file?.stream ? { text: await new Response(file.stream).text(), etag: file.blob.etag } : null;
   }
-  /** Applies a change to the latest copy. If something else saved in between, it reads again and retries. */
+  /** Applies a change to the latest copy. If something else saved in between, or storage hiccups, it reads again and retries. */
   async function change(apply: (state: T) => T): Promise<void> {
     if (!canSave()) throw new Error("Storage isn't set up");
     for (let attempt = 1; ; attempt++) {
@@ -30,7 +33,8 @@ export function storedFile<T>(name: string, parse: (text: string | null) => T, w
         await put(name, text, { access: "private", contentType: "application/json", addRandomSuffix: false, ...(file ? { ifMatch: file.etag, allowOverwrite: true } : { allowOverwrite: false }) });
         return;
       } catch (error) {
-        if (attempt === 4 || !(error instanceof BlobPreconditionFailedError)) throw error;
+        if (attempt === 4 || !AGAIN.some((kind) => error instanceof kind)) throw error;
+        await new Promise((done) => setTimeout(done, attempt * 150 + Math.random() * 150));
       }
     }
   }
