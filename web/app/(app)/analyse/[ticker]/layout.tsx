@@ -3,11 +3,12 @@ import { Change, Origin } from "@/components/ui";
 import { type CompanyParams, loadCompany } from "@/lib/company";
 import { money } from "@/lib/format";
 import { WatchButton } from "@/components/save-forms";
+import { loadPortfolio } from "@/lib/holdings";
 import { canSave, readSaved } from "@/lib/store";
 
 export default async function CompanyLayout({ params, children }: CompanyParams & { children: React.ReactNode }) {
   const { company } = await loadCompany({ params });
-  const { watchlist, holdings } = (await readSaved().catch(() => null))?.state ?? { watchlist: [], holdings: [] };
+  const [watchlist, holdings] = await Promise.all([readSaved().then((s) => s.state.watchlist, () => []), loadPortfolio().then((p) => p.holdings, () => [])]);
   const has = (list: { ticker: string }[]) => list.some((x) => x.ticker === company.ticker);
   return (
     <>

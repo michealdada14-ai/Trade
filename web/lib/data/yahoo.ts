@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import type { DataProvider, Screen } from "./types";
+import { merge } from "../engine/find";
+import type { DataProvider, Match, Screen } from "./types";
 import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
 
 /** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
@@ -53,7 +54,7 @@ function saved<A extends string[], T>(name: string, minutes: number, run: (...ar
   return (...args: A): Promise<T> => {
     const seconds = minutes * MINUTE;
     const slot = String(Math.floor(Date.now() / 1000 / seconds));
-    return unstable_cache(() => run(...args), ["yahoo-5", name, slot, ...args], { revalidate: seconds })();
+    return unstable_cache(() => run(...args), ["yahoo-6", name, slot, ...args], { revalidate: seconds })();
   };
 }
 
@@ -80,11 +81,36 @@ const screen = saved("screen", 6 * 60, async (text) => parseScreen(await withTok
 /** Every split since the share was listed, needed to compare old share counts with today's. */
 export const allSplits = saved("splits", 24 * 60, async (ticker) => parseSplits(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { period1: "0", period2: String(Math.floor(Date.now() / 1000)), interval: "3mo", events: "split" }))));
 
+/** One page of every company listed in London, largest first. Yahoo's own search misses names with an "&", so these are searched here. */
+const PAGE = 250;
+const london = saved("london", 24 * 60, async (page) => {
+  const { total, found } = parseScreen(await withToken("/v1/finance/screener", { lang: "en-US", region: "US" }, {
+    size: PAGE, offset: Number(page) * PAGE, sortField: "intradaymarketcap", sortType: "DESC", quoteType: "EQUITY", query: screenQuery({ market: "UK" }), userId: "", userIdType: "guid",
+  }));
+  return { total, found: found.map(({ ticker, name, exchange }): Match => ({ ticker, name, exchange, kind: "Company" })) };
+});
+async function londonList(): Promise<Match[]> {
+  const first = await london("0");
+  const rest = await Promise.all(Array.from({ length: Math.ceil(first.total / PAGE) - 1 }, (_, i) => london(String(i + 1)).then((p) => p.found, () => [])));
+  return [first.found, ...rest].flat();
+}
+
+/** Listings of one share or fund, by its international ID (ISIN). */
+export const byId = saved("id", 24 * 60, async (id) => parseSearch(await again(() => get("/v1/finance/search", { q: id, quotesCount: "12", newsCount: "0" }))));
+const ask = saved("search", 60, async (q) => parseSearch(await again(() => get("/v1/finance/search", { q, quotesCount: "12", newsCount: "0" }))));
+/** Searches the whole text, then each word if that finds nothing, because Yahoo can't handle a ticker and a name together. */
+async function search(text: string): Promise<Match[]> {
+  const plain = text.replace(/&/g, " ").replace(/\s+/g, " ").trim();
+  const [listed, whole] = await Promise.all([londonList().catch(() => []), plain ? ask(plain) : []]);
+  const parts = plain.split(" ").filter((w) => w.length > 2).slice(0, 4);
+  const found = whole.length || parts.length < 2 ? whole : (await Promise.all(parts.map((w) => ask(w).catch(() => [])))).flat();
+  return merge(text, listed, found);
+}
+
 export const yahoo: DataProvider = {
   name: SOURCE,
-  quote, details, financials,
+  quote, details, financials, search,
   screen: (s) => screen(JSON.stringify(s)),
-  search: saved("search", 60, async (q) => parseSearch(await again(() => get("/v1/finance/search", { q, quotesCount: "12", newsCount: "0" })))),
   news: saved("news", 60, async (ticker, name) => parseNews(await again(() => get("/v1/finance/search", { q: ticker, quotesCount: "0", newsCount: "20" })), ticker, name)),
   exchange: saved("exchange", 60, async (from, to) => {
     const json = await again(() => get(`/v8/finance/chart/${from}${to}=X`, { range: "5y", interval: "1d" }));

@@ -9,6 +9,7 @@ used to check Yahoo's figures too.
 2. Set **Root Directory** to `web`.
 3. Add an environment variable called `APP_PASSWORD` with at least 12 characters. Use one you don't use elsewhere.
 4. Under **Storage**, create a **private** Blob store and connect it. Holdings and the watchlist are saved there, and you edit them on the site.
+   To use your live Trading 212 holdings instead, add `T212_API_KEY` and `T212_API_SECRET` as sensitive variables, from a key that can only view.
    `PORTFOLIO_JSON` can fill in the holdings until the first save (`.env.example` shows the format). Never commit the real one.
 5. Deploy. Every later update to the `main` branch goes live by itself.
 
@@ -30,6 +31,9 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 - `lib/report.ts`: one place that works out everything about a company, so every page agrees.
   `scores.ts`, `forecast.ts`, `risks.ts`, `recent.ts` and `ask.ts` (the plain-English screener) are fixed rules too.
 - `lib/store.ts`: one private file for holdings and the watchlist. It won't overwrite a newer change made on another device.
+- `lib/broker.ts`: reads holdings and cash from Trading 212. It only sends viewing requests and has no code for orders.
+- `lib/engine/ideas.ts` and `lib/new-ideas.ts`: the Suggestions page, also from fixed rules.
+- `lib/engine/find.ts`: search that copes with names like B&M, over every London-listed company.
 - `lib/auth/`: password check, signed 30-day session and a limit on wrong guesses (counted per server, so approximate).
 
 ## Phases

@@ -3,10 +3,11 @@ import Link from "next/link";
 import { CompanySearch } from "@/components/company-search";
 import { HistoryChart } from "@/components/history-chart";
 import { NewsList } from "@/components/news-list";
+import { PortfolioSource } from "@/components/portfolio-source";
 import { NoHoldings } from "@/components/no-holdings";
 import { Change, PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
-import { day, money, share } from "@/lib/format";
+import { money, share } from "@/lib/format";
 import { loadPortfolio } from "@/lib/holdings";
 import { attention, summarise } from "@/lib/portfolio";
 import { targetsHit } from "@/lib/targets";
@@ -19,7 +20,7 @@ const SERIES = [
 ];
 
 export default async function Dashboard() {
-  const { problem, holdings, history, updated, companies } = await loadPortfolio();
+  const { problem, holdings, history, updated, companies, from } = await loadPortfolio();
   if (problem) return <><PageHead title="Dashboard" /><div className="mb-6"><CompanySearch /></div><NoHoldings problem={problem} /></>;
   const { total, gain, gainPercent, rows, missing } = summarise(holdings);
   const notes = [...(await targetsHit()), ...attention(holdings)];
@@ -31,7 +32,7 @@ export default async function Dashboard() {
           <h1 className="text-base font-normal text-soft">Portfolio value</h1>
           <p className="num text-4xl sm:text-5xl">{money(total, "GBP")}</p>
           {gain !== null && gainPercent !== null && <p className="mt-1"><span className="num">{money(Math.abs(gain), "GBP")}</span> {gain >= 0 ? "gain" : "loss"} <Change value={gainPercent} /></p>}
-          {updated && <p className="mt-1 text-xs text-soft">Yahoo Finance prices from {day(updated)}. Trading 212 may differ slightly, and cash isn&apos;t included.</p>}
+          <PortfolioSource from={from} updated={updated} />
           {missing > 0 && <p role="alert" className="mt-2 text-sm text-loss">{missing === 1 ? "One price" : `${missing} prices`} didn&apos;t load, so this total is too low.</p>}
         </div>
         <CompanySearch />
@@ -56,7 +57,7 @@ export default async function Dashboard() {
                 <td className="px-4 py-2.5 text-right">{h.gain === null ? "–" : <Change value={h.gain} />}</td>
               </tr>))}</tbody>
           </table>
-          <Link href="/portfolio" className="flex min-h-11 items-center border-t border-line px-4 text-sm underline underline-offset-4">Edit holdings and see the spread</Link>
+          <Link href="/portfolio" className="flex min-h-11 items-center border-t border-line px-4 text-sm underline underline-offset-4">See the spread and scores</Link>
         </Panel>
         <Panel title="News about your companies"><NewsList stories={news} /><Link href="/news" className="flex min-h-11 items-center border-t border-line px-4 text-sm underline underline-offset-4">See all news</Link></Panel>
       </div>

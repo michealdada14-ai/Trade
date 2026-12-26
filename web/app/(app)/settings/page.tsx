@@ -3,11 +3,13 @@ import { Usage } from "@/components/usage";
 import { PageHead, Panel } from "@/components/ui";
 import { logout } from "@/lib/auth/actions";
 import { SESSION_DAYS } from "@/lib/auth/session";
+import { isLinked, loadBroker, TROUBLE } from "@/lib/broker";
 import { data } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Settings" };
 
-export default function Settings() {
+export default async function Settings() {
+  const broker = await loadBroker();
   return (
     <>
       <PageHead title="Settings" />
@@ -19,7 +21,16 @@ export default function Settings() {
           </div>
         </Panel>
         <Panel title="Services in use">
-          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>Private Vercel storage</dd><dt>Claude AI</dt><dd>Off</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>None</dd></dl>
+          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>{isLinked() ? "Trading 212, view only" : "Private Vercel storage"}</dd><dt>Claude AI</dt><dd>Off</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>None</dd></dl>
+        </Panel>
+        <Panel title="Trading 212" note={broker ? (broker.trouble ? "Problem" : "Linked") : "Not linked"} className="md:col-span-2">
+          <div className="space-y-3 p-4">
+            {broker?.trouble === null && <p>Linked. {broker.positions.length} holdings found{broker.cash === null ? ", but the key can't see your cash" : ""}.{broker.positions.some((p) => !p.ticker) && ` These couldn't be matched to market data: ${broker.positions.filter((p) => !p.ticker).map((p) => p.name).join(", ")}.`}</p>}
+            {broker?.trouble && <p className="text-loss">{TROUBLE[broker.trouble]}</p>}
+            {!broker && <><p>Link your account to see your real holdings, and have them update themselves.</p>
+              <ol className="list-decimal space-y-1 pl-5"><li>In the Trading 212 app, open Settings, then API, and create a key.</li><li>Turn on only the permissions for viewing account data and your portfolio. Leave everything about orders off.</li><li>In Vercel, add the two values as sensitive variables called <code className="num text-sm">T212_API_KEY</code> and <code className="num text-sm">T212_API_SECRET</code>, then redeploy.</li></ol></>}
+            <p className="text-sm text-soft">This site can only read your account. It has no code for placing orders.</p>
+          </div>
         </Panel>
         <Panel title="Your page visits" note="Stored in this browser only" className="md:col-span-2"><Usage /></Panel>
       </div>

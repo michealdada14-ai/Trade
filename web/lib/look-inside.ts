@@ -23,5 +23,6 @@ export function combine(owned: { weight: number; company: Pick<Company, "ticker"
     else place("Unknown", weight);
   }
   const sorted = [...companies.values()].sort((a, b) => b.share - a.share);
-  return { companies: sorted.slice(0, 10), seen: sorted.reduce((sum, c) => sum + c.share, 0), sectors: [...sectors].map(([name, share]) => ({ name, share })).sort((a, b) => b.share - a.share) };
+  const weights = Object.fromEntries([...companies].map(([ticker, c]) => [ticker, c.share]));
+  return { weights, companies: sorted.slice(0, 10), seen: sorted.reduce((sum, c) => sum + c.share, 0), sectors: [...sectors].map(([name, share]) => ({ name, share })).sort((a, b) => b.share - a.share) };
 }

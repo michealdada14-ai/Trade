@@ -4,6 +4,7 @@ import { findCompany } from "./company";
 import { data, rate } from "./data";
 import type { Company, FinancialYear } from "./data/types";
 import { outlook, outlooks } from "./engine/forecast";
+import type { Facts } from "./engine/ideas";
 import { metrics } from "./engine/metrics";
 import { risks } from "./engine/risks";
 import { attractiveness, quality } from "./engine/scores";
@@ -30,6 +31,11 @@ export async function reportOn(company: Company, years: FinancialYear[]) {
   };
 }
 export type Report = Awaited<ReturnType<typeof reportOn>>;
+
+/** What the suggestion rules need to know. */
+export const factsOf = ({ company, quality: q, attractiveness: a, risks: r, verdict }: Report): Facts => ({
+  name: company.name, ticker: company.ticker, quality: q.total, attractiveness: a.total, serious: r.filter((x) => x.level === "serious").length, price: company.price.value, entry: verdict?.buyBelow ?? null,
+});
 
 /** null when there's no such company, it's a fund, or it has no accounts. */
 export const loadReport = cache(async (ticker: string): Promise<Report | null> => {

@@ -136,6 +136,7 @@ export function parseScreen(json: Json): { total: number; found: Found[] } {
     const [ticker, code, price, size] = [text(at(q, "symbol")), text(at(q, "currency")), num(at(q, "regularMarketPrice")), num(at(q, "marketCap"))];
     const name = text(at(q, "longName")) ?? text(at(q, "shortName"));
     if (!ticker || !code || !name || price === null || !size || seen.has(name)) return []; // some companies have two kinds of share
+    if (/^0[A-Z0-9]{3}\.L$/.test(ticker)) return []; // London's copies of foreign shares, such as Microsoft
     seen.add(name);
     const { currency, divide } = major(code);
     const [dividend, year] = [num(at(q, "dividendYield")), num(at(q, "fiftyTwoWeekChangePercent"))];
