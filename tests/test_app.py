@@ -21,7 +21,7 @@ def test_key_mistakes_are_explained(monkeypatch, tmp_path, key, expected):
     st.cache_resource.clear()
     seen = []
 
-    def reject(f, who, client, progress):
+    def reject(f, who, client, progress, memos):
         seen.append(client.api_key)
         r = httpx2.Response(401, request=httpx2.Request("POST", "https://example.com"))
         raise anthropic.AuthenticationError("no", response=r, body=None)

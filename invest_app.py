@@ -173,8 +173,8 @@ def show(run: dict, holdings: list) -> None:
     with st.expander("Full research memo"):
         st.text(run["memo"])
     u = run["usage"]
-    st.caption(f"Used {u.input:,} input tokens, {u.output:,} output tokens and {u.searches} web searches. "
-               "Structured research, not regulated financial advice.")
+    cost = "" if u.cost is None else f"Estimated cost: {safe(money(u.cost, 'USD'))} ({u.searches} web searches). "
+    st.caption(cost + "Structured research, not regulated financial advice.")
 
 
 @st.cache_resource
@@ -196,13 +196,13 @@ def explain(e: Exception, key: str) -> str:
     return f"Something went wrong ({type(e).__name__}). Try again."
 
 
-def analyse(ticker: str, key: str, holdings: list, progress) -> dict:
+def analyse(ticker: str, key: str, holdings: list, memos: dict, progress) -> dict:
     """Runs in a background thread, so it must not call Streamlit."""
     f = fetch(ticker)
     if f.kind != "EQUITY" or not key:
         return {"facts": f}
     client = anthropic.Anthropic(api_key=key)
-    a, memo, usage = research.run(f, research.investor_text(PROFILE, holdings, f.ticker), client, progress)
+    a, memo, usage = research.run(f, research.investor_text(PROFILE, holdings, f.ticker), client, progress, memos)
     r = evaluate(f, a)
     track.save({"date": f.as_of, "ticker": f.ticker, "name": f.name, "price": f.price, "currency": f.currency,
                 "rating": r.rating, "verdict": r.verdict, "entry_low": r.entry_low, "entry_high": r.entry_high,
@@ -229,7 +229,9 @@ def analyse_tab(holdings: list) -> None:
         if key and (not key.isascii() or not key.startswith("sk-ant-") or "..." in key):
             st.error(f"The Claude API key isn't right. {key_problem(key)}")
             return
-        if not runner().start(ticker, lambda progress: analyse(ticker, key, holdings, progress), lambda e: explain(e, key)):
+        memos = runner().memos
+        if not runner().start(ticker, lambda progress: analyse(ticker, key, holdings, memos, progress),
+                              lambda e: explain(e, key)):
             st.warning("An analysis is already running. Wait for it to finish first.")
     job = runner().job
     if not job:

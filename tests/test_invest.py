@@ -158,3 +158,19 @@ def test_only_one_job_at_a_time():
     assert r.job.result is True and r.start("B", lambda p: 1 / 0, lambda e: "bad")
     r.job._thread.join(5)
     assert r.job.error == "bad"
+
+
+def test_cost_estimate():
+    u = research.Usage()
+    u.add(NS(input_tokens=1000, cache_creation_input_tokens=100_000, cache_read_input_tokens=500_000, output_tokens=10_000,
+             server_tool_use=NS(web_search_requests=5)))
+    assert u.cost == pytest.approx(0.004 + 0.5 + 0.1 + 0.2 + 0.05)
+
+
+def test_failed_scoring_does_not_pay_for_research_twice():
+    memos = {}
+    c = FakeClient(reply("memo https://example.com/10k"), reply(stop="max_tokens"), reply(parsed=assessment()))
+    with pytest.raises(research.ResearchError):
+        research.run(facts(), "", c, memos=memos)
+    research.run(facts(), "", c, memos=memos)
+    assert len(c.calls) == 3 and c.calls[0]["cache_control"] and "tools" not in c.calls[2]

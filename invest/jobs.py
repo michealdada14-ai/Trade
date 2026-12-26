@@ -36,6 +36,7 @@ class Runner:
 
     def __init__(self):
         self.job: Optional[Job] = None
+        self.memos: dict = {}
         self._lock = threading.Lock()
 
     def start(self, ticker: str, work: Callable, explain: Callable[[Exception], str]) -> bool:
