@@ -100,10 +100,9 @@ main > .grid > :nth-child(n + 5) { animation-delay: 200ms; }
 .draw { animation: draw 1000ms cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-.rise { animation: rise 1300ms var(--ease-soft) backwards; }
-@keyframes rise { from { transform: translateY(40%) rotate(-45deg); } }
-.petal { transform-box: view-box; transform-origin: center; animation: petal 900ms var(--ease-bounce) backwards; }
-@keyframes petal { from { transform: scale(0.35); } }
+.lotus-in { animation: lotus-in 700ms ease-out backwards; }
+@keyframes lotus-in { from { transform: translateY(12%); opacity: 0; } }
+
 
 .trace { stroke-dasharray: 100; animation: trace 1500ms ease-in-out infinite; }
 @keyframes trace { from { stroke-dashoffset: 100; } 60%, to { stroke-dashoffset: 0; } }

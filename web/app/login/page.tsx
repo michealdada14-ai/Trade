@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const query = await searchParams;
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5 pb-[38dvh] pt-10">
-      <Lotus size="min(125vw, 76dvh)" bloom className="rise pointer-events-none fixed left-1/2 top-[66dvh] -z-10 -translate-x-1/2" />
+      <Lotus size="min(125vw, 76dvh)" className="lotus-in pointer-events-none fixed left-1/2 top-[66dvh] -z-10 -translate-x-1/2" />
       <div className="mb-10 text-xl"><Logo /></div>
       <h1 className="mb-6 text-4xl">Play the long game</h1>
       {!problem ? <LoginForm next={safePath(query.next)} problem={problemFrom(query.problem)} /> :
