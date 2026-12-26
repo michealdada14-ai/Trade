@@ -1,5 +1,5 @@
 import { day } from "../format";
-import type { Details, FinancialYear, Found, Kind, Line, Match, Quote, Screen, Story } from "./types";
+import type { Details, FinancialYear, Found, Kind, Line, Match, Quote, Screen, Split, Story } from "./types";
 
 /** Turns Yahoo Finance's replies into this site's types. No network calls here, so every rule can be tested. */
 export const SOURCE = "Yahoo Finance";
@@ -19,6 +19,15 @@ const MINOR: Record<string, string> = { GBp: "GBP", GBX: "GBP", ZAc: "ZAR", ILA:
 export const major = (currency: string) => (MINOR[currency] ? { currency: MINOR[currency], divide: 100 } : { currency, divide: 1 });
 
 const KINDS: Record<string, Kind> = { EQUITY: "Company", ETF: "Fund", MUTUALFUND: "Fund" };
+
+const readSplits = (result: Json): Split[] => Object.values((at(result, "events", "splits") ?? {}) as Record<string, Json>).flatMap((s) => {
+  const [date, to, from] = [num(at(s, "date")), num(at(s, "numerator")), num(at(s, "denominator"))];
+  return date === null || !to || !from ? [] : [{ date: isoDay(date), ratio: to / from }];
+}).sort((a, b) => a.date.localeCompare(b.date));
+export const parseSplits = (json: Json) => readSplits(at(json, "chart", "result", 0));
+
+/** The first number in a filing's address is the company it belongs to. */
+export const parseFilingNumber = (json: Json): string | null => /sec-filings\/0*(\d{1,10})\//.exec(JSON.stringify(json ?? ""))?.[1] ?? null;
 
 export function parseQuote(json: Json): Quote | null {
   const result = at(json, "chart", "result", 0);
@@ -41,14 +50,10 @@ export function parseQuote(json: Json): Quote | null {
     const [date, amount] = [num(at(d, "date")), num(at(d, "amount"))];
     return date === null || amount === null ? [] : [{ date: isoDay(date), amount: amount / divide }];
   }).sort((a, b) => a.date.localeCompare(b.date));
-  const splits = Object.values((at(result, "events", "splits") ?? {}) as Record<string, Json>).flatMap((s) => {
-    const [date, to, from] = [num(at(s, "date")), num(at(s, "numerator")), num(at(s, "denominator"))];
-    return date === null || !to || !from ? [] : [{ date: isoDay(date), ratio: to / from }];
-  }).sort((a, b) => a.date.localeCompare(b.date));
   return {
     ticker, kind, name: text(at(meta, "longName")) ?? text(at(meta, "shortName")) ?? ticker, exchange: text(at(meta, "fullExchangeName")) ?? "",
     price: { value: price, currency, period: "Latest price", source: SOURCE, updated: today, kind: "market" },
-    dayChange: before ? price / before - 1 : null, history, dividends, splits,
+    dayChange: before ? price / before - 1 : null, history, dividends, splits: readSplits(result),
   };
 }
 
@@ -92,6 +97,7 @@ export function parseDetails(json: Json, price: number): Details {
       employees: num(at(about, "fullTimeEmployees")), description: text(at(about, "longBusinessSummary")),
     },
     fund: holdings.length || sectors.length ? { holdings, sectors } : null,
+    filer: parseFilingNumber(at(json, "quoteSummary", "result", 0, "secFilings")),
     snapshot: currency && quarter ? {
       currency, marketCap, shares: marketCap && price > 0 ? marketCap / price : null,
       origin: { currency, period: `12 months to ${day(quarter)}`, source: SOURCE, updated: quarter, kind: "reported" },

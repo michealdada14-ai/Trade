@@ -15,16 +15,17 @@ import { readSaved } from "./store";
 export async function reportOn(company: Company, years: FinancialYear[]) {
   const accounts = company.snapshot?.currency ?? years.at(-1)?.origin.currency ?? "USD";
   const [toPrice, toDollars] = await Promise.all([rate(accounts, company.price.currency ?? accounts), rate(accounts, "USD")]);
+  const recent = years.slice(-4); // US companies have a longer history, but every company is valued and scored on the same number of years
   const all = metrics(years, company.profile.industry);
   const found = risks(company, years, all);
   const list = ratios(company, years, toPrice);
-  const { blocked, setup } = { setup: null, ...setUp(company, years, toPrice, toDollars) };
+  const { blocked, setup } = { setup: null, ...setUp(company, recent, toPrice, toDollars) };
   const fair = setup?.profitable ? fairValue(setup.inputs, setup.cases.base) : null;
   const verdict = fair === null ? null : judge(company.price.value, fair);
   const yearly = setup ? (outlook(setup.inputs, outlooks(setup).base).at(-1)?.yearly ?? null) : null;
   return {
     company, years, accounts, toPrice, metrics: all, risks: found, ratios: list, blocked, setup, verdict, fair: verdict ? fair : null,
-    quality: quality(company, years, all),
+    quality: quality(company, recent, all),
     attractiveness: attractiveness(company, found, { ratios: list, safety: verdict?.safety ?? (setup?.profitable ? -1 : null), yearly, profitable: setup?.profitable ?? null }),
   };
 }

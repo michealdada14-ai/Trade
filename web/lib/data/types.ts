@@ -32,7 +32,7 @@ export type Snapshot = {
   expected: { revenueGrowth: number | null; earningsGrowth: number | null; forwardPE: number | null };
 };
 export type FundMix = { holdings: { ticker: string | null; name: string; share: number }[]; sectors: { name: string; share: number }[] };
-export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null };
+export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null; filer?: string | null }; // `filer` is its number with the US regulator
 
 export type Company = Quote & Details;
 
@@ -42,8 +42,8 @@ export const LINES = [
   "operatingCashFlow", "capex", "freeCashFlow", "stockPay", "dividendsPaid", "buybacks", "sharesIssued", "dividendPerShare",
 ] as const;
 export type Line = (typeof LINES)[number];
-/** null means the company doesn't report it, which is never the same as zero. */
-export type FinancialYear = { label: string; end: string; origin: Origin; lines: Record<Line, number | null> };
+/** `differs` lists figures that disagree with the official filing. It's missing if there was no filing to check. null in a line means the company doesn't report it, which is never the same as zero. */
+export type FinancialYear = { label: string; end: string; origin: Origin; lines: Record<Line, number | null>; differs?: Line[] };
 
 export type Story = { title: string; date: string; source: string; url: string; ticker: string };
 

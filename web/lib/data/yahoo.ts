@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import type { DataProvider, Screen } from "./types";
-import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseScreen, parseSearch, screenQuery, SOURCE } from "./yahoo-parse";
+import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
 
 /** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
 const HOST = "https://query1.finance.yahoo.com";
@@ -36,12 +36,14 @@ async function newToken() {
 
 async function withToken(path: string, params: Record<string, string>, body?: unknown): Promise<unknown> {
   for (let attempt = 1; ; attempt++) {
+    let used: typeof token;
     try {
-      const { cookie, crumb } = await (token ??= newToken());
+      const { cookie, crumb } = await (used = token ??= newToken());
       return await get(path, { ...params, crumb }, { ...BROWSER, cookie }, body);
     } catch (error) {
-      token = undefined;
-      if (attempt === 6) throw error;
+      if (token === used) token = undefined; // another request may already have a newer one
+      if (attempt === 7) throw error;
+      await new Promise((done) => setTimeout(done, attempt * 100));
     }
   }
 }
@@ -51,7 +53,7 @@ function saved<A extends string[], T>(name: string, minutes: number, run: (...ar
   return (...args: A): Promise<T> => {
     const seconds = minutes * MINUTE;
     const slot = String(Math.floor(Date.now() / 1000 / seconds));
-    return unstable_cache(() => run(...args), ["yahoo-4", name, slot, ...args], { revalidate: seconds })();
+    return unstable_cache(() => run(...args), ["yahoo-5", name, slot, ...args], { revalidate: seconds })();
   };
 }
 
@@ -59,7 +61,7 @@ const quote = saved("quote", 15, async (ticker) => parseQuote(await again(() => 
 
 const details = saved("details", 6 * 60, async (ticker) => {
   const price = (await quote(ticker))?.price.value ?? 0;
-  const modules = "assetProfile,summaryDetail,defaultKeyStatistics,financialData,price,earningsTrend,topHoldings";
+  const modules = "assetProfile,summaryDetail,defaultKeyStatistics,financialData,price,earningsTrend,topHoldings,secFilings";
   return parseDetails(await withToken(`/v10/finance/quoteSummary/${encodeURIComponent(ticker)}`, { modules }), price);
 });
 
@@ -74,6 +76,9 @@ const financials = saved("financials", 12 * 60, async (ticker) => {
 const screen = saved("screen", 6 * 60, async (text) => parseScreen(await withToken("/v1/finance/screener", { lang: "en-US", region: "US" }, {
   size: 100, offset: 0, sortField: "intradaymarketcap", sortType: "DESC", quoteType: "EQUITY", query: screenQuery(JSON.parse(text) as Screen), userId: "", userIdType: "guid",
 })));
+
+/** Every split since the share was listed, needed to compare old share counts with today's. */
+export const allSplits = saved("splits", 24 * 60, async (ticker) => parseSplits(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { period1: "0", period2: String(Math.floor(Date.now() / 1000)), interval: "3mo", events: "split" }))));
 
 export const yahoo: DataProvider = {
   name: SOURCE,

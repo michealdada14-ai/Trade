@@ -10,7 +10,7 @@ export const generateMetadata = (props: CompanyParams) => companyTitle(props, "v
 export default async function Valuation(props: CompanyParams) {
   const { company, years } = await loadCompany(props);
   const { accounts, toPrice, blocked, setup, ratios: list } = await reportOn(company, years);
-  const past = pastPE(years, company.history, toPrice);
+  const past = pastPE(years.slice(-5), company.history, toPrice);
   const now = list.find((r) => r.name === "P/E")?.value ?? null;
   const history = [...past, { label: "Now", value: now }];
   const usual = past.flatMap((p) => (p.value === null ? [] : [p.value]));

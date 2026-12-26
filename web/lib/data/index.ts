@@ -1,9 +1,25 @@
 import "server-only";
 import type { DataProvider } from "./types";
-import { yahoo } from "./yahoo";
+import { confirmNumber, filedYears } from "./sec";
+import { extend } from "./sec-parse";
+import { allSplits, yahoo } from "./yahoo";
 
-/** The one place that chooses a data service. Swap it here and nothing else needs to change. */
-export const data: DataProvider = yahoo;
+/** Adds official filings to US-listed companies. If they can't be reached, the recent years still load without them. */
+async function financials(ticker: string) {
+  const recent = await yahoo.financials(ticker);
+  const currency = recent.at(-1)?.origin.currency;
+  if (!currency || ticker.includes(".")) return recent; // a dot means a market outside the US
+  try {
+    const number = await confirmNumber(ticker, (await yahoo.details(ticker)).filer ?? null);
+    return number ? extend(recent, await filedYears(number, currency, await allSplits(ticker))) : recent;
+  } catch (error) {
+    console.error("Official filings failed:", ticker, error instanceof Error ? error.message : "unknown");
+    return recent;
+  }
+}
+
+/** The one place that chooses data services. Swap them here and nothing else needs to change. */
+export const data: DataProvider = { ...yahoo, financials };
 
 /** Today's rate. */
 export async function rate(from: string, to: string): Promise<number> {

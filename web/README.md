@@ -1,7 +1,8 @@
 # Longview website
 
-A private investment research site. **Phases 1 to 6 of 9 are done, and real
-data was brought forward from Phase 7.** Figures come from Yahoo Finance: free, unofficial, and about four years of accounts.
+A private investment research site. **Phases 1 to 7 of 9 are done.** Prices and recent accounts come from
+Yahoo Finance (free, unofficial, about four years). US-listed companies also get up to 11 years from their official SEC filings, which are
+used to check Yahoo's figures too.
 
 ## Put it online (free)
 1. Sign in to vercel.com with GitHub on the free Hobby plan, then choose **Add New → Project** and import this repository.
@@ -23,7 +24,7 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 - `lib/engine/`: every calculation, as plain tested code with no AI. Trend and strength rules are fixed and explained on the page.
 - `lib/data/`: one interface for all financial data. Every figure carries its source, period, currency, date and whether it's
   reported, estimated or a market price. `yahoo.ts` fetches and saves replies, and `yahoo-parse.ts` turns them into this site's types.
-  To use another service, change `index.ts`.
+  `sec.ts` and `sec-parse.ts` do the same for official US filings. To use another service, change `index.ts`.
 - `lib/engine/valuation.ts`: fair value from discounted future cash, plus price ratios. It refuses banks, insurers, property and funds,
   and suggests no entry price for loss-making companies.
 - `lib/report.ts`: one place that works out everything about a company, so every page agrees.
@@ -33,4 +34,4 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 
 ## Phases
 1 structure and design (done) · 2 company analysis (done) · 3 valuation (done) · 4 scores and forecasts (done) · 5 rivals, risks, screener (done) ·
-6 portfolio and watchlist (done) · 7 more data: longer US history from company filings · 8 optional Claude AI with limits · 9 testing and launch
+6 portfolio and watchlist (done) · 7 longer US history from official filings (done) · 8 optional Claude AI with limits · 9 testing and launch
