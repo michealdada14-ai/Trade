@@ -32,7 +32,7 @@ export function parseCash(json: unknown): number {
 export type Trade = { date: string; name: string; what: string; quantity: number; price: number; quotedIn: string; value: number; currency: string; profit: number | null };
 export type Payment = { date: string; name: string; amount: number; currency: string };
 export type Movement = { date: string; what: string; amount: number; currency: string };
-export type Page<T> = { items: T[]; unread: number; cursor: string | null };
+export type Page<T> = { items: T[]; unread: number; next: string | null };
 
 const Instrument = z.object({ name: z.string(), currency: z.string() });
 const Filled = z.object({
@@ -43,13 +43,21 @@ const Paid = z.object({ amount: z.number(), currency: z.string().nullish(), paid
 const Moved = z.object({ amount: z.number(), currency: z.string(), dateTime: z.string(), type: z.string() });
 const words = (code: string) => { const text = code.replaceAll("_", " ").toLowerCase(); return text.charAt(0).toUpperCase() + text.slice(1); };
 
-/** Lines that can't be read are counted rather than hidden. Only the page marker is taken from the reply, never an address to visit. */
+/** Only the page markers are taken from the reply, never an address to visit. Transactions need `time` as well as `cursor`, and leave out the address. */
+function marker(path: string | null | undefined): string | null {
+  const given = new URLSearchParams(path?.split("?").at(-1));
+  const cursor = given.get("cursor");
+  const time = given.get("time");
+  return cursor ? new URLSearchParams({ cursor, ...(time ? { time } : {}) }).toString() : null;
+}
+
+/** Lines that can't be read are counted rather than hidden. */
 function page<T>(json: unknown, read: (item: unknown) => T | null | "unread"): Page<T> {
   const { items, nextPagePath } = z.object({ items: z.array(z.unknown()), nextPagePath: z.string().nullish() }).parse(json);
   const all = items.map(read);
   return {
     items: all.filter((i): i is Exclude<typeof i, null | "unread"> => i !== null && i !== "unread"), unread: all.filter((i) => i === "unread").length,
-    cursor: nextPagePath ? new URLSearchParams(nextPagePath.split("?").at(-1)).get("cursor") : null,
+    next: marker(nextPagePath),
   };
 }
 

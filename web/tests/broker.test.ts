@@ -61,10 +61,11 @@ describe("Trading 212 history", () => {
   const fill = { filledAt: "2026-05-01T10:00:00Z", price: 300, quantity: -5, type: "TRADE", walletImpact: { currency: "GBP", netValue: 15, realisedProfitLoss: 2 } };
   it("reads trades, skips orders that never went through, and counts any it can't read", () => {
     const read = parseTrades({ items: [{ order: { side: "SELL", instrument }, fill }, { order: { side: "BUY", instrument, status: "CANCELLED" } }, { order: {}, fill: {} }, { order: { side: "BUY", instrument }, fill: { ...fill, type: "STOCK_SPLIT" } }], nextPagePath: "https://elsewhere.example/x?limit=50&cursor=17" });
-    expect(read).toMatchObject({ unread: 1, cursor: "17", items: [{ what: "Sold", quantity: 5, price: 3, quotedIn: "GBX", value: 15, profit: 2 }, { what: "Stock split" }] });
+    expect(read).toMatchObject({ unread: 1, next: "cursor=17", items: [{ what: "Sold", quantity: 5, price: 3, quotedIn: "GBX", value: 15, profit: 2 }, { what: "Stock split" }] });
   });
   it("reads dividends, and takes withdrawals away", () => {
-    expect(parseDividends({ items: [{ amount: 1.5, currency: "GBP", paidOn: "2026-06-01T00:00:00Z", instrument }], nextPagePath: null })).toEqual({ items: [{ date: "2026-06-01", name: "B&M", amount: 1.5, currency: "GBP" }], unread: 0, cursor: null });
+    expect(parseDividends({ items: [{ amount: 1.5, currency: "GBP", paidOn: "2026-06-01T00:00:00Z", instrument }], nextPagePath: null })).toEqual({ items: [{ date: "2026-06-01", name: "B&M", amount: 1.5, currency: "GBP" }], unread: 0, next: null });
+    expect(parseMovements({ items: [], nextPagePath: "limit=50&cursor=ab-1&time=2025-01-02T03:04:05Z" }).next).toBe("cursor=ab-1&time=2025-01-02T03%3A04%3A05Z");
     const moves = parseMovements({ items: [{ amount: 100, currency: "GBP", dateTime: "2026-01-01T00:00:00Z", type: "DEPOSIT" }, { amount: 40, currency: "GBP", dateTime: "2026-01-02T00:00:00Z", type: "WITHDRAW" }] });
     expect(moves.items.map((m) => m.amount)).toEqual([100, -40]);
   });

@@ -22,6 +22,7 @@ async function view(path: string): Promise<unknown> {
     method: "GET", headers: { authorization: `Basic ${Buffer.from(`${key}:${secret}`).toString("base64")}` }, cache: "no-store", signal: AbortSignal.timeout(8_000),
   }).catch(() => { throw new Failed("unavailable"); });
   if (response.ok) return response.json();
+  console.error(`Trading 212 replied ${response.status} to ${path.split("?")[0]}`);
   throw new Failed(response.status === 401 ? "refused" : response.status === 403 ? "permission" : response.status === 429 ? "busy" : "unavailable");
 }
 
@@ -64,16 +65,21 @@ const past = <T,>(path: string, parse: (json: unknown) => Page<T>) => cache(asyn
   const load = unstable_cache(async () => {
     const items: T[] = [];
     let unread = 0;
-    let cursor: string | null = null;
+    let next: string | null = null;
     for (let i = 0; i < PAGES; i++) {
-      const read: Page<T> = parse(await view(`history/${path}?limit=50${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`));
+      let read: Page<T>;
+      try { read = parse(await view(`history/${path}?limit=50${next ? `&${next}` : ""}`)); } catch (error) {
+        if (!next) throw error;
+        console.error(`Trading 212 ${path} stopped at page ${i + 1}`);
+        break; // what has loaded is still right, and `more` says there are older lines
+      }
       items.push(...read.items);
       unread += read.unread;
-      if (!read.cursor || read.cursor === cursor) { cursor = null; break; }
-      cursor = read.cursor;
+      if (!read.next || read.next === next) { next = null; break; }
+      next = read.next;
     }
-    return { items, unread, more: cursor !== null };
-  }, ["t212-history-1", path, String(Math.floor(Date.now() / 3_600_000))], { revalidate: 3600 });
+    return { items, unread, more: next !== null };
+  }, ["t212-history-2", path, String(Math.floor(Date.now() / 3_600_000))], { revalidate: 3600 });
   try { return { trouble: null, ...(await load()) }; } catch (error) { return { trouble: why(error, path) }; }
 });
 export const loadTrades = past("orders", parseTrades);
