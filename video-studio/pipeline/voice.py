@@ -119,7 +119,8 @@ def main(story_path, out_dir):
         tail = story.get('tail', 1.2); full = np.concatenate([full, np.zeros(int(tail * SR), np.float32)]); beats[-1]['end'] = round(len(full) / SR, 3)
         raw = os.path.join(out_dir, 'voice_raw.wav'); sf.write(raw, full / max(1e-6, np.abs(full).max()) * 0.92, SR)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'highpass=f=75,equalizer=f=3500:t=q:w=1.2:g=1.5,acompressor=threshold=0.25:ratio=1.6:attack=10:release=150', '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
-        json.dump({'duration': round(len(full) / SR, 3), 'beats': beats, 'words': words}, open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
+        h = SR // 50; e = np.array([np.sqrt((full[i:i + h] ** 2).mean()) for i in range(0, len(full), h)]); e = np.clip(e / max(1e-6, np.percentile(e, 97)), 0, 1)   # loudness, drives lips and gestures
+        json.dump({'duration': round(len(full) / SR, 3), 'beats': beats, 'words': words, 'env': [round(float(x), 2) for x in e]}, open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
         print(f'total {len(full)/SR:.1f}s'); return
     k = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'))
     narrator = story.get('voice', 'am_fenrir*0.6+am_puck*0.4')
