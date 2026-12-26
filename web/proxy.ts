@@ -3,7 +3,7 @@ import { AWAY, isAway } from "@/lib/auth/lock";
 import { COOKIE, tokenIsValid } from "@/lib/auth/session";
 
 /** Everything is private except these pages and files. None of them contain any of your data. */
-const PUBLIC = /^\/(login|login\/check|login\/face|login\/face\/start|privacy|terms|robots\.txt|manifest\.webmanifest|sitemap\.xml|icon\.svg|apple-icon|opengraph-image)$/;
+const PUBLIC = /^\/(login|login\/check|login\/face|login\/face\/start|privacy|terms|robots\.txt|manifest\.webmanifest|sw\.js|sitemap\.xml|icon\.svg|apple-icon|opengraph-image)$/;
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -30,7 +30,7 @@ export function proxy(request: NextRequest) {
   const dev = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
   const csp = [
     "default-src 'self'", `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev}`, "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'",
+    "worker-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'",
     "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
   const headers = new Headers(request.headers);

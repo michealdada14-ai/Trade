@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "app/api/alerts/route.ts": { "experimentalTriggers": [{ "type": "schedule/v1beta" }] } },
+  "schedules": { "price-alerts": { "schedule": "10 8-21 * * 1-5", "timezone": "Europe/London", "function": "api/alerts" } }
+}

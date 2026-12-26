@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowLeftRight, Bookmark, ChartSpline, Compass, Filter, HeartPulse, House, Lightbulb, type LucideIcon, MessageCircleQuestion, Menu, Newspaper, NotebookPen, Scale, Search, Settings, Sprout, Target, TriangleAlert, Wallet, X } from "lucide-react";
+import { Activity, ArrowLeftRight, Bell, Bookmark, ChartSpline, Compass, Filter, HeartPulse, House, Lightbulb, type LucideIcon, MessageCircleQuestion, Menu, Newspaper, NotebookPen, Scale, Search, Settings, Sprout, Target, TriangleAlert, Wallet, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -10,7 +10,7 @@ import { Glide } from "./glide";
 import { Logo } from "./logo";
 
 const ICONS: Record<string, LucideIcon> = {
-  "/": House, "/news": Newspaper, "/analyse": Search, "/health": HeartPulse, "/valuation": Scale, "/forecasts": ChartSpline, "/risks": TriangleAlert, "/compare": ArrowLeftRight,
+  "/": House, "/news": Newspaper, "/alerts": Bell, "/analyse": Search, "/health": HeartPulse, "/valuation": Scale, "/forecasts": ChartSpline, "/risks": TriangleAlert, "/compare": ArrowLeftRight,
   "/analyst": MessageCircleQuestion, "/screener": Filter, "/watchlist": Bookmark, "/portfolio": Wallet, "/suggestions": Lightbulb, "/plan": Sprout, "/reasons": NotebookPen, "/record": Target, "/activity": Activity, "/settings": Settings,
 };
 /** The four pages a thumb can always reach on a phone. Everything else is in the menu. */

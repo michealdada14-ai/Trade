@@ -34,6 +34,7 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
   `scores.ts`, `forecast.ts`, `risks.ts`, `recent.ts` and `ask.ts` (the plain-English screener) are fixed rules too.
 - `lib/engine/plan.ts`, `reasons.ts`, `record.ts`: the sums and rules behind Next investment, My reasons and Track record.
 - `lib/store.ts`: private files for holdings, the watchlist, reasons and the track record. It won't overwrite a newer change made on another device.
+- `lib/alerts.ts`: the background price check that Vercel runs every hour on weekdays (`vercel.json`), and the phone notifications. The rules for when to send one are in `lib/engine/alerts.ts`.
 - `lib/engine/plain.ts`: explains every warning, score, suggestion and term for a beginner. Tests fail if one is missing.
 - `lib/engine/events.ts`: sorts official notices and headlines into politics, leadership and legal, and explains them. Major events checked by hand are in `CHECKED`.
 - `lib/broker-page.ts`: turns a ticker into the share's page on Trading 212, which opens in its app on an iPhone.
