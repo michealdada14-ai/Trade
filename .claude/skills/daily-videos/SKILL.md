@@ -51,6 +51,9 @@ Example: `stories/daily/2026-12-26_called_her_mom.json` (lines, pauses, sfx) + `
 - 22-25 beats, about 60 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
 - People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
 - `"quiet": true` cuts the music for awkward silences. About 5 `{F***ING}` bleeps; the word is never spoken.
+- Voice: always `"perform": true` (the user said line-by-line narration sounded static). Direct every beat with `mood` and `act` (names in `pipeline/perform.py`):
+  panic goes up and fast, deadpan drops and slows, quoted people get their own delivery, the last word of a punchline stretches. `pause` 0.3+ only for real silences.
+- Sound effects land on words: `"boom@=globe+0.1"`.
 - Shared code: `renderer/lowpoly/people.js` (poses, faces), `kit.js` (rooms, signs), `main.js` (the `c` helpers: put, show, hold, push, at("word")).
 
 ## Cartoon format

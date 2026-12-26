@@ -2,7 +2,7 @@
 # Installs everything the studio needs (safe to re-run).
 set -euo pipefail
 cd "$(dirname "$0")"
-pip install -q kokoro-onnx soundfile numpy scipy pillow
+pip install -q kokoro-onnx onnx onnxruntime soundfile numpy scipy pillow
 npm install --silent
 mkdir -p models
 BASE=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0

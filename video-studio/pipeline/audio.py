@@ -262,6 +262,9 @@ def main(story_path, out_dir):
             put('ding', st, 0.6)
         for s in b.get('sfx', []):
             name, _, frac = s.partition('@')
+            if frac.startswith('='):   # "boom@=globe+0.1": on a spoken word, plus seconds
+                word, _, off = frac[1:].partition('+'); hit = [w['s'] for w in tl['words'] if st - 0.01 <= w['s'] < en and ''.join(c for c in w['w'].lower() if c.isalpha()) == word]
+                assert hit, f'sfx word "{word}" not in beat'; put(name, hit[0] + float(off or 0)); continue
             put(name, st + (float(frac) if frac else 0.0) * d)
         if 'rain' in fx or (story.get('style') not in ('cartoon', 'lowpoly') and b.get('set') == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
