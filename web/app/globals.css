@@ -1,30 +1,124 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #0d0f11;
-  --color-panel: #14171a;
-  --color-raised: #1c2024;
-  --color-line: #2a2f34;
-  --color-ink: #eceae4;
-  --color-soft: #a9aca9;
-  --color-brand: #e0a43a;
-  --color-gain: #46b98a;
-  --color-loss: #ee7a68;
-  --color-series-1: #c98a1b;
-  --color-series-2: #4f8fe0;
-  --font-sans: var(--font-plex), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-ground: #121213;
+  --color-panel: #1a1a1c;
+  --color-raised: #27272a;
+  --color-line: rgb(240 239 236 / 0.09);
+  --color-edge: #75757c;
+  --color-ink: #f0efec;
+  --color-soft: #a9a9ae;
+  --color-brand: #86bff5;
+  --color-gain: #4cc38a;
+  --color-loss: #f2857b;
+  --color-warn: #e3ab55;
+  --color-series-1: #3f97e6;
+  --color-series-2: #c9803a;
+  --color-ridge-1: #1b3146;
+  --color-ridge-2: #3a2a1d;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), system-ui, sans-serif;
+  /* Real spring curves. The soft one overshoots by about 9%, the bouncy one by about 20%. */
+  --ease-soft: linear(0, 0.042, 0.147, 0.287, 0.441, 0.591, 0.727, 0.842, 0.935, 1.003, 1.051, 1.079, 1.092, 1.094, 1.088, 1.077, 1.063, 1.048, 1.035, 1.022, 1.012, 1.004, 0.998, 0.994, 0.992, 0.991, 0.991, 0.992, 1);
+  --ease-bounce: linear(0, 0.074, 0.256, 0.485, 0.716, 0.914, 1.064, 1.158, 1.2, 1.202, 1.174, 1.131, 1.083, 1.038, 1.002, 0.976, 0.962, 0.958, 0.961, 0.968, 0.978, 0.988, 0.996, 1.002, 1.007, 1.008, 1.009, 1.007, 1);
 }
 
 @layer base {
-  html { color-scheme: dark; }
+  html { color-scheme: dark; interpolate-size: allow-keywords; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-ground text-ink font-sans text-[15px] leading-relaxed antialiased; }
-  h1 { @apply text-2xl font-semibold tracking-tight text-balance; }
-  h2 { @apply text-base font-semibold; }
+  h1 { @apply font-display text-3xl font-medium leading-tight tracking-tight text-balance; }
+  h2 { @apply text-base font-medium; }
+  strong { @apply font-medium; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  [role="region"]:focus-visible { outline-offset: -2px; }
 }
 
-@utility num { @apply font-mono tabular-nums tracking-tight; }
-@utility button { @apply inline-flex min-h-11 items-center justify-center rounded-sm bg-brand px-5 font-semibold text-ground hover:bg-[#efb856] disabled:opacity-60 cursor-pointer; }
-@utility field { @apply min-h-11 w-full rounded-sm border border-[#6b7278] bg-ground px-3 text-base text-ink placeholder:text-soft; }
+@utility num { @apply tabular-nums; }
+@utility figure { @apply font-display font-medium tabular-nums leading-none tracking-tight; }
+@utility card { @apply overflow-clip rounded-3xl bg-panel; }
+@utility notice { @apply rounded-2xl bg-raised p-5; }
+@utility link { @apply underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-brand; }
+
+/* Anything you press gives a little, then springs back. */
+@utility press {
+  transition: scale 420ms var(--ease-bounce), translate 420ms var(--ease-bounce), background-color 160ms, color 160ms;
+  &:active { scale: 0.95; transition-duration: 90ms; transition-timing-function: ease-out; }
+}
+@utility button { @apply press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-ink px-5 font-medium text-ground hover:bg-white disabled:opacity-60; }
+@utility button-quiet { @apply press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-raised px-5 font-medium text-ink hover:bg-[#333337] disabled:opacity-60; }
+@utility tile {
+  @apply press block h-full rounded-3xl bg-panel p-5 hover:bg-raised;
+  @media (hover: hover) { &:hover { translate: 0 -3px; } }
+}
+@utility chip {
+  @apply press inline-flex min-h-11 cursor-pointer items-center rounded-2xl bg-raised px-4 text-left text-sm text-soft hover:text-ink;
+  &[aria-pressed="true"], &[aria-current] { @apply bg-ink text-ground; }
+}
+@utility field { @apply min-h-11 w-full rounded-2xl border border-edge bg-ground px-4 text-base text-ink transition-colors placeholder:text-soft hover:border-soft; }
+@utility slider {
+  @apply h-10 w-full cursor-pointer appearance-none bg-transparent;
+  &::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--color-series-1) var(--fill), var(--color-edge) var(--fill)); }
+  &::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--color-series-1) var(--fill), var(--color-edge) var(--fill)); }
+  &::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 13px; background: var(--color-ink); border: 5px solid var(--color-panel); outline: 1px solid var(--color-edge); transition: scale 420ms var(--ease-bounce); }
+  &::-moz-range-thumb { box-sizing: border-box; width: 26px; height: 26px; border-radius: 13px; background: var(--color-ink); border: 5px solid var(--color-panel); outline: 1px solid var(--color-edge); transition: scale 420ms var(--ease-bounce); }
+  &:active::-webkit-slider-thumb { scale: 1.25; }
+  &:active::-moz-range-thumb { scale: 1.25; }
+}
+
+/* The highlight that slides between menu items, tabs and periods. Placed by components/glide.tsx. */
+.glide-pill { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; }
+.glide-pill[data-on] { opacity: 1; }
+.glide-pill[data-moving] { transition: translate 520ms var(--ease-soft), width 520ms var(--ease-soft), height 520ms var(--ease-soft); }
+
+/* Until the page's code has loaded, the current item carries the highlight itself. */
+.glide:not([data-ready]) :is([aria-current], [aria-pressed="true"]) { background: var(--color-raised); }
+.glide[data-tone="ink"]:not([data-ready]) :is([aria-current], [aria-pressed="true"]) { background: var(--color-ink); }
+
+/* Numbers whose digits roll into place. Built by components/roll.tsx. */
+.digit { display: inline-block; height: 1em; width: 0.6em; overflow: clip; overflow-clip-margin: 0.06em; text-align: center; vertical-align: top; line-height: 1; }
+.digit > span { display: block; white-space: pre; translate: 0 calc((var(--d) + 1) * -1em); transition: translate 900ms var(--ease-soft); transition-delay: calc(var(--i) * 28ms); }
+@starting-style { .digit > span { translate: 0 -1em; } }
+
+/* Score dials and bars fill up once, when they appear. */
+.dial { transition: stroke-dashoffset 1100ms var(--ease-soft) 120ms; }
+@starting-style { .dial { stroke-dashoffset: 100; } }
+@utility grow { transform-origin: left; animation: grow 900ms var(--ease-soft) 120ms backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* New content rises into place, one block after another. */
+@keyframes rise { from { opacity: 0; transform: translateY(22px) scale(0.985); } 45% { opacity: 1; } }
+main > *, main > .grid > * { animation: rise 640ms var(--ease-soft) backwards; }
+main > .grid { animation: none; }
+main > .grid > :nth-child(2) { animation-delay: 50ms; }
+main > .grid > :nth-child(3) { animation-delay: 100ms; }
+main > .grid > :nth-child(4) { animation-delay: 150ms; }
+main > .grid > :nth-child(n + 5) { animation-delay: 200ms; }
+
+/* Charts are drawn from left to right. */
+.draw { animation: draw 1000ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.ridge { animation: ridge 1300ms var(--ease-soft) backwards; }
+@keyframes ridge { from { transform: translateY(75%); } }
+
+.trace { stroke-dasharray: 100; animation: trace 1500ms ease-in-out infinite; }
+@keyframes trace { from { stroke-dashoffset: 100; } 60%, to { stroke-dashoffset: 0; } }
+
+/* The menu springs up from the bottom on phones. */
+.sheet { translate: 0 0; transition: translate 560ms var(--ease-soft), display 260ms allow-discrete, overlay 260ms allow-discrete; }
+.sheet:not([open]) { translate: 0 110%; transition-duration: 260ms; transition-timing-function: ease-in; }
+@starting-style { .sheet[open] { translate: 0 110%; } }
+.sheet::backdrop { background: rgb(0 0 0 / 0.6); }
+
+details::details-content { block-size: 0; overflow-y: clip; transition: block-size 420ms var(--ease-soft), content-visibility 420ms allow-discrete; }
+details[open]::details-content { block-size: auto; }
+details > summary .turn { transition: rotate 420ms var(--ease-bounce); }
+details[open] > summary .turn { rotate: 180deg; }
+
+/* Keeps the cookie notice clear of the phone menu. */
+body:has(.dock) .cookies { bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 64rem) { body:has(.dock) .cookies { bottom: 0.75rem; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::details-content, ::backdrop { transition: none !important; animation: none !important; } }

@@ -1,16 +1,19 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useMemo, useState } from "react";
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, CartesianGrid, ComposedChart, Line, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { day, money, typed } from "@/lib/format";
+import { Glide } from "./glide";
 
-export type Series = { key: string; name: string; color: string };
+/** `ridge` fills the ground under a line, so the first series stands in front like the nearest hill. */
+export type Series = { key: string; name: string; color: string; ridge: string };
 type Row = { date: string } & Record<string, string | number>;
 const RANGES = { "6 months": 183, "1 year": 365, "3 years": 1096, "5 years": 1827 } as const; // in days
 type Range = keyof typeof RANGES;
 
 /** One or two lines on a single scale. With `rebase`, every range starts at 100 so the lines compare fairly. */
-export function HistoryChart({ rows, series, label, rebase = false, currency }: { rows: Row[]; series: Series[]; label: string; rebase?: boolean; currency?: string }) {
+export function HistoryChart({ rows, series, label, rebase = false, tall = false, currency }: { rows: Row[]; series: Series[]; label: string; rebase?: boolean; tall?: boolean; currency?: string }) {
   const [range, setRange] = useState<Range>("1 year");
   const shown = useMemo(() => {
     const last = rows.at(-1);
@@ -31,37 +34,39 @@ export function HistoryChart({ rows, series, label, rebase = false, currency }: 
   const ranges = (Object.keys(RANGES) as Range[]).filter((r, i) => i === 0 || covers > RANGES[r] * 0.9);
 
   return (
-    <div className="p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3 px-5 pt-3">
         <ul className="flex flex-wrap gap-x-5 text-sm">
           {series.map((s) => (
-            <li key={s.key} className="flex items-center gap-2"><span aria-hidden="true" className="h-0.5 w-4" style={{ background: s.color }} />{s.name}{last && <span className="num">{write(Number(last[s.key]))}</span>}</li>
+            <li key={s.key} className="flex items-center gap-2"><span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: s.color }} />{s.name}{last && <span className="num">{write(Number(last[s.key]))}</span>}</li>
           ))}
         </ul>
-        <div role="group" aria-label="Period" className="flex">
+        <div role="group" aria-label="Period" className="-mx-2"><Glide pill="rounded-xl bg-raised" className="flex">
           {ranges.map((r) => (
             <button key={r} type="button" aria-pressed={r === range} onClick={() => setRange(r)}
-              className={`min-h-11 border-b-2 px-3 text-sm sm:min-h-9 ${r === range ? "border-brand" : "border-transparent text-soft hover:text-ink"}`}>{r}</button>
+              className={`press relative min-h-11 cursor-pointer rounded-xl px-3 text-sm sm:min-h-9 ${r === range ? "text-ink" : "text-soft hover:text-ink"}`}>{r}</button>
           ))}
-        </div>
+        </Glide></div>
       </div>
-      <div className="h-64" role="img" aria-label={`${label}, last ${range}. The figures are in the table below.`}>
+      <div key={range} className={`draw ${tall ? "h-72 sm:h-80" : "h-64"}`} role="img" aria-label={`${label}, last ${range}. The figures are in the table below.`}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 256 }}>
-          <LineChart data={shown} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>
+          <ComposedChart data={shown} margin={{ top: 12, right: 30, bottom: 0, left: 0 }} accessibilityLayer={false}>
             <CartesianGrid stroke="var(--color-line)" vertical={false} />
-            <XAxis dataKey="date" tickFormatter={(d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "2-digit" })} minTickGap={48} stroke="var(--color-line)" tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
-            <YAxis domain={["auto", "auto"]} width={48} tickFormatter={(v: number) => typed(v, currency ?? null).toLocaleString("en-GB", { maximumFractionDigits: 2 })} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
+            <XAxis dataKey="date" tickFormatter={(d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "2-digit" })} minTickGap={48} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
+            <YAxis domain={["auto", "auto"]} width={56} tickFormatter={(v: number) => typed(v, currency ?? null).toLocaleString("en-GB", { maximumFractionDigits: 2 })} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
             <Tooltip cursor={{ stroke: "var(--color-soft)" }} content={({ active, payload, label: at }) => active && payload?.length ? (
-              <div className="border border-line bg-raised px-3 py-2 text-sm shadow-lg">
+              <div className="rounded-2xl bg-raised px-5 py-3 text-sm shadow-xl shadow-black/50">
                 <p className="text-xs text-soft">{day(String(at))}</p>
-                {payload.map((p) => <p key={String(p.dataKey)} className="flex items-center gap-2"><span aria-hidden="true" className="h-0.5 w-3" style={{ background: p.color }} /><strong className="num font-medium">{write(Number(p.value))}</strong><span className="text-soft">{p.name}</span></p>)}
+                {payload.filter((p) => p.type !== "none").toReversed().map((p) => <p key={String(p.dataKey)} className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full" style={{ background: p.color }} /><strong className="num font-medium">{write(Number(p.value))}</strong><span className="text-soft">{p.name}</span></p>)}
               </div>) : null} />
-            {series.map((s) => <Line key={s.key} dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: "var(--color-panel)", strokeWidth: 2 }} isAnimationActive={false} />)}
-          </LineChart>
+            {series.toReversed().map((s) => <Area key={`${s.key}-ridge`} dataKey={s.key} fill={s.ridge} fillOpacity={1} stroke="none" activeDot={false} tooltipType="none" isAnimationActive={false} />)}
+            {series.toReversed().map((s) => <Line key={s.key} dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" dot={false} activeDot={{ r: 4, stroke: "var(--color-panel)", strokeWidth: 2 }} isAnimationActive={false} />)}
+            {last && series.map((s) => <ReferenceDot key={`${s.key}-now`} x={last.date} y={Number(last[s.key])} r={5} fill={s.color} stroke="var(--color-panel)" strokeWidth={2} />)}
+          </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <details className="mt-3 text-sm">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center text-soft hover:text-ink">Show as a table</summary>
+      <details className="px-5 pb-3 pt-1 text-sm">
+        <summary className="inline-flex gap-1.5 min-h-11 cursor-pointer items-center text-soft hover:text-ink">Show as a table<ChevronDown aria-hidden="true" size={16} strokeWidth={1.75} className="turn" /></summary>
         <div tabIndex={0} role="region" aria-label={`${label} table`} className="max-h-56 overflow-auto">
           <table className="w-full text-left"><thead><tr><th scope="col" className="py-1 font-normal text-soft">Date</th>{series.map((s) => <th key={s.key} scope="col" className="py-1 text-right font-normal text-soft">{s.name}</th>)}</tr></thead>
             <tbody>{shown.filter((_, i) => (shown.length - 1 - i) % 15 === 0).map((r) => <tr key={r.date} className="border-t border-line"><td className="py-1">{day(r.date)}</td>{series.map((s) => <td key={s.key} className="num py-1 text-right">{write(Number(r[s.key]))}</td>)}</tr>)}</tbody></table>

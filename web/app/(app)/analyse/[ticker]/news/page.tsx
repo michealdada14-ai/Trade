@@ -23,12 +23,12 @@ export default async function News({ params }: CompanyParams) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.6fr]">
       {month && <Panel title="Last 30 days" note={`Since ${day(month.from)}`}>
-        <dl className="space-y-1.5 p-4 text-sm">
+        <dl className="space-y-1.5 p-5 text-sm">
           <div className="flex justify-between gap-4"><dt className="text-soft">Share price</dt><dd>{month.move === null ? "No data" : <Change value={month.move} />}</dd></div>
           {month.market != null && <div className="flex justify-between gap-4"><dt className="text-soft">S&amp;P 500 fund</dt><dd><Change value={month.market} /></dd></div>}
         </dl>
-        {month.biggest.length > 0 && <><h3 className="border-t border-line px-4 pt-3 text-sm text-soft">Biggest days</h3><ul className="space-y-1.5 px-4 pb-4 pt-2 text-sm">{month.biggest.map((b) => <li key={b.date} className="flex justify-between gap-4"><span>{day(b.date)}</span><Change value={b.change} /></li>)}</ul></>}
-        <p className="border-t border-line p-4 text-sm text-soft">A month is mostly noise for a 5 to 15-year investment. Use it to spot news that changes the business, not to time a purchase.</p>
+        {month.biggest.length > 0 && <><h3 className="border-t border-line px-5 pt-3 text-sm text-soft">Biggest days</h3><ul className="space-y-1.5 px-5 pb-5 pt-2 text-sm">{month.biggest.map((b) => <li key={b.date} className="flex justify-between gap-4"><span>{day(b.date)}</span><Change value={b.change} /></li>)}</ul></>}
+        <p className="border-t border-line p-5 text-sm text-soft">A month is mostly noise for a 5 to 15-year investment. Use it to spot news that changes the business, not to time a purchase.</p>
       </Panel>}
       <Panel title="Headlines" note="From Yahoo Finance"><NewsList stories={fresh} /></Panel>
     </div>

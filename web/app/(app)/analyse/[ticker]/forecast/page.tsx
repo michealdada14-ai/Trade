@@ -8,5 +8,5 @@ export const generateMetadata = (props: CompanyParams) => companyTitle(props, "f
 export default async function Forecast(props: CompanyParams) {
   const { company, years } = await loadCompany(props);
   const { blocked, setup } = await reportOn(company, years);
-  return setup ? <div className="space-y-4"><ForecastTool setup={setup} /></div> : <p className="border border-line bg-raised p-4">{WHY_NOT[blocked ?? "missing"]}</p>;
+  return setup ? <div className="space-y-4"><ForecastTool setup={setup} /></div> : <p className="notice">{WHY_NOT[blocked ?? "missing"]}</p>;
 }

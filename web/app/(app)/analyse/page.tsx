@@ -39,7 +39,7 @@ export default async function Analyse({ searchParams }: { searchParams: Promise<
       <CompanySearch value={parsed.success ? parsed.data : ""} error={error} />
       {list.length > 0 && <Panel title={found.length ? "Matches" : "What you own"} note={found.length ? "UK shares end in .L" : undefined} className="mt-8 max-w-3xl">
         <ul className="divide-y divide-line">{list.map((m) => (
-          <li key={m.ticker}><Link href={`/analyse/${m.ticker}`} className="flex min-h-14 items-center justify-between gap-4 px-4 py-2 hover:bg-raised">
+          <li key={m.ticker}><Link href={`/analyse/${m.ticker}`} className="flex min-h-14 items-center justify-between gap-4 px-5 py-2 hover:bg-raised">
             <span>{m.name}<span className="block text-xs text-soft">{[m.ticker, m.exchange].filter(Boolean).join(" · ")}</span></span><span className="text-sm text-soft">{m.kind}</span>
           </Link></li>))}</ul>
       </Panel>}

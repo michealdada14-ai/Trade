@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Total } from "@/components/company/score";
@@ -19,7 +20,7 @@ export default async function Watchlist() {
   return (
     <>
       <PageHead title="Watchlist">Companies you&apos;re interested in, and the price you&apos;d like to pay.</PageHead>
-      {canSave() ? <Panel title="Add to your watchlist" className="mb-4"><WatchForm /></Panel> : <p className="mb-4 border border-line bg-raised p-4">Saving isn&apos;t set up here.</p>}
+      {canSave() ? <Panel title="Add to your watchlist" className="mb-4"><WatchForm /></Panel> : <p className="mb-4 notice">Saving isn&apos;t set up here.</p>}
       {!rows.length && <p className="text-soft">Nothing here yet. Add a ticker above, or use &ldquo;Add to watchlist&rdquo; on any company&apos;s page.</p>}
       <ul className="grid gap-4 lg:grid-cols-2">
         {rows.map(({ w, quote, report }) => {
@@ -33,12 +34,12 @@ export default async function Watchlist() {
             ...(report ? [["Business quality", <Total key="q" score={report.quality} />], ["Attractiveness", <Total key="a" score={report.attractiveness} />]] as [string, React.ReactNode][] : []),
           ];
           return (
-            <li key={w.ticker} className="min-w-0 border border-line bg-panel">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-4 py-3"><h2><Link href={`/analyse/${w.ticker}`} className="underline decoration-line underline-offset-4 hover:decoration-brand">{quote?.name ?? w.ticker}</Link></h2><p className="text-xs text-soft">{w.ticker} · added {day(w.added)}</p></div>
-              {hit && <p className="border-b border-line px-4 py-2 font-semibold text-gain">At or below your price</p>}
-              <dl className="space-y-1.5 p-4 text-sm">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-soft">{k}</dt><dd className="text-right">{v}</dd></div>)}</dl>
-              {w.note && <p className="px-4 pb-4 text-sm">{w.note}</p>}
-              <details className="border-t border-line"><summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm text-soft hover:text-ink">Edit or remove</summary><WatchForm ticker={w.ticker} target={w.target} note={w.note} currency={currency ?? undefined} /><Remove ticker={w.ticker} list="unwatch" name={quote?.name ?? w.ticker} /></details>
+            <li key={w.ticker} className="min-w-0 card">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-5 py-3"><h2><Link href={`/analyse/${w.ticker}`} className="link">{quote?.name ?? w.ticker}</Link></h2><p className="text-xs text-soft">{w.ticker} · added {day(w.added)}</p></div>
+              {hit && <p className="border-b border-line px-5 py-2 font-medium text-gain">At or below your price</p>}
+              <dl className="space-y-1.5 p-5 text-sm">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-soft">{k}</dt><dd className="text-right">{v}</dd></div>)}</dl>
+              {w.note && <p className="px-5 pb-5 text-sm">{w.note}</p>}
+              <details className="border-t border-line"><summary className="flex gap-1.5 min-h-11 cursor-pointer items-center px-5 text-sm text-soft hover:text-ink">Edit or remove<ChevronDown aria-hidden="true" size={16} strokeWidth={1.75} className="turn" /></summary><WatchForm ticker={w.ticker} target={w.target} note={w.note} currency={currency ?? undefined} /><Remove ticker={w.ticker} list="unwatch" name={quote?.name ?? w.ticker} /></details>
             </li>);
         })}
       </ul>

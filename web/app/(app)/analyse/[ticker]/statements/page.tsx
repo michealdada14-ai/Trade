@@ -39,24 +39,24 @@ export default async function Statements({ params, searchParams }: CompanyParams
   return (
     <>
       <nav aria-label="Statement" className="mb-4 flex flex-wrap gap-2">
-        {Object.entries(VIEWS).map(([key, v]) => <Link key={key} href={`/analyse/${company.ticker}/statements?view=${key}`} scroll={false} aria-current={key === view ? "true" : undefined} className={`flex min-h-11 items-center border px-4 text-sm ${key === view ? "border-brand bg-raised" : "border-line text-soft hover:text-ink"}`}>{v.name}</Link>)}
+        {Object.entries(VIEWS).map(([key, v]) => <Link key={key} href={`/analyse/${company.ticker}/statements?view=${key}`} scroll={false} aria-current={key === view ? "true" : undefined} className="chip">{v.name}</Link>)}
       </nav>
       <Panel title={chosen.name} note={`${latest.origin.currency} millions, except per share · newest first`}>
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${chosen.name}, scrolls sideways`}>
           <table className="w-full text-sm">
-            <thead><tr><th scope="col" className="sticky left-0 bg-panel px-4 py-2 text-left font-normal text-soft">Financial year</th>{newest.map((y) => <th key={y.label} scope="col" className="num px-3 py-2 text-right font-normal text-soft">{y.label}<span className="block text-xs">to {day(y.end).replace(/^\d+ /, "")}</span></th>)}</tr></thead>
+            <thead><tr><th scope="col" className="sticky left-0 bg-panel px-5 py-2 text-left font-normal text-soft">Financial year</th>{newest.map((y) => <th key={y.label} scope="col" className="num px-3 py-2 text-right font-normal text-soft">{y.label}<span className="block text-xs">to {day(y.end).replace(/^\d+ /, "")}</span></th>)}</tr></thead>
             <tbody>{rows.map(([line, name, total]) => (
-              <tr key={line} className={`border-t border-line ${total ? "font-semibold" : ""}`}>
-                <th scope="row" className="sticky left-0 min-w-36 bg-panel px-4 py-2.5 text-left sm:min-w-56" style={{ fontWeight: "inherit" }}>{name}</th>
+              <tr key={line} className={`border-t border-line ${total ? "font-medium" : ""}`}>
+                <th scope="row" className="sticky left-0 min-w-36 bg-panel px-5 py-2.5 text-left sm:min-w-56" style={{ fontWeight: "inherit" }}>{name}</th>
                 {newest.map((y) => <td key={y.label} className={`num px-3 py-2.5 text-right ${(y.lines[line] ?? 0) < 0 ? "text-loss" : ""}`}>{write(line, y.lines[line], digits)}</td>)}
               </tr>))}</tbody>
           </table>
         </div>
-        <div className="space-y-2 border-t border-line p-4">
+        <div className="space-y-2 border-t border-line p-5">
           <Origin figure={latest.origin} />
           {official[0] && <p className="text-xs text-soft">Reported · {OFFICIAL} · {official[0].label} to {official.at(-1)?.label}. A dash can mean the filing defines that line differently, so it isn&apos;t shown.</p>}
           {unlike.length > 0 && <p className="text-sm">Yahoo Finance and the official filings measure {unlike.map((l) => NAMES[l]).join(" and ")} differently for this company, so compare recent and older years with care.</p>}
-          {checked.length > 0 && (wrong.length ? wrong.map((y) => <p key={y.label} className="text-sm"><span aria-hidden="true" className="text-brand">▲ </span>{y.label}: {y.lines.map((l) => NAMES[l]).join(", ")} {y.lines.length === 1 ? "is" : "are"} more than 3% away from the official filing. Check the annual report before relying on {y.lines.length === 1 ? "it" : "them"}.</p>)
+          {checked.length > 0 && (wrong.length ? wrong.map((y) => <p key={y.label} className="text-sm"><span aria-hidden="true" className="text-warn">▲ </span>{y.label}: {y.lines.map((l) => NAMES[l]).join(", ")} {y.lines.length === 1 ? "is" : "are"} more than 3% away from the official filing. Check the annual report before relying on {y.lines.length === 1 ? "it" : "them"}.</p>)
             : <p className="text-sm"><span aria-hidden="true" className="text-gain">✓ </span>Checked: {(Object.keys(NAMES) as Line[]).filter((l) => !unlike.includes(l)).map((l) => NAMES[l]).join(", ")} are within 3% of the official filings for {checked.map((y) => y.label).join(", ")}.</p>)}
         </div>
       </Panel>

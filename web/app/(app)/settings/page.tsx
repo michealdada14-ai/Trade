@@ -16,16 +16,16 @@ export default async function Settings() {
       <PageHead title="Settings" />
       <div className="grid max-w-4xl gap-4 md:grid-cols-2">
         <Panel title="Access">
-          <div className="space-y-4 p-4">
+          <div className="space-y-4 p-5">
             <p>You stay logged in for {SESSION_DAYS} days. To log out every device, change <code className="num text-sm">APP_PASSWORD</code> in Vercel and redeploy.</p>
-            <form action={logout}><button className="button">Log out</button></form>
+            <form action={logout}><button className="button-quiet">Log out</button></form>
           </div>
         </Panel>
         <Panel title="Services in use">
-          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>{isLinked() ? "Trading 212, view only" : "Private Vercel storage"}</dd><dt>Claude AI</dt><dd>{analystOn() ? `On, up to $${monthlyLimit().toFixed(2)} a month` : "Off"}</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>{analystOn() ? "Claude AI only" : "None"}</dd></dl>
+          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-5"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>{isLinked() ? "Trading 212, view only" : "Private Vercel storage"}</dd><dt>Claude AI</dt><dd>{analystOn() ? `On, up to $${monthlyLimit().toFixed(2)} a month` : "Off"}</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>{analystOn() ? "Claude AI only" : "None"}</dd></dl>
         </Panel>
         <Panel title="Trading 212" note={broker ? (broker.trouble ? "Problem" : "Linked") : "Not linked"} className="md:col-span-2">
-          <div className="space-y-3 p-4">
+          <div className="space-y-3 p-5">
             {broker?.trouble === null && <p>Linked. {broker.positions.length} holdings found{broker.cash === null ? ", but the key can't see your cash" : ""}.{broker.positions.some((p) => !p.ticker) && ` These couldn't be matched to market data: ${broker.positions.filter((p) => !p.ticker).map((p) => p.name).join(", ")}.`}</p>}
             {broker?.trouble && <p className="text-loss">{TROUBLE[broker.trouble]}</p>}
             {!broker && <><p>Link your account to see your real holdings, and have them update themselves.</p>

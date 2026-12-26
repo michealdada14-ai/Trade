@@ -10,7 +10,7 @@ export function MetricExplorer({ metrics }: { metrics: Metric[] }) {
   if (!chosen) return null;
   return (
     <>
-      <div className="px-4 pt-4">
+      <div className="px-5 pt-5">
         <label htmlFor="measure" className="mb-1 block text-sm text-soft">Measure</label>
         <select id="measure" value={key} onChange={(e) => setKey(e.target.value)} className="field max-w-xs">
           {metrics.map((m) => <option key={m.key} value={m.key}>{m.name}</option>)}

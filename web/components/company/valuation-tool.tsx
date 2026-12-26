@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { type Assumptions, type Case, fairValue, impliedGrowth, judge, project, SAFETY, type Setup } from "@/lib/engine/valuation";
 import { big, money, percent, symbolFor } from "@/lib/format";
+import { Roll } from "../roll";
+import { Glide } from "../glide";
+import { Slider } from "../slider";
 import { Panel } from "../ui";
 
 const CASES: [Case, string][] = [["bear", "Bear"], ["base", "Base"], ["bull", "Bull"]];
@@ -35,14 +38,14 @@ export function ValuationTool({ setup, accounts }: { setup: Setup; accounts: str
 
   return (
     <>
-      {!profitable && <p className="border border-line bg-raised p-4">This company is losing money, so there&apos;s no reliable fair value and no suggested price. The sliders start from a made-up 5% margin, to show what would have to go right.</p>}
+      {!profitable && <p className="notice">This company is losing money, so there&apos;s no reliable fair value and no suggested price. The sliders start from a made-up 5% margin, to show what would have to go right.</p>}
       <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
         <Panel title={profitable ? "Estimated fair value" : "Value if it became profitable"} note="An estimate, not a prediction">
-          <div className="p-4" aria-live="polite">
-            <p className="num text-4xl">{verdict ? price(fair) : "Nothing"}</p>
+          <div className="p-5" aria-live="polite">
+            <p className="figure text-6xl">{verdict ? <Roll text={price(fair)} /> : "Nothing"}</p>
             <p className="mt-1">{verdict ? <>against a price of <span className="num">{price(inputs.price)}</span></> : "On these assumptions, its debts are worth more than its future cash."}</p>
             {verdict && <>
-              {profitable && <p className={`mt-3 font-semibold ${color}`}>{verdict.view}</p>}
+              {profitable && <p className={`mt-3 font-medium ${color}`}>{verdict.view}</p>}
               <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm">
                 {profitable && <div className="flex justify-between gap-4"><dt className="text-soft">Margin of safety</dt><dd className="num">{verdict.safety >= 0 ? whole(verdict.safety) : `None, price is ${whole(-verdict.safety)} higher`}</dd></div>}
                 {profitable && <div className="flex justify-between gap-4"><dt className="text-soft">Suggested entry, {SAFETY * 100}% below fair value</dt><dd className="num whitespace-nowrap">{price(verdict.buyBelow)} or less</dd></div>}
@@ -50,30 +53,24 @@ export function ValuationTool({ setup, accounts }: { setup: Setup; accounts: str
               </dl>
             </>}
             <p className="mt-3 text-sm text-soft">{implied !== null ? `Today's price already assumes sales growth of about ${whole(implied)} a year for five years, with your other settings.` : "No realistic growth rate explains today's price with your other settings."}</p>
-            {profitable && verdict && verdict.safety < -1 && <p className="mt-3 border-l-2 border-brand pl-3 text-sm">The market expects far more than these starting points do. They&apos;re cautious about fast growth and use past margins, so check whether the company is changing before calling it overpriced.</p>}
-            {profitable && verdict?.tooGood && <p className="mt-3 border-l-2 border-brand pl-3 text-sm">This is far above today&apos;s price. The market usually has a reason, so check whether growth and margins can really last before trusting it.</p>}
+            {profitable && verdict && verdict.safety < -1 && <p className="mt-3 rounded-2xl bg-raised p-4 text-sm">The market expects far more than these starting points do. They&apos;re cautious about fast growth and use past margins, so check whether the company is changing before calling it overpriced.</p>}
+            {profitable && verdict?.tooGood && <p className="mt-3 rounded-2xl bg-raised p-4 text-sm">This is far above today&apos;s price. The market usually has a reason, so check whether growth and margins can really last before trusting it.</p>}
           </div>
           <table className="w-full border-t border-line text-left text-sm">
-            <caption className="px-4 pt-3 text-left text-soft">Starting cases</caption>
-            <thead className="text-xs text-soft"><tr><th scope="col" className="px-4 py-2 font-normal">Case</th><th scope="col" className="px-2 py-2 text-right font-normal">Growth</th><th scope="col" className="px-2 py-2 text-right font-normal">Margin</th><th scope="col" className="px-4 py-2 text-right font-normal">Fair value</th></tr></thead>
-            <tbody>{CASES.map(([key, name]) => { const v = fairValue(inputs, cases[key]); return <tr key={key} className="border-t border-line"><th scope="row" className="px-4 py-2 font-normal">{name}</th><td className="num px-2 text-right">{whole(cases[key].growth)}</td><td className="num px-2 text-right">{whole(cases[key].margin)}</td><td className="num px-4 text-right">{v > 0 ? price(v) : "Nothing"}</td></tr>; })}</tbody>
+            <caption className="px-5 pt-3 text-left text-soft">Starting cases</caption>
+            <thead className="text-xs text-soft"><tr><th scope="col" className="px-5 py-2 font-normal">Case</th><th scope="col" className="px-2 py-2 text-right font-normal">Growth</th><th scope="col" className="px-2 py-2 text-right font-normal">Margin</th><th scope="col" className="px-5 py-2 text-right font-normal">Fair value</th></tr></thead>
+            <tbody>{CASES.map(([key, name]) => { const v = fairValue(inputs, cases[key]); return <tr key={key} className="border-t border-line"><th scope="row" className="px-5 py-2 font-normal">{name}</th><td className="num px-2 text-right">{whole(cases[key].growth)}</td><td className="num px-2 text-right">{whole(cases[key].margin)}</td><td className="num px-5 text-right">{v > 0 ? price(v) : "Nothing"}</td></tr>; })}</tbody>
           </table>
         </Panel>
         <Panel title="Your assumptions">
-          <div className="p-4">
-            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Start from a case">
-              {CASES.map(([key, name]) => <button key={key} type="button" aria-pressed={from === key && !changed} onClick={() => { setFrom(key); setA(cases[key]); }} className={`min-h-11 border px-4 text-sm ${from === key ? "border-brand bg-raised" : "border-line text-soft hover:text-ink"}`}>{name}{from === key && changed ? ", changed" : ""}</button>)}
-            </div>
-            {SLIDERS.map((s) => (
-              <div key={s.key} className="border-t border-line py-3">
-                <label htmlFor={s.key} className="flex justify-between gap-4"><span>{s.name}</span><span className="num">{whole(a[s.key])}</span></label>
-                <input id={s.key} type="range" min={s.low} max={s.high} step={s.step} value={a[s.key]} aria-valuetext={whole(a[s.key])} aria-describedby={`${s.key}-help`} onChange={(e) => setA({ ...a, [s.key]: Number(e.target.value) })} className="h-8 w-full accent-brand" />
-                <p id={`${s.key}-help`} className="text-sm text-soft">{s.explain}</p>
-              </div>
-            ))}
+          <div className="p-5">
+            <div className="mb-4 w-max" role="group" aria-label="Start from a case"><Glide pill="rounded-xl bg-ink" className="flex rounded-2xl bg-raised p-1">
+              {CASES.map(([key, name]) => <button key={key} type="button" aria-pressed={from === key && !changed} onClick={() => { setFrom(key); setA(cases[key]); }} className={`press relative min-h-11 cursor-pointer rounded-xl px-4 text-sm ${from === key ? (changed ? "text-ink" : "text-ground") : "text-soft hover:text-ink"}`}>{name}{from === key && changed ? ", changed" : ""}</button>)}
+            </Glide></div>
+            {SLIDERS.map((s) => <Slider key={s.key} id={s.key} name={s.name} explain={s.explain} low={s.low} high={s.high} step={s.step} shown={whole(a[s.key])} value={a[s.key]} onChange={(v) => setA({ ...a, [s.key]: v })} />)}
             <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3" role="group" aria-label="Forecast length">
               <span className="mr-2">Forecast length</span>
-              {[5, 10, 15].map((n) => <button key={n} type="button" aria-pressed={a.years === n} onClick={() => setA({ ...a, years: n })} className={`min-h-11 border px-3 text-sm ${a.years === n ? "border-brand bg-raised" : "border-line text-soft hover:text-ink"}`}>{n} years</button>)}
+              {[5, 10, 15].map((n) => <button key={n} type="button" aria-pressed={a.years === n} onClick={() => setA({ ...a, years: n })} className="chip">{n} years</button>)}
             </div>
           </div>
         </Panel>
@@ -82,21 +79,21 @@ export function ValuationTool({ setup, accounts }: { setup: Setup; accounts: str
         <Panel title="How the answer changes" note="Fair value per share">
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Fair value by growth and discount rate">
             <table className="w-full text-sm">
-              <thead className="text-soft"><tr><th scope="col" className="px-4 py-2 text-left font-normal">Growth ↓ Discount →</th>{discounts.map((d) => <th key={d} scope="col" className="num px-3 py-2 text-right font-normal">{whole(d)}</th>)}</tr></thead>
-              <tbody>{growths.map((g, row) => <tr key={row} className="border-t border-line"><th scope="row" className="num px-4 py-2 text-left font-normal text-soft">{whole(g)}</th>{discounts.map((d) => { const v = fairValue(inputs, { ...a, growth: g, discount: d }); const mine = g === a.growth && d === a.discount; return <td key={d} className={`num px-3 py-2 text-right ${mine ? "bg-raised outline outline-brand -outline-offset-1" : ""} ${v > inputs.price ? "text-gain" : ""}`}>{v > 0 ? price(v) : "Nothing"}</td>; })}</tr>)}</tbody>
+              <thead className="text-soft"><tr><th scope="col" className="px-5 py-2 text-left font-normal">Growth ↓ Discount →</th>{discounts.map((d) => <th key={d} scope="col" className="num px-3 py-2 text-right font-normal">{whole(d)}</th>)}</tr></thead>
+              <tbody>{growths.map((g, row) => <tr key={row} className="border-t border-line"><th scope="row" className="num px-5 py-2 text-left font-normal text-soft">{whole(g)}</th>{discounts.map((d) => { const v = fairValue(inputs, { ...a, growth: g, discount: d }); const mine = g === a.growth && d === a.discount; return <td key={d} className={`num px-3 py-2 text-right ${mine ? "bg-raised rounded-lg" : ""} ${v > inputs.price ? "text-gain" : ""}`}>{v > 0 ? price(v) : "Nothing"}</td>; })}</tr>)}</tbody>
             </table>
           </div>
-          <p className="border-t border-line p-4 text-sm text-soft">Green means above today&apos;s price. Small changes move the answer a lot, which is why it needs a margin of safety.</p>
+          <p className="border-t border-line p-5 text-sm text-soft">Green means above today&apos;s price. Small changes move the answer a lot, which is why it needs a margin of safety.</p>
         </Panel>
         <Panel title="The forecast behind it" note="Estimates, not reported results">
           <table className="w-full text-sm">
-            <thead className="text-soft"><tr><th scope="col" className="px-4 py-2 text-left font-normal">Year</th><th scope="col" className="px-3 py-2 text-right font-normal">Sales</th><th scope="col" className="px-3 py-2 text-right font-normal">Profit</th><th scope="col" className="px-4 py-2 text-right font-normal">Cash</th></tr></thead>
+            <thead className="text-soft"><tr><th scope="col" className="px-5 py-2 text-left font-normal">Year</th><th scope="col" className="px-3 py-2 text-right font-normal">Sales</th><th scope="col" className="px-3 py-2 text-right font-normal">Profit</th><th scope="col" className="px-5 py-2 text-right font-normal">Cash</th></tr></thead>
             <tbody>
-              <tr className="border-t border-line"><th scope="row" className="px-4 py-2 text-left font-normal">Last 12 months</th><td className="num px-3 text-right">{big(inputs.revenue, symbolFor(accounts))}</td><td className="num px-3 text-right">{big(startProfit, symbolFor(accounts))}</td><td className="px-4 text-right text-soft">–</td></tr>
-              {shown.map((f) => <tr key={f.year} className="border-t border-line"><th scope="row" className="px-4 py-2 text-left font-normal">Year {f.year}</th><td className="num px-3 text-right">{big(f.revenue, symbolFor(accounts))}</td><td className="num px-3 text-right">{big(f.profit, symbolFor(accounts))}</td><td className="num px-4 text-right">{big(f.cash, symbolFor(accounts))}</td></tr>)}
+              <tr className="border-t border-line"><th scope="row" className="px-5 py-2 text-left font-normal">Last 12 months</th><td className="num px-3 text-right">{big(inputs.revenue, symbolFor(accounts))}</td><td className="num px-3 text-right">{big(startProfit, symbolFor(accounts))}</td><td className="px-5 text-right text-soft">–</td></tr>
+              {shown.map((f) => <tr key={f.year} className="border-t border-line"><th scope="row" className="px-5 py-2 text-left font-normal">Year {f.year}</th><td className="num px-3 text-right">{big(f.revenue, symbolFor(accounts))}</td><td className="num px-3 text-right">{big(f.profit, symbolFor(accounts))}</td><td className="num px-5 text-right">{big(f.cash, symbolFor(accounts))}</td></tr>)}
             </tbody>
           </table>
-          <p className="border-t border-line p-4 text-sm text-soft">Profit is operating profit after {whole(inputs.tax)} tax. Cash is {whole(inputs.conversion)} of that, based on past years and after counting share-based pay as a cost. Fair value adds up the future cash, discounted, plus {big(inputs.cash, symbolFor(accounts))} of cash, less {big(inputs.debt, symbolFor(accounts))} of debt.</p>
+          <p className="border-t border-line p-5 text-sm text-soft">Profit is operating profit after {whole(inputs.tax)} tax. Cash is {whole(inputs.conversion)} of that, based on past years and after counting share-based pay as a cost. Fair value adds up the future cash, discounted, plus {big(inputs.cash, symbolFor(accounts))} of cash, less {big(inputs.debt, symbolFor(accounts))} of debt.</p>
         </Panel>
       </div>
     </>

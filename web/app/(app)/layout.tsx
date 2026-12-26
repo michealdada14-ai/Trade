@@ -12,8 +12,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-brand focus:p-3 focus:text-ground">Skip to content</a>
       <Nav />
       <div className="min-w-0 flex-1">
-        <main id="main" className="mx-auto max-w-6xl px-4 py-6 lg:px-8 lg:py-8">{children}</main>
-        <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 border-t border-line px-4 pb-28 pt-5 text-sm text-soft lg:px-8">
+        <main id="main" className="mx-auto max-w-[76rem] px-4 pb-10 pt-2 lg:px-10 lg:pt-10">{children}</main>
+        <footer className="mx-auto flex max-w-[76rem] flex-wrap gap-x-5 gap-y-1 px-5 pb-36 pt-4 text-xs text-soft lg:px-10 lg:pb-12">
           <p>Research to help you decide, not financial advice. Prices and recent figures come from Yahoo Finance, which is free but unofficial, so check important ones.</p>
           <Link href="/privacy" className="underline underline-offset-4">Privacy</Link><Link href="/terms" className="underline underline-offset-4">Terms</Link>
         </footer>

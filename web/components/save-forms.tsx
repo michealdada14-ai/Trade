@@ -17,7 +17,7 @@ function Editor({ action, fixed, inputs, button }: { action: typeof saveHolding;
   useEffect(() => { if (state.done && !fixed) form.current?.reset(); }, [state, fixed]);
   const id = fixed ?? "new";
   return (
-    <form ref={form} onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => run(data)); }} className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+    <form ref={form} onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => run(data)); }} className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
       {fixed && <input type="hidden" name="ticker" value={fixed} />}
       {inputs.filter((i) => !(fixed && i.name === "ticker")).map((i) => (
         <div key={i.name}><label htmlFor={`${id}-${i.name}`} className="mb-1 block text-sm text-soft">{i.label}</label>
@@ -45,10 +45,10 @@ export function Remove({ ticker, list, name }: { ticker: string; list: "sell" | 
   const [asked, ask] = useState(false);
   const [state, run, busy] = useActionState(removeItem, {});
   return (
-    <form action={run} className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-2">
+    <form action={run} className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-2">
       <input type="hidden" name="ticker" value={ticker} /><input type="hidden" name="list" value={list} />
-      {asked ? <><span className="text-sm">Remove {name}?</span><button className="min-h-11 px-2 text-sm text-loss underline underline-offset-4" disabled={busy}>Yes, remove</button><button type="button" onClick={() => ask(false)} className="min-h-11 px-2 text-sm underline underline-offset-4">Keep</button></>
-        : <button type="button" onClick={() => ask(true)} className="min-h-11 text-sm text-soft underline underline-offset-4 hover:text-ink">Remove {name}</button>}
+      {asked ? <><span className="text-sm">Remove {name}?</span><button className="min-h-11 px-2 text-sm text-loss link" disabled={busy}>Yes, remove</button><button type="button" onClick={() => ask(false)} className="min-h-11 px-2 text-sm link">Keep</button></>
+        : <button type="button" onClick={() => ask(true)} className="min-h-11 text-sm text-soft link hover:text-ink">Remove {name}</button>}
       <Result state={state} />
     </form>
   );
@@ -56,5 +56,5 @@ export function Remove({ ticker, list, name }: { ticker: string; list: "sell" | 
 
 export function WatchButton({ ticker }: { ticker: string }) {
   const [state, run, busy] = useActionState(saveWatch, {});
-  return <form action={run}><input type="hidden" name="ticker" value={ticker} /><input type="hidden" name="target" value="" /><button disabled={busy} className="min-h-11 text-sm underline underline-offset-4 disabled:opacity-60">{busy ? "Saving" : "Add to watchlist"}</button><Result state={state} /></form>;
+  return <form action={run}><input type="hidden" name="ticker" value={ticker} /><input type="hidden" name="target" value="" /><button disabled={busy} className="min-h-11 text-sm link disabled:opacity-60">{busy ? "Saving" : "Add to watchlist"}</button><Result state={state} /></form>;
 }

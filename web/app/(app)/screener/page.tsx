@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
@@ -39,10 +40,10 @@ export default async function Screener({ searchParams }: { searchParams: Promise
         <label htmlFor="q" className="mb-1 block text-sm text-soft">Describe what you want</label>
         <div className="flex gap-2"><input id="q" name="q" defaultValue={q.q} required maxLength={200} autoComplete="off" placeholder="UK dividends above 5%" className="field" /><button className="button shrink-0">Find</button></div>
       </Form>
-      <ul className="mt-2 flex flex-wrap gap-x-5">{EXAMPLES.map((e) => <li key={e}><Link href={`/screener?q=${encodeURIComponent(e)}`} className="inline-flex min-h-11 items-center text-sm text-soft underline underline-offset-4 hover:text-ink">{e}</Link></li>)}</ul>
-      <details className="mt-2 max-w-3xl border border-line bg-panel" open={asked && !q.q}>
-        <summary className="flex min-h-11 cursor-pointer items-center px-4">Choose exact rules instead</summary>
-        <Form action="/screener" className="grid gap-3 border-t border-line p-4 sm:grid-cols-3">
+      <ul className="mt-3 flex flex-wrap gap-2">{EXAMPLES.map((e) => <li key={e}><Link href={`/screener?q=${encodeURIComponent(e)}`} className="chip">{e}</Link></li>)}</ul>
+      <details className="mt-2 max-w-3xl card" open={asked && !q.q}>
+        <summary className="flex gap-1.5 min-h-11 cursor-pointer items-center px-5">Choose exact rules instead<ChevronDown aria-hidden="true" size={16} strokeWidth={1.75} className="turn" /></summary>
+        <Form action="/screener" className="grid gap-3 border-t border-line p-5 sm:grid-cols-3">
           <div><label htmlFor="market" className="mb-1 block text-sm text-soft">Market</label><select id="market" name="market" defaultValue={screen.market} className="field"><option value="both">UK and US</option><option>UK</option><option>US</option></select></div>
           <div><label htmlFor="sector" className="mb-1 block text-sm text-soft">Sector</label><select id="sector" name="sector" defaultValue={screen.sector ?? ""} className="field"><option value="">Any</option>{SECTORS.map((s) => <option key={s}>{s}</option>)}</select></div>
           {FIELDS.map(([key, label]) => <div key={key}><label htmlFor={key} className="mb-1 block text-sm text-soft">{label}</label><input id={key} name={key} type="number" step="any" defaultValue={q[key]} className="field" /></div>)}
@@ -56,15 +57,15 @@ export default async function Screener({ searchParams }: { searchParams: Promise
         <Panel title={`${result.total.toLocaleString("en-GB")} matches`} note={result.total > result.found.length ? `Largest ${result.found.length} shown` : undefined} className="mt-4">
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Matches, scrolls sideways">
             <table className="w-full text-sm">
-              <thead className="text-soft"><tr><th scope="col" className="px-4 py-2 text-left font-normal">Company</th>{["Price", "Value", "P/E", "Forward P/E", "Dividend", "1 year"].map((h) => <th key={h} scope="col" className="whitespace-nowrap px-3 py-2 text-right font-normal">{h}</th>)}</tr></thead>
+              <thead className="text-soft"><tr><th scope="col" className="px-5 py-2 text-left font-normal">Company</th>{["Price", "Value", "P/E", "Forward P/E", "Dividend", "1 year"].map((h) => <th key={h} scope="col" className="whitespace-nowrap px-3 py-2 text-right font-normal">{h}</th>)}</tr></thead>
               <tbody>{result.found.map((f) => (
-                <tr key={f.ticker} className="border-t border-line"><th scope="row" className="min-w-44 px-4 py-2 text-left font-normal"><Link href={`/analyse/${f.ticker}/scores`} className="underline decoration-line underline-offset-4 hover:decoration-brand">{f.name}</Link><span className="block text-xs text-soft">{f.ticker} · {f.exchange}</span></th>
+                <tr key={f.ticker} className="border-t border-line"><th scope="row" className="min-w-44 px-5 py-2 text-left font-normal"><Link href={`/analyse/${f.ticker}/scores`} className="link">{f.name}</Link><span className="block text-xs text-soft">{f.ticker} · {f.exchange}</span></th>
                   <td className="num px-3 text-right">{money(f.price, f.quotedIn)}</td><td className="num px-3 text-right">{show(f.size, { kind: "money", currency: f.currency })}</td>
                   {[f.pe, f.forwardPE].map((v, i) => <td key={i} className="num px-3 text-right">{v !== null && v > 0 ? `${v.toFixed(1)}x` : "–"}</td>)}
                   <td className="num px-3 text-right">{f.dividendYield ? share(f.dividendYield) : "–"}</td><td className="px-3 text-right">{f.yearChange === null ? "–" : <Change value={f.yearChange} />}</td></tr>))}</tbody>
             </table>
           </div>
-          <p className="border-t border-line p-4 text-sm text-soft">Yahoo Finance figures. Sizes are in each share&apos;s own currency, and a very low P/E can come from a one-off profit. Open a company to see its scores before going further.</p>
+          <p className="border-t border-line p-5 text-sm text-soft">Yahoo Finance figures. Sizes are in each share&apos;s own currency, and a very low P/E can come from a one-off profit. Open a company to see its scores before going further.</p>
         </Panel>))}
     </>
   );

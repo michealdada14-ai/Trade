@@ -39,7 +39,7 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
           <div className="flex gap-2"><input key={kept.join()} id="add" name="add" required maxLength={40} autoComplete="off" placeholder="Nvidia or NVDA" aria-describedby={error ? "add-error" : undefined} className="field" /><button className="button shrink-0">Add</button></div>
         </Form>) : <p className="text-soft">That&apos;s the most you can compare at once. Remove one to add another.</p>}
       {error && <p id="add-error" role="alert" className="mt-2 text-sm text-loss">{error}</p>}
-      {kept.length > 0 && <ul className="mt-4 flex flex-wrap gap-2">{reports.map((r) => <li key={r.company.ticker}><Link href={`/compare?t=${kept.filter((t) => t !== r.company.ticker).join(",")}`} className="inline-flex min-h-11 items-center gap-2 border border-line px-3 text-sm hover:border-brand">{r.company.name}<span className="text-soft">Remove</span></Link></li>)}</ul>}
+      {kept.length > 0 && <ul className="mt-4 flex flex-wrap gap-2">{reports.map((r) => <li key={r.company.ticker}><Link href={`/compare?t=${kept.filter((t) => t !== r.company.ticker).join(",")}`} className="chip gap-2">{r.company.name}<span className="text-soft">Remove</span></Link></li>)}</ul>}
       {reports.length === 1 && <p className="mt-6 text-soft">Add one more to compare.</p>}
       {reports.length > 1 && <Panel title="Side by side" className="mt-6"><CompareTable reports={reports} /></Panel>}
     </>

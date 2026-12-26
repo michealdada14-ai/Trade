@@ -3,8 +3,8 @@ import { day, percent } from "@/lib/format";
 
 export function Panel({ title, note, children, className = "" }: { title: string; note?: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`min-w-0 border border-line bg-panel ${className}`}>
-      <header className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-4 py-3">
+    <section className={`card min-w-0 ${className}`}>
+      <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-5 pb-2 pt-5">
         <h2>{title}</h2>{note && <p className="text-xs text-soft">{note}</p>}
       </header>
       {children}
@@ -23,5 +23,5 @@ export function Origin({ figure }: { figure: Source }) {
 }
 
 export function PageHead({ title, children }: { title: string; children?: React.ReactNode }) {
-  return <header className="mb-6"><h1>{title}</h1>{children && <p className="mt-1 max-w-2xl text-soft">{children}</p>}</header>;
+  return <header className="mb-6"><h1>{title}</h1>{children && <p className="mt-2 max-w-2xl text-soft">{children}</p>}</header>;
 }

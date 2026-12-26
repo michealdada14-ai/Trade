@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { connection } from "next/server";
 import { CookieNotice } from "@/components/cookie-notice";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-plex" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   openGraph: { title: "Longview", description: "Private long-term investment research.", type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#0d0f11" };
+export const viewport: Viewport = { themeColor: "#121213", viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await connection(); // every page is built per visit, so the security code in each response is unique
   return (
-    <html lang="en-GB" className={`${plex.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${figtree.variable} ${bricolage.variable}`}>
       <body>{children}<CookieNotice /></body>
     </html>
   );

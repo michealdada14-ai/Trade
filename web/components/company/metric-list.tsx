@@ -26,8 +26,8 @@ export function MetricList({ metrics, years }: { metrics: Metric[]; years: numbe
   return (
     <ul className="divide-y divide-line">
       {metrics.map((m) => (
-        <li key={m.key} className="grid items-center gap-x-6 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1fr)_6rem_30rem_8.5rem]">
-          <div><h3 className="font-semibold">{m.name}</h3><p className="text-sm text-soft">{m.explain}</p></div>
+        <li key={m.key} className="grid items-center gap-x-6 gap-y-3 px-5 py-4 lg:grid-cols-[minmax(0,1fr)_6rem_30rem_8.5rem]">
+          <div><h3 className="font-medium">{m.name}</h3><p className="text-sm text-soft">{m.explain}</p></div>
           <Spark history={m.history} />
           <dl className="grid grid-cols-5 gap-x-2">
             <div><dt className="text-xs text-soft">Latest</dt><dd className="num font-medium max-sm:text-sm">{m.latest === null ? <span className="text-soft">–<span className="sr-only">No data</span></span> : show(m.latest, m.unit)}</dd></div>

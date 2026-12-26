@@ -40,3 +40,7 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 ## Phases
 1 structure and design (done) · 2 company analysis (done) · 3 valuation (done) · 4 scores and forecasts (done) · 5 rivals, risks, screener (done) ·
 6 portfolio and watchlist (done) · 7 longer US history from official filings (done) · 8 optional Claude AI with limits (done) · 9 testing and launch (done)
+
+## Design
+Dark, with charts drawn as ridgelines. Colours, type and the spring curves are in `app/globals.css`, and every movement is switched off for people who ask their device for reduced motion.
+The redesign followed the [unslop](https://github.com/heydamir/unslop) method by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Icons are from [Lucide](https://lucide.dev), ISC.
