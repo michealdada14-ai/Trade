@@ -1,6 +1,6 @@
-# Longview website
+# White Lotus website
 
-A private investment research site. **Phases 1 to 7 of 9 are done.** Prices and recent accounts come from
+A private investment research site. **All nine phases are done.** It was called Longview, so saved files, cookies and the Vercel project keep that name. Prices and recent accounts come from
 Yahoo Finance (free, unofficial, about four years). US-listed companies also get up to 11 years from their official SEC filings, which are
 used to check Yahoo's figures too.
 

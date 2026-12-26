@@ -5,7 +5,7 @@ import type { Split } from "./types";
 
 /** The US regulator's free, official data service. It asks automated visitors to say what they are. */
 const HOST = "https://data.sec.gov";
-const HEADERS = { "user-agent": "Longview private research site" };
+const HEADERS = { "user-agent": "Private research site" };
 const HOUR = 3600;
 
 async function get(path: string): Promise<unknown> {

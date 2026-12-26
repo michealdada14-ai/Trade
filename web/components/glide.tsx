@@ -11,19 +11,19 @@ export function Glide({ children, className = "", pill }: { children: React.Reac
     const el = mark.current;
     if (!el || !box.current) return;
     if (!at) { delete el.dataset.on; delete el.dataset.moving; box.current.dataset.ready = ""; return; }
-    const a = at.getBoundingClientRect();
-    const b = box.current.getBoundingClientRect();
-    if (!a.width) return; // hidden at this screen size
+    if (!at.offsetWidth) return; // hidden at this screen size
+    let [x, y] = [0, 0]; // added up from the layout, so a page that's still animating in doesn't throw it off
+    for (let n: HTMLElement | null = at; n && n !== box.current; n = n.offsetParent as HTMLElement | null) { x += n.offsetLeft; y += n.offsetTop; }
     box.current.dataset.ready = "";
     el.style.width = `${at.offsetWidth}px`;
     el.style.height = `${at.offsetHeight}px`;
-    el.style.translate = `${a.left - b.left}px ${a.top - b.top}px`;
+    el.style.translate = `${x}px ${y}px`;
     if (el.dataset.on === undefined) { el.dataset.on = ""; void el.offsetWidth; el.dataset.moving = ""; } // no slide the first time
   };
   useLayoutEffect(place);
   useEffect(() => {
     const watch = new ResizeObserver(place);
-    if (box.current) watch.observe(box.current);
+    if (box.current) [box.current, ...box.current.querySelectorAll("a, button")].forEach((el) => watch.observe(el)); // labels change size when the font arrives
     return () => watch.disconnect();
   }, []);
   return <div ref={box} className={`glide relative ${className}`} data-tone={pill.includes("bg-ink") ? "ink" : "raised"}><span ref={mark} aria-hidden="true" className={`glide-pill ${pill}`} />{children}</div>;

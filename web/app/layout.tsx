@@ -11,10 +11,11 @@ const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site ? `https://${site}` : "http://localhost:3000"),
-  title: { default: "Longview", template: "%s · Longview" },
+  title: { default: "White Lotus", template: "%s · White Lotus" },
   description: "Private long-term investment research.",
   robots: { index: false, follow: false },
-  openGraph: { title: "Longview", description: "Private long-term investment research.", type: "website" },
+  appleWebApp: { title: "White Lotus", statusBarStyle: "black" },
+  openGraph: { title: "White Lotus", description: "Private long-term investment research.", type: "website" },
 };
 export const viewport: Viewport = { themeColor: "#121213", viewportFit: "cover" };
 
