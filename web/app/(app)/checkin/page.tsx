@@ -56,7 +56,7 @@ export default async function CheckIn() {
           {jobs.length === 0 ? <p className="p-5 text-soft">Nothing. Leave everything as it is.</p> : <ul className="divide-y divide-line">{jobs.map((n) => <li key={n.title} className="px-5 py-3"><p className="font-medium">{n.href ? <Link href={n.href} className="link">{n.title}</Link> : n.title}</p><p className="mt-1 text-sm text-soft">{n.detail}</p></li>)}</ul>}
         </Panel>
         <Panel title="3. Results that came in" note={`Since ${day(since)}`}>
-          <div id="results" className="scroll-mt-24">
+          <div id="results" className="scroll-mt-28">
             {book === null ? <p role="alert" className="p-5 text-loss">These didn&apos;t load. Try again in a moment.</p> : results.length === 0 ? <p className="p-5 text-soft">None yet. When a company you own or watch reports, what changed will be here.</p>
               : <ul className="divide-y divide-line">{results.map((r) => { const [mark, color] = LOOK[r.verdict]; return (
                 <li key={r.ticker + r.date} className="px-5 py-4"><p className="font-medium"><Link href={`/analyse/${r.ticker}`} className="link">{r.name}</Link></p><p className={`text-sm ${color}`}><span aria-hidden="true">{mark} </span>{VERDICT[r.verdict].charAt(0).toUpperCase() + VERDICT[r.verdict].slice(1)}<span className="text-soft"> · {day(r.date)}</span></p>

@@ -52,7 +52,7 @@ export default async function MyReasons() {
       {head}
       <div className="grid gap-4">
         {cards.map(({ ticker, name, own, reason }) => (
-          <section key={ticker} id={ticker} className="card min-w-0 scroll-mt-4">
+          <section key={ticker} id={ticker} className="card min-w-0 scroll-mt-28 lg:scroll-mt-4">
             <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-5 pb-2 pt-5"><h2><Link href={`/analyse/${ticker}`} className="link">{name}</Link></h2><p className="text-xs text-soft"><BrokerLink ticker={ticker} /> · {own ? "you own it" : "you don't own it"}</p></header>
             {reason ? <Written reason={reason} own={own} today={today} /> : <ReasonForm ticker={ticker} />}
           </section>))}

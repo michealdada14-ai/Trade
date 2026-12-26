@@ -3,9 +3,10 @@
 import { Activity, ArrowLeftRight, Bell, Bookmark, CalendarCheck, ChartSpline, Compass, Filter, HeartPulse, House, Lightbulb, type LucideIcon, MessageCircleQuestion, Menu, Newspaper, NotebookPen, Radar, Scale, Search, Settings, Sprout, Target, TriangleAlert, Wallet, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { read, visits, write } from "@/lib/browser-store";
 import { GROUPS, SECTIONS } from "@/lib/sections";
+import { Back } from "./back";
 import { Glide } from "./glide";
 import { Logo } from "./logo";
 
@@ -56,7 +57,7 @@ export function Nav() {
         <Link href="/" className="mb-4 flex h-18 items-center px-3"><Logo /></Link>
         <Glide pill="rounded-xl bg-raised"><Links path={path} /></Glide>
       </nav>
-      <header className="flex h-16 items-center px-5 lg:hidden"><Link href="/" className="flex min-h-11 items-center"><Logo /></Link></header>
+      <header className="sticky top-0 z-20 bg-ground lg:hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}><div className="flex h-16 items-center justify-between px-5"><Suspense><Back /></Suspense><Link href="/" className="flex min-h-11 items-center"><Logo /></Link></div></header>
       <nav aria-label="Quick" className="dock fixed inset-x-3 z-30 mx-auto max-w-md lg:hidden" style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
         <Glide pill="rounded-2xl bg-ink" className="flex rounded-3xl border border-line bg-raised p-1.5 shadow-2xl shadow-black/60">
           {DOCK.map(([to, name]) => { const Icon = ICONS[to] ?? Compass; const here = isHere(path, to); return (

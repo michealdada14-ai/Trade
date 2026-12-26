@@ -109,7 +109,7 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
       <div className="-mt-4 mb-6"><PortfolioSource from={from} updated={updated} /></div>
       <div className="grid gap-4">
         <Panel title="Your balance"><p className="max-w-3xl p-5">{share(funds)} of your portfolio is in funds and {share(1 - funds)} is in individual companies.{top && ` Your largest sector is ${top.name.toLowerCase()}, at ${share(top.share)} counting your funds.`}{from.cash !== null && ` You have ${money(from.cash, "GBP")} in cash.`} <Link href="/plan" className="link">Plan your next investment</Link></p></Panel>
-        <div id="part" className="scroll-mt-24"><Panel title="Time to part with anything?" note="From fixed rules">
+        <div id="part" className="scroll-mt-28"><Panel title="Time to part with anything?" note="From fixed rules">
           <Leaving list={leaving} />
           <p className="border-t border-line p-5 text-sm text-soft">A falling price is never a reason here by itself. It takes a weak business, serious warnings, or too much of your money in one company.</p>
         </Panel></div>
