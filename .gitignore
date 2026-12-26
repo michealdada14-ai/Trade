@@ -1,5 +1,6 @@
 __pycache__/
 .pytest_cache/
 journal.jsonl
-.env
+.env*
+!.env.example
 .streamlit/secrets.toml

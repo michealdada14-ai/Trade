@@ -1,3 +1,4 @@
+import "server-only";
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import type { cookies } from "next/headers";
 import { AWAY, OPENED } from "./lock";
