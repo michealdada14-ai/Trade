@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { mockFinancials, PROFILES } from "@/lib/data/mock-financials";
-import { mockProvider } from "@/lib/data/mock";
 import { type FinancialYear, type Line, LINES } from "@/lib/data/types";
 import { highlights } from "@/lib/engine/highlights";
 import { dividendStreak, growthTrend, levelTrend, metrics, yearlyGrowth } from "@/lib/engine/metrics";
@@ -11,10 +9,10 @@ const BASE: Partial<Record<Line, number>> = {
   currentAssets: 400, currentLiabilities: 200, debt: 500, equity: 500, freeCashFlow: 120, stockPay: 10, dividendsPaid: 40, dividendPerShare: 0.4,
 };
 const year = (n: number, over: Partial<Record<Line, number | null>> = {}): FinancialYear => ({
-  label: `FY${n}`, end: `${n}-12-31`, origin: { currency: "USD", period: "", source: "", updated: "2026-01-01", kind: "sample" },
+  label: `FY${n}`, end: `${n}-12-31`, origin: { currency: "USD", period: "", source: "", updated: "2026-01-01", kind: "reported" },
   lines: { ...(Object.fromEntries(LINES.map((l) => [l, BASE[l] ?? null])) as Record<Line, number | null>), ...over },
 });
-const get = (years: FinancialYear[], key: string, sector = "Technology") => metrics(years, sector).find((m) => m.key === key);
+const get = (years: FinancialYear[], key: string, industry = "Semiconductors") => metrics(years, industry).find((m) => m.key === key);
 
 describe("calculations, checked against hand-worked answers", () => {
   it.each([["grossMargin", 0.6], ["operatingMargin", 0.25], ["netMargin", 0.16], ["roe", 0.32], ["roic", 0.2], ["debtToEquity", 1], ["interestCover", 5], ["currentRatio", 2], ["payout", 0.25]])(
@@ -52,6 +50,7 @@ describe("trends", () => {
     expect(growthTrend([100, 105, 110, 115, 140, 170, 200])).toBe("Growing faster");
     expect(growthTrend([100, 130, 160, 200, 205, 210, 215])).toBe("Growing slower");
     expect(growthTrend([100, 130, 160, 200, 190, 180, 170])).toBe("Deteriorating");
+    expect(growthTrend([100, 105, 110, 150])).toBe("Growing faster"); // four years, all the free data has
     expect(growthTrend([-10, -20, -30, -60])).toBe("Deteriorating");
   });
 });
@@ -70,37 +69,18 @@ describe("highlights", () => {
   });
 });
 
-describe("sample accounts add up", async () => {
-  const companies = await mockProvider.companies();
-  it.each(companies.map((c) => [c.ticker, c.sector] as const))("%s", (ticker, sector) => {
-    const years = mockFinancials(ticker);
-    expect(years.length).toBeGreaterThanOrEqual(6);
-    const near = (a: number, b: number) => expect(Math.abs(a - b)).toBeLessThanOrEqual(3e5); // rounding, on figures in the millions
-    years.forEach((y, i) => {
-      const l = y.lines as Record<Line, number>;
-      near(l.totalAssets, l.totalLiabilities + l.equity);
-      near(l.netIncome, l.operatingIncome - l.interest - l.tax);
-      expect(l.eps).toBeCloseTo(l.netIncome / l.dilutedShares, 2);
-      expect(l.equity).toBeGreaterThan(0);
-      if (sector === "Financial Services") return expect(y.lines.freeCashFlow).toBeNull();
-      near(l.grossProfit, l.revenue - l.costOfSales);
-      near(l.operatingIncome, l.grossProfit - l.operatingCosts);
-      near(l.freeCashFlow, l.operatingCashFlow - l.capex);
-      expect(l.totalAssets).toBeGreaterThan(l.currentAssets);
-      const p = years[i - 1]?.lines as Record<Line, number> | undefined;
-      if (p) near(l.cash, p.cash + l.freeCashFlow - l.dividendsPaid - l.buybacks + l.sharesIssued + l.debt - p.debt);
-    });
-    expect(PROFILES[ticker]?.segments.reduce((sum, s) => sum + s.share, 0)).toBeCloseTo(1);
-  });
-  it("leaves out measures that mislead for banks", () => {
-    const keys = metrics(mockFinancials("THMS.L"), "Financial Services").map((m) => m.key);
+it("leaves out measures that mislead for banks and insurers, but not other finance companies", () => {
+  for (const industry of ["Banks - Diversified", "Insurance - Life"]) {
+    const keys = metrics([year(2025)], industry).map((m) => m.key);
     expect(keys).toContain("roe");
     for (const k of ["debtToEquity", "freeCashFlow", "roic", "grossMargin"]) expect(keys).not.toContain(k);
-  });
+  }
+  expect(metrics([year(2025)], "Credit Services").map((m) => m.key)).toContain("freeCashFlow");
 });
 
 it("writes large and negative amounts clearly", () => {
   expect(show(26.4e9, { kind: "money", currency: "USD" })).toBe("$26.4bn");
   expect(show(-118e6, { kind: "money", currency: "GBP" })).toBe("-£118m");
+  expect(show(4.9e12, { kind: "money", currency: "TWD" })).toBe("NT$4.9tn"); // never a plain dollar sign
   expect(show(0, { kind: "money", currency: "GBP" })).toBe("£0");
 });

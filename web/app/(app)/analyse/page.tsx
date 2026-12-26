@@ -3,35 +3,46 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { CompanySearch } from "@/components/company-search";
-import { Change, PageHead, Panel } from "@/components/ui";
+import { PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
-import { money } from "@/lib/format";
+import type { Match } from "@/lib/data/types";
+import { loadPortfolio } from "@/lib/holdings";
 
 export const metadata: Metadata = { title: "Analyse a company" };
 const Query = z.string().trim().min(1).max(40);
 
+/** Goes straight to an exact ticker, unless London has one with the same letters, such as BP. */
+function exact(found: Match[], text: string): string | null {
+  const wanted = text.toUpperCase();
+  const hit = found.find((m) => m.ticker === wanted);
+  return hit && !found.some((m) => m.ticker === `${wanted}.L`) ? hit.ticker : null;
+}
+
 export default async function Analyse({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const raw = (await searchParams).q;
-  const all = await data.companies();
   const parsed = Query.safeParse(raw);
-  const text = parsed.success ? parsed.data.toLowerCase() : "";
-  const found = text ? all.filter((c) => c.ticker.toLowerCase().includes(text) || c.name.toLowerCase().includes(text)) : all;
-  const exact = found.find((c) => c.ticker.toLowerCase() === text) ?? (text && found.length === 1 ? found[0] : undefined);
-  if (exact) redirect(`/analyse/${exact.ticker}`);
-  const error = raw === undefined ? undefined : !parsed.success ? "Enter a name or ticker of up to 40 characters." : found.length ? undefined : `No company matches “${parsed.data}”. Try one from the list.`;
-  const list = found.length ? found : all;
+  let found: Match[] = [];
+  let error: string | undefined;
+  if (parsed.success) {
+    const result = await data.search(parsed.data).catch(() => null);
+    found = result ?? [];
+    const ticker = exact(found, parsed.data);
+    if (ticker) redirect(`/analyse/${ticker}`);
+    if (!result) error = "The search didn't respond. Try again in a moment.";
+    else if (!found.length) error = `Nothing matches “${parsed.data}”. Check the spelling, or try the company's name.`;
+  } else if (raw !== undefined) error = "Enter a name or ticker of up to 40 characters.";
+  const owned: Match[] = found.length ? [] : (await loadPortfolio()).holdings.map((h) => ({ ticker: h.ticker, name: h.name, exchange: "", kind: h.kind }));
+  const list = found.length ? found : owned;
   return (
     <>
-      <PageHead title="Analyse a company">Is it a good business, at a good price, that can last?</PageHead>
+      <PageHead title="Analyse a company">Is it a good business, at a good price, that can last? Search shares and funds in the UK, US and elsewhere.</PageHead>
       <CompanySearch value={parsed.success ? parsed.data : ""} error={error} />
-      <Panel title={text && found.length ? "Matches" : "Companies"} className="mt-8">
-        <ul className="divide-y divide-line">{list.map((c) => (
-          <li key={c.ticker}><Link href={`/analyse/${c.ticker}`} className="grid min-h-14 grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 hover:bg-raised md:grid-cols-[14rem_1fr_auto]">
-            <span>{c.name}<span className="block text-xs text-soft">{c.ticker} · {c.market}</span></span>
-            <span className="hidden text-sm text-soft md:block">{c.summary}</span>
-            <span className="text-right"><span className="num block">{money(c.price.value, c.price.currency)}</span><span className="text-sm"><Change value={c.dayChange.value} /></span></span>
+      {list.length > 0 && <Panel title={found.length ? "Matches" : "What you own"} note={found.length ? "UK shares end in .L" : undefined} className="mt-8 max-w-3xl">
+        <ul className="divide-y divide-line">{list.map((m) => (
+          <li key={m.ticker}><Link href={`/analyse/${m.ticker}`} className="flex min-h-14 items-center justify-between gap-4 px-4 py-2 hover:bg-raised">
+            <span>{m.name}<span className="block text-xs text-soft">{[m.ticker, m.exchange].filter(Boolean).join(" · ")}</span></span><span className="text-sm text-soft">{m.kind}</span>
           </Link></li>))}</ul>
-      </Panel>
+      </Panel>}
     </>
   );
 }

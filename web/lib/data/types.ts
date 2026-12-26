@@ -2,21 +2,37 @@
 export type Figure = {
   value: number;
   currency: string | null; // null for ratios and percentages
-  period: string;          // e.g. "FY2025" or "At close, 24 Dec 2026"
+  period: string;          // e.g. "FY2025" or "24 Dec 2026"
   source: string;
   updated: string;         // ISO date
-  kind: "reported" | "estimated" | "sample";
+  kind: "reported" | "estimated" | "market";
 };
-
-export type Market = "US" | "UK";
-export type Company = {
-  ticker: string; name: string; market: Market; sector: string; summary: string; price: Figure; dayChange: Figure;
-};
-export type Segment = { name: string; share: number; note: string };
-export type Profile = { makesMoney: string; dependsOn: string; segments: Segment[]; origin: Origin };
-
 /** Where a set of figures came from. One yearly report has one origin, shared by every line in it. */
 export type Origin = Omit<Figure, "value">;
+
+export type Match = { ticker: string; name: string; exchange: string; kind: Kind };
+export type Kind = "Company" | "Fund";
+export type Point = { date: string; value: number };
+export type Dividend = { date: string; amount: number };
+
+/** Prices in pounds, dollars and so on, never pence. */
+export type Quote = { ticker: string; name: string; kind: Kind; exchange: string; price: Figure; dayChange: number | null; history: Point[]; dividends: Dividend[] };
+
+export type Profile = { sector: string | null; industry: string | null; country: string | null; employees: number | null; description: string | null };
+
+/** The most recent year of trading, in the currency of the accounts. */
+export type Snapshot = {
+  currency: string; origin: Origin;
+  marketCap: number | null; // in the share price's currency
+  shares: number | null; revenue: number | null; netIncome: number | null; ebitda: number | null; cash: number | null; debt: number | null;
+  recentGrowth: number | null;
+  /** Analysts' averages for next year. Always estimates. */
+  expected: { revenueGrowth: number | null; earningsGrowth: number | null; forwardPE: number | null };
+};
+export type FundMix = { holdings: { name: string; share: number }[]; sectors: { name: string; share: number }[] };
+export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null };
+
+export type Company = Quote & Details;
 
 export const LINES = [
   "revenue", "costOfSales", "grossProfit", "operatingCosts", "operatingIncome", "interest", "tax", "netIncome", "dilutedShares", "eps",
@@ -26,22 +42,19 @@ export const LINES = [
 export type Line = (typeof LINES)[number];
 /** null means the company doesn't report it, which is never the same as zero. */
 export type FinancialYear = { label: string; end: string; origin: Origin; lines: Record<Line, number | null> };
-export type Point = { date: string; value: number };
-export type Holding = { ticker: string; name: string; kind: "Company" | "Fund"; sector: string; value: Figure; cost: Figure };
-export type Story = { title: string; date: string; source: string; ticker: string; why: string };
-export type PortfolioView = { holdings: Holding[]; history: { date: string; portfolio: number; benchmark: number }[] };
+
+export type Story = { title: string; date: string; source: string; url: string; ticker: string };
 
 /** Any data service, free or paid, only has to provide these. Pages never talk to a service directly. */
 export interface DataProvider {
   readonly name: string;
-  readonly isSample: boolean;
-  companies(): Promise<Company[]>;
-  company(ticker: string): Promise<Company | null>;
-  profile(ticker: string): Promise<Profile | null>;
-  prices(ticker: string): Promise<Point[]>;
+  search(text: string): Promise<Match[]>;
+  /** null means there's no such ticker. A service failure throws instead, so the two are never confused. */
+  quote(ticker: string): Promise<Quote | null>;
+  details(ticker: string): Promise<Details>;
   /** Yearly accounts, oldest first. */
   financials(ticker: string): Promise<FinancialYear[]>;
-  portfolio(): Promise<PortfolioView>;
-  watchlist(): Promise<Company[]>;
-  news(ticker?: string): Promise<Story[]>;
+  news(ticker: string, name: string): Promise<Story[]>;
+  /** How many of `to` one `from` buys, by day. */
+  exchange(from: string, to: string): Promise<Point[]>;
 }

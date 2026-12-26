@@ -5,7 +5,7 @@ import { dividendStreak, isBank, type Metric } from "./metrics";
 export type Highlight = { title: string; evidence: string };
 
 /** Strengths and concerns from fixed rules. Each one shows the figure that triggered it. */
-export function highlights(all: Metric[], years: FinancialYear[], sector: string): { strengths: Highlight[]; concerns: Highlight[] } {
+export function highlights(all: Metric[], years: FinancialYear[], industry: string | null): { strengths: Highlight[]; concerns: Highlight[] } {
   const strengths: Highlight[] = [];
   const concerns: Highlight[] = [];
   const find = (key: string) => all.find((m) => m.key === key);
@@ -41,7 +41,7 @@ export function highlights(all: Metric[], years: FinancialYear[], sector: string
     });
   }
 
-  if (!isBank(sector)) {
+  if (!isBank(industry)) {
     if (now.cash !== null && now.debt !== null && now.cash > now.debt) strengths.push({ title: "More cash than debt", evidence: `${amount(now.cash)} in cash against ${amount(now.debt)} of debt.` });
     const debt = latest("debtToEquity");
     if (now.equity !== null && now.equity <= 0) concerns.push({ title: "Owes more than it owns", evidence: `Shareholders' equity is ${amount(now.equity)}.` });

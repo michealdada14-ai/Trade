@@ -2,8 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { visits } from "@/lib/browser-store";
 import { clearFailures, isBlocked, recordFailure } from "@/lib/auth/limit";
 import { createToken, isConfigured, passwordMatches, safePath, setupProblem, tokenIsValid } from "@/lib/auth/session";
-import { mockProvider, series } from "@/lib/data/mock";
-import { attention, summarise } from "@/lib/portfolio";
+import { attention, type Holding, pastValue, readHoldings, summarise } from "@/lib/portfolio";
 
 const PASSWORD = "a long test password";
 beforeEach(() => vi.stubEnv("APP_PASSWORD", PASSWORD));
@@ -32,7 +31,7 @@ describe("private access", () => {
     }
   });
   it("only redirects inside the site", () => {
-    expect(safePath("/analyse/ALBN.L?x=1")).toBe("/analyse/ALBN.L?x=1");
+    expect(safePath("/analyse/TSCO.L?x=1")).toBe("/analyse/TSCO.L?x=1");
     for (const bad of ["//evil.com", "/\\evil.com", "https://evil.com", "javascript:alert(1)", undefined]) expect(safePath(bad)).toBe("/");
   });
   it("blocks after five failures, then lets you back in", () => {
@@ -45,28 +44,36 @@ describe("private access", () => {
 });
 
 describe("portfolio", () => {
-  it("adds up and flags large and falling positions", async () => {
-    const { holdings } = await mockProvider.portfolio();
+  const own = (ticker: string, value: number | null, cost: number | null, kind: Holding["kind"] = "Company"): Holding => ({ ticker, name: ticker, kind, value, cost });
+  it("adds up and flags large and falling positions", () => {
+    const holdings = [own("FUND", 8000, 6000, "Fund"), own("BIG", 1500, 1000), own("DOWN", 500, 1000)];
     const s = summarise(holdings);
-    expect(s.total).toBe(10_000);
-    expect(s.rows.reduce((sum, r) => sum + r.weight, 0)).toBeCloseTo(1);
-    expect(attention(holdings).map((n) => n.title)).toContain("Orbital Dynamics is down 45%");
-    expect(attention(holdings).some((n) => n.title.includes("Global Index Fund"))).toBe(false);
+    expect(s).toMatchObject({ total: 10_000, gain: 2000, gainPercent: 0.25, missing: 0 });
+    expect(s.rows.map((r) => r.weight)).toEqual([0.8, 0.15, 0.05]);
+    expect(attention(holdings).map((n) => n.title)).toEqual(["BIG is a large position", "DOWN is down 50%"]);
     expect(summarise([]).gainPercent).toBeNull();
+  });
+  it("doesn't count a missing price as a loss", () => {
+    const s = summarise([own("A", 110, 100), own("B", null, 500)]);
+    expect(s).toMatchObject({ total: 110, gain: 10, missing: 1 });
+    expect(s.rows[1]).toMatchObject({ ticker: "B", weight: null, gain: null });
+  });
+  it("reads the private setting, even with curly quotes", () => {
+    expect(readHoldings('[{“ticker”:“tsco.l”,"quantity":10,"cost":40}]')).toEqual({ holdings: [{ ticker: "TSCO.L", quantity: 10, cost: 40 }], problem: null });
+    expect(readHoldings(undefined).problem).toBe("missing");
+    for (const bad of ["{", '[{"ticker":"A","quantity":-1}]', '[{"ticker":"../x","quantity":1}]']) expect(readHoldings(bad).problem).toBe("invalid");
+  });
+  it("values past days in pounds, from the first day every holding had a price", () => {
+    const days = ["2026-01-01", "2026-01-02", "2026-01-03"].map((date, i) => ({ date, value: 100 + i }));
+    const history = pastValue([
+      { quantity: 2, prices: [{ date: "2026-01-01", value: 10 }, { date: "2026-01-03", value: 12 }], rates: null },
+      { quantity: 1, prices: [{ date: "2026-01-02", value: 50 }], rates: [{ date: "2026-01-01", value: 0.8 }] },
+    ], days);
+    expect(history).toEqual([{ date: "2026-01-02", portfolio: 60, benchmark: 101 }, { date: "2026-01-03", portfolio: 64, benchmark: 102 }]);
   });
 });
 
-describe("sample data", () => {
-  it("is repeatable, ends at the stated price and is always marked as sample", async () => {
-    expect(series("x", 50, 0.1, 0.01, 30)).toEqual(series("x", 50, 0.1, 0.01, 30));
-    for (const c of await mockProvider.companies()) {
-      expect((await mockProvider.prices(c.ticker)).at(-1)?.value).toBe(c.price.value);
-      expect(c.price.kind).toBe("sample");
-    }
-    expect(await mockProvider.company("NOPE")).toBeNull();
-  });
-  it("survives damaged browser storage", () => {
-    expect(visits("not json")).toEqual({});
-    expect(visits('{"Dashboard":3,"x":"y"}')).toEqual({ Dashboard: 3 });
-  });
+it("survives damaged browser storage", () => {
+  expect(visits("not json")).toEqual({});
+  expect(visits('{"Dashboard":3,"x":"y"}')).toEqual({ Dashboard: 3 });
 });

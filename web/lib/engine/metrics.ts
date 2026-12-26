@@ -64,7 +64,8 @@ const SPECS: Spec[] = [
   { key: "shares", name: "Share count", group: "Shareholders", explain: "More shares means each one owns less of the company.", formula: "Reported diluted shares", unit: "count", pick: line("dilutedShares"), lowerIsBetter: true },
 ];
 
-export const isBank = (sector: string) => sector === "Financial Services";
+/** Banks and insurers borrow and lend for a living, so several measures would mislead. */
+export const isBank = (industry: string | null) => /^(Banks|Insurance)/.test(industry ?? "");
 
 /** Average yearly growth between two values. */
 export function yearlyGrowth(from: number | null | undefined, to: number | null | undefined, years: number): Reading {
@@ -87,13 +88,15 @@ export function levelTrend(values: (number | null)[], lowerIsBetter = false): Tr
 }
 
 /**
- * Growth over the last three years against the three before. A gap of 1 percentage point or less counts as steady.
+ * Growth over the last three years against the three before. With a shorter history, the last year against the years before it.
+ * A gap of 1 percentage point or less counts as steady.
  * Slower growth is still growth, so only an actual fall counts as deteriorating.
  */
 export function growthTrend(values: (number | null)[]): Trend {
   const n = values.length - 1;
-  const recent = yearlyGrowth(values[n - 3], values[n], 3);
-  const earlier = yearlyGrowth(values[n - 6], values[n - 3], 3);
+  const long = n >= 6 && values[n - 6] != null;
+  const recent = long ? yearlyGrowth(values[n - 3], values[n], 3) : yearlyGrowth(values[n - 1], values[n], 1);
+  const earlier = long ? yearlyGrowth(values[n - 6], values[n - 3], 3) : yearlyGrowth(values[n - 3], values[n - 1], 2);
   if (recent.value === null || earlier.value === null) {
     const loss = values.slice(-4).some((v) => v !== null && v <= 0);
     return loss ? levelTrend(values) : "Not enough data";
@@ -103,9 +106,9 @@ export function growthTrend(values: (number | null)[]): Trend {
   return Math.abs(change) <= 0.01 ? "Steady" : change > 0 ? "Growing faster" : "Growing slower";
 }
 
-export function metrics(years: FinancialYear[], sector: string): Metric[] {
+export function metrics(years: FinancialYear[], industry: string | null): Metric[] {
   const currency = years.at(-1)?.origin.currency ?? "GBP";
-  return SPECS.filter((s) => !(s.notForBanks && isBank(sector))).map((s) => {
+  return SPECS.filter((s) => !(s.notForBanks && isBank(industry))).map((s) => {
     const values = years.map(s.pick);
     const n = values.length - 1;
     const growth = s.group === "Growth";

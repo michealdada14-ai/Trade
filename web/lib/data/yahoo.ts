@@ -1,0 +1,91 @@
+import "server-only";
+import { unstable_cache } from "next/cache";
+import type { DataProvider } from "./types";
+import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseSearch, SOURCE } from "./yahoo-parse";
+
+/** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
+const HOST = "https://query1.finance.yahoo.com";
+const BROWSER = { "user-agent": "Mozilla/5.0" };
+const MINUTE = 60;
+
+class Refused extends Error {}
+
+async function get(path: string, params: Record<string, string>, headers: Record<string, string> = BROWSER): Promise<unknown> {
+  const response = await fetch(`${HOST}${path}?${new URLSearchParams(params)}`, { headers, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+  if (response.status === 404) return null;
+  if (response.status === 401) throw new Refused("Yahoo Finance refused the token");
+  if (!response.ok) throw new Error(`Yahoo Finance replied ${response.status}`);
+  return response.json();
+}
+
+async function again<T>(run: () => Promise<T>): Promise<T> {
+  try { return await run(); } catch { return run(); }
+}
+
+/** Company details need a short-lived token, which Yahoo sometimes rejects at random. */
+let token: Promise<{ cookie: string; crumb: string }> | undefined;
+async function newToken() {
+  const first = await fetch("https://fc.yahoo.com", { headers: BROWSER, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+  const cookie = first.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+  const reply = await fetch(`${HOST}/v1/test/getcrumb`, { headers: { ...BROWSER, cookie }, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+  const crumb = await reply.text();
+  if (!reply.ok || !crumb || crumb.length > 40) throw new Error("Yahoo Finance gave no token");
+  return { cookie, crumb };
+}
+
+async function withToken(path: string, params: Record<string, string>): Promise<unknown> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const { cookie, crumb } = await (token ??= newToken());
+      return await get(path, { ...params, crumb }, { ...BROWSER, cookie });
+    } catch (error) {
+      token = undefined;
+      if (attempt === 4) throw error;
+    }
+  }
+}
+
+/** The time is part of the key, so an old reply is never shown past its limit. */
+function saved<A extends string[], T>(name: string, minutes: number, run: (...args: A) => Promise<T>) {
+  return (...args: A): Promise<T> => {
+    const seconds = minutes * MINUTE;
+    const slot = String(Math.floor(Date.now() / 1000 / seconds));
+    return unstable_cache(() => run(...args), ["yahoo-2", name, slot, ...args], { revalidate: seconds })();
+  };
+}
+
+const quote = saved("quote", 15, async (ticker) => parseQuote(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { range: "5y", interval: "1d", events: "div" }))));
+
+const details = saved("details", 6 * 60, async (ticker) => {
+  const price = (await quote(ticker))?.price.value ?? 0;
+  const modules = "assetProfile,summaryDetail,defaultKeyStatistics,financialData,price,earningsTrend,topHoldings";
+  return parseDetails(await withToken(`/v10/finance/quoteSummary/${encodeURIComponent(ticker)}`, { modules }), price);
+});
+
+const financials = saved("financials", 12 * 60, async (ticker) => {
+  const json = await again(() => get(`/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(ticker)}`, {
+    symbol: ticker, type: ANNUAL.map((a) => `annual${a}`).join(","), period1: "946684800", period2: String(Math.floor(Date.now() / 1000)),
+  }));
+  const shares = await details(ticker).then((d) => d.snapshot?.shares ?? null, () => null);
+  return parseFinancials(json, shares);
+});
+
+export const yahoo: DataProvider = {
+  name: SOURCE,
+  quote, details, financials,
+  search: saved("search", 60, async (q) => parseSearch(await again(() => get("/v1/finance/search", { q, quotesCount: "12", newsCount: "0" })))),
+  news: saved("news", 60, async (ticker, name) => parseNews(await again(() => get("/v1/finance/search", { q: ticker, quotesCount: "0", newsCount: "20" })), ticker, name)),
+  exchange: saved("exchange", 60, async (from, to) => {
+    const json = await again(() => get(`/v8/finance/chart/${from}${to}=X`, { range: "5y", interval: "1d" }));
+    const rates = parseRates(json);
+    if (!rates.length) throw new Error(`No exchange rate from ${from} to ${to}`);
+    return rates;
+  }),
+};
+
+function parseRates(json: unknown) {
+  type Chart = { chart?: { result?: { timestamp?: number[]; indicators?: { quote?: { close?: (number | null)[] }[] } }[] } };
+  const result = (json as Chart | null)?.chart?.result?.[0];
+  const closes = result?.indicators?.quote?.[0]?.close ?? [];
+  return (result?.timestamp ?? []).flatMap((t, i) => { const value = closes[i]; return value ? [{ date: new Date(t * 1000).toISOString().slice(0, 10), value }] : []; });
+}

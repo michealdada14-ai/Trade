@@ -21,7 +21,8 @@ function Value({ reading, metric }: { reading: Reading; metric: Metric }) {
   return <span className="num">{metric.spansAreGrowth ? percent(reading.value) : show(reading.value, metric.unit)}</span>;
 }
 
-export function MetricList({ metrics }: { metrics: Metric[] }) {
+export function MetricList({ metrics, years }: { metrics: Metric[]; years: number }) {
+  const spans = SPANS.filter((s) => s < years);
   return (
     <ul className="divide-y divide-line">
       {metrics.map((m) => (
@@ -30,7 +31,7 @@ export function MetricList({ metrics }: { metrics: Metric[] }) {
           <Spark history={m.history} />
           <dl className="grid grid-cols-5 gap-x-2">
             <div><dt className="text-xs text-soft">Latest</dt><dd className="num font-medium max-sm:text-sm">{m.latest === null ? <span className="text-soft">–<span className="sr-only">No data</span></span> : show(m.latest, m.unit)}</dd></div>
-            {SPANS.map((s) => <div key={s}><dt className="text-xs text-soft">{s} yr{s > 1 && "s"}{!m.spansAreGrowth && " ago"}</dt><dd className="max-sm:text-sm"><Value reading={m.spans[s]} metric={m} /></dd></div>)}
+            {spans.map((s) => <div key={s}><dt className="text-xs text-soft">{s} yr{s > 1 && "s"}{!m.spansAreGrowth && " ago"}</dt><dd className="max-sm:text-sm"><Value reading={m.spans[s]} metric={m} /></dd></div>)}
           </dl>
           <TrendLabel trend={m.trend} />
         </li>

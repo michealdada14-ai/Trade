@@ -1,0 +1,157 @@
+import { day } from "../format";
+import type { Details, FinancialYear, Kind, Line, Match, Quote, Story } from "./types";
+
+/** Turns Yahoo Finance's replies into this site's types. No network calls here, so every rule can be tested. */
+export const SOURCE = "Yahoo Finance";
+
+type Json = unknown;
+const at = (value: Json, ...path: (string | number)[]): Json => path.reduce<Json>((v, key) => (v !== null && typeof v === "object" ? (v as Record<string | number, Json>)[key] : undefined), value);
+const num = (value: Json): number | null => {
+  const v = value !== null && typeof value === "object" ? at(value, "raw") : value;
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+};
+const text = (value: Json): string | null => (typeof value === "string" && value.trim() ? value.trim() : null);
+const list = (value: Json): Json[] => (Array.isArray(value) ? value : []);
+const isoDay = (seconds: number) => new Date(seconds * 1000).toISOString().slice(0, 10);
+
+/** Some exchanges quote in hundredths: Yahoo writes pence as GBp. */
+const MINOR: Record<string, string> = { GBp: "GBP", GBX: "GBP", ZAc: "ZAR", ILA: "ILS" };
+export const major = (currency: string) => (MINOR[currency] ? { currency: MINOR[currency], divide: 100 } : { currency, divide: 1 });
+
+const KINDS: Record<string, Kind> = { EQUITY: "Company", ETF: "Fund", MUTUALFUND: "Fund" };
+
+export function parseQuote(json: Json): Quote | null {
+  const result = at(json, "chart", "result", 0);
+  const meta = at(result, "meta");
+  const kind = KINDS[String(at(meta, "instrumentType"))];
+  const raw = num(at(meta, "regularMarketPrice"));
+  const ticker = text(at(meta, "symbol"));
+  const code = text(at(meta, "currency"));
+  if (!kind || raw === null || raw <= 0 || !ticker || !code) return null;
+  const { currency, divide } = major(code);
+  const closes = list(at(result, "indicators", "quote", 0, "close"));
+  const history = list(at(result, "timestamp")).flatMap((t, i) => {
+    const [time, close] = [num(t), num(closes[i])];
+    return time === null || close === null || close <= 0 ? [] : [{ date: isoDay(time), value: close / divide }];
+  });
+  const today = isoDay(num(at(meta, "regularMarketTime")) ?? Date.now() / 1000);
+  const before = history.filter((p) => p.date < today).at(-1)?.value;
+  const price = raw / divide;
+  const dividends = Object.values((at(result, "events", "dividends") ?? {}) as Record<string, Json>).flatMap((d) => {
+    const [date, amount] = [num(at(d, "date")), num(at(d, "amount"))];
+    return date === null || amount === null ? [] : [{ date: isoDay(date), amount: amount / divide }];
+  }).sort((a, b) => a.date.localeCompare(b.date));
+  return {
+    ticker, kind, name: text(at(meta, "longName")) ?? text(at(meta, "shortName")) ?? ticker, exchange: text(at(meta, "fullExchangeName")) ?? "",
+    price: { value: price, currency, period: "Latest price", source: SOURCE, updated: today, kind: "market" },
+    dayChange: before ? price / before - 1 : null, history, dividends,
+  };
+}
+
+export function parseSearch(json: Json): Match[] {
+  return list(at(json, "quotes")).flatMap((q) => {
+    const kind = KINDS[String(at(q, "quoteType"))];
+    const ticker = text(at(q, "symbol"));
+    return kind && ticker ? [{ ticker, kind, name: text(at(q, "longname")) ?? text(at(q, "shortname")) ?? ticker, exchange: text(at(q, "exchDisp")) ?? "" }] : [];
+  });
+}
+
+const SECTORS: Record<string, string> = {
+  realestate: "Property", consumer_cyclical: "Consumer goods", basic_materials: "Materials", consumer_defensive: "Everyday essentials", technology: "Technology",
+  communication_services: "Communication", financial_services: "Financial", utilities: "Utilities", industrials: "Industrial", energy: "Energy", healthcare: "Healthcare",
+};
+
+export function parseDetails(json: Json, price: number): Details {
+  const r = at(json, "quoteSummary", "result", 0);
+  const [about, stats, money, summary] = ["assetProfile", "defaultKeyStatistics", "financialData", "summaryDetail"].map((m) => at(r, m));
+  const currency = text(at(money, "financialCurrency"));
+  const next = list(at(r, "earningsTrend", "trend")).find((t) => at(t, "period") === "+1y");
+  const marketCap = num(at(r, "price", "marketCap")) ?? num(at(summary, "marketCap"));
+  const quarter = text(at(stats, "mostRecentQuarter", "fmt"));
+  const holdings = list(at(r, "topHoldings", "holdings")).flatMap((h) => {
+    const [name, share] = [text(at(h, "holdingName")) ?? text(at(h, "symbol")), num(at(h, "holdingPercent"))];
+    return name && share ? [{ name, share }] : [];
+  });
+  const sectors = list(at(r, "topHoldings", "sectorWeightings")).flatMap((s) => Object.entries((s ?? {}) as Record<string, Json>)).flatMap(([key, value]) => {
+    const share = num(value);
+    return share ? [{ name: SECTORS[key] ?? key, share }] : [];
+  }).sort((a, b) => b.share - a.share);
+  return {
+    profile: {
+      sector: text(at(about, "sector")), industry: text(at(about, "industry")), country: text(at(about, "country")),
+      employees: num(at(about, "fullTimeEmployees")), description: text(at(about, "longBusinessSummary")),
+    },
+    fund: holdings.length || sectors.length ? { holdings, sectors } : null,
+    snapshot: currency && quarter ? {
+      currency, marketCap, shares: marketCap && price > 0 ? marketCap / price : null,
+      origin: { currency, period: `12 months to ${day(quarter)}`, source: SOURCE, updated: quarter, kind: "reported" },
+      revenue: num(at(money, "totalRevenue")), netIncome: num(at(stats, "netIncomeToCommon")), ebitda: num(at(money, "ebitda")),
+      cash: num(at(money, "totalCash")), debt: num(at(money, "totalDebt")), recentGrowth: num(at(money, "revenueGrowth")),
+      expected: { revenueGrowth: num(at(next, "revenueEstimate", "growth")), earningsGrowth: num(at(next, "growth")), forwardPE: num(at(summary, "forwardPE")) },
+    } : null,
+  };
+}
+
+/** Yahoo's names for each yearly line. */
+export const ANNUAL = [
+  "TotalRevenue", "OperatingRevenue", "CostOfRevenue", "GrossProfit", "OperatingIncome", "InterestExpense", "TaxProvision", "NetIncome",
+  "NetIncomeCommonStockholders", "OrdinarySharesNumber", "CashCashEquivalentsAndShortTermInvestments", "CurrentAssets", "TotalAssets",
+  "CurrentLiabilities", "TotalDebt", "TotalLiabilitiesNetMinorityInterest", "StockholdersEquity", "OperatingCashFlow", "CapitalExpenditure",
+  "FreeCashFlow", "StockBasedCompensation", "CashDividendsPaid", "RepurchaseOfCapitalStock", "IssuanceOfCapitalStock",
+] as const;
+type Annual = (typeof ANNUAL)[number];
+
+const minus = (a: number | null, b: number | null) => (a === null || b === null ? null : a - b);
+const spent = (value: number | null) => (value === null ? null : Math.abs(value)); // cash going out arrives as a negative
+
+/**
+ * `sharesNow` is only used to spot foreign shares sold in bundles, such as TSMC in New York, where one share there stands for five at home.
+ */
+export function parseFinancials(json: Json, sharesNow: number | null): FinancialYear[] {
+  const byYear = new Map<string, { currency: string; values: Partial<Record<Annual, number>> }>();
+  for (const series of list(at(json, "timeseries", "result"))) {
+    const type = String(at(series, "meta", "type", 0));
+    for (const entry of list(at(series, type))) {
+      const [end, value] = [text(at(entry, "asOfDate")), num(at(entry, "reportedValue"))];
+      if (!end || value === null) continue;
+      const year = byYear.get(end) ?? { currency: text(at(entry, "currencyCode")) ?? "USD", values: {} };
+      year.values[type.replace("annual", "") as Annual] = value;
+      byYear.set(end, year);
+    }
+  }
+  const years = [...byYear].filter(([, y]) => y.values.NetIncome !== undefined).sort(([a], [b]) => a.localeCompare(b));
+  const lastShares = years.at(-1)?.[1].values.OrdinarySharesNumber;
+  const bundle = sharesNow && lastShares && sharesNow / lastShares < 0.6 ? sharesNow / lastShares : 1;
+  return years.map(([end, { currency, values }]) => {
+    const v = (key: Annual) => values[key] ?? null;
+    const [cost, gross, operatingIncome] = [v("CostOfRevenue"), v("GrossProfit"), v("OperatingIncome")];
+    const revenue = v("TotalRevenue") ?? (cost !== null && gross !== null ? cost + gross : v("OperatingRevenue"));
+    const netIncome = v("NetIncomeCommonStockholders") ?? v("NetIncome");
+    const count = v("OrdinarySharesNumber");
+    const shares = count ? count * bundle : null;
+    const dividendsPaid = spent(v("CashDividendsPaid"));
+    const label = `FY${end.slice(0, 4)}`;
+    const lines: Record<Line, number | null> = {
+      revenue, costOfSales: cost, grossProfit: gross, operatingCosts: minus(gross, operatingIncome), operatingIncome,
+      interest: spent(v("InterestExpense")), tax: v("TaxProvision"), netIncome, dilutedShares: shares, eps: netIncome !== null && shares ? netIncome / shares : null,
+      cash: v("CashCashEquivalentsAndShortTermInvestments"), currentAssets: v("CurrentAssets"), totalAssets: v("TotalAssets"),
+      currentLiabilities: v("CurrentLiabilities"), debt: v("TotalDebt"), equity: v("StockholdersEquity"),
+      totalLiabilities: v("TotalLiabilitiesNetMinorityInterest") ?? minus(v("TotalAssets"), v("StockholdersEquity")),
+      operatingCashFlow: v("OperatingCashFlow"), capex: spent(v("CapitalExpenditure")), freeCashFlow: v("FreeCashFlow"), stockPay: v("StockBasedCompensation"),
+      dividendsPaid, buybacks: spent(v("RepurchaseOfCapitalStock")), sharesIssued: v("IssuanceOfCapitalStock"),
+      dividendPerShare: dividendsPaid !== null && shares ? dividendsPaid / shares : null,
+    };
+    return { label, end, origin: { currency, period: `${label}, year to ${day(end)}`, source: SOURCE, updated: end, kind: "reported" }, lines };
+  });
+}
+
+/** Keeps stories Yahoo tags with this company, or that name it, because its search also returns loosely related ones. */
+export function parseNews(json: Json, ticker: string, name: string): Story[] {
+  const word = name.split(/[\s,]+/).find((w) => w.length > 3 && !/^(the|holdings|group)$/i.test(w))?.toLowerCase();
+  return list(at(json, "news")).flatMap((n) => {
+    const [title, url, time] = [text(at(n, "title")), text(at(n, "link")), num(at(n, "providerPublishTime"))];
+    if (!title || !url?.startsWith("https://") || time === null) return [];
+    const tagged = list(at(n, "relatedTickers")).includes(ticker) || (word !== undefined && title.toLowerCase().includes(word));
+    return tagged ? [{ title, url, date: isoDay(time), source: text(at(n, "publisher")) ?? "Unknown source", ticker }] : [];
+  }).sort((a, b) => b.date.localeCompare(a.date));
+}

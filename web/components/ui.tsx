@@ -18,8 +18,8 @@ export function Change({ value, digits }: { value: number; digits?: number }) {
 }
 
 export function Origin({ figure }: { figure: Source }) {
-  const kind = { reported: "Reported", estimated: "Estimate", sample: "Made-up sample" }[figure.kind];
-  return <p className="text-xs text-soft">{kind} · {figure.source}{figure.currency && ` · ${figure.currency}`} · {figure.period} · updated {day(figure.updated)}</p>;
+  const kind = { reported: "Reported", estimated: "Estimate", market: "Market price" }[figure.kind];
+  return <p className="text-xs text-soft">{kind} · {figure.source}{figure.currency && ` · ${figure.currency}`} · {figure.period}{figure.kind === "market" && `, ${day(figure.updated)}`}</p>;
 }
 
 export function PageHead({ title, children }: { title: string; children?: React.ReactNode }) {

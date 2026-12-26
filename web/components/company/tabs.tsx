@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const TABS = [["", "Overview"], ["/health", "Financial health"], ["/statements", "Statements"], ["/dividends", "Dividends"], ["/news", "News"]] as const;
+const TABS = [["", "Overview"], ["/health", "Financial health"], ["/valuation", "Valuation"], ["/statements", "Statements"], ["/dividends", "Dividends"], ["/news", "News"]] as const;
 
-export function CompanyTabs({ ticker }: { ticker: string }) {
+export function CompanyTabs({ ticker, fund }: { ticker: string; fund: boolean }) {
   const path = usePathname();
   const base = `/analyse/${ticker}`;
   const bar = useRef<HTMLElement>(null);
@@ -17,7 +17,7 @@ export function CompanyTabs({ ticker }: { ticker: string }) {
   return (
     <nav ref={bar} aria-label="Company" className="relative mb-6 overflow-x-auto border-b border-line">
       <ul className="flex min-w-max">
-        {TABS.map(([end, name]) => {
+        {TABS.filter(([end]) => !fund || end === "" || end === "/news").map(([end, name]) => {
           const here = decodeURIComponent(path).toLowerCase() === (base + end).toLowerCase();
           return <li key={name}><Link href={base + end} aria-current={here ? "page" : undefined} className={`flex min-h-11 items-center border-b-2 px-3 text-sm ${here ? "border-brand" : "border-transparent text-soft hover:text-ink"}`}>{name}</Link></li>;
         })}

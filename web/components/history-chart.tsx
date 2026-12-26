@@ -6,14 +6,16 @@ import { day } from "@/lib/format";
 
 export type Series = { key: string; name: string; color: string };
 type Row = { date: string } & Record<string, string | number>;
-const RANGES = { "6 months": 183, "1 year": 365, "3 years": 1100 } as const;
+const RANGES = { "6 months": 183, "1 year": 365, "3 years": 1096, "5 years": 1827 } as const; // in days
 type Range = keyof typeof RANGES;
 
 /** One or two lines on a single scale. With `rebase`, every range starts at 100 so the lines compare fairly. */
 export function HistoryChart({ rows, series, label, rebase = false, prefix = "" }: { rows: Row[]; series: Series[]; label: string; rebase?: boolean; prefix?: string }) {
   const [range, setRange] = useState<Range>("1 year");
   const shown = useMemo(() => {
-    const part = rows.slice(-RANGES[range]);
+    const last = rows.at(-1);
+    const from = last ? new Date(Date.parse(last.date) - RANGES[range] * 86_400_000).toISOString().slice(0, 10) : "";
+    const part = rows.filter((r) => r.date >= from);
     const first = part[0];
     if (!first) return [];
     const every = Math.ceil(part.length / 180);
@@ -25,6 +27,8 @@ export function HistoryChart({ rows, series, label, rebase = false, prefix = "" 
   }, [rows, range, series, rebase]);
   const write = (v: number) => prefix + v.toLocaleString("en-GB", { minimumFractionDigits: rebase ? 1 : 2, maximumFractionDigits: rebase ? 1 : 2 });
   const last = shown.at(-1);
+  const covers = rows[0] && rows.at(-1) ? (Date.parse(String(rows.at(-1)?.date)) - Date.parse(rows[0].date)) / 86_400_000 : 0;
+  const ranges = (Object.keys(RANGES) as Range[]).filter((r, i) => i === 0 || covers > RANGES[r] * 0.9);
 
   return (
     <div className="p-4">
@@ -35,7 +39,7 @@ export function HistoryChart({ rows, series, label, rebase = false, prefix = "" 
           ))}
         </ul>
         <div role="group" aria-label="Period" className="flex">
-          {(Object.keys(RANGES) as Range[]).map((r) => (
+          {ranges.map((r) => (
             <button key={r} type="button" aria-pressed={r === range} onClick={() => setRange(r)}
               className={`min-h-11 border-b-2 px-3 text-sm sm:min-h-9 ${r === range ? "border-brand" : "border-transparent text-soft hover:text-ink"}`}>{r}</button>
           ))}

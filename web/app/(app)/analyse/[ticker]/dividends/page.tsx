@@ -9,17 +9,19 @@ export const generateMetadata = (props: CompanyParams) => companyTitle(props, "d
 export default async function Dividends(props: CompanyParams) {
   const { company, years, latest } = await loadCompany(props);
   const paid = latest?.lines.dividendPerShare;
-  if (!latest || !paid) return <Panel title="Dividends"><p className="p-4">{latest && years.every((y) => !y.lines.dividendPerShare) ? `${company.name} has never paid a dividend in the years covered. Any return would have to come from the share price.` : "No dividend was paid in the latest year."}</p></Panel>;
+  if (!latest || !paid) return <Panel title="Dividends"><p className="p-4">{latest && years.every((y) => !y.lines.dividendPerShare) ? `There are no dividends in the accounts available for ${company.name}. Any return would have to come from the share price.` : "No dividend was paid in the latest year."}</p></Panel>;
   const currency = latest.origin.currency ?? "GBP";
-  const sameCurrency = currency === company.price.currency;
-  const payout = metrics(years, company.sector).find((m) => m.key === "payout")?.latest;
+  const yearAgo = new Date(Date.parse(company.price.updated) - 365 * 86_400_000).toISOString().slice(0, 10);
+  const recent = company.dividends.filter((d) => d.date > yearAgo).reduce((sum, d) => sum + d.amount, 0);
+  const payout = metrics(years, company.profile.industry).find((m) => m.key === "payout")?.latest;
   const cover = payout ? 1 / payout : null;
-  const five = years.at(-6)?.lines.dividendPerShare;
+  const span = Math.min(5, years.length - 1);
+  const before = years.at(-1 - span)?.lines.dividendPerShare;
   const streak = dividendStreak(years);
   const facts: [string, string, string][] = [
-    ["Dividend yield", sameCurrency ? share(paid / company.price.value) : "No data", "Last year's dividend against today's price"],
+    ["Dividend yield", recent ? share(recent / company.price.value) : "None", "Paid over the last 12 months, against today's price"],
     ["Paid per share", money(paid, currency, 3), latest.label],
-    ["Growth", five ? percent((paid / five) ** (1 / 5) - 1) : "No data", "Average per year over 5 years"],
+    ["Growth", before && span > 0 ? percent((paid / before) ** (1 / span) - 1) : "No data", `Average per year over ${span} years`],
     ["Raised in a row", `${streak} year${streak === 1 ? "" : "s"}`, "Up to the latest year"],
     ["Covered by profit", cover ? `${cover.toFixed(1)}x` : "Not covered", "Below about 1.3x is a warning sign"],
   ];

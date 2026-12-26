@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Origin, Panel } from "@/components/ui";
 import { type CompanyParams, companyTitle, loadCompany } from "@/lib/company";
 import type { Line } from "@/lib/data/types";
+import { day } from "@/lib/format";
 
 export const generateMetadata = (props: CompanyParams) => companyTitle(props, "statements");
 
@@ -36,7 +37,7 @@ export default async function Statements({ params, searchParams }: CompanyParams
       <Panel title={chosen.name} note={`${latest.origin.currency} millions, except per share · newest first`}>
         <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${chosen.name}, scrolls sideways`}>
           <table className="w-full text-sm">
-            <thead><tr><th scope="col" className="sticky left-0 bg-panel px-4 py-2 text-left font-normal text-soft">Year to 31 Dec</th>{newest.map((y) => <th key={y.label} scope="col" className="num px-3 py-2 text-right font-normal text-soft">{y.label}</th>)}</tr></thead>
+            <thead><tr><th scope="col" className="sticky left-0 bg-panel px-4 py-2 text-left font-normal text-soft">Financial year</th>{newest.map((y) => <th key={y.label} scope="col" className="num px-3 py-2 text-right font-normal text-soft">{y.label}<span className="block text-xs">to {day(y.end).replace(/^\d+ /, "")}</span></th>)}</tr></thead>
             <tbody>{rows.map(([line, name, total]) => (
               <tr key={line} className={`border-t border-line ${total ? "font-semibold" : ""}`}>
                 <th scope="row" className="sticky left-0 min-w-36 bg-panel px-4 py-2.5 text-left sm:min-w-56" style={{ fontWeight: "inherit" }}>{name}</th>

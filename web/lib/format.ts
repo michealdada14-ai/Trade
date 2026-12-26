@@ -1,5 +1,8 @@
+/** Several currencies use "$", so only US dollars get it alone. Others show as NT$, CA$ and so on. */
+const PLAIN = ["GBP", "USD", "EUR"];
+
 export const money = (value: number, currency: string | null, digits = 2) =>
-  new Intl.NumberFormat("en-GB", { style: "currency", currency: currency ?? "GBP", currencyDisplay: "narrowSymbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+  new Intl.NumberFormat("en-GB", { style: "currency", currency: currency ?? "GBP", currencyDisplay: PLAIN.includes(currency ?? "GBP") ? "narrowSymbol" : "symbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
 
 export const percent = (value: number, digits = 1) =>
   new Intl.NumberFormat("en-GB", { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits, signDisplay: "exceptZero" }).format(value);
