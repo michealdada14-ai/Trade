@@ -1,6 +1,6 @@
-export type Section = { path: string; name: string; group: string; phase?: number; intro?: string; planned?: string[] };
+export type Section = { path: string; name: string; group: string; };
 
-/** One list drives the menu, the page titles and the "coming next" pages. */
+/** One list drives the menu. */
 export const SECTIONS: Section[] = [
   { path: "/", name: "Dashboard", group: "Overview" },
   { path: "/news", name: "News", group: "Overview" },
@@ -10,7 +10,7 @@ export const SECTIONS: Section[] = [
   { path: "/forecasts", name: "Forecasts", group: "Research" },
   { path: "/risks", name: "Risks", group: "Research" },
   { path: "/compare", name: "Compare", group: "Research" },
-  { path: "/analyst", name: "AI analyst", group: "Research", phase: 8, intro: "Ask questions about a company. It only runs when you press Ask.", planned: ["Answers based on the figures in this site", "Saved reports, so you never pay for the same one twice", "A daily spending limit"] },
+  { path: "/analyst", name: "AI analyst", group: "Research" },
   { path: "/screener", name: "Screener", group: "Discover" },
   { path: "/watchlist", name: "Watchlist", group: "Discover" },
   { path: "/portfolio", name: "Portfolio", group: "Your money" },

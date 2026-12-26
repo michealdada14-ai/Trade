@@ -3,6 +3,7 @@ import { Usage } from "@/components/usage";
 import { PageHead, Panel } from "@/components/ui";
 import { logout } from "@/lib/auth/actions";
 import { SESSION_DAYS } from "@/lib/auth/session";
+import { analystOn, monthlyLimit } from "@/lib/analyst";
 import { isLinked, loadBroker, TROUBLE } from "@/lib/broker";
 import { data } from "@/lib/data";
 
@@ -21,7 +22,7 @@ export default async function Settings() {
           </div>
         </Panel>
         <Panel title="Services in use">
-          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>{isLinked() ? "Trading 212, view only" : "Private Vercel storage"}</dd><dt>Claude AI</dt><dd>Off</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>None</dd></dl>
+          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>{isLinked() ? "Trading 212, view only" : "Private Vercel storage"}</dd><dt>Claude AI</dt><dd>{analystOn() ? `On, up to $${monthlyLimit().toFixed(2)} a month` : "Off"}</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>{analystOn() ? "Claude AI only" : "None"}</dd></dl>
         </Panel>
         <Panel title="Trading 212" note={broker ? (broker.trouble ? "Problem" : "Linked") : "Not linked"} className="md:col-span-2">
           <div className="space-y-3 p-4">

@@ -39,6 +39,7 @@ export default async function Overview(props: CompanyParams) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       {answers.length > 0 && <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-3 lg:grid-cols-4">{answers.map(([question, page, answer]) => <li key={question}><Link href={`/analyse/${company.ticker}/${page}`} className="block h-full bg-panel p-4 hover:bg-raised"><span className="block text-sm text-soft">{question}</span><span className="text-xl">{answer}</span></Link></li>)}</ul>}
+      {report && <Link href={`/analyst?t=${company.ticker}`} className="button justify-self-start lg:col-span-3">Ask the AI analyst</Link>}
       <Panel title="Share price" note={unitName(company.quotedIn)} className="lg:col-span-2">
         <HistoryChart rows={company.history.map((p) => ({ date: p.date, price: p.value }))} series={[{ key: "price", name: company.name, color: "var(--color-series-1)" }]} label={`${company.name} share price`} currency={company.quotedIn} />
       </Panel>

@@ -33,9 +33,10 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 - `lib/store.ts`: one private file for holdings and the watchlist. It won't overwrite a newer change made on another device.
 - `lib/broker.ts`: reads holdings and cash from Trading 212. It only sends viewing requests and has no code for orders.
 - `lib/engine/ideas.ts` and `lib/new-ideas.ts`: the Suggestions page, also from fixed rules.
+- `lib/analyst.ts`: the only code that calls Claude, and only when asked. `lib/engine/book.ts` holds the spending limits and saved reports, and `lib/engine/brief.ts` the facts sent.
 - `lib/engine/find.ts`: search that copes with names like B&M, over every London-listed company.
 - `lib/auth/`: password check, signed 30-day session and a limit on wrong guesses (counted per server, so approximate).
 
 ## Phases
 1 structure and design (done) · 2 company analysis (done) · 3 valuation (done) · 4 scores and forecasts (done) · 5 rivals, risks, screener (done) ·
-6 portfolio and watchlist (done) · 7 longer US history from official filings (done) · 8 optional Claude AI with limits · 9 testing and launch
+6 portfolio and watchlist (done) · 7 longer US history from official filings (done) · 8 optional Claude AI with limits (done) · 9 testing and launch

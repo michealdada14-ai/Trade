@@ -18,7 +18,7 @@ function Links({ onPick }: { onPick?: () => void }) {
           return (
             <li key={s.path}>
               <Link href={s.path} onClick={onPick} aria-current={here ? "page" : undefined}
-                className={`flex min-h-10 items-center border-l-2 px-3 text-sm hover:bg-raised ${here ? "border-brand bg-raised" : "border-transparent"} ${s.phase ? "text-soft" : ""}`}>
+                className={`flex min-h-10 items-center border-l-2 px-3 text-sm hover:bg-raised ${here ? "border-brand bg-raised" : "border-transparent"}`}>
                 {s.name}
               </Link>
             </li>
