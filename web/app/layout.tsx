@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: { default: "White Lotus", template: "%s · White Lotus" },
   description: "Private long-term investment research.",
   robots: { index: false, follow: false },
+  other: { "apple-mobile-web-app-capable": "yes" }, // Next only writes the newer name, which some iPhones ignore
   appleWebApp: { title: "White Lotus", statusBarStyle: "black" },
   openGraph: { title: "White Lotus", description: "Private long-term investment research.", type: "website" },
 };

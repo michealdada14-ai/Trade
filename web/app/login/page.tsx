@@ -17,15 +17,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const query = await searchParams;
   const next = safePath(query.next);
   const name = unlockName((await headers()).get("user-agent"));
-  const known = (await cookies()).has(KNOWN_COOKIE); // it was turned on here before, so it goes first
+  const known = (await cookies()).has(KNOWN_COOKIE); // only where it's been turned on, or the phone would show an empty list
   const typed = <LoginForm next={next} problem={problemFrom(query.problem)} second={known} />;
-  const face = <FaceLogin next={next} name={name} known={known} auto={known && !query.problem && !query.out} />;
   return (
     <main className="flex min-h-dvh flex-col overflow-hidden">
       <div className="mx-auto w-full max-w-sm px-5 pt-[9dvh]">
         <div className="mb-10 text-xl"><Logo /></div>
         <h1 className="mb-6 text-4xl">Play the long game</h1>
-        {!problem ? <div className="space-y-6">{known ? <>{face}{typed}</> : <>{typed}{face}</>}</div> :
+        {!problem ? <div className="space-y-6">{known && <FaceLogin next={next} name={name} auto={!query.problem && !query.out} />}{typed}{!known && name === "Face ID" && <p className="text-sm text-soft">You can turn on Face ID once you&apos;re in.</p>}</div> :
           <p role="alert" className="card p-5">{problem === "short" ? "The site is locked because its password is too short." : "The site is locked because it has no password yet."} In Vercel, set <code className="num text-sm">APP_PASSWORD</code> to at least {MIN_PASSWORD} characters, then redeploy.</p>}
         <p className="mt-6 flex gap-5 text-sm text-soft"><Link href="/privacy" className="link">Privacy</Link><Link href="/terms" className="link">Terms</Link></p>
       </div>

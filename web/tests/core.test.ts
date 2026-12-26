@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { visits } from "@/lib/browser-store";
 import { clearFailures, isBlocked, recordFailure } from "@/lib/auth/limit";
 import { isAway } from "@/lib/auth/lock";
-import { createToken, isConfigured, passwordMatches, renewToken, safePath, setupProblem, tokenIsValid } from "@/lib/auth/session";
+import { createToken, isConfigured, isRecent, passwordMatches, renewToken, safePath, setupProblem, tokenIsValid } from "@/lib/auth/session";
 import { attention, type Holding, pastValue, readHoldings, summarise } from "@/lib/portfolio";
 
 const PASSWORD = "a long test password";
@@ -32,6 +32,13 @@ describe("private access", () => {
     let now = 0;
     while (kept) { now += minute; kept = renewToken(kept, now); }
     expect(now).toBe(12 * 60 * minute);
+  });
+  it("only skips the password for five minutes after a login, however often it's renewed", () => {
+    const minute = 60_000;
+    let token = createToken(0);
+    for (let now = minute; now < 5 * minute; now += minute) { token = renewToken(token, now) ?? ""; expect(isRecent(token, now)).toBe(true); }
+    expect(tokenIsValid(token, 5 * minute)).toBe(true);
+    expect(isRecent(token, 5 * minute)).toBe(false);
   });
   it("knows when the page was left too long ago, or closed", () => {
     expect(isAway(undefined)).toBe(false);

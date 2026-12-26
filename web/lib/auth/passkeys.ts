@@ -3,13 +3,16 @@ import { randomBytes } from "node:crypto";
 import { type AuthenticationResponseJSON, generateAuthenticationOptions, generateRegistrationOptions, type RegistrationResponseJSON, verifyAuthenticationResponse, verifyRegistrationResponse } from "@simplewebauthn/server";
 import { z } from "zod";
 import { storedFile } from "../store";
-import { seal, sealMatches } from "./session";
+import { seal, sealMatches, sessionCookie } from "./session";
 
 /** Holds the question a device has to sign, for as long as it's allowed to take. */
 export const CHECK_COOKIE = "face_check";
 export const CHECK_MINUTES = 5;
-/** Remembers to offer Face ID first on this device. It can't log anyone in. */
+/** Holds the id of this device's key, so Face ID is only offered where it's been turned on. It can't log anyone in. */
 export const KNOWN_COOKIE = "face_id";
+export const knownCookie = () => ({ ...sessionCookie(), maxAge: 400 * 86_400 });
+/** Set by "Not now", so the offer isn't made every time. */
+export const LATER_COOKIE = "face_later";
 
 const code = z.string().regex(/^[\w-]{1,4000}$/);
 const Key = z.object({ id: code, key: code, host: z.string(), name: z.string(), added: z.string(), used: z.string().optional(), count: z.number(), seal: z.string() });
@@ -92,19 +95,19 @@ const AddReply = z.object({
   id: code, rawId: code, type: z.literal("public-key"), clientExtensionResults: z.looseObject({}).catch({}),
   response: z.object({ clientDataJSON: code, attestationObject: z.string().regex(/^[\w-]{1,20000}$/) }),
 });
-export async function finishAdd(site: Site, ticket: string | undefined, reply: unknown, name: string): Promise<boolean> {
+export async function finishAdd(site: Site, ticket: string | undefined, reply: unknown, name: string): Promise<string | null> {
   const challenge = readTicket(ticket, "add", site);
   const parsed = AddReply.safeParse(reply);
-  if (!challenge || !parsed.success) return false;
+  if (!challenge || !parsed.success) return null;
   const result = await verifyRegistrationResponse({
     response: parsed.data as RegistrationResponseJSON, expectedChallenge: challenge, expectedOrigin: site.origin, expectedRPID: site.host, requireUserVerification: true, supportedAlgorithmIDs: ALGORITHMS,
   }).catch(() => null);
-  if (!result?.verified) return false;
+  if (!result?.verified) return null;
   const { id, publicKey, counter } = result.registrationInfo.credential;
   const made = { id, key: Buffer.from(publicKey).toString("base64url"), host: site.host };
   const key: Key = { ...made, name, added: today(), count: counter, seal: seal("passkey", sealed(made)) ?? "" };
   await file.change((s) => ({ ...s, keys: [...s.keys.filter((k) => works(k) && k.id !== id), key] }));
-  return true;
+  return id;
 }
 
 export const removeKey = (id: string) => file.change((s) => ({ ...s, keys: s.keys.filter((k) => k.id !== id) }));

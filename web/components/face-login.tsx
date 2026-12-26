@@ -7,8 +7,8 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 const FRESH = 4 * 60_000; // the question lasts five minutes
 const never = () => () => {};
 
-export function FaceLogin({ next, name, known, auto }: { next: string; name: string; known: boolean; auto: boolean }) {
-  const able = useSyncExternalStore(never, browserSupportsWebAuthn, () => known);
+export function FaceLogin({ next, name, auto }: { next: string; name: string; auto: boolean }) {
+  const able = useSyncExternalStore(never, browserSupportsWebAuthn, () => true);
   const kept = useRef<{ options: PublicKeyCredentialRequestOptionsJSON; at: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
@@ -31,11 +31,11 @@ export function FaceLogin({ next, name, known, auto }: { next: string; name: str
       setProblem(why === "old" ? "That login isn't in use any more. Log in with your password, then turn it on again in Settings." : "That didn't work. Try again, or use your password.");
     } catch (error) {
       const stopped = error instanceof Error && ["NotAllowedError", "AbortError"].includes(error.name);
-      if (asked) setProblem(!stopped ? "That didn't work. Try again, or use your password." : known ? "That was cancelled or didn't match. Try again, or use your password." : "That didn't go through. If you haven't turned it on here yet, log in with your password and open Settings.");
+      if (asked) setProblem(!stopped ? "That didn't work. Try again, or use your password." : "That was cancelled or didn't match. Try again, or use your password. If your phone says it has no passkeys, log in and turn it on again in Settings.");
     }
     setBusy(false);
     load().catch(() => {});
-  }, [known, load, next]);
+  }, [load, next]);
   /** Fetched before it's needed, because phones only open Face ID straight after a tap. */
   useEffect(() => {
     const prepare = async () => { if (document.visibilityState === "visible" && Date.now() - (kept.current?.at ?? 0) > FRESH) await load().catch(() => {}); };
@@ -51,9 +51,8 @@ export function FaceLogin({ next, name, known, auto }: { next: string; name: str
   const Icon = name === "Face ID" ? ScanFace : KeyRound;
   return (
     <div>
-      <button type="button" onClick={() => unlock(true)} disabled={busy} className={`${known ? "button" : "button-quiet"} w-full`}><Icon size={20} aria-hidden="true" />{busy ? "Checking" : `Log in with ${name}`}</button>
+      <button type="button" onClick={() => unlock(true)} disabled={busy} className={"button w-full"}><Icon size={20} aria-hidden="true" />{busy ? "Checking" : `Log in with ${name}`}</button>
       <p role="status" className="mt-2 text-sm text-loss empty:hidden">{problem}</p>
-      {!known && !problem && <p className="mt-2 text-sm text-soft">Turn this on in Settings once you&apos;re logged in.</p>}
     </div>
   );
 }

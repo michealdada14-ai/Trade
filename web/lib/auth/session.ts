@@ -50,6 +50,11 @@ function startOf(token: string | undefined, now: number): number | null {
   if (extra !== undefined || !nonce || !sealMatches("session", `${expires}.${started}.${nonce}`, signature)) return null;
   return Number(expires) > now && now - Number(started) < LONGEST_HOURS * 3_600_000 ? Number(started) : null;
 }
+/** Logged in within the last five minutes, so there's no need to ask for the password again. */
+export function isRecent(token: string | undefined, now = Date.now()): boolean {
+  const started = startOf(token, now);
+  return started !== null && now - started < 5 * 60_000;
+}
 export const tokenIsValid = (token: string | undefined, now = Date.now()) => startOf(token, now) !== null;
 
 export function renewToken(token: string | undefined, now = Date.now()): string | null {

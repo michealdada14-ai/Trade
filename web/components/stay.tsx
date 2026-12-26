@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AWAY, AWAY_SECONDS, loginFor } from "@/lib/auth/lock";
+import { APP, AWAY, AWAY_SECONDS, loginFor } from "@/lib/auth/lock";
 import { read, write } from "@/lib/browser-store";
 import { keepDraft, restoreDraft } from "@/lib/drafts";
 import { Lotus } from "./lotus";
@@ -15,7 +15,7 @@ export function Stay({ version }: { version: string }) {
   const [note, setNote] = useState("");
   useEffect(() => {
     const cover = document.documentElement.dataset;
-    const app = (navigator as { standalone?: boolean }).standalone === true || matchMedia("(display-mode: standalone)").matches;
+    const app = (navigator as { standalone?: boolean }).standalone === true || matchMedia(APP).matches;
     const setAway = (value: string, age: number) => { document.cookie = `${AWAY}=${value};path=/;max-age=${age};samesite=lax${location.protocol === "https:" ? ";secure" : ""}`; };
     let [locked, renewed, call] = [false, 0, new AbortController()];
 

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { FaceKeys, FaceSetup } from "@/components/face-setup";
 import { TopUp } from "@/components/top-up";
 import { Usage } from "@/components/usage";
 import { PageHead, Panel } from "@/components/ui";
 import { logout } from "@/lib/auth/actions";
 import { unlockName } from "@/lib/auth/device";
-import { readKeys, siteFrom } from "@/lib/auth/passkeys";
+import { KNOWN_COOKIE, readKeys, siteFrom } from "@/lib/auth/passkeys";
+import { COOKIE, isRecent } from "@/lib/auth/session";
 import { AWAY_SECONDS } from "@/lib/auth/lock";
 import { analystOn, monthlyLimit } from "@/lib/analyst";
 import { isLinked, loadBroker, TROUBLE } from "@/lib/broker";
@@ -20,7 +21,9 @@ export default async function Settings() {
   const sent = await headers();
   const name = unlockName(sent.get("user-agent"));
   const host = siteFrom(sent)?.host;
+  const jar = await cookies();
   const [broker, keys] = await Promise.all([loadBroker(), readKeys().catch(() => null)]);
+  const on = keys?.some((k) => k.host === host && k.id === jar.get(KNOWN_COOKIE)?.value) ?? false;
   return (
     <>
       <PageHead title="Settings" />
@@ -31,11 +34,11 @@ export default async function Settings() {
             <form action={logout}><button className="button-quiet">Log out</button></form>
           </div>
         </Panel>
-        <Panel title={name === "Face ID" ? "Face ID login" : "Passkey login"} note={keys?.some((k) => k.host === host) ? "On" : "Off"}>
+        <Panel title={name === "Face ID" ? "Face ID login" : "Passkey login"} note={on ? "On for this device" : "Off for this device"}>
           <div className="space-y-4 p-5">
             {keys === null ? <p role="alert" className="text-loss">Your saved devices didn&apos;t load. Try again in a moment.</p> : <>
               {keys.length > 0 && <FaceKeys keys={keys.map((k) => ({ id: k.id, name: k.name, about: `Added ${day(k.added)}${k.used ? `, last used ${day(k.used)}` : ""}${k.host === host ? "" : `, for ${k.host}`}` }))} />}
-              {canSave() ? <FaceSetup name={name} more={keys.some((k) => k.host === host)} /> : <p>This needs private storage, which isn&apos;t set up.</p>}
+              {!canSave() ? <p>This needs private storage, which isn&apos;t set up.</p> : on ? <p className="text-sm text-soft">If it stops working, remove it here, then turn it on again. To add another device, log in on it.</p> : <FaceSetup name={name} recent={isRecent(jar.get(COOKIE)?.value)} />}
             </>}
             <p className="text-sm text-soft">Your password still works. {name === "Face ID" ? "Your iPhone accepts its passcode if Face ID fails, so keep that private." : "Your device may accept its PIN instead, so keep that private."} Changing the site&apos;s password turns this off everywhere.</p>
           </div>

@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { checkPassword } from "@/lib/auth/limit";
+import { deviceFrom } from "@/lib/auth/device";
+import { KNOWN_COOKIE, knownCookie, readKeys, siteFrom } from "@/lib/auth/passkeys";
 import type { Problem } from "@/lib/auth/problems";
 import { isConfigured, safePath, startSession } from "@/lib/auth/session";
 
@@ -22,6 +24,12 @@ export async function POST(request: Request): Promise<Response> {
   if (!parsed.success) return back(form && !form.get("password") ? "empty" : "failed");
   const answer = await checkPassword(request.headers, parsed.data.password);
   if (answer !== "right") return back(answer);
-  startSession(await cookies());
+  const jar = await cookies();
+  startSession(jar);
+  // A new home-screen icon forgets that Face ID is on, but the phone still has the key.
+  const [host, name] = [siteFrom(request.headers)?.host, deviceFrom(request.headers.get("user-agent"))];
+  const keys = (await readKeys().catch(() => [])).filter((k) => k.host === host);
+  const key = keys.find((k) => k.id === jar.get(KNOWN_COOKIE)?.value) ?? keys.find((k) => k.name === name);
+  if (key) jar.set(KNOWN_COOKIE, key.id, knownCookie());
   return go(next);
 }
