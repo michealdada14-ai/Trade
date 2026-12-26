@@ -60,9 +60,7 @@
   },
   {
    "line": "That's worse. That is so much worse.",
-   "sfx": [
-    "gasp@=so"
-   ],
+   "sfx": [],
    "pause": 0.05
   },
   {
@@ -164,7 +162,7 @@
   {
    "line": "It's {F***ING} Tyler.",
    "sfx": [
-    "laugh@=tyler+0.1",
+    "laugh_man@=tyler+0.15",
     "boom@=tyler"
    ]
   }

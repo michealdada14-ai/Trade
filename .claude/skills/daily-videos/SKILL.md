@@ -54,6 +54,7 @@ Example: `stories/daily/2026-12-26_called_her_mom.json` (lines, pauses, sfx) + `
 - Voice: always `"narration": "natural"`, `"speed": 1.44` (`pipeline/natural.py`). Never force pitch or stretch words: the user rejected both line-by-line narration ("static")
   and hand-directed pitch (unnatural). Let the writing and punctuation carry it. `pause` 0.3+ only for real silences; keep a punchline in the same passage as its set-up.
   Read the "misheard" list in the log: rewrite any line that keeps failing.
+- Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
 - Sound effects land on words: `"boom@=globe+0.1"`.
 - Shared code: `renderer/lowpoly/people.js` (poses, faces), `kit.js` (rooms, signs), `main.js` (the `c` helpers: put, show, hold, push, at("word")).
 

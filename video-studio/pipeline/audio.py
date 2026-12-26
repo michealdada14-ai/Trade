@@ -135,18 +135,12 @@ def sfx_punch():
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) + bp(rng.standard_normal(len(tt)), 500, 2500) * .7) * env(len(tt), .001, .05)
 
 
-def sfx_laugh():
-    out = np.zeros(int(1.5 * SR))
-    for v in range(5):
-        f0 = 330 + 60 * v; at = .05 * v
-        while at < 1.25:
-            d = .09; tt = t_(d); saw = 2 * ((f0 * (1 + .12 * np.sin(at * 9 + v)) * tt) % 1) - 1
-            s = bp(saw, 700 + v * 60, 1500 + v * 90) * np.sin(np.pi * tt / d) ** 2 * (1.3 - at) * .5
-            i = int(at * SR); out[i:i + len(s)] += s; at += .15 + .012 * v
-    return out
+def recorded(name):
+    """a real recording from pipeline/sounds (human sounds must never be synthesized: they come out creepy)"""
+    return lambda: sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', name + '.ogg'))[0]
 
 
-SFX = {'pencil': sfx_pencil, 'chime': sfx_chime, 'crash': sfx_crash, 'punch': sfx_punch, 'laugh': sfx_laugh, 'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
+SFX = {'pencil': sfx_pencil, 'chime': sfx_chime, 'crash': sfx_crash, 'punch': sfx_punch, 'laugh': recorded('laugh'), 'laugh_man': recorded('laugh_man'), 'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
        'sparkle': sfx_sparkle, 'ding': sfx_ding, 'gasp': sfx_gasp, 'heartbeat': sfx_heartbeat}
 
 
