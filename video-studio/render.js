@@ -26,7 +26,7 @@ async function openPage(port) {
   const page = await browser.newPage();
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/renderer/${story.style === 'cartoon' ? 'cartoon' : 'index'}.html`);
+  await page.goto(`http://127.0.0.1:${port}/renderer/${['cartoon', 'lowpoly'].includes(story.style) ? story.style : 'index'}.html`);
   await page.waitForFunction(() => window.API);
   await page.evaluate(([s, t, q]) => window.API.load(s, t, q), [story, tl, quality]);
   return { browser, page };

@@ -109,7 +109,44 @@ def sfx_heartbeat():
     return out * 0.9
 
 
-SFX = {'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
+def sfx_pencil():
+    out = np.zeros(int(1.1 * SR))
+    for at, g in [(0, 1), (0.16, .6), (0.27, .4), (0.35, .28), (0.41, .2), (0.46, .14)]:
+        tt = t_(0.05); s = (np.sin(2 * np.pi * 2300 * tt) + .6 * np.sin(2 * np.pi * 3700 * tt)) * env(len(tt), 0.0005, 0.010)
+        i = int(at * SR); out[i:i + len(s)] += s * g
+    return out * 0.9
+
+
+def sfx_chime():
+    out = np.zeros(int(1.0 * SR))
+    for i, m in enumerate([79, 76, 72]):
+        tt = t_(0.5); s = np.sin(2 * np.pi * note_hz(m) * tt) * env(len(tt), 0.004, 0.2); j = int(i * 0.17 * SR); out[j:j + len(s)] += s * .45
+    return out
+
+
+def sfx_crash():
+    tt = t_(0.9); n = rng.standard_normal(len(tt)); s = hp(n, 1500) * env(len(tt), .001, .18) + bp(n, 200, 900) * env(len(tt), .001, .1)
+    for f in (1870, 2930, 4210): s += np.sin(2 * np.pi * f * tt) * env(len(tt), .001, .15) * .3
+    return s * .5
+
+
+def sfx_punch():
+    tt = t_(0.22); f = 160 * np.exp(-tt * 14) + 50
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) + bp(rng.standard_normal(len(tt)), 500, 2500) * .7) * env(len(tt), .001, .05)
+
+
+def sfx_laugh():
+    out = np.zeros(int(1.5 * SR))
+    for v in range(5):
+        f0 = 330 + 60 * v; at = .05 * v
+        while at < 1.25:
+            d = .09; tt = t_(d); saw = 2 * ((f0 * (1 + .12 * np.sin(at * 9 + v)) * tt) % 1) - 1
+            s = bp(saw, 700 + v * 60, 1500 + v * 90) * np.sin(np.pi * tt / d) ** 2 * (1.3 - at) * .5
+            i = int(at * SR); out[i:i + len(s)] += s; at += .15 + .012 * v
+    return out
+
+
+SFX = {'pencil': sfx_pencil, 'chime': sfx_chime, 'crash': sfx_crash, 'punch': sfx_punch, 'laugh': sfx_laugh, 'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
        'sparkle': sfx_sparkle, 'ding': sfx_ding, 'gasp': sfx_gasp, 'heartbeat': sfx_heartbeat}
 
 
@@ -184,6 +221,10 @@ def main(story_path, out_dir):
     dur = tl['duration']
     m = music(dur, story.get('music', 'tense'), story.get('bpm', 100),
               sum(map(ord, story['title'])) % 7 - 3 if story.get('style') == 'cartoon' else 0)
+    gain = np.ones(len(m))   # "quiet": true on a beat cuts the music, for awkward silences
+    for b, tb in zip(story['beats'], tl['beats']):
+        if b.get('quiet'): gain[int(tb['start'] * SR):int(tb['end'] * SR)] = 0
+    k = int(.06 * SR); m = m * np.convolve(gain, np.ones(k) / k, 'same')
     sf.write(os.path.join(out_dir, 'music.wav'), m.astype(np.float32), SR)
 
     out = np.zeros(int((dur + 2) * SR))
@@ -196,9 +237,9 @@ def main(story_path, out_dir):
     prev_set, prev_money = None, None
     for b, tb in zip(story['beats'], tl['beats']):
         st, en = tb['start'], tb['end']; d = en - st
-        if b['set'] != prev_set and prev_set is not None:
+        if b.get('set') != prev_set and prev_set is not None:
             put('whoosh', st - 0.2, 0.7)
-        prev_set = b['set']
+        prev_set = b.get('set')
         if 'money' in b and b['money'] != prev_money:
             if prev_money is not None:
                 at = st + b.get('moneyAt', 0.15) * d
@@ -222,7 +263,7 @@ def main(story_path, out_dir):
         for s in b.get('sfx', []):
             name, _, frac = s.partition('@')
             put(name, st + (float(frac) if frac else 0.0) * d)
-        if 'rain' in fx or (story.get('style') != 'cartoon' and b['set'] == 'street' and b.get('rain', True) is not False):
+        if 'rain' in fx or (story.get('style') not in ('cartoon', 'lowpoly') and b.get('set') == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
             rain = bp(rng.standard_normal(n1 - n0), 1500, 8000) * 0.06
             rain *= np.minimum(1, np.minimum(np.arange(n1 - n0), np.arange(n1 - n0)[::-1]) / (0.2 * SR))

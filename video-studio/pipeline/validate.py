@@ -17,6 +17,12 @@ for path in sys.argv[1:]:
         print(f'{path}: {"OK" if not errs else str(len(errs)) + " problems"}  ({len(s["beats"])} beats, cartoon)')
         for e in errs: print('   ', e)
         bad += len(errs); continue
+    if s.get('style') == 'lowpoly':   # staging lives in renderer/lowpoly/stories/<module>.js, one function per beat
+        import os, re
+        js = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'renderer', 'lowpoly', 'stories', s['module'] + '.js')
+        n = len(re.findall(r'^  // beat ', open(js).read(), re.M)) if os.path.exists(js) else 0
+        ok = n == len(s['beats']); bad += not ok
+        print(f'{path}: {"OK" if ok else "staging has %d beats" % n}  ({len(s["beats"])} beats, lowpoly)'); continue
     cast = set(s['cast'])
     for i, b in enumerate(s['beats']):
         w = f'beat {i+1}'

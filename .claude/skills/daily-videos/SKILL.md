@@ -43,17 +43,15 @@ If one video cannot be made, deliver the others and say plainly which failed and
 - 1-3 custom `sprites` per story for the object the story is about. That is what stops the videos looking alike.
 - Different narrator character colours, `seed`, `music` and `time` of day for every video.
 
-## Comedy style (the user asked for this on 2026-12-26: make the videos funny like this)
+## Comedy style (requested by the user 2026-12-26; replaces the inked cartoons)
 
-Use it for every cartoon, true or fictional. Examples: `stories/daily/2026-12-26_funny_*.json`. It overrides the word and length numbers above.
-- Top level: `"captions":"word"`, `"pace":"fast"`, `"speed":1.3`, `"music":"funny"`. 220-250 words, 22-24 beats, 50-60 seconds.
-- Second person, present tense: "You're a brand new island. You're two weeks old, and you're already on fire." Put the viewer inside the story.
-- Ordinary, relatable problem, then every line makes it worse. Deadpan voice, oddly exact details ("nine minutes", "four scarves").
-- Joke shape: set-up line, then a very short line that undercuts it ("You are not fine."), with `pause` 0.2-0.5 on the short one only.
-- Plant a small detail early (Kevin, Graham, the beret) and bring it back as the last line.
-- About 5 bleeps per video, on the punch word: write `{F***ING}` in the line. It plays a bleep; the swear word is never spoken.
-- Give objects faces (sprites with several expressions). Show the reaction right after the joke.
-- True stories: the events stay sourced and true; only the reactions and comparisons are jokes. Invent everything else; never reuse another creator's story.
+The user called the flat inked cartoon versions "terrible". Make low-poly 3D comedies instead: `"style": "lowpoly"`.
+Example: `stories/daily/2026-12-26_called_her_mom.json` (lines, pauses, sfx) + `renderer/lowpoly/stories/called_her_mom.js` (staging, one function per beat).
+- Story: an everyday embarrassment everyone has lived through (school, parents, shops), second person, present tense. Original, never another creator's story. No history lessons.
+- 22-25 beats, about 60 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
+- People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
+- `"quiet": true` cuts the music for awkward silences. About 5 `{F***ING}` bleeps; the word is never spoken.
+- Shared code: `renderer/lowpoly/people.js` (poses, faces), `kit.js` (rooms, signs), `main.js` (the `c` helpers: put, show, hold, push, at("word")).
 
 ## Cartoon format
 
