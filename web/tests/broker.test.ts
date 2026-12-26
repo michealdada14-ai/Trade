@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fromCode, identify, parseCash, parseDividends, parseMovements, parsePositions, parseTrades, samePrice } from "@/lib/broker-parse";
 import type { Match } from "@/lib/data/types";
 import { fromTyped, money, show, typed } from "@/lib/format";
-import { averageAfter, type Facts, type Position, positionOf, suggest } from "@/lib/engine/ideas";
+import { callOf, averageAfter, type Facts, type Position, positionOf, suggest } from "@/lib/engine/ideas";
 
 const position = (over: object = {}) => ({ quantity: 2, currentPrice: 341, averagePricePaid: 300, instrument: { ticker: "BMEl_EQ", name: "B&M", isin: "X", currency: "GBX" }, walletImpact: { currency: "GBP", currentValue: 6.82, totalCost: 6, fxImpact: null }, ...over });
 const m = (ticker: string): Match => ({ ticker, name: "", exchange: "", kind: "Company" });
@@ -87,5 +87,23 @@ describe("Trading 212 history", () => {
     expect(parseMovements({ items: [], nextPagePath: "limit=50&cursor=ab-1&time=2025-01-02T03:04:05Z" }).next).toBe("cursor=ab-1&time=2025-01-02T03%3A04%3A05Z");
     const moves = parseMovements({ items: [{ amount: 100, currency: "GBP", dateTime: "2026-01-01T00:00:00Z", type: "DEPOSIT" }, { amount: 40, currency: "GBP", dateTime: "2026-01-02T00:00:00Z", type: "WITHDRAW" }] });
     expect(moves.items.map((m) => m.amount)).toEqual([100, -40]);
+  });
+});
+
+describe("buy or don't buy", () => {
+  const f = { name: "A", ticker: "A", quality: 80, attractiveness: 80, serious: 0, price: 10, entry: 12, currency: "USD" };
+  const answer = (change: Partial<typeof f> | { entry: null }, weight = 0, owned = false) => { const facts = { ...f, ...change }; return callOf(suggest(facts, weight, 1000, owned ? { quantity: 1, paid: 9, pounds: 1, gain: 0 } : null), facts, owned); };
+  it("gives a price only when price decides it", () => {
+    expect(answer({})).toMatchObject({ answer: "Buy", price: 12 });
+    expect(answer({}, 0.05, true)).toMatchObject({ answer: "Buy more", price: 12 });
+    expect(answer({ price: 15 })).toMatchObject({ answer: "Don't buy yet", price: 12, priceNote: expect.stringContaining("20%") });
+    expect(answer({ price: 15 }, 0.05, true)).toMatchObject({ answer: "Don't buy more yet", means: expect.stringContaining("Keep what you have") });
+    expect(answer({ price: 30 }).priceNote).toContain("may never get there");
+    expect(answer({ attractiveness: 45 })).toMatchObject({ answer: "Don't buy yet", price: null });
+    expect(answer({ entry: null })).toMatchObject({ answer: "Don't buy yet", price: null });
+    expect(answer({ quality: 45 })).toMatchObject({ answer: "Don't buy", price: null, priceNote: expect.stringContaining("business is") });
+    expect(answer({ serious: 2 }, 0.05, true)).toMatchObject({ answer: "Don't buy more", price: null, priceNote: expect.stringContaining("warnings are") });
+    expect(answer({ quality: 20, attractiveness: 20 })).toMatchObject({ answer: "Don't buy", price: null });
+    expect(answer({}, 0.2, true)).toMatchObject({ answer: "Don't buy more", priceNote: expect.stringContaining("already hold") });
   });
 });

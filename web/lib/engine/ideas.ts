@@ -61,3 +61,24 @@ export function suggest(f: Facts, weight: number, total: number, position: Posit
 
 const ORDER: Idea["label"][] = ["Rethink", "Above your limit", "Consider more", "Consider", "Hold", "Wait for a lower price", "Don't add yet", "Keep watching", "Not enough data"];
 export const byUrgency = (a: Idea, b: Idea) => ORDER.indexOf(a.label) - ORDER.indexOf(b.label);
+
+export type Call = { answer: "Buy" | "Buy more" | "Don't buy yet" | "Don't buy more yet" | "Don't buy" | "Don't buy more" | "Can't say"; tone: "yes" | "wait" | "no"; price: number | null; priceNote: string; means: string };
+
+/** The suggestion as a plain answer, so the Overview and Suggestions pages can't disagree. There's only a price when price is what decides it. */
+export function callOf({ label }: Idea, f: Facts, owned: boolean): Call {
+  const more = owned ? " more" : "";
+  if (label === "Not enough data") return { answer: "Can't say", tone: "wait", price: null, priceNote: "Some figures are missing, so any price would be a guess.", means: "The free data has gaps, so these rules can't judge it. Don't take this as a yes or a no." };
+  if (label === "Consider" || label === "Consider more") return { answer: owned ? "Buy more" : "Buy", tone: "yes", price: f.entry, priceNote: "Today's price is at or below this.", means: "It passes every check these rules make. Before you put money in, read its Risks page and make sure you'd be happy to hold it for at least five years." };
+  if (label === "Hold" || label === "Wait for a lower price") {
+    const wait = { answer: owned ? "Don't buy more yet" as const : "Don't buy yet" as const, tone: "wait" as const };
+    const keep = owned ? "Keep what you have. " : "";
+    if (f.entry === null) return { ...wait, price: null, priceNote: "There's no fair value estimate to base one on.", means: `${keep}The business looks good, but these rules can't tell whether the price is fair.` };
+    if (f.price <= f.entry) return { ...wait, price: null, priceNote: "The price is already low enough. The expected return and risk are what hold it back.", means: `${keep}It isn't expensive, but the likely reward doesn't look big enough for the risk.` };
+    const fall = Math.ceil((1 - f.entry / f.price) * 100);
+    return { ...wait, price: f.entry, priceNote: `The price would need to fall about ${fall}% first.${fall > 35 ? " That's a big gap. This estimate is cautious, so it may never get there." : ""}`, means: `${keep}It's a good business at too high a price. Paying less gives you more room if things go wrong.` };
+  }
+  if (label === "Above your limit") return { answer: "Don't buy more", tone: "no", price: null, priceNote: "The amount you already hold is the problem, not the price.", means: "Too much of your money already rides on this one company, so put new money somewhere else." };
+  if (f.quality !== null && f.quality >= GOOD && f.serious === 0) return { answer: `Don't buy${more} yet` as Call["answer"], tone: "wait", price: null, priceNote: "There's no fair value estimate to base one on.", means: "The business looks good, but these rules can't tell whether the price is fair." };
+  const reason = f.quality !== null && f.quality >= GOOD ? "serious warnings" : "business";
+  return { answer: `Don't buy${more}` as Call["answer"], tone: "no", price: null, priceNote: `The ${reason} ${reason === "business" ? "is" : "are"} the problem, so a lower price alone wouldn't make it a buy.`, means: `${reason === "business" ? "The business isn't strong enough yet." : "Something serious needs checking first."} ${owned ? "This doesn't mean you must sell, but ask yourself whether you'd buy it today." : "Check again after its next results."}` };
+}

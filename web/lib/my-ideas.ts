@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { byUrgency, type Idea, type Position, positionOf, suggest } from "./engine/ideas";
+import { byUrgency, callOf, type Idea, type Position, positionOf, suggest } from "./engine/ideas";
 import { add, EMPTY_LEDGER, Ledger } from "./engine/record";
 import { loadPortfolio } from "./holdings";
 import { lookInside } from "./look-inside";
@@ -52,4 +52,18 @@ async function note(list: Suggestion[]): Promise<void> {
     const now = await ledger.read();
     if (add(now, seen, today) !== now) await ledger.change((latest) => add(latest, seen, today));
   } catch (error) { console.error("The track record didn't save:", error instanceof Error ? error.name : "unknown"); }
+}
+
+/** The suggestion for one company. If your portfolio didn't load, it's judged on the company alone and `alone` says so. */
+export async function ideaFor(report: Report) {
+  const facts = factsOf(report);
+  const mine = await loadPortfolio().then(async ({ holdings, lost, problem }) => {
+    const { rows, total, missing } = summarise(holdings);
+    if (missing || lost) return null;
+    if (!rows.length) return problem === "invalid" ? null : { weight: 0, total: 0, holding: undefined };
+    return { weight: (await lookInside(rows)).weights[facts.ticker] ?? 0, total, holding: rows.find((r) => r.ticker === facts.ticker) };
+  }).catch(() => null);
+  const position = mine?.holding ? positionOf(mine.holding) : null;
+  const idea = suggest(facts, mine?.weight ?? 0, mine?.total ?? 0, position);
+  return { idea, call: callOf(idea, facts, Boolean(mine?.holding)), alone: mine === null };
 }

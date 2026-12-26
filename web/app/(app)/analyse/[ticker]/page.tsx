@@ -1,11 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { BrokerButton } from "@/components/broker-link";
+import { CallCard } from "@/components/company/call";
 import { HighlightList } from "@/components/company/highlight-list";
 import { RiskList } from "@/components/company/risk-list";
 import { Dial } from "@/components/company/score";
 import { Shares } from "@/components/company/shares";
 import { TrendLabel } from "@/components/company/metric-list";
+import { Loading } from "@/components/loading";
 import { HistoryChart } from "@/components/history-chart";
 import { Origin, Panel } from "@/components/ui";
 import { YearChart } from "@/components/year-chart";
@@ -41,11 +44,13 @@ export default async function Overview(props: CompanyParams) {
   const answers: [string, string, React.ReactNode][] = report ? [
     ["Is it a good business?", "scores", <Verdict key="q" score={report.quality} />],
     ["Is it a good price?", "scores", <Verdict key="a" score={report.attractiveness} />],
-    ["What might it be worth?", "valuation", report.fair === null ? <span className="text-xl text-soft">No estimate</span> : <span className="figure text-4xl">{money(report.fair, company.quotedIn)}</span>],
+    ["What might it be worth?", "valuation", report.fair === null ? <span className="text-xl text-soft">No estimate</span> : <span className="figure text-[1.6rem] sm:text-4xl">{money(report.fair, company.quotedIn)}</span>],
     ["What could go wrong?", "risks", <><span className="figure text-4xl">{serious}</span><span className="text-soft"> serious {serious === 1 ? "warning" : "warnings"}</span></>],
   ] : [];
   return (
     <div className="grid gap-4 lg:grid-cols-3">
+      {report && <div className="lg:col-span-3"><Suspense fallback={<div className="card"><Loading text="Working out a recommendation" className="min-h-64 p-7" /></div>}><CallCard report={report} /></Suspense></div>}
+      {company.kind === "Fund" && <p className="text-sm text-soft lg:col-span-3">There&apos;s no buy or don&apos;t buy for funds. These rules judge one company&apos;s accounts, and a fund holds many companies.</p>}
       {answers.length > 0 && <ul className="grid grid-cols-2 gap-3 lg:col-span-3 lg:grid-cols-4">{answers.map(([question, page, answer]) => <li key={question}><Link href={`/analyse/${company.ticker}/${page}`} className="tile flex flex-col justify-between gap-5"><span className="text-sm text-soft">{question}</span><span className="flex min-h-16 flex-wrap items-center gap-x-2">{answer}</span></Link></li>)}</ul>}
       <div className="flex flex-wrap gap-3 empty:hidden lg:col-span-3">{report && <Link href={`/analyst?t=${company.ticker}`} className="button-quiet">Ask the AI analyst</Link>}<BrokerButton ticker={company.ticker} /></div>
       <Panel title="Share price" note={unitName(company.quotedIn)} className="lg:col-span-2">
