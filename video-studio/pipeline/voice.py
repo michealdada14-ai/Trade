@@ -112,13 +112,13 @@ def main(story_path, out_dir):
     from kokoro_onnx import Kokoro
     os.makedirs(out_dir, exist_ok=True)
     story = json.load(open(story_path))
-    if story.get('perform'):   # whole passages with directed delivery, see perform.py
+    if story.get('narration') == 'natural':   # whole passages, natural melody, see natural.py
         import subprocess
-        from perform import perform
-        full, words, beats = perform(story, MODELS, resolve_voice)
+        from natural import narrate
+        full, words, beats = narrate(story, MODELS)
         tail = story.get('tail', 1.2); full = np.concatenate([full, np.zeros(int(tail * SR), np.float32)]); beats[-1]['end'] = round(len(full) / SR, 3)
         raw = os.path.join(out_dir, 'voice_raw.wav'); sf.write(raw, full / max(1e-6, np.abs(full).max()) * 0.92, SR)
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'highpass=f=75,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3500:t=q:w=1.2:g=3,acompressor=threshold=0.2:ratio=1.8:attack=8:release=120:makeup=1.3', '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'highpass=f=75,equalizer=f=3500:t=q:w=1.2:g=1.5,acompressor=threshold=0.25:ratio=1.6:attack=10:release=150', '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
         json.dump({'duration': round(len(full) / SR, 3), 'beats': beats, 'words': words}, open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
         print(f'total {len(full)/SR:.1f}s'); return
     k = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'))

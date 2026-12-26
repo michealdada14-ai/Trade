@@ -1,12 +1,12 @@
 {
- "perform": true,
+ "narration": "natural",
  "style": "lowpoly",
  "module": "called_her_mom",
  "title": "You called your teacher Mom",
  "music": "funny",
  "bpm": 116,
  "pace": "fast",
- "speed": 1.3,
+ "speed": 1.44,
  "tail": 1.3,
  "true_story": false,
  "post": {
@@ -16,36 +16,15 @@
  "cast": {},
  "beats": [
   {
-   "line": "You're eight years old, you're in math class, and you're stuck on number four.",
-   "mood": "tell",
-   "act": {
-    "eight years old": "up",
-    "stuck on number four": "panic"
-   }
+   "line": "You're eight years old, you're in math class, and you're stuck on number four."
   },
   {
    "line": "So you put your hand up, and you go, Mom?",
-   "mood": "tell",
-   "act": {
-    "mom": [
-     6,
-     1.8,
-     0.72
-    ]
-   },
    "pause": 0.35
   },
   {
    "line": "The whole {F***ING} room goes silent.",
    "quiet": true,
-   "mood": "dead",
-   "act": {
-    "silent": [
-     -4,
-     0.8,
-     0.7
-    ]
-   },
    "pause": 0.4
   },
   {
@@ -54,14 +33,6 @@
    "sfx": [
     "pencil@=pencil+0.32"
    ],
-   "mood": "hush",
-   "act": {
-    "a pencil": [
-     0,
-     1.4,
-     0.85
-    ]
-   },
    "pause": 0.5
   },
   {
@@ -69,27 +40,11 @@
    "quiet": true,
    "sfx": [
     "heartbeat@0.1"
-   ],
-   "mood": "panic",
-   "act": {
-    "maybe nobody heard": [
-     3,
-     1.4,
-     1.1
-    ]
-   }
+   ]
   },
   {
    "line": "Tyler heard.",
    "quiet": true,
-   "mood": "low",
-   "act": {
-    "heard": [
-     -5,
-     0.8,
-     0.7
-    ]
-   },
    "pause": 0.35
   },
   {
@@ -97,31 +52,10 @@
    "sfx": [
     "laugh@0.1"
    ],
-   "mood": "rush",
-   "act": {
-    "desk": [
-     4,
-     1.8,
-     0.8
-    ]
-   },
    "pause": 0.05
   },
   {
    "line": "So you panic, and you say, sorry, I meant Dad.",
-   "mood": "rush",
-   "act": {
-    "sorry i meant": [
-     4,
-     1.7,
-     0.92
-    ],
-    "dad": [
-     7,
-     1.8,
-     0.72
-    ]
-   },
    "pause": 0.15
   },
   {
@@ -129,22 +63,10 @@
    "sfx": [
     "gasp@=so"
    ],
-   "mood": "dead",
-   "act": {
-    "so much worse": [
-     1.5,
-     1.6,
-     0.8
-    ]
-   },
    "pause": 0.05
   },
   {
    "line": "Even the hamster's looking at you.",
-   "mood": "tell",
-   "act": {
-    "hamster's": "punch"
-   },
    "pause": 0.3
   },
   {
@@ -152,18 +74,10 @@
    "sfx": [
     "chime@=loudspeaker",
     "laugh@=he"
-   ],
-   "mood": "up",
-   "act": {
-    "attention everybody he called her mom": "pa"
-   }
+   ]
   },
   {
-   "line": "Kids start showing up from other classes. One of them brought popcorn.",
-   "mood": "rush",
-   "act": {
-    "popcorn": "punch"
-   }
+   "line": "Kids start showing up from other classes. One of them brought popcorn."
   },
   {
    "line": "Then the door flies open, and it's your actual mom.",
@@ -171,27 +85,10 @@
     "crash@=flies+0.02",
     "boom@=flies+0.05"
    ],
-   "mood": "rush",
-   "act": {
-    "actual mom": [
-     3.5,
-     1.8,
-     0.78
-    ]
-   },
    "pause": 0.3
   },
   {
    "line": "She was at work. Nobody called her. She just {F***ING} felt it.",
-   "mood": "tell",
-   "act": {
-    "nobody called her": "dead",
-    "felt it": [
-     -3,
-     1.2,
-     0.8
-    ]
-   },
    "pause": 0.1
   },
   {
@@ -199,38 +96,16 @@
    "sfx": [
     "heartbeat@=looks",
     "heartbeat@=your"
-   ],
-   "mood": "hush",
-   "act": {
-    "your teacher looks at her": [
-     -3,
-     1.1,
-     0.84
-    ]
-   }
+   ]
   },
   {
-   "line": "Your teacher goes, he likes his sandwiches cut into triangles.",
-   "mood": "tell",
-   "act": {
-    "he likes his sandwiches cut into triangles": "prissy"
-   }
+   "line": "Your teacher goes, he likes his sandwiches cut into triangles."
   },
   {
    "line": "And your mom goes, I know how he likes his sandwiches!",
    "sfx": [
     "boom@=know"
    ],
-   "mood": "tell",
-   "act": {
-    "i": "shout",
-    "know": [
-     8,
-     1.6,
-     0.66
-    ],
-    "how he likes his sandwiches": "shout"
-   },
    "pause": 0.1
   },
   {
@@ -239,14 +114,6 @@
    "sfx": [
     "ding@=earrings+0.2"
    ],
-   "mood": "low",
-   "act": {
-    "earrings": [
-     -4,
-     1.2,
-     0.72
-    ]
-   },
    "pause": 0.45
   },
   {
@@ -264,19 +131,6 @@
     "boom@=globe+0.05",
     "crash@=globe+0.5"
    ],
-   "mood": "rush",
-   "act": {
-    "gets hit with a": [
-     2,
-     1.4,
-     0.95
-    ],
-    "globe": [
-     5,
-     1.8,
-     0.72
-    ]
-   },
    "pause": 0.4
   },
   {
@@ -284,44 +138,19 @@
    "sfx": [
     "pop@=name",
     "sparkle@=beard"
-   ],
-   "mood": "tell",
-   "act": {
-    "you grow a beard": [
-     2,
-     1.8,
-     0.88
-    ]
-   }
+   ]
   },
   {
-   "line": "Twenty years go by, and you're at your own wedding. Everybody's forgotten.",
-   "mood": "grand"
+   "line": "Twenty years go by, and you're at your own wedding. Everybody's forgotten."
   },
   {
-   "line": "The priest says, do you take this woman?",
-   "mood": "tell",
-   "act": {
-    "do you take this woman": [
-     -3,
-     1.3,
-     0.84
-    ]
-   }
+   "line": "The priest says, do you take this woman?"
   },
   {
    "line": "And you go, yes, Mom.",
    "sfx": [
     "fail@=mom+0.42"
    ],
-   "mood": "up",
-   "act": {
-    "yes mom": [
-     3.5,
-     1.7,
-     0.74
-    ]
-   },
    "pause": 1.1
   },
   {
@@ -330,10 +159,6 @@
    "sfx": [
     "pencil@=pencil+0.32"
    ],
-   "mood": "dead",
-   "act": {
-    "a pencil hits the floor": "hush"
-   },
    "pause": 0.45
   },
   {
@@ -341,15 +166,7 @@
    "sfx": [
     "laugh@=tyler+0.1",
     "boom@=tyler"
-   ],
-   "mood": "punch",
-   "act": {
-    "tyler": [
-     4.5,
-     1.9,
-     0.62
-    ]
-   }
+   ]
   }
  ]
 }
