@@ -15,6 +15,9 @@ export const SECTIONS: Section[] = [
   { path: "/watchlist", name: "Watchlist", group: "Discover" },
   { path: "/portfolio", name: "Portfolio", group: "Your money" },
   { path: "/suggestions", name: "Suggestions", group: "Your money" },
+  { path: "/plan", name: "Next investment", group: "Your money" },
+  { path: "/reasons", name: "My reasons", group: "Your money" },
+  { path: "/record", name: "Track record", group: "Your money" },
   { path: "/activity", name: "Activity", group: "Your money" },
   { path: "/settings", name: "Settings", group: "Your money" },
 ];

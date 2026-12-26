@@ -30,7 +30,8 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
   and suggests no entry price for loss-making companies.
 - `lib/report.ts`: one place that works out everything about a company, so every page agrees.
   `scores.ts`, `forecast.ts`, `risks.ts`, `recent.ts` and `ask.ts` (the plain-English screener) are fixed rules too.
-- `lib/store.ts`: one private file for holdings and the watchlist. It won't overwrite a newer change made on another device.
+- `lib/engine/plan.ts`, `reasons.ts`, `record.ts`: the sums and rules behind Next investment, My reasons and Track record.
+- `lib/store.ts`: private files for holdings, the watchlist, reasons and the track record. It won't overwrite a newer change made on another device.
 - `lib/broker.ts`: reads holdings and cash from Trading 212. It only sends viewing requests and has no code for orders.
 - `lib/engine/ideas.ts` and `lib/new-ideas.ts`: the Suggestions page, also from fixed rules.
 - `lib/analyst.ts`: the only code that calls Claude, and only when asked. `lib/engine/book.ts` holds the spending limits and saved reports, and `lib/engine/brief.ts` the facts sent.

@@ -9,7 +9,8 @@ import { Roll } from "@/components/roll";
 import { NoHoldings } from "@/components/no-holdings";
 import { Change, PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
-import { money, share } from "@/lib/format";
+import { comingUp, reminders } from "@/lib/coming-up";
+import { day, money, share } from "@/lib/format";
 import { loadPortfolio } from "@/lib/holdings";
 import { attention, summarise } from "@/lib/portfolio";
 import { targetsHit } from "@/lib/targets";
@@ -25,7 +26,8 @@ export default async function Dashboard() {
   const { problem, holdings, history, updated, companies, from } = await loadPortfolio();
   if (problem) return <><PageHead title="Dashboard" /><div className="mb-6"><CompanySearch /></div><NoHoldings problem={problem} /></>;
   const { total, gain, gainPercent, rows, missing } = summarise(holdings);
-  const notes = [...(await targetsHit()), ...attention(holdings)];
+  const [hits, coming, reminding] = await Promise.all([targetsHit(), comingUp(companies).catch(() => []), reminders(companies)]);
+  const notes = [...hits, ...attention(holdings), ...reminding];
   const news = (await Promise.all(companies.slice(0, 6).map((c) => data.news(c.ticker, c.name).catch(() => [])))).flatMap((s) => s.slice(0, 2)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return (
     <>
@@ -54,14 +56,15 @@ export default async function Dashboard() {
                 <td className="px-5 py-2.5 text-right">{h.gain === null ? "–" : <Change value={h.gain} />}</td>
               </tr>))}</tbody>
           </table>
-          <Link href="/portfolio" className="link flex min-h-12 items-center border-t border-line px-5 text-sm">See the spread and scores</Link>
+          <div className="flex flex-wrap gap-x-6 border-t border-line px-5 text-sm"><Link href="/portfolio" className="link flex min-h-12 items-center">See the spread and scores</Link><Link href="/plan" className="link flex min-h-12 items-center">Plan your next investment</Link></div>
         </Panel>
         <div className="grid gap-4">
         <Panel title="Needs your attention">
           {notes.length === 0 ? <p className="p-5 text-soft">Nothing to flag.</p> : (
-            <ul className="divide-y divide-line">{notes.map((n) => <li key={n.title} className="px-5 py-3"><p className="font-medium"><TriangleAlert aria-hidden="true" size={16} strokeWidth={1.75} className="mr-2 inline-block -translate-y-px text-warn" />{n.title}</p><p className="text-sm text-soft">{n.detail}</p></li>)}</ul>
+            <ul className="divide-y divide-line">{notes.map((n) => <li key={n.title} className="px-5 py-3"><p className="font-medium"><TriangleAlert aria-hidden="true" size={16} strokeWidth={1.75} className="mr-2 inline-block -translate-y-px text-warn" />{n.href ? <Link href={n.href} className="link">{n.title}</Link> : n.title}</p><p className="text-sm text-soft">{n.detail}</p></li>)}</ul>
           )}
         </Panel>
+        {coming.length > 0 && <Panel title="Results coming up"><ul className="divide-y divide-line">{coming.map((c) => <li key={c.ticker} className="flex items-baseline justify-between gap-4 px-5 py-3"><Link href={`/analyse/${c.ticker}`} className="link min-w-0">{c.name}</Link><p className="shrink-0 text-sm text-soft">{c.estimate && "About "}{day(c.date)}</p></li>)}</ul></Panel>}
         <Panel title="News about your companies"><NewsList stories={news} /><Link href="/news" className="link flex min-h-12 items-center border-t border-line px-5 text-sm">See all news</Link></Panel>
         </div>
       </div>

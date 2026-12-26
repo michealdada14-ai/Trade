@@ -4,7 +4,10 @@ import { type Owned, OwnedList, Ticker } from "./portfolio";
 /** What you save on the site: your holdings and your watchlist. */
 export const Watched = z.object({ ticker: Ticker, target: z.number().positive().optional(), note: z.string().max(300).optional(), added: z.string() });
 export type Watched = z.infer<typeof Watched>;
-export const Saved = z.object({ version: z.literal(1), holdings: OwnedList, watchlist: z.array(Watched).max(100) });
+/** What you usually invest each month in pounds, and the share of your portfolio you want in funds. */
+export const Plan = z.object({ monthly: z.number().min(1).max(1_000_000), core: z.number().min(0).max(1) });
+export type Plan = z.infer<typeof Plan>;
+export const Saved = z.object({ version: z.literal(1), holdings: OwnedList, watchlist: z.array(Watched).max(100), plan: Plan.optional() });
 export type Saved = z.infer<typeof Saved>;
 export const NOTHING: Saved = { version: 1, holdings: [], watchlist: [] };
 
@@ -16,5 +19,6 @@ export const change = {
   own: (s: Saved, item: Owned): Saved => ({ ...s, holdings: put(s.holdings, item) }),
   sell: (s: Saved, ticker: string): Saved => ({ ...s, holdings: drop(s.holdings, ticker) }),
   watch: (s: Saved, item: Watched): Saved => ({ ...s, watchlist: put(s.watchlist, { ...item, added: s.watchlist.find((w) => w.ticker === item.ticker)?.added ?? item.added }) }),
+  plan: (s: Saved, plan: Plan): Saved => ({ ...s, plan }),
   unwatch: (s: Saved, ticker: string): Saved => ({ ...s, watchlist: drop(s.watchlist, ticker) }),
 };

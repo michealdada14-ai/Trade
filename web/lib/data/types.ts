@@ -32,7 +32,7 @@ export type Snapshot = {
   expected: { revenueGrowth: number | null; earningsGrowth: number | null; forwardPE: number | null };
 };
 export type FundMix = { holdings: { ticker: string | null; name: string; share: number }[]; sectors: { name: string; share: number }[] };
-export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null; filer?: string | null }; // `filer` is its number with the US regulator
+export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null; filer?: string | null; results?: { date: string; estimate: boolean } | null }; // `filer` is its number with the US regulator, and `results` is when it next reports
 
 /** `partial` means the price loaded but the details didn't, so ratios and fair values would be wrong or missing. */
 export type Company = Quote & Details & { partial?: boolean };

@@ -7,6 +7,7 @@ export default function Privacy() {
   return <Legal title="Privacy" updated="26 December 2026" sections={[
     ["Who this site is for", "Longview is a private research tool used only by its owner. There are no public accounts and nobody else can sign up."],
     ["What it stores", "One cookie keeps the owner logged in for up to 30 days. The browser also remembers that the cookie notice was closed, and counts which sections were opened. Those two stay in the browser."],
+    ["Reasons, plan and track record", "What you write on My reasons, your usual amount, and the list of past suggestions are kept in the same private storage. None of it is sent to Claude or anyone else."],
     ["Holdings and watchlist", "These are kept in private storage on Vercel, not in the public code. If Trading 212 is linked, holdings and cash are read from it with a view-only key and kept for up to a minute at a time. Trades, dividends and deposits are kept for up to an hour. Tickers and searches are sent to Yahoo Finance to fetch prices, but never amounts. For US-listed companies, the company's number is sent to the SEC, the US regulator, to fetch its accounts."],
     ["AI analyst", "When you press Ask, your question and the company's public figures and headlines are sent to Anthropic, which runs Claude. What you own is never included. Answers and their costs are kept in the same private storage."],
     ["Login attempts", "To slow down password guessing, the server briefly holds the internet address behind each failed login in memory, for about 15 minutes."],

@@ -54,7 +54,7 @@ function saved<A extends string[], T>(name: string, minutes: number, run: (...ar
   return (...args: A): Promise<T> => {
     const seconds = minutes * MINUTE;
     const slot = String(Math.floor(Date.now() / 1000 / seconds));
-    return unstable_cache(() => run(...args), ["yahoo-7", name, slot, ...args], { revalidate: seconds })();
+    return unstable_cache(() => run(...args), ["yahoo-8", name, slot, ...args], { revalidate: seconds })();
   };
 }
 
@@ -62,7 +62,7 @@ const quote = saved("quote", 15, async (ticker) => parseQuote(await again(() => 
 
 const details = saved("details", 6 * 60, async (ticker) => {
   const price = (await quote(ticker))?.price.value ?? 0;
-  const modules = "assetProfile,summaryDetail,defaultKeyStatistics,financialData,price,earningsTrend,topHoldings,secFilings";
+  const modules = "assetProfile,summaryDetail,defaultKeyStatistics,financialData,price,earningsTrend,topHoldings,secFilings,calendarEvents";
   return parseDetails(await withToken(`/v10/finance/quoteSummary/${encodeURIComponent(ticker)}`, { modules }), price);
 });
 

@@ -16,7 +16,7 @@ export function readHoldings(raw: string | undefined): { holdings: Owned[]; prob
 
 /** `value` is null when today's price couldn't be loaded. */
 export type Holding = { ticker: string; name: string; kind: Kind; quantity: number; value: number | null; cost: number | null; known?: boolean; each?: { price: number; paid: number | null; quotedIn: string } }; // `known` is false when the share couldn't be identified
-export type Note = { title: string; detail: string };
+export type Note = { title: string; detail: string; href?: string };
 export const MAX_COMPANY = 0.08;
 
 export function summarise(holdings: Holding[]) {
@@ -39,7 +39,7 @@ export function attention(holdings: Holding[]): Note[] {
       title: `${h.name} is a large position`, detail: `It's ${(h.weight * 100).toFixed(0)}% of your portfolio. The guide is ${MAX_COMPANY * 100}% or less in one company.`,
     });
     if (h.gain !== null && h.gain < -0.3) notes.push({
-      title: `${h.name} is down ${Math.abs(h.gain * 100).toFixed(0)}%`, detail: "Check whether the reasons you bought it are still true.",
+      title: `${h.name} is down ${Math.abs(h.gain * 100).toFixed(0)}%`, detail: "Check whether the reasons you bought it are still true.", href: `/reasons#${h.ticker}`,
     });
   }
   return notes;

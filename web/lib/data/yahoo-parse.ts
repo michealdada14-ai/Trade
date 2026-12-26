@@ -92,7 +92,9 @@ export function parseDetails(json: Json, price: number): Details {
     const share = num(value);
     return share ? [{ name: SECTORS[key] ?? key, share }] : [];
   }).sort((a, b) => b.share - a.share);
+  const results = text(at(r, "calendarEvents", "earnings", "earningsDate", 0, "fmt"));
   return {
+    results: results ? { date: results, estimate: at(r, "calendarEvents", "earnings", "isEarningsDateEstimate") !== false } : null,
     profile: {
       sector: text(at(about, "sector")), industry: text(at(about, "industry")), country: text(at(about, "country")),
       employees: num(at(about, "fullTimeEmployees")), description: text(at(about, "longBusinessSummary")),
