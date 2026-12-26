@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import { Legal } from "@/components/legal";
+
+export const metadata: Metadata = { title: "Privacy" };
+
+export default function Privacy() {
+  return <Legal title="Privacy" updated="26 December 2026" sections={[
+    ["Who this site is for", "Longview is a private research tool used only by its owner. There are no public accounts and nobody else can sign up."],
+    ["What it stores", "One cookie keeps the owner logged in for up to 30 days. The browser also remembers that the cookie notice was closed, and counts which sections were opened. Those two stay in the browser."],
+    ["Login attempts", "To slow down password guessing, the server briefly holds the internet address behind each failed login in memory, for about 15 minutes."],
+    ["Hosting", "Vercel hosts the site and may keep standard server logs, which can include internet addresses."],
+    ["What it doesn't do", "It has no advertising, third-party analytics or tracking, and no information is sold or shared for marketing."],
+  ]} />;
+}

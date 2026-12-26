@@ -35,3 +35,5 @@ Decision support only. Not financial advice.
 
 ## Long-term investing
 Longview is a separate app for researching shares to hold for years: see [INVESTING.md](INVESTING.md).
+
+A new private website version is being built in [web/](web/README.md).
