@@ -10,6 +10,7 @@ import { Roll } from "@/components/roll";
 import { NoHoldings } from "@/components/no-holdings";
 import { Change, PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
+import { eventNotes } from "@/lib/events";
 import { comingUp, reminders } from "@/lib/coming-up";
 import { day, money, share } from "@/lib/format";
 import { loadPortfolio } from "@/lib/holdings";
@@ -27,8 +28,8 @@ export default async function Dashboard() {
   const { problem, holdings, history, updated, companies, from } = await loadPortfolio();
   if (problem) return <><PageHead title="Dashboard" /><div className="mb-6"><CompanySearch /></div><NoHoldings problem={problem} /></>;
   const { total, gain, gainPercent, rows, missing } = summarise(holdings);
-  const [hits, coming, reminding] = await Promise.all([targetsHit(), comingUp(companies).catch(() => []), reminders(companies)]);
-  const notes = [...hits, ...attention(holdings), ...reminding];
+  const [hits, coming, reminding, events] = await Promise.all([targetsHit(), comingUp(companies).catch(() => []), reminders(companies), eventNotes(companies).catch(() => [])]);
+  const notes = [...hits, ...events, ...attention(holdings), ...reminding];
   const news = (await Promise.all(companies.slice(0, 6).map((c) => data.news(c.ticker, c.name).catch(() => [])))).flatMap((s) => s.slice(0, 2)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return (
     <>

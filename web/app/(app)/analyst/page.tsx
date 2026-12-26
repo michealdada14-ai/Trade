@@ -11,7 +11,7 @@ import { Ticker } from "@/lib/portfolio";
 export const metadata: Metadata = { title: "AI analyst" };
 export const maxDuration = 300; // seconds, because a deep answer can take a few minutes
 
-const WHERE: Record<(typeof SOURCES)[number], string> = { Business: "", Scores: "/scores", Measures: "/health", Accounts: "/statements", Valuation: "/valuation", Forecast: "/forecast", Risks: "/risks", Rivals: "/rivals", News: "/news" };
+const WHERE: Record<(typeof SOURCES)[number], string> = { Business: "", Scores: "/scores", Measures: "/health", Accounts: "/statements", Valuation: "/valuation", Forecast: "/forecast", Risks: "/risks", Events: "/events", Rivals: "/rivals", News: "/news" };
 const dollars = (v: number) => (v > 0 && v < 0.01 ? "under 1 cent" : `$${v.toFixed(2)}`);
 
 function Points({ title, items, ticker }: { title: string; items: Reply["strengths"]; ticker: string }) {

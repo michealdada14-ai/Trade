@@ -2,6 +2,7 @@ import type { Story } from "@/lib/data/types";
 import { day, money, percent, show } from "@/lib/format";
 import type { Report } from "@/lib/report";
 import type { SOURCES } from "./book";
+import { exposures, type Happening, TOPICS } from "./events";
 import { outlook, outlooks } from "./forecast";
 import { band, type Score } from "./scores";
 import { type Case, fairValue, WHY_NOT } from "./valuation";
@@ -10,7 +11,7 @@ const CASES: Case[] = ["bear", "base", "bull"];
 const total = (s: Score) => (s.total === null ? "no score" : `${s.total} out of 100 (${band(s.total)})`);
 
 /** Everything the analyst is allowed to use, worked out by this site. Nothing about what you own is included. */
-export function brief(r: Report, rivals: Report[], news: Story[]): string {
+export function brief(r: Report, rivals: Report[], news: Story[], events: Happening[] = []): string {
   const { company, setup, verdict } = r;
   const price = (v: number) => money(v, company.quotedIn);
   const accounts = (v: number | null | undefined) => (v == null ? "not reported" : show(v, { kind: "money", currency: r.accounts }));
@@ -30,6 +31,10 @@ export function brief(r: Report, rivals: Report[], news: Story[]): string {
     ],
     Forecast: setup?.profitable ? CASES.flatMap((c) => { const line = outlook(setup.inputs, outlooks(setup)[c]); return [5, 10].flatMap((y) => { const p = line[y]; return p ? [`- ${c} case, year ${y}: ${price(p.price)} a share, ${percent(p.yearly)} a year`] : []; }); }) : ["No forecast, because it isn't profitable or can't be valued this way."],
     Risks: r.risks.map((x) => `- ${x.level}: ${x.title}. ${x.evidence}`),
+    Events: [
+      ...(events.length ? events.slice(0, 15).map((e) => `- ${e.date}, ${TOPICS[e.topic][0]}, ${e.from === "headline" ? `headline from ${e.source}` : e.source}: ${e.title.slice(0, 200)}. ${e.detail ?? ""}`) : ["No political, leadership or legal events found, which doesn't mean there are none."]),
+      ...exposures(company.profile.industry, company.profile.sector).map(([name, text]) => `- General pressure in this industry, not news: ${name}. ${text}`),
+    ],
     Rivals: rivals.length ? rivals.map((x) => `- ${x.company.name} (${x.company.ticker}): quality ${total(x.quality)}, attractiveness ${total(x.attractiveness)}, ${x.metrics.filter((m) => ["revenue", "operatingMargin", "roic"].includes(m.key) && m.latest !== null).map((m) => `${m.name.toLowerCase()} ${show(m.latest ?? 0, m.unit)}`).join(", ")}`) : ["No similar companies loaded."],
     News: news.length ? news.slice(0, 12).map((n) => `- ${n.date}, ${n.source}: ${n.title.slice(0, 200)}`) : ["No recent headlines loaded."],
   };

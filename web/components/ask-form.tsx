@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { askAnalyst, prepareQuestion } from "@/lib/analyst-actions";
 
-const QUESTIONS = ["Is this a good long-term investment?", "Is today's price justified?", "Why has its profitability changed?", "What could cause this company to fail?", "How does it compare with its rivals?", "What happens if its growth slows?"];
+const QUESTIONS = ["Is this a good long-term investment?", "Is today's price justified?", "Why has its profitability changed?", "What could cause this company to fail?", "Which political, legal or leadership issues matter most, and what do they mean for me?", "How does it compare with its rivals?", "What happens if its growth slows?"];
 
 /** Two ways to ask: on this site, paid from API credit, or in your own Claude app, which uses your Claude plan. `costs` is empty when the paid way is off.
  * Submitted by hand, so what you typed stays put if something goes wrong. */

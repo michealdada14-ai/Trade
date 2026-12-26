@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { merge } from "../engine/find";
 import type { DataProvider, Match, Screen } from "./types";
-import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
+import { ANNUAL, parseDetails, parseFinancials, newsName, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
 
 /** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
 const HOST = "https://query1.finance.yahoo.com";
@@ -107,11 +107,11 @@ async function search(text: string): Promise<Match[]> {
   return merge(text, listed, found);
 }
 
-export const yahoo: DataProvider = {
+export const yahoo: Omit<DataProvider, "notices"> = {
   name: SOURCE,
   quote, details, financials, search,
   screen: (s) => screen(JSON.stringify(s)),
-  news: saved("news", 60, async (ticker, name) => parseNews(await again(() => get("/v1/finance/search", { q: ticker, quotesCount: "0", newsCount: "20" })), ticker, name)),
+  news: saved("news-2", 60, async (ticker, name) => parseNews(await again(() => get("/v1/finance/search", { q: newsName(ticker, name) ?? ticker, quotesCount: "0", newsCount: "50" })), ticker, name)),
   exchange: saved("exchange", 60, async (from, to) => {
     const json = await again(() => get(`/v8/finance/chart/${from}${to}=X`, { range: "5y", interval: "1d" }));
     const rates = parseRates(json);

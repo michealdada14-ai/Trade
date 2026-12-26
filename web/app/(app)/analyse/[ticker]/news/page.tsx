@@ -19,7 +19,7 @@ export default async function News({ params }: CompanyParams) {
     data.news(company.ticker, company.name).catch(() => null), market && market !== company.ticker ? data.quote(market).catch(() => null) : null,
   ]);
   const month = recent(company.history, index?.history ?? null);
-  const fresh = stories && month ? stories.filter((s) => s.date > month.from) : stories;
+  const fresh = stories && month ? stories.filter((s) => s.date > month.from).slice(0, 25) : (stories?.slice(0, 25) ?? null);
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.6fr]">
       {month && <Panel title="Last 30 days" note={`Since ${day(month.from)}`}>

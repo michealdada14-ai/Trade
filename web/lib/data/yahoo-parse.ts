@@ -205,13 +205,23 @@ export function parseFinancials(json: Json, sharesNow: number | null): Financial
 }
 
 /** Headlines that name the company. If there are only a few, ones Yahoo merely tags with it are added, though those can be loosely related. */
+/** Yahoo has no news under London tickers, so those are searched and matched by the start of the company's name. */
+export function newsName(ticker: string, name: string): string | null {
+  if (!ticker.includes(".")) return null;
+  const words = name.replace(/\bp\.?l\.?c\b\.?/gi, "").split(/[\s,.()]+/).filter((w) => (w.length > 1 || w === "&") && !/^(the|holdings?|group|inc|ltd|limited|company|sa|ag|nv)$/i.test(w));
+  const [first, second] = words;
+  if (!first) return null;
+  return first.includes("&") || !second ? first : words.slice(0, second === "&" ? 3 : 2).join(" ");
+}
+
 export function parseNews(json: Json, ticker: string, name: string): Story[] {
-  const word = name.split(/[\s,.]+/).find((w) => w.length > 2 && !/^(the|holdings|group|inc|plc)$/i.test(w))?.toLowerCase();
+  const word = (newsName(ticker, name) ?? name.split(/[\s,.]+/).find((w) => w.length > 2 && !/^(the|holdings|group|inc|plc)$/i.test(w)))?.toLowerCase();
+  const whole = word && new RegExp(`(^|[^a-z0-9])${word.replace(/[^a-z0-9 ]/g, "\\$&")}([^a-z0-9]|$)`);
   const stories = list(at(json, "news")).flatMap((n) => {
     const [title, url, time] = [text(at(n, "title")), text(at(n, "link")), num(at(n, "providerPublishTime"))];
     if (!title || !url?.startsWith("https://") || time === null) return [];
-    const named = word !== undefined && title.toLowerCase().includes(word);
-    return [{ named, tagged: list(at(n, "relatedTickers")).includes(ticker), story: { title, url, date: isoDay(time), source: text(at(n, "publisher")) ?? "Unknown source", ticker } }];
+    const named = Boolean(whole && whole.test(title.toLowerCase()));
+    return [{ named, tagged: list(at(n, "relatedTickers")).includes(ticker), story: { title, url, date: isoDay(time), source: text(at(n, "publisher")) ?? "Unknown source", ticker, named } }];
   });
   const named = stories.filter((s) => s.named);
   const extra = stories.filter((s) => !s.named && s.tagged).slice(0, Math.max(0, 4 - named.length));

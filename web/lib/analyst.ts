@@ -5,6 +5,7 @@ import { cache } from "react";
 import { data } from "./data";
 import { type AnalystReport, Book, costOf, EMPTY, keyFor, type Mode, MODES, mostFor, Refused, Reply, reserve, savedFor, settle, SOURCES, unmatched } from "./engine/book";
 import { brief, forClaudeApp, RULES } from "./engine/brief";
+import { loadEvents } from "./events";
 import { loadReport } from "./report";
 import { findRivals } from "./rivals";
 import { canSave, storedFile } from "./store";
@@ -33,10 +34,11 @@ async function gather(ticker: string) {
   if (!report) throw new Refused(`There are no company accounts for ${ticker}. Funds can't be analysed here.`);
   // The price service sometimes leaves out a company's details. An answer without them isn't worth having.
   if (!report.company.snapshot) throw new Refused("Some of the company's key figures didn't load, so nothing was sent or charged. Try again in a moment.");
-  const [rivals, news] = await Promise.all([
+  const [rivals, news, events] = await Promise.all([
     findRivals(report.company).then((list) => Promise.all(list.slice(0, 3).map((t) => loadReport(t).catch(() => null)))).then((all) => all.filter((r) => r !== null), () => []), data.news(ticker, report.company.name).catch(() => []),
+    loadEvents([report.company]).then((all) => all[0]?.events ?? [], () => []),
   ]);
-  return { report, facts: brief(report, rivals, news) };
+  return { report, facts: brief(report, rivals, news, events) };
 }
 
 /** The same question and figures, for you to paste into your own Claude app. Nothing is sent to Claude from here. */

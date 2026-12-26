@@ -1,6 +1,6 @@
 import "server-only";
 import type { DataProvider } from "./types";
-import { confirmNumber, filedYears } from "./sec";
+import { confirmNumber, filedYears, notices as filed } from "./sec";
 import { extend } from "./sec-parse";
 import { allSplits, yahoo } from "./yahoo";
 
@@ -18,8 +18,14 @@ async function financials(ticker: string) {
   }
 }
 
+async function notices(ticker: string) {
+  if (ticker.includes(".")) return "none" as const;
+  const number = await confirmNumber(ticker, (await yahoo.details(ticker)).filer ?? null);
+  return number ? filed(number) : ("none" as const);
+}
+
 /** The one place that chooses data services. Swap them here and nothing else needs to change. */
-export const data: DataProvider = { ...yahoo, financials };
+export const data: DataProvider = { ...yahoo, financials, notices };
 
 /** Today's rate. */
 export async function rate(from: string, to: string): Promise<number> {

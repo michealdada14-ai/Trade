@@ -1,3 +1,5 @@
+import type { Happening } from "@/lib/engine/events";
+
 /** Every financial figure carries where it came from, so estimates can never pass as reported results. */
 export type Figure = {
   value: number;
@@ -46,7 +48,7 @@ export type Line = (typeof LINES)[number];
 /** `differs` lists figures that disagree with the official filing. It's missing if there was no filing to check. null in a line means the company doesn't report it, which is never the same as zero. */
 export type FinancialYear = { label: string; end: string; origin: Origin; lines: Record<Line, number | null>; differs?: Line[] };
 
-export type Story = { title: string; date: string; source: string; url: string; ticker: string };
+export type Story = { title: string; date: string; source: string; url: string; ticker: string; named?: boolean };
 
 export const MARKETS = { US: "US", UK: "UK", both: "US and UK" } as const;
 /** Percentages are plain numbers here, so 15 means 15%. Sizes are in the share's own currency. */
@@ -66,6 +68,8 @@ export interface DataProvider {
   /** Yearly accounts, oldest first. */
   financials(ticker: string): Promise<FinancialYear[]>;
   news(ticker: string, name: string): Promise<Story[]>;
+  /** Official notices of big events. "none" when this company doesn't file them, which is different from having none to show. */
+  notices(ticker: string): Promise<Happening[] | "none">;
   /** Largest first. `total` counts every match, not only the ones returned. */
   screen(screen: Screen): Promise<{ total: number; found: Found[] }>;
   /** How many of `to` one `from` buys, by day. */

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** The analyst's account book: what was spent, and every saved report. No network calls here, so the limits can be tested. */
-export const SOURCES = ["Business", "Scores", "Measures", "Accounts", "Valuation", "Forecast", "Risks", "Rivals", "News"] as const;
+export const SOURCES = ["Business", "Scores", "Measures", "Accounts", "Valuation", "Forecast", "Risks", "Events", "Rivals", "News"] as const;
 const Point = z.object({ text: z.string(), source: z.enum(SOURCES) });
 export const Reply = z.object({ answer: z.string().min(1), strengths: z.array(Point), concerns: z.array(Point), watch: z.array(Point), missing: z.string() });
 export type Reply = z.infer<typeof Reply>;

@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { type Filed, parseFacts } from "./sec-parse";
+import { type Happening, parseNotices } from "@/lib/engine/events";
 import type { Split } from "./types";
 
 /** The US regulator's free, official data service. It asks automated visitors to say what they are. */
@@ -28,3 +29,10 @@ export const confirmNumber = (ticker: string, suggested: string | null) => unsta
 
 export const filedYears = (number: string, currency: string, splits: Split[]): Promise<Filed[]> =>
   unstable_cache(async () => parseFacts(await get(`/api/xbrl/companyfacts/CIK${number}.json`), currency, splits), ["sec-years-1", number, currency, JSON.stringify(splits)], { revalidate: 24 * HOUR })();
+
+/** "none" for companies based outside the US, whose filings don't say what kind of event they report. */
+export const notices = (number: string): Promise<Happening[] | "none"> => unstable_cache(async () => {
+  const json = await get(`/submissions/CIK${number}.json`);
+  const forms = (json as { filings?: { recent?: { form?: string[] } } } | null)?.filings?.recent?.form ?? [];
+  return forms.includes("8-K") ? parseNotices(json, number, new Date().toISOString().slice(0, 10)) : "none" as const;
+}, ["sec-notices-1", number], { revalidate: 6 * HOUR })();
