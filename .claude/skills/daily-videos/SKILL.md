@@ -12,7 +12,10 @@ The user wants to do nothing except download. Never stop to ask; choose and carr
 ## Steps
 
 1. **Setup:** `cd video-studio && ./setup.sh` (seconds if already installed).
-2. **Avoid repeats:** `grep -h '"title"' stories/*.json stories/daily/*.json`. Never reuse a story, or a twist, from that list.
+2. **Avoid repeats:** `cat stories/used_titles.txt; grep -h '"title"' stories/*.json stories/daily/*.json`. Never reuse a story, or a twist, from that list.
+   Then try `git push --dry-run`. If it is refused, earlier runs may not have been able to save their scripts either, so the list may be
+   incomplete: choose true stories whose key event happened on or near today's calendar date, and base the drama on a setting picked from
+   today's date too. That keeps days different without a list.
    Vary the subject across the batch and from the last few days: crime, animals, war, money, science, inventions, sport, food, royalty, survival.
 3. **Pick and check true stories:** search the web. Every factual line must be backed by at least 2 independent sources, listed in
    `sources`. Drop or soften ("maybe", "legend says") anything the sources dispute. Do not use a story that accuses or mocks a living
