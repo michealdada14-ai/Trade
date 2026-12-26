@@ -14,6 +14,7 @@ import { eventNotes } from "@/lib/events";
 import { comingUp, reminders } from "@/lib/coming-up";
 import { day, money, share } from "@/lib/format";
 import { loadPortfolio } from "@/lib/holdings";
+import { loadMine, partings } from "@/lib/my-ideas";
 import { attention, summarise } from "@/lib/portfolio";
 import { targetsHit } from "@/lib/targets";
 
@@ -28,8 +29,9 @@ export default async function Dashboard() {
   const { problem, holdings, history, updated, companies, from } = await loadPortfolio();
   if (problem) return <><PageHead title="Dashboard" /><div className="mb-6"><CompanySearch /></div><NoHoldings problem={problem} /></>;
   const { total, gain, gainPercent, rows, missing } = summarise(holdings);
-  const [hits, coming, reminding, events] = await Promise.all([targetsHit(), comingUp(companies).catch(() => []), reminders(companies), eventNotes(companies).catch(() => [])]);
-  const notes = [...hits, ...events, ...attention(holdings), ...reminding];
+  const [hits, coming, reminding, events, leaving] = await Promise.all([targetsHit(), comingUp(companies).catch(() => []), reminders(companies), eventNotes(companies).catch(() => []),
+    loadMine().then(({ mine }) => partings(mine)).then((list) => list.filter((l) => l.part.level === "sell").map(({ part }) => ({ title: part.title, detail: part.why, href: "/suggestions#part" }))).catch(() => [])]);
+  const notes = [...hits, ...leaving, ...events, ...attention(holdings), ...reminding];
   const news = (await Promise.all(companies.slice(0, 6).map((c) => data.news(c.ticker, c.name).catch(() => [])))).flatMap((s) => s.slice(0, 2)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return (
     <>

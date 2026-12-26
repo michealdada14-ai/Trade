@@ -5,6 +5,7 @@ import { type Holding, MAX_COMPANY } from "../portfolio";
 export type Facts = {
   name: string; ticker: string; quality: number | null; attractiveness: number | null; serious: number;
   price: number; entry: number | null; currency: string | null; // prices are in the share's own currency
+  cheap?: boolean; // so far below fair value, or its own high, that something may be wrong
 };
 export type Idea = { label: "Consider more" | "Consider" | "Hold" | "Don't add yet" | "Wait for a lower price" | "Rethink" | "Above your limit" | "Keep watching" | "Not enough data"; why: string; room: number | null };
 
@@ -63,6 +64,20 @@ const ORDER: Idea["label"][] = ["Rethink", "Above your limit", "Consider more", 
 export const byUrgency = (a: Idea, b: Idea) => ORDER.indexOf(a.label) - ORDER.indexOf(b.label);
 
 export type Call = { answer: "Buy" | "Buy more" | "Don't buy yet" | "Don't buy more yet" | "Don't buy" | "Don't buy more" | "Can't say"; tone: "yes" | "wait" | "no"; price: number | null; priceNote: string; means: string };
+
+/** Would the rules buy it right now, out of 10? Nothing gets 10, because rules can't see everything. 8 or 9 is a buy, 5 to 7 means wait, and 4 or less is a no, so it always agrees with the answer. */
+export function ratingOf({ tone, answer }: Call, f: Facts, label: Idea["label"]): number | null {
+  const [q, a] = [f.quality ?? 0, f.attractiveness ?? 0];
+  if (answer === "Can't say") return null;
+  if (tone === "yes") return 8 + Number(!f.cheap && q >= 75 && a >= 75);
+  if (tone === "wait") {
+    if (f.entry === null || f.price <= f.entry) return 5;
+    const fall = 1 - f.entry / f.price;
+    return fall <= 0.1 ? 7 : fall <= 0.25 ? 6 : 5;
+  }
+  if (label === "Above your limit") return 4;
+  return 4 - Number(q < WEAK) - Number(a < WEAK) - Number(f.serious >= 3);
+}
 
 /** The suggestion as a plain answer, so the Overview and Suggestions pages can't disagree. There's only a price when price is what decides it. */
 export function callOf({ label }: Idea, f: Facts, owned: boolean): Call {

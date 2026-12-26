@@ -34,7 +34,7 @@ describe("price alerts", () => {
   it("combines a flood into one message", () => {
     const many: Alert[] = [1, 2, 3, 4].map((n) => ({ key: `${n}`, title: `A${n}`, body: "", href: "/" }));
     expect(bundle(many.slice(1))).toHaveLength(3);
-    expect(bundle(many)).toEqual([{ key: "many", title: "4 price alerts", body: "A1. A2. A3. A4", href: "/alerts" }]);
+    expect(bundle(many)).toEqual([{ key: "many", title: "4 alerts", body: "A1. A2. A3. A4", href: "/alerts" }]);
   });
   it("only sends to real notification services", () => {
     for (const ok of ["https://web.push.apple.com/abc", "https://fcm.googleapis.com/fcm/send/x", "https://updates.push.services.mozilla.com/wpush/v2/x"]) expect(isPushService(ok), ok).toBe(true);

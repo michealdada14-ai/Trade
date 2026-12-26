@@ -2,9 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { generateVAPIDKeys, sendNotification, WebPushError } from "web-push";
 import { data } from "./data";
-import { type Alert, AlertBook, bundle, type Candidate, decide, type Device, NO_ALERTS } from "./engine/alerts";
-import { callOf, suggest } from "./engine/ideas";
-import { loadMine, loadWatched, type Suggestion } from "./my-ideas";
+import { type Alert, AlertBook, bundle, type Candidate, decide, decideParts, type Device, NO_ALERTS } from "./engine/alerts";
+import { callOf, ratingOf, suggest } from "./engine/ideas";
+import { loadMine, loadWatched, partings, type Suggestion } from "./my-ideas";
 import { newIdeas } from "./new-ideas";
 import { factsOf, loadReport } from "./report";
 import { canSave, readSaved, storedFile } from "./store";
@@ -43,7 +43,7 @@ export async function send(book: AlertBook, message: Omit<Alert, "key">, tag: st
 const asCandidate = ({ report, idea, held }: Suggestion, kind: Candidate["kind"]): Candidate[] => {
   const facts = factsOf(report);
   const call = callOf(idea, facts, Boolean(held));
-  return call.price === null ? [] : [{ ticker: facts.ticker, name: facts.name, currency: facts.currency, price: facts.price, limit: call.price, kind, answer: call.answer, cheap: report.verdict?.tooGood }];
+  return call.price === null ? [] : [{ ticker: facts.ticker, name: facts.name, currency: facts.currency, price: facts.price, limit: call.price, kind, answer: `${call.answer}, ${ratingOf(call, facts, idea.label)}/10`, cheap: facts.cheap }];
 };
 
 /** What you own, what you watch, and the suggestions. The search for new companies is slow, so it runs once a day and those it finds are followed in between. */
@@ -84,7 +84,8 @@ async function gather(book: AlertBook, today: string) {
   }
   const list = [...mine.mine.flatMap((s) => asCandidate(s, "own")), ...watched.flatMap((s) => asCandidate(s, "watch")), ...targets.filter((t) => t !== null), ...ideas];
   const failed = mine.missing + mine.skipped.length + (watchlist.length - watched.length) + targets.filter((t) => t === null).length;
-  return { list, ideas: [...ideas.map(({ ticker, limit }) => ({ ticker, limit })), ...unread], found, failed: failed + unread.length };
+  const parts = (await partings(mine.mine)).map(({ report, held, part }) => ({ ticker: report.company.ticker, weight: held?.weight ?? 0, part }));
+  return { list, parts, ideas: [...ideas.map(({ ticker, limit }) => ({ ticker, limit })), ...unread], found, failed: failed + unread.length };
 }
 
 /** One background check. A repeat of the same run does nothing. */
@@ -94,8 +95,10 @@ export async function checkPrices(run?: string): Promise<{ checked: number; aler
   if (run && book.last?.run === run) return { checked: 0, alerts: 0, reached: 0 };
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
-  const { list, ideas, found, failed } = await gather(book, today);
-  const { alerts, sent } = decide(list, book.sent, today);
+  const { list, parts, ideas, found, failed } = await gather(book, today);
+  const prices = decide(list, book.sent, today);
+  const leaving = decideParts(parts, prices.sent, today);
+  const [alerts, sent] = [[...leaving.alerts, ...prices.alerts], leaving.sent];
   const results = [];
   for (const message of bundle(alerts)) results.push(await send(book, { title: message.title, body: message.body, href: message.href }, message.key));
   const reached = results.reduce((sum, r) => sum + r.reached, 0);

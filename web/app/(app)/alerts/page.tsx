@@ -20,7 +20,7 @@ export default async function Alerts() {
   const phone = ["iPhone", "iPad"].includes(deviceFrom((await headers()).get("user-agent")));
   return (
     <>
-      <PageHead title="Alerts">A message on your phone when a share reaches the price worth paying, or gets close.</PageHead>
+      <PageHead title="Alerts">A message on your phone when a share gets to a good price, or when it may be time to sell one.</PageHead>
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <Panel title="Notifications"><AlertSwitch publicKey={key} phone={phone} devices={devices.map(({ endpoint, name, added }) => ({ endpoint, name, added: day(added) }))} /></Panel>
         <Panel title="What you'll hear about">
@@ -28,9 +28,10 @@ export default async function Alerts() {
             <li>A company you own or watch reaches its recommended price, or is within 3% of it.</li>
             <li>A company on your <Link href="/watchlist" className="link">watchlist</Link> reaches the price you set, or is within 3% of it.</li>
             <li>A company you don&apos;t own, from <Link href="/suggestions" className="link">Suggestions</Link>, gets close to its price.</li>
+            <li>It may be time to <Link href="/suggestions#part" className="link">sell, trim or rethink</Link> something you own.</li>
             <li>A new find passes every check at today&apos;s price.</li>
           </ul>
-          <p className="border-t border-line p-5 text-sm text-soft">Prices are checked about once an hour from 8am to 9pm on weekdays, and new companies are searched for once a day. You get one alert when a share is close and one when it gets there. Prices can be delayed, so check Trading 212 before you buy. {last ? `Last checked ${when(last.at)}: ${last.checked} companies with a price to watch for${last.failed ? `, and ${last.failed} that didn't load` : ""}.` : "Nothing has been checked yet."}</p>
+          <p className="border-t border-line p-5 text-sm text-soft">Prices are checked about once an hour from 8am to 9pm on weekdays, and new companies are searched for once a day. You get one alert when a share is close and one when it gets there. Selling alerts come once, then again after three months if nothing has changed. Prices can be delayed, so check Trading 212 before you buy. {last ? `Last checked ${when(last.at)}: ${last.checked} companies with a price to watch for${last.failed ? `, and ${last.failed} that didn't load` : ""}.` : "Nothing has been checked yet."}</p>
         </Panel>
         <Panel title="Recent alerts">
           {log.length === 0 ? <p className="p-5 text-soft">None yet.</p> : <ul className="divide-y divide-line">{log.map((a) => <li key={a.at + a.title} className="px-5 py-3"><p className="font-medium"><Link href={a.href} className="link">{a.title}</Link></p><p className="mt-1 text-sm">{a.body}</p><p className="mt-1 text-xs text-soft">{when(a.at)}</p></li>)}</ul>}

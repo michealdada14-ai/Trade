@@ -8,7 +8,7 @@ const RULES: Omit<Screen, "market"> = { minReturn: 15, minGrowth: 5, minMargin: 
 const EACH = 7;
 
 /** Runs a few at a time, so the free data service isn't flooded. */
-async function inTurns<T, R>(list: T[], atOnce: number, run: (item: T) => Promise<R>): Promise<R[]> {
+export async function inTurns<T, R>(list: T[], atOnce: number, run: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = [];
   for (let i = 0; i < list.length; i += atOnce) results.push(...(await Promise.all(list.slice(i, i + atOnce).map(run))));
   return results;

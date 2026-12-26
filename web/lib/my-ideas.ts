@@ -1,10 +1,13 @@
 import "server-only";
 import { cache } from "react";
-import { byUrgency, callOf, type Idea, type Position, positionOf, suggest } from "./engine/ideas";
+import { byUrgency, callOf, type Idea, type Position, positionOf, ratingOf, suggest } from "./engine/ideas";
+import { byNeed, type Part, partWith } from "./engine/part";
+import type { Reason } from "./engine/reasons";
 import { add, EMPTY_LEDGER, Ledger } from "./engine/record";
 import { loadPortfolio } from "./holdings";
 import { lookInside } from "./look-inside";
 import { summarise } from "./portfolio";
+import { readReasons } from "./reasons";
 import { factsOf, loadReport, type Report } from "./report";
 import { canSave, readSaved, storedFile } from "./store";
 
@@ -54,16 +57,33 @@ async function note(list: Suggestion[]): Promise<void> {
   } catch (error) { console.error("The track record didn't save:", error instanceof Error ? error.message.slice(0, 200) : "unknown"); }
 }
 
+/** What you own, for judging one company at a time. null if your portfolio didn't load. */
+const around = cache(async () => {
+  const { holdings, lost, problem } = await loadPortfolio();
+  const { rows, total, missing } = summarise(holdings);
+  if (missing || lost || (!rows.length && problem === "invalid")) return null;
+  return { rows, total, weights: rows.length ? (await lookInside(rows)).weights : {} };
+});
+
 /** The suggestion for one company. If your portfolio didn't load, it's judged on the company alone and `alone` says so. */
 export async function ideaFor(report: Report) {
   const facts = factsOf(report);
-  const mine = await loadPortfolio().then(async ({ holdings, lost, problem }) => {
-    const { rows, total, missing } = summarise(holdings);
-    if (missing || lost) return null;
-    if (!rows.length) return problem === "invalid" ? null : { weight: 0, total: 0, holding: undefined };
-    return { weight: (await lookInside(rows)).weights[facts.ticker] ?? 0, total, holding: rows.find((r) => r.ticker === facts.ticker) };
-  }).catch(() => null);
-  const position = mine?.holding ? positionOf(mine.holding) : null;
-  const idea = suggest(facts, mine?.weight ?? 0, mine?.total ?? 0, position);
-  return { idea, call: callOf(idea, facts, Boolean(mine?.holding)), alone: mine === null };
+  const mine = await around().catch(() => null);
+  const holding = mine?.rows.find((r) => r.ticker === facts.ticker);
+  const [weight, total] = [mine?.weights[facts.ticker] ?? 0, mine?.total ?? 0];
+  const position = holding ? positionOf(holding) : null;
+  const idea = suggest(facts, weight, total, position);
+  const call = callOf(idea, facts, Boolean(holding));
+  return { idea, call, rating: ratingOf(call, facts, idea.label), weight, held: position ? { position, weight, total } : undefined, owned: Boolean(holding), alone: mine === null };
+}
+
+/** Companies you own that it may be time to sell, trim or look at again, most pressing first. */
+export type Parting = Suggestion & { part: Part; wrong: string | null };
+export async function partings(mine: Suggestion[]): Promise<Parting[]> {
+  const { list } = await readReasons().catch(() => ({ list: [] as Reason[] }));
+  return mine.flatMap((s): Parting[] => {
+    const reason = list.find((r) => r.ticker === s.report.company.ticker);
+    const part = s.held && partWith(factsOf(s.report), s.held.weight, s.held.total, s.held.position, { fair: s.report.fair, qualityThen: reason?.then.quality });
+    return part ? [{ ...s, part, wrong: reason?.wrong ?? null }] : [];
+  }).sort((x, y) => byNeed(x.part, y.part));
 }

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { money } from "../format";
+import type { Part } from "./part";
 
 /** Which price alerts to send, and when to stay quiet. No network calls here. */
 export const NEAR = 0.03; // "almost there" means it needs to fall 3% or less
@@ -14,7 +15,7 @@ export type Candidate = {
 };
 export type Alert = { key: string; title: string; body: string; href: string };
 
-const Level = z.enum(["near", "met"]);
+const Level = z.enum(["near", "met", "review", "trim", "sell"]);
 const Sent = z.record(z.string(), z.object({ level: Level, date: z.string() }));
 export type Sent = z.infer<typeof Sent>;
 export const Device = z.object({ endpoint: z.string().max(1000), keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }), name: z.string().max(60), added: z.string() });
@@ -65,5 +66,20 @@ export function decide(list: Candidate[], sent: Sent, today: string): { alerts: 
   return { alerts, sent: next };
 }
 
+const RANK = ["review", "trim", "sell"];
+const TRIM_FROM = 0.1; // a little over the limit shows on the site, but isn't worth a message
+/** Something you own that it may be time to part with. One alert each, and another only if it gets more serious or three months pass. */
+export function decideParts(list: { ticker: string; weight: number; part: Part }[], sent: Sent, today: string): { alerts: Alert[]; sent: Sent } {
+  const next: Sent = { ...sent };
+  const alerts = list.flatMap(({ ticker, weight, part }): Alert[] => {
+    const key = `part:${ticker}`;
+    if (part.level === "trim" && weight < TRIM_FROM) return [];
+    if (RANK.indexOf(next[key]?.level ?? "") >= RANK.indexOf(part.level)) return [];
+    next[key] = { level: part.level, date: today };
+    return [{ key, title: part.title, body: `${part.why} Tap to see why, and where the money could go instead.`, href: "/suggestions#part" }];
+  });
+  return { alerts, sent: next };
+}
+
 /** A few alerts go one by one. More than three become a single message, so your phone isn't flooded. */
-export const bundle = (alerts: Alert[]): Alert[] => (alerts.length <= 3 ? alerts : [{ key: "many", title: `${alerts.length} price alerts`, body: alerts.map((a) => a.title).join(". ").slice(0, 300), href: "/alerts" }]);
+export const bundle = (alerts: Alert[]): Alert[] => (alerts.length <= 3 ? alerts : [{ key: "many", title: `${alerts.length} alerts`, body: alerts.map((a) => a.title).join(". ").slice(0, 300), href: "/alerts" }]);

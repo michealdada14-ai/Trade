@@ -34,7 +34,7 @@ export type Report = Awaited<ReturnType<typeof reportOn>>;
 
 /** What the suggestion rules need to know. */
 export const factsOf = ({ company, quality: q, attractiveness: a, risks: r, verdict }: Report): Facts => ({
-  name: company.name, ticker: company.ticker, quality: q.total, attractiveness: a.total, serious: r.filter((x) => x.level === "serious").length, price: company.price.value, entry: verdict?.buyBelow ?? null, currency: company.quotedIn,
+  name: company.name, ticker: company.ticker, quality: q.total, attractiveness: a.total, serious: r.filter((x) => x.level === "serious").length, price: company.price.value, entry: verdict?.buyBelow ?? null, cheap: verdict?.tooGood || company.price.value < 0.5 * Math.max(...company.history.map((p) => p.value), 0), currency: company.quotedIn,
 });
 
 /** null when there's no such company, it's a fund, or it has no accounts. Throws if figures didn't load, so half a report never looks like a whole one. */
