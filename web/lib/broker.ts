@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
-import { fromCode, identify, parseCash, parsePositions, type Position, samePrice } from "./broker-parse";
+import { fromCode, identify, type Page, parseCash, parseDividends, parseMovements, parsePositions, parseTrades, type Position, samePrice } from "./broker-parse";
 import { data } from "./data";
 import { byId } from "./data/yahoo";
 
@@ -30,7 +30,7 @@ type Account = { positions: Position[]; cash: number | null; at: string };
 const account = () => unstable_cache(async (): Promise<Account> => {
   const [positions, cash] = await Promise.all([view("positions").then(parsePositions), view("account/summary").then(parseCash).catch(() => null)]);
   return { positions, cash, at: new Date().toISOString() };
-}, ["t212-1", String(Math.floor(Date.now() / 60_000))], { revalidate: 60 })();
+}, ["t212-2", String(Math.floor(Date.now() / 60_000))], { revalidate: 60 })();
 
 async function tickerFor(p: Position): Promise<string | null> {
   const guess = fromCode(p.code);
@@ -45,12 +45,40 @@ export const loadBroker = cache(async (): Promise<Live | null> => {
   try {
     const { positions, cash, at } = await account();
     return { trouble: null, cash, at, positions: await Promise.all(positions.map(async (p) => ({ ...p, ticker: await tickerFor(p) }))) };
-  } catch (error) {
-    const trouble = error instanceof Error && ["refused", "permission", "busy"].includes(error.message) ? (error.message as Trouble) : "unavailable";
-    console.error("Trading 212 failed:", trouble);
-    return { trouble };
-  }
+  } catch (error) { return { trouble: why(error, "holdings") }; }
 });
+
+/** The cache can turn errors into plain ones, so the reason travels in the message. */
+function why(error: unknown, asked: string): Trouble {
+  const trouble = error instanceof Error && ["refused", "permission", "busy"].includes(error.message) ? (error.message as Trouble) : "unavailable";
+  console.error(`Trading 212 ${asked} failed:`, trouble);
+  return trouble;
+}
+
+/** `more` means there are older lines than these. */
+export type History<T> = { trouble: Trouble } | { trouble: null; items: T[]; unread: number; more: boolean };
+const PAGES = 10; // of 50 lines. Trading 212 allows 20 requests a minute for each kind.
+
+/** Shared for an hour. Trades from the last hour can be missing, but your holdings are always current. */
+const past = <T,>(path: string, parse: (json: unknown) => Page<T>) => cache(async (): Promise<History<T>> => {
+  const load = unstable_cache(async () => {
+    const items: T[] = [];
+    let unread = 0;
+    let cursor: string | null = null;
+    for (let i = 0; i < PAGES; i++) {
+      const read: Page<T> = parse(await view(`history/${path}?limit=50${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`));
+      items.push(...read.items);
+      unread += read.unread;
+      if (!read.cursor || read.cursor === cursor) { cursor = null; break; }
+      cursor = read.cursor;
+    }
+    return { items, unread, more: cursor !== null };
+  }, ["t212-history-1", path, String(Math.floor(Date.now() / 3_600_000))], { revalidate: 3600 });
+  try { return { trouble: null, ...(await load()) }; } catch (error) { return { trouble: why(error, path) }; }
+});
+export const loadTrades = past("orders", parseTrades);
+export const loadDividends = past("dividends", parseDividends);
+export const loadMovements = past("transactions", parseMovements);
 
 export const TROUBLE: Record<Trouble, string> = {
   refused: "Trading 212 refused the key. Check both settings in Vercel, or create a new key.",

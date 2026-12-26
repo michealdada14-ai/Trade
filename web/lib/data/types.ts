@@ -17,8 +17,8 @@ export type Dividend = { date: string; amount: number };
 /** 2 means each share became two. Below 1, shares were merged, usually to prop up a falling price. */
 export type Split = { date: string; ratio: number };
 
-/** Prices in pounds, dollars and so on, never pence. */
-export type Quote = { ticker: string; name: string; kind: Kind; exchange: string; price: Figure; dayChange: number | null; history: Point[]; dividends: Dividend[]; splits: Split[] };
+/** Prices are held in pounds, dollars and so on, never pence. `quotedIn` says how to show them: "GBX" for pence, otherwise the currency. */
+export type Quote = { ticker: string; quotedIn: string; name: string; kind: Kind; exchange: string; price: Figure; dayChange: number | null; history: Point[]; dividends: Dividend[]; splits: Split[] };
 
 export type Profile = { sector: string | null; industry: string | null; country: string | null; employees: number | null; description: string | null };
 
@@ -53,7 +53,7 @@ export type Screen = {
   market: keyof typeof MARKETS; sector?: string; industry?: string; minSize?: number; maxSize?: number;
   maxPE?: number; minYield?: number; minGrowth?: number; minReturn?: number; minMargin?: number; maxDebt?: number;
 };
-export type Found = { ticker: string; name: string; exchange: string; price: number; currency: string; size: number; pe: number | null; forwardPE: number | null; dividendYield: number | null; yearChange: number | null };
+export type Found = { ticker: string; name: string; exchange: string; price: number; currency: string; quotedIn: string; size: number; pe: number | null; forwardPE: number | null; dividendYield: number | null; yearChange: number | null };
 
 /** Any data service, free or paid, only has to provide these. Pages never talk to a service directly. */
 export interface DataProvider {

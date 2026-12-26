@@ -1,6 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { typed, unitName } from "@/lib/format";
 import { removeItem, saveHolding, type SaveState, saveWatch } from "@/lib/save-actions";
 
 function Result({ state }: { state: SaveState }) {
@@ -35,7 +36,7 @@ export function HoldingForm({ ticker, quantity, cost }: { ticker?: string; quant
 
 export function WatchForm({ ticker, target, note, currency }: { ticker?: string; target?: number; note?: string; currency?: string }) {
   return <Editor action={saveWatch} fixed={ticker} button={ticker ? "Save" : "Add to watchlist"} inputs={[
-    { name: "ticker", label: "Ticker", placeholder: "TSCO.L", required: true }, { name: "target", label: `Price you'd pay${currency ? ` in ${currency}` : ""}, optional`, value: target, decimal: true },
+    { name: "ticker", label: "Ticker", placeholder: "TSCO.L", required: true }, { name: "target", label: currency ? `Price you'd pay in ${unitName(currency)}, optional` : "Price you'd pay, optional. Use pence if it's priced in pence", value: target === undefined ? undefined : typed(target, currency ?? null), decimal: true },
     { name: "note", label: "Why, optional", value: note }]} />;
 }
 

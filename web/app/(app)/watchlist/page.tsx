@@ -23,7 +23,7 @@ export default async function Watchlist() {
       {!rows.length && <p className="text-soft">Nothing here yet. Add a ticker above, or use &ldquo;Add to watchlist&rdquo; on any company&apos;s page.</p>}
       <ul className="grid gap-4 lg:grid-cols-2">
         {rows.map(({ w, quote, report }) => {
-          const currency = quote?.price.currency ?? null;
+          const currency = quote?.quotedIn ?? null;
           const price = quote?.price.value;
           const hit = w.target !== undefined && price !== undefined && price <= w.target;
           const facts: [string, React.ReactNode][] = [

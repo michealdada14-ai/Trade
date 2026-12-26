@@ -14,7 +14,7 @@ export type Case = "bear" | "base" | "bull";
 
 /** Accounts are in their own currency. `rate` turns them into the currency of the share price. */
 export type Inputs = {
-  price: number; currency: string; rate: number; shares: number;
+  price: number; currency: string; /* how prices are shown, so "GBX" for pence */ rate: number; shares: number;
   revenue: number; margin: number; tax: number; conversion: number; cash: number; debt: number;
 };
 export type Blocked = "fund" | "bank" | "property" | "missing";
@@ -114,7 +114,7 @@ export function setUp(company: Company, years: FinancialYear[], rate: number, do
     blocked: null,
     setup: {
       profitable,
-      inputs: { price: company.price.value, currency: company.price.currency ?? "USD", rate, shares: s.shares, revenue, margin: now, tax, conversion, cash: s.cash ?? latest.cash ?? 0, debt: s.debt ?? latest.debt ?? 0 },
+      inputs: { price: company.price.value, currency: company.quotedIn, rate, shares: s.shares, revenue, margin: now, tax, conversion, cash: s.cash ?? latest.cash ?? 0, debt: s.debt ?? latest.debt ?? 0 },
       cases: {
         base,
         bear: { ...base, growth: round(growth > 0 ? growth * 0.4 : growth - 0.03), margin: round(usual * 0.75) },

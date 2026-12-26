@@ -1,8 +1,17 @@
 /** Several currencies use "$", so only US dollars get it alone. Others show as NT$, CA$ and so on. */
 const PLAIN = ["GBP", "USD", "EUR"];
 
-export const money = (value: number, currency: string | null, digits = 2) =>
-  new Intl.NumberFormat("en-GB", { style: "currency", currency: currency ?? "GBP", currencyDisplay: PLAIN.includes(currency ?? "GBP") ? "narrowSymbol" : "symbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+/** "GBX" means a price quoted in pence. The value passed in is always in pounds. */
+export const money = (value: number, currency: string | null, digits = 2): string => currency === "GBX"
+  ? `${(value * 100).toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits })}p`
+  : new Intl.NumberFormat("en-GB", { style: "currency", currency: currency ?? "GBP", currencyDisplay: PLAIN.includes(currency ?? "GBP") ? "narrowSymbol" : "symbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+
+/** British accounts give earnings and dividends per share in pence. */
+export const perShare = (currency: string) => (currency === "GBP" ? "GBX" : currency);
+/** What someone types for a price, such as 341 for 341p. */
+export const typed = (value: number, currency: string | null) => (currency === "GBX" ? Number((value * 100).toFixed(4)) : value);
+export const fromTyped = (value: number, currency: string | null) => (currency === "GBX" ? value / 100 : value);
+export const unitName = (currency: string) => (currency === "GBX" ? "pence" : currency);
 
 export const percent = (value: number, digits = 1) =>
   new Intl.NumberFormat("en-GB", { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits, signDisplay: "exceptZero" }).format(value);
@@ -27,7 +36,7 @@ export const symbolFor = (currency: string) => money(0, currency, 0).replace("0"
 export function show(value: number, unit: Unit): string {
   switch (unit.kind) {
     case "money": return big(value, symbolFor(unit.currency));
-    case "perShare": return money(value, unit.currency);
+    case "perShare": return money(value, perShare(unit.currency));
     case "percent": return `${(value * 100).toFixed(1)}%`;
     case "times": return `${value.toFixed(1)}x`;
     case "count": return big(value);

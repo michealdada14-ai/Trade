@@ -54,7 +54,7 @@ function saved<A extends string[], T>(name: string, minutes: number, run: (...ar
   return (...args: A): Promise<T> => {
     const seconds = minutes * MINUTE;
     const slot = String(Math.floor(Date.now() / 1000 / seconds));
-    return unstable_cache(() => run(...args), ["yahoo-6", name, slot, ...args], { revalidate: seconds })();
+    return unstable_cache(() => run(...args), ["yahoo-7", name, slot, ...args], { revalidate: seconds })();
   };
 }
 

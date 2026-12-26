@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { day } from "@/lib/format";
+import { day, money, typed } from "@/lib/format";
 
 export type Series = { key: string; name: string; color: string };
 type Row = { date: string } & Record<string, string | number>;
@@ -10,7 +10,7 @@ const RANGES = { "6 months": 183, "1 year": 365, "3 years": 1096, "5 years": 182
 type Range = keyof typeof RANGES;
 
 /** One or two lines on a single scale. With `rebase`, every range starts at 100 so the lines compare fairly. */
-export function HistoryChart({ rows, series, label, rebase = false, prefix = "" }: { rows: Row[]; series: Series[]; label: string; rebase?: boolean; prefix?: string }) {
+export function HistoryChart({ rows, series, label, rebase = false, currency }: { rows: Row[]; series: Series[]; label: string; rebase?: boolean; currency?: string }) {
   const [range, setRange] = useState<Range>("1 year");
   const shown = useMemo(() => {
     const last = rows.at(-1);
@@ -25,7 +25,7 @@ export function HistoryChart({ rows, series, label, rebase = false, prefix = "" 
       return out;
     });
   }, [rows, range, series, rebase]);
-  const write = (v: number) => prefix + v.toLocaleString("en-GB", { minimumFractionDigits: rebase ? 1 : 2, maximumFractionDigits: rebase ? 1 : 2 });
+  const write = (v: number) => (currency ? money(v, currency) : v.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   const last = shown.at(-1);
   const covers = rows[0] && rows.at(-1) ? (Date.parse(String(rows.at(-1)?.date)) - Date.parse(rows[0].date)) / 86_400_000 : 0;
   const ranges = (Object.keys(RANGES) as Range[]).filter((r, i) => i === 0 || covers > RANGES[r] * 0.9);
@@ -50,7 +50,7 @@ export function HistoryChart({ rows, series, label, rebase = false, prefix = "" 
           <LineChart data={shown} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>
             <CartesianGrid stroke="var(--color-line)" vertical={false} />
             <XAxis dataKey="date" tickFormatter={(d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "2-digit" })} minTickGap={48} stroke="var(--color-line)" tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
-            <YAxis domain={["auto", "auto"]} width={48} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
+            <YAxis domain={["auto", "auto"]} width={48} tickFormatter={(v: number) => typed(v, currency ?? null).toLocaleString("en-GB", { maximumFractionDigits: 2 })} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
             <Tooltip cursor={{ stroke: "var(--color-soft)" }} content={({ active, payload, label: at }) => active && payload?.length ? (
               <div className="border border-line bg-raised px-3 py-2 text-sm shadow-lg">
                 <p className="text-xs text-soft">{day(String(at))}</p>

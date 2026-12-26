@@ -9,7 +9,7 @@ import { readSaved } from "./store";
 /** The S&P 500 fund used for comparison. It's in pounds and reinvests its dividends. */
 export const BENCHMARK = "VUAG.L";
 
-type Item = { ticker: string; known: boolean; quantity: number; cost?: number; live?: { name: string; value: number } };
+type Item = { ticker: string; known: boolean; quantity: number; cost?: number; live?: { name: string; value: number; price: number; paid: number; quotedIn: string } };
 /** `linked` means these came straight from Trading 212. `trouble` means it's linked but failed, so your saved list is shown instead. */
 export type From = { linked: boolean; trouble: Trouble | null; cash: number | null; at: string | null };
 
@@ -17,7 +17,7 @@ async function items(): Promise<{ list: Item[]; problem: "missing" | "invalid" |
   const broker = await loadBroker();
   if (broker && broker.trouble === null) return {
     problem: null, from: { linked: true, trouble: null, cash: broker.cash, at: broker.at },
-    list: broker.positions.map((p) => ({ ticker: p.ticker ?? fromCode(p.code), known: p.ticker !== null, quantity: p.quantity, cost: p.cost, live: { name: p.name, value: p.value } })),
+    list: broker.positions.map((p) => ({ ticker: p.ticker ?? fromCode(p.code), known: p.ticker !== null, quantity: p.quantity, cost: p.cost, live: { name: p.name, value: p.value, price: p.price, paid: p.paid, quotedIn: p.quotedIn } })),
   };
   const { state: { holdings }, problem } = await readSaved();
   return { list: holdings.map((h) => ({ ...h, known: true })), problem: broker ? null : problem, from: { linked: false, trouble: broker?.trouble ?? null, cash: null, at: null } };
@@ -41,6 +41,7 @@ export const loadPortfolio = cache(async () => {
   }));
   const holdings: Holding[] = loaded.map((l) => ({
     ticker: l.owned.ticker, name: l.quote?.name ?? l.owned.live?.name ?? l.owned.ticker, kind: l.quote?.kind ?? "Company", quantity: l.owned.quantity, value: l.value, cost: l.owned.cost ?? null, known: l.owned.known,
+    each: l.owned.live ?? (l.quote ? { price: l.quote.price.value, paid: null, quotedIn: l.quote.quotedIn } : undefined),
   }));
   const benchmark = list.length ? await data.quote(BENCHMARK).catch(() => null) : null;
   const complete = loaded.every((l) => l.quote);

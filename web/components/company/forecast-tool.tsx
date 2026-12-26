@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { outlook, type Outlook, outlooks } from "@/lib/engine/forecast";
 import type { Case, Setup } from "@/lib/engine/valuation";
-import { money, percent, symbolFor } from "@/lib/format";
+import { money, percent, symbolFor, unitName } from "@/lib/format";
 import { Panel } from "../ui";
 
 const CASES: [Case, string, string][] = [["bear", "Bear", "5 4"], ["base", "Base", ""], ["bull", "Bull", "2 3"]];
@@ -30,14 +30,14 @@ export function ForecastTool({ setup }: { setup: Setup }) {
     <>
       {!profitable && <p className="border border-line bg-raised p-4">This company is losing money. These cases start by assuming it reaches a margin of about 5%, which may never happen, so treat them as &ldquo;what if&rdquo;, not a forecast.</p>}
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <Panel title="What a share could be worth" note={`${inputs.currency} · estimates, not predictions`}>
+        <Panel title="What a share could be worth" note={`${unitName(inputs.currency)} · estimates, not predictions`}>
           <ul className="flex flex-wrap gap-x-5 px-4 pt-4 text-sm">{CASES.map(([key, name, dash]) => <li key={key} className="flex items-center gap-2"><svg aria-hidden="true" width="22" height="4"><line x1="0" x2="22" y1="2" y2="2" strokeWidth="2" strokeDasharray={dash} stroke={key === "base" ? "var(--color-series-1)" : "var(--color-soft)"} /></svg>{name}</li>)}</ul>
           <div className="h-64 px-4 pt-2" role="img" aria-label="Possible share price over ten years in three cases. The figures are in the table below.">
             <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 250 }}>
               <LineChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>
                 <CartesianGrid stroke="var(--color-line)" vertical={false} />
                 <XAxis dataKey="year" tickFormatter={(y: number) => (y ? `Yr ${y}` : "Now")} stroke="var(--color-line)" tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
-                <YAxis width={56} axisLine={false} tickLine={false} tickFormatter={(v: number) => `${symbolFor(inputs.currency)}${v.toLocaleString("en-GB", { maximumFractionDigits: 1 })}`} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
+                <YAxis width={56} axisLine={false} tickLine={false} tickFormatter={(v: number) => inputs.currency === "GBX" ? `${Math.round(v * 100).toLocaleString("en-GB")}p` : `${symbolFor(inputs.currency)}${v.toLocaleString("en-GB", { maximumFractionDigits: 1 })}`} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
                 <ReferenceLine y={inputs.price} stroke="var(--color-line)" />
                 <Tooltip cursor={{ stroke: "var(--color-soft)" }} content={({ active, payload, label }) => active && payload?.length ? <div className="border border-line bg-raised px-3 py-2 text-sm shadow-lg"><p className="text-xs text-soft">{label ? `Year ${label}` : "Now"}</p>{payload.toReversed().map((p) => <p key={String(p.dataKey)}><strong className="num font-medium">{price(Number(p.value))}</strong> <span className="text-soft">{p.name}</span></p>)}</div> : null} />
                 {CASES.map(([key, name, dash]) => <Line key={key} dataKey={key} name={name} dot={false} strokeWidth={2} strokeDasharray={dash} stroke={key === "base" ? "var(--color-series-1)" : "var(--color-soft)"} isAnimationActive={false} />)}

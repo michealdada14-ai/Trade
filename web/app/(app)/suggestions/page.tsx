@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: "Suggestions" };
 
 function Row({ report, idea, watch = false }: { report: Report; idea: Idea; watch?: boolean }) {
   const { company, quality, attractiveness, verdict } = report;
-  const { currency } = company.price;
+  const currency = company.quotedIn;
   return (
     <li className="grid gap-x-6 gap-y-2 px-4 py-4 sm:grid-cols-[1fr_auto]">
       <div>

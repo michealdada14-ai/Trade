@@ -59,7 +59,7 @@ export default async function Screener({ searchParams }: { searchParams: Promise
               <thead className="text-soft"><tr><th scope="col" className="px-4 py-2 text-left font-normal">Company</th>{["Price", "Value", "P/E", "Forward P/E", "Dividend", "1 year"].map((h) => <th key={h} scope="col" className="whitespace-nowrap px-3 py-2 text-right font-normal">{h}</th>)}</tr></thead>
               <tbody>{result.found.map((f) => (
                 <tr key={f.ticker} className="border-t border-line"><th scope="row" className="min-w-44 px-4 py-2 text-left font-normal"><Link href={`/analyse/${f.ticker}/scores`} className="underline decoration-line underline-offset-4 hover:decoration-brand">{f.name}</Link><span className="block text-xs text-soft">{f.ticker} · {f.exchange}</span></th>
-                  <td className="num px-3 text-right">{money(f.price, f.currency)}</td><td className="num px-3 text-right">{show(f.size, { kind: "money", currency: f.currency })}</td>
+                  <td className="num px-3 text-right">{money(f.price, f.quotedIn)}</td><td className="num px-3 text-right">{show(f.size, { kind: "money", currency: f.currency })}</td>
                   {[f.pe, f.forwardPE].map((v, i) => <td key={i} className="num px-3 text-right">{v !== null && v > 0 ? `${v.toFixed(1)}x` : "–"}</td>)}
                   <td className="num px-3 text-right">{f.dividendYield ? share(f.dividendYield) : "–"}</td><td className="px-3 text-right">{f.yearChange === null ? "–" : <Change value={f.yearChange} />}</td></tr>))}</tbody>
             </table>

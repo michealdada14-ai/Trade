@@ -10,6 +10,6 @@ export default async function Valuation() {
   return <Tracked title="Valuation" intro="What each company might be worth, against its price today. Choose one to change the assumptions." page="valuation" note="Base case estimates" tracked={tracked}
     heads={["Price", "Fair value"]} row={({ company, setup, verdict, fair }) => ({
       note: !setup ? "Needs a different method" : !setup.profitable ? "Losing money, so no estimate" : (verdict?.view ?? "No estimate"),
-      cells: [money(company.price.value, company.price.currency), fair === null ? "–" : money(fair, company.price.currency)],
+      cells: [money(company.price.value, company.quotedIn), fair === null ? "–" : money(fair, company.quotedIn)],
     })} />;
 }

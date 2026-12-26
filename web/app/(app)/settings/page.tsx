@@ -28,7 +28,7 @@ export default async function Settings() {
             {broker?.trouble === null && <p>Linked. {broker.positions.length} holdings found{broker.cash === null ? ", but the key can't see your cash" : ""}.{broker.positions.some((p) => !p.ticker) && ` These couldn't be matched to market data: ${broker.positions.filter((p) => !p.ticker).map((p) => p.name).join(", ")}.`}</p>}
             {broker?.trouble && <p className="text-loss">{TROUBLE[broker.trouble]}</p>}
             {!broker && <><p>Link your account to see your real holdings, and have them update themselves.</p>
-              <ol className="list-decimal space-y-1 pl-5"><li>In the Trading 212 app, open Settings, then API, and create a key.</li><li>Turn on only the permissions for viewing account data and your portfolio. Leave everything about orders off.</li><li>In Vercel, add the two values as sensitive variables called <code className="num text-sm">T212_API_KEY</code> and <code className="num text-sm">T212_API_SECRET</code>, then redeploy.</li></ol></>}
+              <ol className="list-decimal space-y-1 pl-5"><li>In the Trading 212 app, open Settings, then API, and create a key.</li><li>Turn on account data, portfolio and the history permissions. Leave anything that places orders off.</li><li>In Vercel, add the two values as sensitive variables called <code className="num text-sm">T212_API_KEY</code> and <code className="num text-sm">T212_API_SECRET</code>, then redeploy.</li></ol></>}
             <p className="text-sm text-soft">This site can only read your account. It has no code for placing orders.</p>
           </div>
         </Panel>

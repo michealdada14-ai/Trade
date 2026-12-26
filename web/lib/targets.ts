@@ -11,7 +11,7 @@ export async function targetsHit(): Promise<Note[]> {
     if (target === undefined) return null;
     const quote = await data.quote(ticker).catch(() => null);
     return quote && quote.price.value <= target
-      ? { title: `${quote.name} has reached your price`, detail: `It's ${money(quote.price.value, quote.price.currency)}, and you wanted ${money(target, quote.price.currency)} or less. Check why it fell first.` } : null;
+      ? { title: `${quote.name} has reached your price`, detail: `It's ${money(quote.price.value, quote.quotedIn)}, and you wanted ${money(target, quote.quotedIn)} or less. Check why it fell first.` } : null;
   }));
   return checked.filter((n) => n !== null);
 }

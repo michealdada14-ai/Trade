@@ -15,7 +15,7 @@ export function readHoldings(raw: string | undefined): { holdings: Owned[]; prob
 }
 
 /** `value` is null when today's price couldn't be loaded. */
-export type Holding = { ticker: string; name: string; kind: Kind; quantity: number; value: number | null; cost: number | null; known?: boolean }; // `known` is false when the share couldn't be identified
+export type Holding = { ticker: string; name: string; kind: Kind; quantity: number; value: number | null; cost: number | null; known?: boolean; each?: { price: number; paid: number | null; quotedIn: string } }; // `known` is false when the share couldn't be identified
 export type Note = { title: string; detail: string };
 export const MAX_COMPANY = 0.08;
 

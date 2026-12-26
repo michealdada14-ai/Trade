@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { fromCode, identify, parseCash, parsePositions, samePrice } from "@/lib/broker-parse";
+import { fromCode, identify, parseCash, parseDividends, parseMovements, parsePositions, parseTrades, samePrice } from "@/lib/broker-parse";
 import type { Match } from "@/lib/data/types";
+import { fromTyped, money, show, typed } from "@/lib/format";
 import { type Facts, suggest } from "@/lib/engine/ideas";
 
 const position = (over: object = {}) => ({ quantity: 2, currentPrice: 341, averagePricePaid: 300, instrument: { ticker: "BMEl_EQ", name: "B&M", isin: "X", currency: "GBX" }, walletImpact: { currency: "GBP", currentValue: 6.82, totalCost: 6, fxImpact: null }, ...over });
@@ -8,7 +9,7 @@ const m = (ticker: string): Match => ({ ticker, name: "", exchange: "", kind: "C
 
 describe("Trading 212", () => {
   it("reads holdings, turning pence into pounds", () => {
-    expect(parsePositions([position(), position({ quantity: 0 })])).toEqual([{ code: "BMEl_EQ", name: "B&M", isin: "X", quantity: 2, price: 3.41, currency: "GBP", value: 6.82, cost: 6 }]);
+    expect(parsePositions([position(), position({ quantity: 0 })])).toEqual([{ code: "BMEl_EQ", name: "B&M", isin: "X", quantity: 2, price: 3.41, paid: 3, currency: "GBP", quotedIn: "GBX", value: 6.82, cost: 6 }]);
   });
   it("refuses an account in another currency, or a reply it doesn't recognise", () => {
     expect(() => parsePositions([position({ walletImpact: { currency: "EUR", currentValue: 1, totalCost: 1 } })])).toThrow("pounds");
@@ -38,5 +39,33 @@ describe("suggestions", () => {
   it("questions weak companies, and doesn't guess without scores", () => {
     expect(suggest({ ...good, quality: 20, attractiveness: 10, serious: 3 }, 0.09, 1000)).toMatchObject({ label: "Rethink", why: expect.stringContaining("3 serious warnings") });
     expect(suggest({ ...good, attractiveness: null }, 0.02, 1000).label).toBe("Not enough data");
+  });
+});
+
+describe("prices in pence", () => {
+  it("shows pence for shares priced in pence, and pounds for the rest", () => {
+    expect(money(3.41, "GBX")).toBe("341.00p");
+    expect(money(12.3456, "GBX")).toBe("1,234.56p");
+    expect(money(112.22, "GBP")).toBe("£112.22");
+    expect(show(0.285, { kind: "perShare", currency: "GBP" })).toBe("28.50p");
+  });
+  it("reads a typed price in the same unit it's shown in", () => {
+    expect(fromTyped(341, "GBX")).toBeCloseTo(3.41);
+    expect(typed(3.41, "GBX")).toBe(341);
+    expect(fromTyped(120, "USD")).toBe(120);
+  });
+});
+
+describe("Trading 212 history", () => {
+  const instrument = { ticker: "BMEl_EQ", name: "B&M", isin: "X", currency: "GBX" };
+  const fill = { filledAt: "2026-05-01T10:00:00Z", price: 300, quantity: -5, type: "TRADE", walletImpact: { currency: "GBP", netValue: 15, realisedProfitLoss: 2 } };
+  it("reads trades, skips orders that never went through, and counts any it can't read", () => {
+    const read = parseTrades({ items: [{ order: { side: "SELL", instrument }, fill }, { order: { side: "BUY", instrument, status: "CANCELLED" } }, { order: {}, fill: {} }, { order: { side: "BUY", instrument }, fill: { ...fill, type: "STOCK_SPLIT" } }], nextPagePath: "https://elsewhere.example/x?limit=50&cursor=17" });
+    expect(read).toMatchObject({ unread: 1, cursor: "17", items: [{ what: "Sold", quantity: 5, price: 3, quotedIn: "GBX", value: 15, profit: 2 }, { what: "Stock split" }] });
+  });
+  it("reads dividends, and takes withdrawals away", () => {
+    expect(parseDividends({ items: [{ amount: 1.5, currency: "GBP", paidOn: "2026-06-01T00:00:00Z", instrument }], nextPagePath: null })).toEqual({ items: [{ date: "2026-06-01", name: "B&M", amount: 1.5, currency: "GBP" }], unread: 0, cursor: null });
+    const moves = parseMovements({ items: [{ amount: 100, currency: "GBP", dateTime: "2026-01-01T00:00:00Z", type: "DEPOSIT" }, { amount: 40, currency: "GBP", dateTime: "2026-01-02T00:00:00Z", type: "WITHDRAW" }] });
+    expect(moves.items.map((m) => m.amount)).toEqual([100, -40]);
   });
 });

@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { COOKIE, tokenIsValid } from "./auth/session";
 import { data } from "./data";
+import { fromTyped, money } from "./format";
 import { Ticker } from "./portfolio";
 import { change, type Saved } from "./saved";
 import { save } from "./store";
@@ -38,11 +39,11 @@ async function store(apply: (s: Saved) => Saved, done: string): Promise<SaveStat
   return { done };
 }
 
-async function real(ticker: string): Promise<{ ticker: string } | { error: string }> {
+async function real(ticker: string): Promise<{ ticker: string; quotedIn: string } | { error: string }> {
   if (!ticker) return { error: "Enter a ticker, such as NVDA or TSCO.L." };
   const quote = await data.quote(ticker).catch(() => undefined);
   if (quote === undefined) return { error: "The price service didn't respond, so the ticker couldn't be checked. Try again in a moment." };
-  return quote ? { ticker: quote.ticker } : { error: `There's no share or fund called ${ticker}. UK ones end in .L, such as TSCO.L.` };
+  return quote ? { ticker: quote.ticker, quotedIn: quote.quotedIn } : { error: `There's no share or fund called ${ticker}. UK ones end in .L, such as TSCO.L.` };
 }
 
 export async function saveHolding(_: SaveState, form: FormData): Promise<SaveState> {
@@ -61,9 +62,10 @@ export async function saveWatch(_: SaveState, form: FormData): Promise<SaveState
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   const found = await real(parsed.data.ticker);
   if ("error" in found) return found;
-  const { target, note } = parsed.data;
+  const { note } = parsed.data;
+  const target = parsed.data.target && fromTyped(parsed.data.target, found.quotedIn);
   const added = new Date().toISOString().slice(0, 10);
-  return store((s) => change.watch(s, { ticker: found.ticker, added, ...(target ? { target } : {}), ...(note ? { note } : {}) }), `${found.ticker} is on your watchlist.`);
+  return store((s) => change.watch(s, { ticker: found.ticker, added, ...(target ? { target } : {}), ...(note ? { note } : {}) }), `${found.ticker} is on your watchlist${target ? ` at ${money(target, found.quotedIn)}` : ""}.`);
 }
 
 export async function removeItem(_: SaveState, form: FormData): Promise<SaveState> {

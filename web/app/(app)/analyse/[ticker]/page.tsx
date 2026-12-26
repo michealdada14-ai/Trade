@@ -9,7 +9,7 @@ import { Origin, Panel } from "@/components/ui";
 import { YearChart } from "@/components/year-chart";
 import { type CompanyParams, companyTitle, loadCompany } from "@/lib/company";
 import { strengths } from "@/lib/engine/highlights";
-import { money, show, symbolFor } from "@/lib/format";
+import { money, show, unitName } from "@/lib/format";
 import { reportOn } from "@/lib/report";
 
 export const generateMetadata = (props: CompanyParams) => companyTitle(props);
@@ -25,22 +25,22 @@ export default async function Overview(props: CompanyParams) {
   const year = company.history.slice(-252).map((p) => p.value);
   const facts: [string, string][] = [
     ...(company.kind === "Company" ? [["Company value", snapshot?.marketCap ? show(snapshot.marketCap, { kind: "money", currency }) : "No data"], ["Industry", profile.industry ?? "No data"], ["Based in", profile.country ?? "No data"], ["Employees", profile.employees?.toLocaleString("en-GB") ?? "No data"]] as [string, string][] : []),
-    ["Highest close in a year", year.length ? money(Math.max(...year), currency) : "No data"],
-    ["Lowest close in a year", year.length ? money(Math.min(...year), currency) : "No data"],
+    ["Highest close in a year", year.length ? money(Math.max(...year), company.quotedIn) : "No data"],
+    ["Lowest close in a year", year.length ? money(Math.min(...year), company.quotedIn) : "No data"],
   ];
   const sentences = profile.description?.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
   const intro = sentences.slice(0, 2).join("").trim() || profile.description;
   const answers: [string, string, React.ReactNode][] = report ? [
     ["Is it a good business?", "scores", <Total key="q" score={report.quality} />],
     ["Is it a good price?", "scores", <Total key="a" score={report.attractiveness} />],
-    ["What might it be worth?", "valuation", report.fair === null ? <span className="text-soft">No estimate</span> : <span className="num">{money(report.fair, currency)}</span>],
+    ["What might it be worth?", "valuation", report.fair === null ? <span className="text-soft">No estimate</span> : <span className="num">{money(report.fair, company.quotedIn)}</span>],
     ["What could go wrong?", "risks", <><span className="num">{report.risks.filter((r) => r.level === "serious").length}</span><span className="text-soft"> serious warnings</span></>],
   ] : [];
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       {answers.length > 0 && <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-3 lg:grid-cols-4">{answers.map(([question, page, answer]) => <li key={question}><Link href={`/analyse/${company.ticker}/${page}`} className="block h-full bg-panel p-4 hover:bg-raised"><span className="block text-sm text-soft">{question}</span><span className="text-xl">{answer}</span></Link></li>)}</ul>}
-      <Panel title="Share price" note={currency} className="lg:col-span-2">
-        <HistoryChart rows={company.history.map((p) => ({ date: p.date, price: p.value }))} series={[{ key: "price", name: company.name, color: "var(--color-series-1)" }]} label={`${company.name} share price`} prefix={symbolFor(currency)} />
+      <Panel title="Share price" note={unitName(company.quotedIn)} className="lg:col-span-2">
+        <HistoryChart rows={company.history.map((p) => ({ date: p.date, price: p.value }))} series={[{ key: "price", name: company.name, color: "var(--color-series-1)" }]} label={`${company.name} share price`} currency={company.quotedIn} />
       </Panel>
       <Panel title={company.kind === "Fund" ? "The fund" : "The business"}>
         <div className="space-y-3 p-4">

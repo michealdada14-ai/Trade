@@ -17,6 +17,7 @@ const isoDay = (seconds: number) => new Date(seconds * 1000).toISOString().slice
 /** Some exchanges quote in hundredths: Yahoo writes pence as GBp. */
 const MINOR: Record<string, string> = { GBp: "GBP", GBX: "GBP", ZAc: "ZAR", ILA: "ILS" };
 export const major = (currency: string) => (MINOR[currency] ? { currency: MINOR[currency], divide: 100 } : { currency, divide: 1 });
+export const quotedIn = (code: string) => (code === "GBp" || code === "GBX" ? "GBX" : major(code).currency);
 
 const KINDS: Record<string, Kind> = { EQUITY: "Company", ETF: "Fund", MUTUALFUND: "Fund" };
 
@@ -51,7 +52,7 @@ export function parseQuote(json: Json): Quote | null {
     return date === null || amount === null ? [] : [{ date: isoDay(date), amount: amount / divide }];
   }).sort((a, b) => a.date.localeCompare(b.date));
   return {
-    ticker, kind, name: text(at(meta, "longName")) ?? text(at(meta, "shortName")) ?? ticker, exchange: text(at(meta, "fullExchangeName")) ?? "",
+    ticker, kind, quotedIn: quotedIn(code), name: text(at(meta, "longName")) ?? text(at(meta, "shortName")) ?? ticker, exchange: text(at(meta, "fullExchangeName")) ?? "",
     price: { value: price, currency, period: "Latest price", source: SOURCE, updated: today, kind: "market" },
     dayChange: before ? price / before - 1 : null, history, dividends, splits: readSplits(result),
   };
@@ -141,7 +142,7 @@ export function parseScreen(json: Json): { total: number; found: Found[] } {
     const { currency, divide } = major(code);
     const [dividend, year] = [num(at(q, "dividendYield")), num(at(q, "fiftyTwoWeekChangePercent"))];
     return [{
-      ticker, name, exchange: text(at(q, "fullExchangeName")) ?? "", price: price / divide, currency, size, pe: num(at(q, "trailingPE")), forwardPE: num(at(q, "forwardPE")),
+      ticker, name, exchange: text(at(q, "fullExchangeName")) ?? "", price: price / divide, currency, quotedIn: quotedIn(code), size, pe: num(at(q, "trailingPE")), forwardPE: num(at(q, "forwardPE")),
       dividendYield: dividend === null ? null : dividend / 100, yearChange: year === null ? null : year / 100,
     }];
   });

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metric } from "@/lib/engine/metrics";
-import { show, symbolFor } from "@/lib/format";
+import { money, show } from "@/lib/format";
 import type { Report } from "@/lib/report";
 import { Total } from "./company/score";
 
@@ -18,7 +18,7 @@ const ROWS: Row[] = [
   { name: "P/E", value: ratio("P/E"), say: times, best: "low" },
   { name: "Forward P/E", value: ratio("Forward P/E"), say: times, best: "low" },
   { name: "Free cash flow yield", value: ratio("Free cash flow yield"), say: percent, best: "high" },
-  { name: "Fair value", value: (r) => r.fair, say: (v, r) => `${symbolFor(r.company.price.currency ?? "GBP")}${v.toFixed(2)}` },
+  { name: "Fair value", value: (r) => r.fair, say: (v, r) => money(v, r.company.quotedIn) },
   { name: "Margin of safety", value: (r) => r.verdict?.safety, say: (v) => (v >= 0 ? percent(v) : "None"), best: "high" },
 ];
 
