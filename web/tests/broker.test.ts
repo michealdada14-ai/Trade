@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fromCode, identify, parseCash, parseDividends, parseMovements, parsePositions, parseTrades, samePrice } from "@/lib/broker-parse";
 import type { Match } from "@/lib/data/types";
 import { fromTyped, money, show, typed } from "@/lib/format";
-import { type Facts, suggest } from "@/lib/engine/ideas";
+import { averageAfter, type Facts, type Position, positionOf, suggest } from "@/lib/engine/ideas";
 
 const position = (over: object = {}) => ({ quantity: 2, currentPrice: 341, averagePricePaid: 300, instrument: { ticker: "BMEl_EQ", name: "B&M", isin: "X", currency: "GBX" }, walletImpact: { currency: "GBP", currentValue: 6.82, totalCost: 6, fxImpact: null }, ...over });
 const m = (ticker: string): Match => ({ ticker, name: "", exchange: "", kind: "Company" });
@@ -27,14 +27,33 @@ describe("Trading 212", () => {
 });
 
 describe("suggestions", () => {
-  const good: Facts = { name: "A", ticker: "A", quality: 80, attractiveness: 70, serious: 0, price: 9, entry: 10 };
+  const good: Facts = { name: "A", ticker: "A", quality: 80, attractiveness: 70, serious: 0, price: 9, entry: 10, currency: "USD" };
+  const held: Position = { quantity: 4, paid: 12, pounds: 0.75, gain: -0.25 };
   it("suggests more only when both scores and the price are good, within the limit", () => {
-    expect(suggest(good, 0.05, 1000)).toMatchObject({ label: "Consider more", room: expect.closeTo(30) });
+    expect(suggest(good, 0.05, 1000, held)).toMatchObject({ label: "Consider more", room: expect.closeTo(30) });
     expect(suggest(good, 0, 1000).label).toBe("Consider");
     expect(suggest({ ...good, price: 11 }, 0.05, 1000).label).toBe("Wait for a lower price");
     expect(suggest({ ...good, entry: null }, 0.05, 1000).label).toBe("Keep watching");
     expect(suggest({ ...good, serious: 1 }, 0.05, 1000).label).toBe("Keep watching");
     expect(suggest(good, 0.09, 1000)).toMatchObject({ label: "Above your limit", room: null });
+  });
+  it("starts from your own position when you hold the share", () => {
+    const dear = suggest({ ...good, price: 11 }, 0.05, 1000, held);
+    expect(dear).toMatchObject({ label: "Hold", room: expect.closeTo(30), why: expect.stringContaining("lower your average") });
+    expect(dear.why).toContain("$10.00 or less, about 10% below today");
+    expect(suggest({ ...good, price: 11 }, 0.05, 1000, { ...held, paid: 8 }).why).toContain("raise your average");
+    expect(suggest({ ...good, quality: 50 }, 0.05, 1000, held)).toMatchObject({ label: "Don't add yet", why: expect.stringContaining("only helps if the business recovers") });
+    expect(suggest(good, 0.05, 1000).why).toContain("through your funds"); // held only inside a fund
+    for (const f of [{ quality: 20, attractiveness: 10 }, { serious: 2 }, { quality: 50 }]) expect(suggest({ ...good, ...f }, 0.01, 1000, held).label).not.toMatch(/Consider|Hold/);
+  });
+  it("works out your new average", () => {
+    expect(averageAfter(held, 27, 9)).toBeCloseTo((4 * 12 + 4 * 9) / 8); // £27 buys 4 shares at $9
+    expect(averageAfter(held, 0, 9)).toBe(12);
+    expect(averageAfter({ ...held, paid: null }, 27, 9)).toBeNull();
+    const base = { ticker: "A", name: "A", kind: "Company" as const, quantity: 4, value: 27, cost: 36 };
+    expect(positionOf({ ...base, each: { price: 9, paid: 11, quotedIn: "USD" } })).toMatchObject({ paid: 11, pounds: 0.75, gain: -0.25 });
+    expect(positionOf({ ...base, each: { price: 9, paid: null, quotedIn: "USD" } })?.paid).toBeCloseTo(12);
+    expect(positionOf({ ...base, value: null })).toBeNull();
   });
   it("questions weak companies, and doesn't guess without scores", () => {
     expect(suggest({ ...good, quality: 20, attractiveness: 10, serious: 3 }, 0.09, 1000)).toMatchObject({ label: "Rethink", why: expect.stringContaining("3 serious warnings") });

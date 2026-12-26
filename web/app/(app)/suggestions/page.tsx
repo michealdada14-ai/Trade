@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Dial } from "@/components/company/score";
+import { AddMore } from "@/components/add-more";
 import { NoHoldings } from "@/components/no-holdings";
 import { PortfolioSource } from "@/components/portfolio-source";
 import { WatchButton } from "@/components/save-forms";
 import { Loading } from "@/components/loading";
-import { PageHead, Panel } from "@/components/ui";
-import { byUrgency, type Idea, suggest } from "@/lib/engine/ideas";
+import { Change, PageHead, Panel } from "@/components/ui";
+import { byUrgency, type Idea, type Position, positionOf, suggest } from "@/lib/engine/ideas";
 import { money, share } from "@/lib/format";
 import { loadPortfolio } from "@/lib/holdings";
 import { lookInside } from "@/lib/look-inside";
@@ -18,22 +19,29 @@ import { canSave } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Suggestions" };
 
-function Row({ report, idea, watch = false }: { report: Report; idea: Idea; watch?: boolean }) {
+type Held = { position: Position; weight: number; total: number };
+
+function Row({ report, idea, held, watch = false }: { report: Report; idea: Idea; held?: Held; watch?: boolean }) {
   const { company, quality, attractiveness, verdict } = report;
   const currency = company.quotedIn;
+  const adding = idea.label === "Hold" || idea.label === "Consider more";
+  const entry = verdict && (!held || adding) ? verdict.buyBelow : null; // no price to add at while the advice is not to add
   return (
     <li className="grid gap-x-8 gap-y-4 px-5 py-5 sm:grid-cols-[1fr_auto]">
       <div>
         <p className="mb-2 inline-flex rounded-lg bg-raised px-2.5 py-1 text-xs">{idea.label}</p>
         <p className="font-display text-xl font-medium"><Link href={`/analyse/${company.ticker}`} className="link">{company.name}</Link></p>
-        <p className="mt-1 max-w-2xl text-sm text-soft">{idea.why}</p>
+        <p className="mt-1 text-sm text-soft"><span className="font-medium text-ink">{company.ticker}</span>{company.exchange && ` · ${company.exchange}`}</p>
+        {held && held.position.paid !== null && <p className="mt-2 text-sm">You paid <span className="num">{money(held.position.paid, currency)}</span> on average{held.position.gain !== null && <>. In pounds, you&apos;re <Change value={held.position.gain} /></>}</p>}
+        <p className="mt-2 max-w-2xl text-sm text-soft">{idea.why}</p>
         {idea.room !== null && idea.room >= 1 && <p className="text-sm">Up to about <span className="num">{money(idea.room, "GBP")}</span> more would keep it within your {MAX_COMPANY * 100}% limit.</p>}
         {watch && canSave() && <WatchButton ticker={company.ticker} />}
       </div>
       <dl className="flex items-start gap-5 text-xs text-soft">
         {([["Business", quality], ["Price", attractiveness]] as const).map(([name, score]) => <div key={name} className="flex flex-col-reverse items-center gap-1"><dt>{name}</dt><dd className="text-ink"><Dial score={score} size="size-14" text="text-lg" /></dd></div>)}
-        <div className="min-w-24 sm:text-right"><dt>Price now</dt><dd className="num text-sm text-ink">{money(company.price.value, currency)}</dd><dt className="mt-1.5">Suggested entry</dt><dd className="num text-sm text-ink">{verdict ? money(verdict.buyBelow, currency) : "None"}</dd></div>
+        <div className="min-w-24 sm:text-right"><dt>Price now</dt><dd className="num text-sm text-ink">{money(company.price.value, currency)}</dd><dt className="mt-1.5">{held ? "Add at or below" : "Suggested entry"}</dt><dd className="num text-sm text-ink">{entry !== null ? money(entry, currency) : "None"}</dd></div>
       </dl>
+      {held && adding && <AddMore ticker={company.ticker} position={held.position} price={company.price.value} entry={verdict?.buyBelow ?? null} currency={currency} weight={held.weight} total={held.total} />}
     </li>
   );
 }
@@ -53,7 +61,13 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
   const { rows, total, missing } = summarise(holdings);
   if (missing) return <><PageHead title="Suggestions" /><p role="alert" className="notice text-loss">{missing === 1 ? "One price" : `${missing} prices`} didn&apos;t load, so suggestions based on your portfolio would be wrong. Try again in a few minutes.</p></>;
   const [{ weights, sectors }, reports] = await Promise.all([lookInside(rows), Promise.all(rows.map((h) => (h.kind === "Company" && h.known !== false ? loadReport(h.ticker).catch(() => null) : null)))]);
-  const mine = reports.filter((r) => r !== null).map((report) => ({ report, idea: suggest(factsOf(report), weights[report.company.ticker] ?? 0, total) })).sort((a, b) => byUrgency(a.idea, b.idea));
+  const mine = rows.flatMap((h, i) => {
+    const report = reports[i];
+    if (!report) return [];
+    const weight = weights[report.company.ticker] ?? 0;
+    const position = positionOf(h);
+    return [{ report, idea: suggest(factsOf(report), weight, total, position), held: position ? { position, weight, total } : undefined }];
+  }).sort((x, y) => byUrgency(x.idea, y.idea));
   const skipped = rows.filter((h, i) => h.kind === "Company" && !reports[i]);
   const funds = rows.filter((h) => h.kind === "Fund").reduce((sum, h) => sum + (h.weight ?? 0), 0);
   const top = sectors[0];
