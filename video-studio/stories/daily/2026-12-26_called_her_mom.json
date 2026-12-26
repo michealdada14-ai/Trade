@@ -71,7 +71,7 @@
    "line": "Then the loudspeaker goes, attention everybody, he called her Mom.",
    "sfx": [
     "chime@=loudspeaker",
-    "laugh@=he"
+    "laugh@=mom+0.1"
    ]
   },
   {
