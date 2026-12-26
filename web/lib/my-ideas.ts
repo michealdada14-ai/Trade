@@ -42,6 +42,7 @@ export async function loadWatched(owned: string[], weights: { [ticker: string]: 
 
 const ledger = storedFile("record.json", (text) => (text === null ? EMPTY_LEDGER : Ledger.parse(JSON.parse(text))));
 export const readLedger = cache(ledger.read);
+export const changeLedger = ledger.change;
 let saving: Promise<void> = Promise.resolve();
 /** Notes what was suggested, so the Track record page can check it later. One save at a time, because the page has two lists that finish together. */
 export const remember = (list: Suggestion[]): Promise<void> => (saving = saving.then(() => note(list)));

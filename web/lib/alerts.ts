@@ -3,6 +3,8 @@ import { cache } from "react";
 import { generateVAPIDKeys, sendNotification, WebPushError } from "web-push";
 import { data } from "./data";
 import { type Alert, AlertBook, bundle, type Candidate, decide, decideParts, type Device, NO_ALERTS } from "./engine/alerts";
+import { monthBefore, monthGrowth, monthMessage, monthOf } from "./engine/month";
+import { compare, isNewer, type Mark, markOf, type Result, VERDICT } from "./engine/results";
 import { callOf, ratingOf, suggest } from "./engine/ideas";
 import { loadMine, loadWatched, partings, type Suggestion } from "./my-ideas";
 import { newIdeas } from "./new-ideas";
@@ -85,7 +87,19 @@ async function gather(book: AlertBook, today: string) {
   const list = [...mine.mine.flatMap((s) => asCandidate(s, "own")), ...watched.flatMap((s) => asCandidate(s, "watch")), ...targets.filter((t) => t !== null), ...ideas];
   const failed = mine.missing + mine.skipped.length + (watchlist.length - watched.length) + targets.filter((t) => t === null).length;
   const parts = (await partings(mine.mine)).map(({ report, held, part }) => ({ ticker: report.company.ticker, weight: held?.weight ?? 0, part }));
-  return { list, parts, ideas: [...ideas.map(({ ticker, limit }) => ({ ticker, limit })), ...unread], found, failed: failed + unread.length };
+  // Results: anything you own or watch whose accounts are newer than the last ones seen.
+  const marks: Record<string, Mark> = {};
+  const results: Result[] = [];
+  for (const { report } of [...mine.mine, ...watched]) {
+    const { ticker, name, snapshot } = report.company;
+    const [before, now] = [book.marks?.[ticker], markOf(report)];
+    if (!snapshot) continue;
+    if (before && !isNewer(before, now)) { marks[ticker] = before; continue; }
+    marks[ticker] = now;
+    if (before) results.push({ ticker, name, date: today, ...compare(before, now, snapshot.recentGrowth) });
+  }
+  for (const t of skip) { const kept = book.marks?.[t]; if (!marks[t] && kept) marks[t] = kept; } // didn't load this time
+  return { list, parts, marks, results, history: mine.history, ideas: [...ideas.map(({ ticker, limit }) => ({ ticker, limit })), ...unread], found, failed: failed + unread.length };
 }
 
 /** One background check. A repeat of the same run does nothing. */
@@ -95,19 +109,22 @@ export async function checkPrices(run?: string): Promise<{ checked: number; aler
   if (run && book.last?.run === run) return { checked: 0, alerts: 0, reached: 0 };
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
-  const { list, parts, ideas, found, failed } = await gather(book, today);
+  const { list, parts, marks, results, history, ideas, found, failed } = await gather(book, today);
   const prices = decide(list, book.sent, today);
   const leaving = decideParts(parts, prices.sent, today);
-  const [alerts, sent] = [[...leaving.alerts, ...prices.alerts], leaving.sent];
-  const results = [];
-  for (const message of bundle(alerts)) results.push(await send(book, { title: message.title, body: message.body, href: message.href }, message.key));
-  const reached = results.reduce((sum, r) => sum + r.reached, 0);
-  const gone = results.flatMap((r) => r.gone);
+  const reported = results.map((r): Alert => ({ key: `results:${r.ticker}`, title: `${r.name} results: ${VERDICT[r.verdict]}`, body: r.lines.join(" "), href: "/checkin#results" }));
+  const month = monthOf(now);
+  const review = book.month && book.month < month ? [monthMessage(monthBefore(month), monthGrowth(history, monthBefore(month)), parts.length)] : [];
+  const [alerts, sent] = [[...review, ...leaving.alerts, ...reported, ...prices.alerts], leaving.sent];
+  const tries = [];
+  for (const message of bundle(alerts)) tries.push(await send(book, { title: message.title, body: message.body, href: message.href }, message.key));
+  const reached = tries.reduce((sum, r) => sum + r.reached, 0);
+  const gone = tries.flatMap((r) => r.gone);
   // If you have a device but nothing got through, they count as unsent and the next check tries again.
   const lost = alerts.length > 0 && book.devices.length > gone.length && reached === 0;
   const closest = [...new Map(list.map((c) => [c.ticker, c])).values()].sort((a, b) => a.price / a.limit - b.price / b.limit).slice(0, 6).map(({ ticker, name, price, limit, currency }) => ({ ticker, name, price, limit, currency }));
   await file.change((b) => ({
-    ...b, sent: lost ? b.sent : sent, found, devices: b.devices.filter((d) => !gone.includes(d.endpoint)),
+    ...b, sent: lost ? b.sent : sent, marks: lost ? b.marks : marks, month: lost ? b.month : month, results: lost ? b.results : [...results, ...(b.results ?? [])].slice(0, 60), found, devices: b.devices.filter((d) => !gone.includes(d.endpoint)),
     ideas: ideas.slice(0, 40),
     log: lost ? b.log : [...alerts.map(({ title, body, href }) => ({ title, body, href, at: now.toISOString() })), ...b.log].slice(0, 40),
     last: { at: now.toISOString(), checked: new Set(list.map((c) => c.ticker)).size, failed, run, closest },

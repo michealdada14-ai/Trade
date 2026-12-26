@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { decideParts } from "@/lib/engine/alerts";
 import { callOf, type Facts, type Position, ratingOf, suggest } from "@/lib/engine/ideas";
 import { junk, UNSCORED, withoutJunk } from "@/lib/engine/junk";
+import { monthBefore, monthGrowth, monthMessage } from "@/lib/engine/month";
+import { compare, isNewer, type Mark } from "@/lib/engine/results";
 import { partWith } from "@/lib/engine/part";
 
 const good: Facts = { name: "A", ticker: "A", quality: 80, attractiveness: 80, serious: 0, price: 10, entry: 12, currency: "USD" };
@@ -49,6 +51,8 @@ describe("time to part", () => {
     expect(first.alerts).toHaveLength(1);
     expect(decideParts(at({ ...weak, serious: 1 }), first.sent, "2026-12-02").alerts).toEqual([]);
     expect(decideParts(at(weak), first.sent, "2026-12-03").alerts[0]).toMatchObject({ title: "Think about selling A", href: "/suggestions#part" });
+    expect(decideParts(at(weak, 0.2), {}, "2026-12-01").alerts[0]?.body).not.toMatch(/portfolio|%/); // the privacy page promises this
+    expect(decideParts(at(good, 0.2), {}, "2026-12-01").alerts[0]?.body).not.toMatch(/portfolio|%/);
     expect(decideParts(at(good, 0.085), {}, "2026-12-01").alerts).toEqual([]);
   });
 });
@@ -63,5 +67,34 @@ describe("junk filter", () => {
     expect(junk({ ...good, quality: 40 })).toContain("40");
     expect(junk({ ...good, serious: 1 })).toBe("1 serious warning");
     expect(junk({ ...good, attractiveness: null })).toBe(UNSCORED);
+  });
+});
+
+describe("results", () => {
+  const before: Mark = { quarter: "2026-06-30", end: "2025-12-31", quality: 70, serious: [], watch: ["High debt"] };
+  it("only notices later figures", () => {
+    expect(isNewer(before, { ...before, quality: 20 })).toBe(false);
+    expect(isNewer(before, { ...before, quarter: "2026-03-31" })).toBe(false);
+    expect(isNewer(before, { ...before, quarter: "2026-09-30" })).toBe(true);
+    expect(isNewer(before, { ...before, end: "2026-12-31" })).toBe(true);
+  });
+  it("says what changed, and whether it's better or worse", () => {
+    expect(compare(before, before, 0.12)).toEqual({ verdict: "steady", lines: ["Sales in the latest period were up 12.0% on a year earlier.", "Its business score is still 70 out of 100.", "Its warnings haven't changed."] });
+    expect(compare(before, { ...before, serious: ["High debt"], watch: [] }, null)).toMatchObject({ verdict: "worse", lines: expect.arrayContaining(["New serious warning: High debt."]) });
+    expect(compare(before, { ...before, quality: 76, watch: [] }, -0.05)).toMatchObject({ verdict: "better", lines: expect.arrayContaining(["Cleared: High debt.", "Sales in the latest period were down 5.0% on a year earlier."]) });
+    expect(compare(before, { ...before, quality: null }, null).verdict).toBe("steady");
+  });
+});
+
+describe("monthly check-in", () => {
+  const history = [["2026-11-28", 100, 50], ["2026-12-15", 90, 51], ["2026-12-31", 110, 55], ["2027-01-04", 120, 56]].map(([date, portfolio, benchmark]) => ({ date: String(date), portfolio: Number(portfolio), benchmark: Number(benchmark) }));
+  it("measures one calendar month", () => {
+    expect(monthBefore("2027-01")).toBe("2026-12");
+    expect(monthGrowth(history, "2026-12")).toEqual({ portfolio: expect.closeTo(0.1), benchmark: expect.closeTo(0.1) });
+    expect(monthGrowth(history, "2026-11")).toBeNull();
+  });
+  it("sums it up in one message", () => {
+    expect(monthMessage("2026-12", { portfolio: 0.021, benchmark: -0.014 }, 1)).toMatchObject({ title: "Your December check-in", body: "Your shares: +2.1%. The S&P 500 fund: -1.4%. 1 thing needs a look. It takes five minutes." });
+    expect(monthMessage("2026-12", null, 0).body).toBe("Nothing needs doing. It takes five minutes.");
   });
 });

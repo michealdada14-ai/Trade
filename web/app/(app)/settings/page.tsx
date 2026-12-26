@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
+import { BackupTools } from "@/components/backup";
 import { FaceKeys, FaceSetup } from "@/components/face-setup";
 import { TopUp } from "@/components/top-up";
 import { Usage } from "@/components/usage";
@@ -56,6 +57,7 @@ export default async function Settings() {
             <p className="text-sm text-soft">This site can only read your account. It has no code for placing orders.</p>
           </div>
         </Panel>
+        {canSave() && <Panel title="Backup" className="md:col-span-2"><BackupTools /></Panel>}
         <Panel title="Your page visits" note="Stored in this browser only" className="md:col-span-2"><Usage /></Panel>
       </div>
     </>

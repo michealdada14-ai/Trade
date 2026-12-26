@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { money } from "../format";
 import type { Part } from "./part";
+import { Mark, Result } from "./results";
 
 /** Which price alerts to send, and when to stay quiet. No network calls here. */
 export const NEAR = 0.03; // "almost there" means it needs to fall 3% or less
@@ -24,6 +25,7 @@ export const AlertBook = z.object({
   keys: z.object({ publicKey: z.string(), privateKey: z.string() }).optional(), devices: z.array(Device), sent: Sent,
   log: z.array(z.object({ title: z.string(), body: z.string(), href: z.string(), at: z.string() })),
   ideas: z.array(z.object({ ticker: z.string(), limit: z.number() })), found: z.string().optional(),
+  marks: z.record(z.string(), Mark).optional(), results: z.array(Result).optional(), month: z.string().optional(), // the last month a check-in was sent for, or started from
   last: z.object({ at: z.string(), checked: z.number(), failed: z.number(), run: z.string().optional(), closest: z.array(z.object({ ticker: z.string(), name: z.string(), price: z.number(), limit: z.number(), currency: z.string().nullable() })) }).optional(),
 });
 export type AlertBook = z.infer<typeof AlertBook>;
@@ -76,7 +78,7 @@ export function decideParts(list: { ticker: string; weight: number; part: Part }
     if (part.level === "trim" && weight < TRIM_FROM) return [];
     if (RANK.indexOf(next[key]?.level ?? "") >= RANK.indexOf(part.level)) return [];
     next[key] = { level: part.level, date: today };
-    return [{ key, title: part.title, body: `${part.why} Tap to see why, and where the money could go instead.`, href: "/suggestions#part" }];
+    return [{ key, title: part.title, body: `${part.alert} Tap to see why, and where the money could go instead.`, href: "/suggestions#part" }];
   });
   return { alerts, sent: next };
 }
