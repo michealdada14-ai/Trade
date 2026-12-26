@@ -48,5 +48,6 @@ export const loadPortfolio = cache(async () => {
   const history = benchmark && complete ? pastValue(loaded.map((l) => ({ quantity: l.owned.quantity, prices: l.quote?.history ?? [], rates: l.rates })), benchmark.history) : [];
   const updated = loaded.flatMap((l) => (l.quote ? [l.quote.price.updated] : [])).sort().at(0) ?? null;
   const income = loaded.reduce((sum, l) => sum + l.income, 0);
-  return { problem, holdings, history, updated, income, from, companies: loaded.flatMap((l) => (l.quote?.kind === "Company" ? [l.quote] : [])) };
+  const lost = loaded.filter((l) => l.owned.known && !l.quote).length;
+  return { problem, lost, holdings, history, updated, income, from, companies: loaded.flatMap((l) => (l.quote?.kind === "Company" ? [l.quote] : [])) };
 });

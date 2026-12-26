@@ -39,4 +39,4 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 
 ## Phases
 1 structure and design (done) · 2 company analysis (done) · 3 valuation (done) · 4 scores and forecasts (done) · 5 rivals, risks, screener (done) ·
-6 portfolio and watchlist (done) · 7 longer US history from official filings (done) · 8 optional Claude AI with limits (done) · 9 testing and launch
+6 portfolio and watchlist (done) · 7 longer US history from official filings (done) · 8 optional Claude AI with limits (done) · 9 testing and launch (done)

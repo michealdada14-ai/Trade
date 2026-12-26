@@ -31,7 +31,7 @@ export default async function HealthIndex() {
             })}</tbody>
           </table>
         </div>
-        <p className="border-t border-line p-4 text-sm text-soft">A dash means there&apos;s no figure, or the measure doesn&apos;t suit that kind of company. Sales growth is the yearly average.{failed > 0 && ` ${failed} didn't load, so try again in a few minutes.`}</p>
+        <p className="border-t border-line p-4 text-sm text-soft">A dash means there&apos;s no figure, or the measure doesn&apos;t suit that kind of company. Sales growth is the yearly average.{failed > 0 && <span className="text-loss"> {failed} didn&apos;t load. Try again in a few minutes.</span>}</p>
       </Panel>}
     </>
   );

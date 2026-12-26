@@ -11,9 +11,9 @@ export const metadata: Metadata = { title: "News" };
 const newest = (stories: Story[]) => [...new Map(stories.map((s) => [s.url, s])).values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 25);
 
 export default async function News() {
-  const { companies, problem } = await loadPortfolio();
+  const { companies, problem, lost } = await loadPortfolio();
   const results = await Promise.all(companies.map((c) => data.news(c.ticker, c.name).catch(() => null)));
-  const stories = results.length && results.every((r) => r === null) ? null : newest(results.flatMap((r) => r ?? []));
+  const stories = (results.length || lost) && results.every((r) => r === null) ? null : newest(results.flatMap((r) => r ?? []));
   return (
     <>
       <PageHead title="News">Recent headlines about the companies you own.</PageHead>

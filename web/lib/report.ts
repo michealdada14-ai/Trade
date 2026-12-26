@@ -37,20 +37,21 @@ export const factsOf = ({ company, quality: q, attractiveness: a, risks: r, verd
   name: company.name, ticker: company.ticker, quality: q.total, attractiveness: a.total, serious: r.filter((x) => x.level === "serious").length, price: company.price.value, entry: verdict?.buyBelow ?? null,
 });
 
-/** null when there's no such company, it's a fund, or it has no accounts. */
+/** null when there's no such company, it's a fund, or it has no accounts. Throws if figures didn't load, so half a report never looks like a whole one. */
 export const loadReport = cache(async (ticker: string): Promise<Report | null> => {
   const company = await findCompany(ticker);
   if (!company || company.kind === "Fund") return null;
+  if (company.partial) throw new Error("The company's details didn't load");
   const years = await data.financials(company.ticker);
   return years.length ? reportOn(company, years) : null;
 });
 
 /** Reports for the companies you own, then the ones you watch. Any that fail are left out and counted. */
 export const loadTracked = cache(async () => {
-  const [{ companies, problem }, { state }] = await Promise.all([loadPortfolio(), readSaved()]);
+  const [{ companies, problem, lost }, { state }] = await Promise.all([loadPortfolio(), readSaved()]);
   const owned = companies.map((c) => c.ticker);
   const tickers = [...new Set([...owned, ...state.watchlist.map((w) => w.ticker)])];
   const loaded = await Promise.all(tickers.map((t) => loadReport(t).catch(() => "failed" as const)));
   const rows = loaded.filter((r) => r !== null && r !== "failed").map((report) => ({ ...report, owned: owned.includes(report.company.ticker) }));
-  return { rows, problem: tickers.length ? null : problem, failed: loaded.filter((r) => r === "failed").length };
+  return { rows, problem: tickers.length || lost ? null : problem, failed: lost + loaded.filter((r) => r === "failed").length };
 });

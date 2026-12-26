@@ -12,7 +12,8 @@ export const findCompany = cache(async (ticker: string): Promise<Company | null>
   if (!/^[A-Za-z0-9.-]{1,12}$/.test(ticker)) return null;
   const quote = await data.quote(ticker.toUpperCase());
   if (!quote) return null;
-  return { ...quote, ...(await data.details(quote.ticker).catch(() => EMPTY)) };
+  const details = await data.details(quote.ticker).catch(() => null);
+  return { ...quote, ...(details ?? EMPTY), partial: details === null };
 });
 
 export async function loadCompany({ params }: CompanyParams) {

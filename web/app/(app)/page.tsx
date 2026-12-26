@@ -30,10 +30,11 @@ export default async function Dashboard() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1 className="text-base font-normal text-soft">Portfolio value</h1>
-          <p className="num text-4xl sm:text-5xl">{money(total, "GBP")}</p>
+          <p className="num text-4xl sm:text-5xl">{missing === rows.length && missing > 0 ? "Unavailable" : money(total, "GBP")}</p>
           {gain !== null && gainPercent !== null && <p className="mt-1"><span className="num">{money(Math.abs(gain), "GBP")}</span> {gain >= 0 ? "gain" : "loss"} <Change value={gainPercent} /></p>}
           <PortfolioSource from={from} updated={updated} />
-          {missing > 0 && <p role="alert" className="mt-2 text-sm text-loss">{missing === 1 ? "One price" : `${missing} prices`} didn&apos;t load, so this total is too low.</p>}
+          {missing > 0 && missing === rows.length && <p role="alert" className="mt-2 text-sm text-loss">No prices loaded. Your holdings are safe. Try again in a few minutes.</p>}
+          {missing > 0 && missing < rows.length && <p role="alert" className="mt-2 text-sm text-loss">{missing === 1 ? "One price" : `${missing} prices`} didn&apos;t load, so this total is too low.</p>}
         </div>
         <CompanySearch />
       </div>

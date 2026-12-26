@@ -16,6 +16,7 @@ export default async function CompanyLayout({ params, children }: CompanyParams 
         <div><p className="text-sm text-soft">{[company.ticker, company.exchange, company.profile.sector ?? company.kind].filter(Boolean).join(" · ")}</p><h1 className="text-3xl">{company.name}</h1></div>
         <div className="sm:text-right"><p><span className="num text-3xl">{money(company.price.value, company.quotedIn)}</span> {company.dayChange !== null && <><Change value={company.dayChange} digits={2} /> <span className="text-sm text-soft">on the day</span></>}</p><Origin figure={{ ...company.price, currency: unitName(company.quotedIn) }} /><div className="text-sm text-soft">{has(holdings) ? "In your portfolio" : has(watchlist) ? "On your watchlist" : canSave() && <WatchButton ticker={company.ticker} />}</div></div>
       </header>
+      {company.partial && <p role="alert" className="mb-4 border border-line bg-raised p-4 text-loss">Some of this company&apos;s figures didn&apos;t load, so scores, ratios and fair value may be missing or wrong. Refresh in a moment.</p>}
       <CompanyTabs ticker={company.ticker} fund={company.kind === "Fund"} />
       {children}
     </>

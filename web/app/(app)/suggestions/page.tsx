@@ -50,7 +50,8 @@ export default async function Suggestions({ searchParams }: { searchParams: Prom
   const small = (await searchParams).size === "small";
   const { holdings, problem, from, updated } = await loadPortfolio();
   if (!holdings.length) return <><PageHead title="Suggestions">These are based on what you own, so add your holdings first.</PageHead><NoHoldings problem={problem ?? "missing"} /></>;
-  const { rows, total } = summarise(holdings);
+  const { rows, total, missing } = summarise(holdings);
+  if (missing) return <><PageHead title="Suggestions" /><p role="alert" className="border border-line bg-raised p-4 text-loss">{missing === 1 ? "One price" : `${missing} prices`} didn&apos;t load, so suggestions based on your portfolio would be wrong. Try again in a few minutes.</p></>;
   const [{ weights, sectors }, reports] = await Promise.all([lookInside(rows), Promise.all(rows.map((h) => (h.kind === "Company" && h.known !== false ? loadReport(h.ticker).catch(() => null) : null)))]);
   const mine = reports.filter((r) => r !== null).map((report) => ({ report, idea: suggest(factsOf(report), weights[report.company.ticker] ?? 0, total) })).sort((a, b) => byUrgency(a.idea, b.idea));
   const skipped = rows.filter((h, i) => h.kind === "Company" && !reports[i]);

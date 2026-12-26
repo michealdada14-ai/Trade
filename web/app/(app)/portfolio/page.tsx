@@ -27,7 +27,7 @@ export default async function Portfolio() {
       <PageHead title="Portfolio" />
       <div className="-mt-4 mb-6"><PortfolioSource from={from} updated={updated} /></div>
       <dl className="mb-6 grid gap-px border border-line bg-line sm:grid-cols-3">
-        {([["Value", money(total, "GBP"), missing ? `${missing} prices didn't load, so this is too low` : from.cash === null ? "Not counting cash" : `Plus ${money(from.cash, "GBP")} in cash`], ["Gain", gain === null ? "No costs added" : money(gain, "GBP"), gainPercent === null ? "" : `${percent(gainPercent)} on what you paid`], ["Dividends", income ? money(income, "GBP") : "None", "What these shares paid over the last 12 months"]] as const).map(([k, v, n]) => <div key={k} className="bg-panel p-4"><dt className="text-sm text-soft">{k}</dt><dd className="num text-2xl">{v}</dd><dd className="text-xs text-soft">{n}</dd></div>)}
+        {([["Value", missing === rows.length ? "Unavailable" : money(total, "GBP"), missing === rows.length ? "No prices loaded. Try again in a few minutes" : missing ? `${missing} prices didn't load, so this is too low` : from.cash === null ? "Not counting cash" : `Plus ${money(from.cash, "GBP")} in cash`], ["Gain", gain === null ? (missing ? "Unavailable" : "No costs added") : money(gain, "GBP"), gainPercent === null ? "" : `${percent(gainPercent)} on what you paid`], ["Dividends", income ? money(income, "GBP") : missing === rows.length ? "Unavailable" : "None", "What these shares paid over the last 12 months"]] as const).map(([k, v, n]) => <div key={k} className="bg-panel p-4"><dt className="text-sm text-soft">{k}</dt><dd className="num text-2xl">{v}</dd><dd className="text-xs text-soft">{n}</dd></div>)}
       </dl>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="What you own" note="Totals in pounds" className="lg:col-span-2">
@@ -35,7 +35,7 @@ export default async function Portfolio() {
             <li key={h.ticker}>
               <div className="grid grid-cols-[1fr_auto] gap-x-4 px-4 py-3 sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
                 <div>{h.known === false ? h.name : <Link href={`/analyse/${h.ticker}`} className="underline decoration-line underline-offset-4 hover:decoration-brand">{h.name}</Link>}<p className="text-xs text-soft">{h.ticker} · {h.quantity.toLocaleString("en-GB", { maximumFractionDigits: 4 })} shares</p>{h.each && <p className="text-xs text-soft">Now <span className="num">{money(h.each.price, h.each.quotedIn)}</span>{h.each.paid !== null && <>, average paid <span className="num">{money(h.each.paid, h.each.quotedIn)}</span></>}</p>}</div>
-                <div className="text-right"><p className="num">{h.value === null ? "No price" : money(h.value, "GBP")}</p><p className="text-sm">{h.gain === null ? <span className="text-soft">No cost added</span> : <Change value={h.gain} />}</p></div>
+                <div className="text-right"><p className="num">{h.value === null ? "No price" : money(h.value, "GBP")}</p><p className="text-sm">{h.gain === null ? <span className="text-soft">{h.value === null ? "–" : "No cost added"}</span> : <Change value={h.gain} />}</p></div>
                 <p className="text-sm text-soft sm:text-right"><span className="num text-ink">{h.weight === null ? "–" : share(h.weight)}</span> of portfolio</p>
                 <div className="text-right text-sm">{r && <><p><span className="text-soft">Quality </span><Total score={r.quality} /></p><p><span className="text-soft">Attractiveness </span><Total score={r.attractiveness} /></p></>}</div>
               </div>

@@ -34,7 +34,8 @@ export type Snapshot = {
 export type FundMix = { holdings: { ticker: string | null; name: string; share: number }[]; sectors: { name: string; share: number }[] };
 export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null; filer?: string | null }; // `filer` is its number with the US regulator
 
-export type Company = Quote & Details;
+/** `partial` means the price loaded but the details didn't, so ratios and fair values would be wrong or missing. */
+export type Company = Quote & Details & { partial?: boolean };
 
 export const LINES = [
   "revenue", "costOfSales", "grossProfit", "operatingCosts", "operatingIncome", "interest", "tax", "netIncome", "dilutedShares", "eps",

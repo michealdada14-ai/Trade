@@ -37,7 +37,7 @@ export async function ask({ ticker, mode, question, again }: Asked): Promise<str
   const report = await loadReport(ticker).catch(() => { throw new Refused("The company's figures didn't load, so nothing was sent. Try again in a moment."); });
   if (!report) throw new Refused(`There are no company accounts for ${ticker}. Funds can't be analysed here.`);
   // The price service sometimes leaves out a company's details. An answer without them isn't worth paying for.
-  if (!report.company.snapshot || !report.company.profile.industry) throw new Refused("Some of the company's key figures didn't load, so nothing was sent or charged. Try again in a moment.");
+  if (!report.company.snapshot) throw new Refused("Some of the company's key figures didn't load, so nothing was sent or charged. Try again in a moment.");
   const [rivals, news] = await Promise.all([
     findRivals(report.company).then((list) => Promise.all(list.slice(0, 3).map((t) => loadReport(t).catch(() => null)))).then((all) => all.filter((r) => r !== null), () => []), data.news(ticker, report.company.name).catch(() => []),
   ]);

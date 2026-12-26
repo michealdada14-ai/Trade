@@ -21,13 +21,14 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
   const query = await searchParams;
   const chosen = String(query.t ?? "").split(",").filter((t) => Ticker.safeParse(t).success);
   const adding = String(query.add ?? "").trim().slice(0, 40);
-  const added = adding ? await resolve(adding).catch(() => null) : null;
+  const added = adding ? await resolve(adding).catch(() => undefined) : null;
   const tickers = [...new Set([...chosen, ...(added ? [added] : [])].map((t) => t.toUpperCase()))].slice(0, MOST);
-  const loaded = await Promise.all(tickers.map(async (t) => ({ t, report: await loadReport(t).catch(() => null) })));
-  const reports = loaded.flatMap((l) => (l.report ? [l.report] : []));
+  const loaded = await Promise.all(tickers.map(async (t) => ({ t, report: await loadReport(t).catch(() => "failed" as const) })));
+  const reports = loaded.flatMap((l) => (l.report && l.report !== "failed" ? [l.report] : []));
   const missing = loaded.filter((l) => !l.report).map((l) => l.t);
+  const failed = loaded.filter((l) => l.report === "failed").map((l) => l.t);
   const kept = reports.map((r) => r.company.ticker);
-  const error = adding && !added ? `No company matches “${adding}”.` : missing.length ? `${missing.join(", ")} can't be compared. Funds and companies without accounts are left out.` : null;
+  const error = adding && added === undefined ? "The search didn't respond. Try again in a moment." : failed.length ? `${failed.join(", ")} didn't load. Try again in a moment.` : adding && !added ? `No company matches “${adding}”.` : missing.length ? `${missing.join(", ")} can't be compared. Funds and companies without accounts are left out.` : null;
   return (
     <>
       <PageHead title="Compare">Put up to {MOST} companies side by side.</PageHead>
