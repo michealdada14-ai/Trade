@@ -7,7 +7,7 @@ import { PageHead, Panel } from "@/components/ui";
 import { logout } from "@/lib/auth/actions";
 import { unlockName } from "@/lib/auth/device";
 import { readKeys, siteFrom } from "@/lib/auth/passkeys";
-import { SESSION_DAYS } from "@/lib/auth/session";
+import { AWAY_SECONDS } from "@/lib/auth/lock";
 import { analystOn, monthlyLimit } from "@/lib/analyst";
 import { isLinked, loadBroker, TROUBLE } from "@/lib/broker";
 import { data } from "@/lib/data";
@@ -27,7 +27,7 @@ export default async function Settings() {
       <div className="grid max-w-4xl gap-4 md:grid-cols-2">
         <Panel title="Access">
           <div className="space-y-4 p-5">
-            <p>You stay logged in for {SESSION_DAYS} days. To log out every device, change <code className="num text-sm">APP_PASSWORD</code> in Vercel and redeploy.</p>
+            <p>The site locks {AWAY_SECONDS} seconds after you leave it, and straight away if you close the home-screen app. If you lose a device, change <code className="num text-sm">APP_PASSWORD</code> in Vercel and redeploy.</p>
             <form action={logout}><button className="button-quiet">Log out</button></form>
           </div>
         </Panel>

@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { AWAY, isAway } from "@/lib/auth/lock";
 import { COOKIE, tokenIsValid } from "@/lib/auth/session";
 
 /** Everything is private except these pages and files. None of them contain any of your data. */
@@ -15,7 +16,11 @@ export function proxy(request: NextRequest) {
   if (pathname === "/login" && request.method === "POST" && request.headers.has("next-action")) {
     return new NextResponse(null, { status: 303, headers: { "x-action-redirect": `/login${search || "?new=1"};replace`, "Cache-Control": "no-store" } });
   }
-  if (!PUBLIC.test(pathname) && !tokenIsValid(request.cookies.get(COOKIE)?.value)) {
+  // A whole page being opened, not one part of a page that's already open.
+  const kind = request.headers.get("sec-fetch-dest");
+  const opening = kind ? kind === "document" : Boolean(request.headers.get("accept")?.includes("text/html"));
+  const left = opening && isAway(request.cookies.get(AWAY)?.value);
+  if (!PUBLIC.test(pathname) && (left || !tokenIsValid(request.cookies.get(COOKIE)?.value))) {
     const url = new URL("/login", request.url);
     if (pathname !== "/") url.searchParams.set("next", pathname + search);
     return NextResponse.redirect(url);
@@ -33,6 +38,7 @@ export function proxy(request: NextRequest) {
   headers.set("Content-Security-Policy", csp);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", csp);
+  if (opening && pathname === "/login") for (const name of [COOKIE, AWAY]) response.cookies.delete(name); // locking the site means coming here
   return response;
 }
 

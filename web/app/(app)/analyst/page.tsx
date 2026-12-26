@@ -44,16 +44,16 @@ export default async function Analyst({ searchParams }: { searchParams: Promise<
   const today = runs.filter((r) => r.at.startsWith(now.slice(0, 10))).length;
   return (
     <>
-      <PageHead title="AI analyst">Ask Claude about a company, using only the figures on this site. It costs money each time, so it only runs when you press Ask.</PageHead>
-      {book === null && <p role="alert" className="mb-4 notice text-loss">Your saved reports and spending didn&apos;t load, so asking is paused. Try again in a moment.</p>}
+      <PageHead title="AI analyst">Ask Claude about a company, using only the figures on this site. Ask here with your API credit, or in your own Claude app with your Claude plan.</PageHead>
+      {book === null && <p role="alert" className="mb-4 notice text-loss">Your saved reports and spending didn&apos;t load, so asking here is paused. Try again in a moment.</p>}
       <div className="grid gap-4">
         {open && <Answer key={open.id} report={open} on={on} />}
         {query.report && !open && book && <p className="notice">That report isn&apos;t saved any more.</p>}
-        {on && <Panel title={open ? "Ask something else" : "Ask a question"} note={`${dollars(spent)} of $${monthlyLimit().toFixed(2)} used this month · ${today} of ${PER_DAY} questions today`} className="max-w-3xl">
-          <AskForm key={open?.id ?? "new"} ticker={open?.ticker ?? (Ticker.safeParse(query.t).data ?? "")} costs={[{ mode: "quick", name: "Quick", about: "Usually well under 1 cent" }, { mode: "deep", name: "Deep", about: "Better reasoning, usually 5 to 15 cents" }]} />
-          <TopUp className="border-t border-line p-5" />
-        </Panel>}
-        {!analystOn() && <Panel title="Not switched on" className="max-w-3xl"><div className="space-y-3 p-5"><p>It needs a Claude key, which is charged separately from this site. Everything else here works without it.</p><ol className="list-decimal space-y-1 pl-5"><li>Create a key in the Claude Console and add a small amount of credit, with auto-reload off.</li><li>In Vercel, add it as a sensitive variable called <code className="num text-sm">ANTHROPIC_API_KEY</code>.</li><li>Redeploy. The limit is ${monthlyLimit().toFixed(2)} a month unless you set <code className="num text-sm">AI_MONTHLY_LIMIT</code>.</li></ol></div></Panel>}
+        <Panel title={open ? "Ask something else" : "Ask a question"} note={on ? `${dollars(spent)} of $${monthlyLimit().toFixed(2)} used this month · ${today} of ${PER_DAY} questions today` : undefined} className="max-w-3xl">
+          <AskForm key={open?.id ?? "new"} ticker={open?.ticker ?? (Ticker.safeParse(query.t).data ?? "")} costs={on ? [{ mode: "quick", name: "Quick", about: "Usually well under 1 cent" }, { mode: "deep", name: "Deep", about: "Better reasoning, usually 5 to 15 cents" }] : []} />
+          {on && <TopUp className="border-t border-line p-5" />}
+        </Panel>
+        {!analystOn() && <Panel title="Answers on this site are off" className="max-w-3xl"><div className="space-y-3 p-5"><p>It needs a Claude key, which is charged separately from this site. Everything else here works without it.</p><ol className="list-decimal space-y-1 pl-5"><li>Create a key in the Claude Console and add a small amount of credit, with auto-reload off.</li><li>In Vercel, add it as a sensitive variable called <code className="num text-sm">ANTHROPIC_API_KEY</code>.</li><li>Redeploy. The limit is ${monthlyLimit().toFixed(2)} a month unless you set <code className="num text-sm">AI_MONTHLY_LIMIT</code>.</li></ol></div></Panel>}
         <Panel title="Saved reports" note="Free to reopen" className="max-w-3xl">
           {reports.length ? <ul className="divide-y divide-line">{reports.map((r) => <li key={r.id}><Link href={`/analyst?report=${r.id}`} aria-current={r.id === open?.id ? "true" : undefined} className="block px-5 py-3 hover:bg-raised"><span className="block">{r.question}</span><span className="text-xs text-soft">{r.name} · {day(r.at.slice(0, 10))} · {MODES[r.mode].name}</span></Link></li>)}</ul> : <p className="p-5 text-soft">Nothing yet. The latest 60 answers are kept here.</p>}
         </Panel>

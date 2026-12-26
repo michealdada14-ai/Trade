@@ -12,14 +12,14 @@ import { MIN_PASSWORD, safePath, setupProblem } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Log in" };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string | string[]; problem?: string | string[] }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string | string[]; problem?: string | string[]; out?: string }> }) {
   const problem = setupProblem();
   const query = await searchParams;
   const next = safePath(query.next);
   const name = unlockName((await headers()).get("user-agent"));
   const known = (await cookies()).has(KNOWN_COOKIE); // it was turned on here before, so it goes first
   const typed = <LoginForm next={next} problem={problemFrom(query.problem)} second={known} />;
-  const face = <FaceLogin next={next} name={name} known={known} />;
+  const face = <FaceLogin next={next} name={name} known={known} auto={known && !query.problem && !query.out} />;
   return (
     <main className="flex min-h-dvh flex-col overflow-hidden">
       <div className="mx-auto w-full max-w-sm px-5 pt-[9dvh]">

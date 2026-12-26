@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { visits } from "@/lib/browser-store";
 import { clearFailures, isBlocked, recordFailure } from "@/lib/auth/limit";
-import { createToken, isConfigured, passwordMatches, safePath, setupProblem, tokenIsValid } from "@/lib/auth/session";
+import { isAway } from "@/lib/auth/lock";
+import { createToken, isConfigured, passwordMatches, renewToken, safePath, setupProblem, tokenIsValid } from "@/lib/auth/session";
 import { attention, type Holding, pastValue, readHoldings, summarise } from "@/lib/portfolio";
 
 const PASSWORD = "a long test password";
@@ -13,14 +14,29 @@ describe("private access", () => {
     expect(passwordMatches(PASSWORD + "x")).toBe(false);
     const token = createToken();
     expect(tokenIsValid(token)).toBe(true);
-    const [expires, nonce, signature] = token.split(".");
-    for (const bad of [undefined, "", "a.b.c", `${Number(expires) + 1}.${nonce}.${signature}`, `${token}.x`]) expect(tokenIsValid(bad)).toBe(false);
+    const [expires, started, nonce, signature] = token.split(".");
+    for (const bad of [undefined, "", "a.b.c", `${Number(expires) + 1}.${started}.${nonce}.${signature}`, `${expires}.${Number(started) + 1}.${nonce}.${signature}`, `${token}.x`, `${expires}.${nonce}.${signature}`]) expect(tokenIsValid(bad)).toBe(false);
   });
   it("expires sessions, and changing the password ends them", () => {
-    expect(tokenIsValid(createToken(Date.now() - 31 * 86_400_000))).toBe(false);
     const token = createToken();
     vi.stubEnv("APP_PASSWORD", "a different password");
     expect(tokenIsValid(token)).toBe(false);
+  });
+  it("runs out two minutes after the page stops renewing it, and after twelve hours whatever happens", () => {
+    const minute = 60_000;
+    const token = createToken(0);
+    expect(tokenIsValid(token, 1.9 * minute)).toBe(true);
+    expect(tokenIsValid(token, 2 * minute)).toBe(false);
+    expect(renewToken(token, 2 * minute)).toBeNull();
+    let kept: string | null = token;
+    let now = 0;
+    while (kept) { now += minute; kept = renewToken(kept, now); }
+    expect(now).toBe(12 * 60 * minute);
+  });
+  it("knows when the page was left too long ago, or closed", () => {
+    expect(isAway(undefined)).toBe(false);
+    expect(isAway("5000", 4999)).toBe(false);
+    for (const [away, now] of [["5000", 5000], ["0", 1], ["", 1], ["rubbish", 1]] as const) expect(isAway(away, now)).toBe(true);
   });
   it("stays locked when the password is missing or short", () => {
     for (const weak of ["", "short"]) {

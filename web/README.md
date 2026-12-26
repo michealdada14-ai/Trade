@@ -21,6 +21,7 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
 
 ## How it fits together
 - `proxy.ts`: blocks every page except login, privacy and terms unless you're logged in.
+- `components/stay.tsx`, `lib/auth/lock.ts`: lock the site 30 seconds after it's left, or as soon as the home-screen app is closed. A login lasts two minutes unless the open page renews it through `/stay`, and twelve hours at most.
 - `lib/auth/passkeys.ts`: Face ID and other passkey logins. Only public keys are stored, each works at one web address, and changing `APP_PASSWORD` cancels them all.
 - `app/`: pages. `components/`: shared design. `lib/sections.ts`: the menu and what's planned.
 - `lib/engine/`: every calculation, as plain tested code with no AI. Trend and strength rules are fixed and explained on the page.

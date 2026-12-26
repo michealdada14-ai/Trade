@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { after } from "next/server";
 import { CHECK_COOKIE, finishLogin, KNOWN_COOKIE, noteUse, siteFrom } from "@/lib/auth/passkeys";
-import { COOKIE, createToken, sessionCookie } from "@/lib/auth/session";
+import { sessionCookie, startSession } from "@/lib/auth/session";
 
 const say = (body: { problem?: "old" | "failed" }) => Response.json(body, { status: body.problem ? 401 : 200, headers: { "Cache-Control": "no-store" } });
 
@@ -16,7 +16,7 @@ export async function POST(request: Request): Promise<Response> {
     return "failed" as const;
   });
   if (typeof result === "string") return say({ problem: result });
-  jar.set(COOKIE, createToken(), sessionCookie());
+  startSession(jar);
   jar.set(KNOWN_COOKIE, "1", { ...sessionCookie(), maxAge: 400 * 86_400 });
   after(() => noteUse(result).catch(() => console.error("Couldn't note a passkey's last use")));
   return say({});

@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { cache } from "react";
 import { data } from "./data";
 import { type AnalystReport, Book, costOf, EMPTY, keyFor, type Mode, MODES, mostFor, Refused, Reply, reserve, savedFor, settle, SOURCES, unmatched } from "./engine/book";
-import { brief, RULES } from "./engine/brief";
+import { brief, forClaudeApp, RULES } from "./engine/brief";
 import { loadReport } from "./report";
 import { findRivals } from "./rivals";
 import { canSave, storedFile } from "./store";
@@ -27,6 +27,21 @@ const SCHEMA = {
 
 type Asked = { ticker: string; mode: Mode; question: string; again: boolean };
 
+/** Loads everything the answer can use. */
+async function gather(ticker: string) {
+  const report = await loadReport(ticker).catch(() => { throw new Refused("The company's figures didn't load, so nothing was sent. Try again in a moment."); });
+  if (!report) throw new Refused(`There are no company accounts for ${ticker}. Funds can't be analysed here.`);
+  // The price service sometimes leaves out a company's details. An answer without them isn't worth having.
+  if (!report.company.snapshot) throw new Refused("Some of the company's key figures didn't load, so nothing was sent or charged. Try again in a moment.");
+  const [rivals, news] = await Promise.all([
+    findRivals(report.company).then((list) => Promise.all(list.slice(0, 3).map((t) => loadReport(t).catch(() => null)))).then((all) => all.filter((r) => r !== null), () => []), data.news(ticker, report.company.name).catch(() => []),
+  ]);
+  return { report, facts: brief(report, rivals, news) };
+}
+
+/** The same question and figures, for you to paste into your own Claude app. Nothing is sent to Claude from here. */
+export const prepare = async (ticker: string, question: string) => forClaudeApp((await gather(ticker)).facts, question);
+
 /** Returns the report's id. Throws `Refused` with a message for you when it can't. */
 export async function ask({ ticker, mode, question, again }: Asked): Promise<string> {
   if (!analystOn()) throw new Refused("The analyst isn't switched on.");
@@ -34,14 +49,7 @@ export async function ask({ ticker, mode, question, again }: Asked): Promise<str
   const saved = savedFor(await file.read(), reportKey);
   if (saved && !again) return saved.id;
 
-  const report = await loadReport(ticker).catch(() => { throw new Refused("The company's figures didn't load, so nothing was sent. Try again in a moment."); });
-  if (!report) throw new Refused(`There are no company accounts for ${ticker}. Funds can't be analysed here.`);
-  // The price service sometimes leaves out a company's details. An answer without them isn't worth paying for.
-  if (!report.company.snapshot) throw new Refused("Some of the company's key figures didn't load, so nothing was sent or charged. Try again in a moment.");
-  const [rivals, news] = await Promise.all([
-    findRivals(report.company).then((list) => Promise.all(list.slice(0, 3).map((t) => loadReport(t).catch(() => null)))).then((all) => all.filter((r) => r !== null), () => []), data.news(ticker, report.company.name).catch(() => []),
-  ]);
-  const facts = brief(report, rivals, news);
+  const { report, facts } = await gather(ticker);
   const message = `<facts>\n${facts}\n</facts>\n\nQuestion: ${question}`;
   const id = randomUUID();
   await file.change((book) => reserve(book, { id, key: reportKey, most: mostFor(mode, RULES.length + message.length + 2000) }, monthlyLimit(), new Date()));

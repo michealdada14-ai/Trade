@@ -100,6 +100,11 @@ main > .grid > :nth-child(n + 5) { animation-delay: 200ms; }
 .draw { animation: draw 1000ms cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
+/* Hides everything while the site is locked or out of sight. An open menu sits above all else, so it's hidden separately. */
+.cover { display: none; position: fixed; inset: 0; z-index: 100; place-content: center; justify-items: center; gap: 1.5rem; background: var(--color-ground); }
+[data-covered] .cover { display: grid; }
+[data-covered] dialog { opacity: 0; }
+
 .lotus-in { animation: lotus-in 700ms ease-out backwards; }
 @keyframes lotus-in { from { transform: translateY(12%); opacity: 0; } }
 

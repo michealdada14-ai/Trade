@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { checkPassword } from "@/lib/auth/limit";
 import type { Problem } from "@/lib/auth/problems";
-import { COOKIE, createToken, isConfigured, safePath, sessionCookie } from "@/lib/auth/session";
+import { isConfigured, safePath, startSession } from "@/lib/auth/session";
 
 const Login = z.object({
   password: z.string().min(1).max(200),
@@ -22,6 +22,6 @@ export async function POST(request: Request): Promise<Response> {
   if (!parsed.success) return back(form && !form.get("password") ? "empty" : "failed");
   const answer = await checkPassword(request.headers, parsed.data.password);
   if (answer !== "right") return back(answer);
-  (await cookies()).set(COOKIE, createToken(), sessionCookie());
+  startSession(await cookies());
   return go(next);
 }
