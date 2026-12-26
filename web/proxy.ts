@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { COOKIE, tokenIsValid } from "@/lib/auth/session";
 
 /** Everything is private except these pages and files. None of them contain any of your data. */
-const PUBLIC = /^\/(login|privacy|terms|robots\.txt|sitemap\.xml|icon\.svg|apple-icon|opengraph-image)$/;
+const PUBLIC = /^\/(login|login\/check|privacy|terms|robots\.txt|sitemap\.xml|icon\.svg|apple-icon|opengraph-image)$/;
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -10,6 +10,10 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.protocol = "https:";
     return NextResponse.redirect(url, 308);
+  }
+  // The login page used to send its form this way. A phone still showing that old copy is told to load the page afresh.
+  if (pathname === "/login" && request.method === "POST" && request.headers.has("next-action")) {
+    return new NextResponse(null, { status: 303, headers: { "x-action-redirect": `/login${search || "?new=1"};replace`, "Cache-Control": "no-store" } });
   }
   if (!PUBLIC.test(pathname) && !tokenIsValid(request.cookies.get(COOKIE)?.value)) {
     const url = new URL("/login", request.url);

@@ -1,18 +1,24 @@
 "use client";
 
-import { useActionState } from "react";
-import { login } from "@/lib/auth/actions";
+import { useEffect, useState } from "react";
+import { type Problem, PROBLEMS } from "@/lib/auth/problems";
 
-export function LoginForm({ next }: { next: string }) {
-  const [state, action, waiting] = useActionState(login, {});
+/** Works as a plain form too, so it doesn't depend on this page's code being up to date. */
+export function LoginForm({ next, problem }: { next: string; problem: Problem | null }) {
+  const [waiting, wait] = useState(false);
+  useEffect(() => {
+    const shown = () => wait(false); // coming back to a page the phone kept in memory
+    addEventListener("pageshow", shown);
+    return () => removeEventListener("pageshow", shown);
+  }, []);
   return (
-    <form action={action}>
+    <form action="/login/check" method="post" onSubmit={() => wait(true)}>
       <input type="hidden" name="next" value={next} />
       <div aria-hidden="true" className="absolute -left-[9999px]"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label htmlFor="password" className="mb-1 block text-sm text-soft">Password</label>
-      <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined} className="field" />
-      {state.error && <p id="login-error" role="alert" className="mt-2 text-sm text-loss">{state.error}</p>}
-      <button className="button mt-4 w-full" disabled={waiting}>{waiting ? "Checking" : "Log in"}</button>
+      <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} aria-invalid={problem ? true : undefined} aria-describedby={problem ? "login-error" : undefined} className="field" />
+      {problem && <p id="login-error" role="alert" className="mt-2 text-sm text-loss">{PROBLEMS[problem]}</p>}
+      <button className="button mt-4 w-full">{waiting ? "Checking" : "Log in"}</button>
     </form>
   );
 }
