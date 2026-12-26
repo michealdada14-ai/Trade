@@ -37,6 +37,22 @@ def safe(text: str) -> str:
     return re.sub(r"([$\[\]<>`*_~])", r"\\\1", str(text))
 
 
+def key_problem(key: str) -> str:
+    """Explain a likely copying mistake without revealing any of the key."""
+    if "..." in key or "…" in key or "*" in key:
+        return "It contains dots or stars, so it's the shortened preview, not the full key. Create a new key and use its copy button."
+    if not key.startswith("sk-ant-"):
+        return "It doesn't start with sk-ant-, so something else was pasted."
+    if key.count("sk-ant-") > 1:
+        return "Two keys seem to be pasted together."
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
+        return "It contains a space, line break or other character that shouldn't be there."
+    if len(key) < 80:
+        return f"It's only {len(key)} characters long, so part of it is probably missing."
+    return ("It looks complete, so it may have been deleted, disabled or expired, or a character is wrong. "
+            "Create a new key and replace this one.")
+
+
 def money(x: float, ccy: str) -> str:
     sign = {"GBP": "£", "USD": "$", "EUR": "€"}.get(ccy, ccy + " ")
     return f"{sign}{x:,.2f}"
@@ -165,7 +181,7 @@ def analyse_tab(holdings: list) -> None:
     with st.form("analyse"):
         ticker = st.text_input("Ticker", placeholder="AAPL, or TSCO.L for UK shares").strip().upper()
         go = st.form_submit_button("Analyse", type="primary")
-    key = secret("ANTHROPIC_API_KEY")
+    key = secret("ANTHROPIC_API_KEY").strip().strip("\"'“”‘’").strip()
     if go and ticker:
         st.session_state.pop("run", None)
         try:
@@ -174,6 +190,10 @@ def analyse_tab(holdings: list) -> None:
                 if f.kind != "EQUITY":
                     status.update(label="Not a company share", state="complete")
                     st.info(f"{safe(f.name)} is a fund or other product. This tool only rates individual companies.")
+                    return
+                if key and (not key.isascii() or not key.startswith("sk-ant-") or "..." in key):
+                    status.update(label="API key problem", state="error")
+                    st.error(f"The Claude API key isn't right. {key_problem(key)}")
                     return
                 if not key:
                     status.update(label="Figures loaded", state="complete")
@@ -188,7 +208,7 @@ def analyse_tab(holdings: list) -> None:
         except (DataError, research.ResearchError) as e:
             st.error(safe(e)); return
         except anthropic.AuthenticationError:
-            st.error("Claude rejected the API key. Check ANTHROPIC_API_KEY."); return
+            st.error(f"Claude rejected the API key. {key_problem(key)}"); return
         except anthropic.RateLimitError:
             st.error("Claude is rate limiting this key. Try again in a few minutes."); return
         except anthropic.APIStatusError as e:
