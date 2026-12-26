@@ -12,7 +12,7 @@ type Row = { date: string } & Record<string, string | number>;
 const RANGES = { "6 months": 183, "1 year": 365, "3 years": 1096, "5 years": 1827 } as const; // in days
 type Range = keyof typeof RANGES;
 
-/** One or two lines on a single scale. With `rebase`, every range starts at 100 so the lines compare fairly. */
+/** One or two lines on a single scale. With `rebase`, every range shows what £100 would have become, so the lines compare fairly. */
 export function HistoryChart({ rows, series, label, rebase = false, tall = false, currency }: { rows: Row[]; series: Series[]; label: string; rebase?: boolean; tall?: boolean; currency?: string }) {
   const [range, setRange] = useState<Range>("1 year");
   const shown = useMemo(() => {
@@ -28,13 +28,17 @@ export function HistoryChart({ rows, series, label, rebase = false, tall = false
       return out;
     });
   }, [rows, range, series, rebase]);
-  const write = (v: number) => (currency ? money(v, currency) : v.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  const unit = rebase ? "GBP" : (currency ?? null);
+  const write = (v: number) => money(v, unit);
   const last = shown.at(-1);
+  const [first, second] = series;
+  const gap = rebase && last && first && second ? Number(last[first.key]) - Number(last[second.key]) : null;
   const covers = rows[0] && rows.at(-1) ? (Date.parse(String(rows.at(-1)?.date)) - Date.parse(rows[0].date)) / 86_400_000 : 0;
   const ranges = (Object.keys(RANGES) as Range[]).filter((r, i) => i === 0 || covers > RANGES[r] * 0.9);
 
   return (
     <div>
+      {gap !== null && last && first && second && <p className="px-5 pt-3">If you&apos;d put £100 into each {range === "1 year" ? "a year" : range} ago, {first.name.toLowerCase()} would be worth <strong className="num font-medium">{write(Number(last[first.key]))}</strong> now and the {second.name} <strong className="num font-medium">{write(Number(last[second.key]))}</strong>. {Math.abs(gap) < 0.5 ? "That's about the same." : gap > 0 ? "Your shares did better." : "The fund did better."}</p>}
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3 px-5 pt-3">
         <ul className="flex flex-wrap gap-x-5 text-sm">
           {series.map((s) => (
@@ -53,7 +57,7 @@ export function HistoryChart({ rows, series, label, rebase = false, tall = false
           <ComposedChart data={shown} margin={{ top: 12, right: 30, bottom: 0, left: 0 }} accessibilityLayer={false}>
             <CartesianGrid stroke="var(--color-line)" vertical={false} />
             <XAxis dataKey="date" tickFormatter={(d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "2-digit" })} minTickGap={48} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
-            <YAxis domain={["auto", "auto"]} width={56} tickFormatter={(v: number) => typed(v, currency ?? null).toLocaleString("en-GB", { maximumFractionDigits: 2 })} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
+            <YAxis domain={["auto", "auto"]} width={56} tickFormatter={(v: number) => (rebase ? "£" : "") + typed(v, currency ?? null).toLocaleString("en-GB", { maximumFractionDigits: 2 })} axisLine={false} tickLine={false} tick={{ fill: "var(--color-soft)", fontSize: 12 }} />
             <Tooltip cursor={{ stroke: "var(--color-soft)" }} content={({ active, payload, label: at }) => active && payload?.length ? (
               <div className="rounded-2xl bg-raised px-5 py-3 text-sm shadow-xl shadow-black/50">
                 <p className="text-xs text-soft">{day(String(at))}</p>

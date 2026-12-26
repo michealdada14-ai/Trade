@@ -40,13 +40,13 @@ export default async function Dashboard() {
         <div className="px-5 pt-6 sm:px-7">
           <h1 className="font-sans text-base font-normal tracking-normal text-soft">Portfolio value</h1>
           <p className="figure mt-2 text-5xl sm:text-7xl">{missing === rows.length && missing > 0 ? "Unavailable" : <Roll text={money(total, "GBP")} />}</p>
-          {gain !== null && gainPercent !== null && <p className="mt-3 text-lg"><span className="num">{money(Math.abs(gain), "GBP")}</span> {gain >= 0 ? "gain" : "loss"} <Change value={gainPercent} /></p>}
+          {gain !== null && gainPercent !== null && <p className="mt-3 text-lg"><span className="num">{money(Math.abs(gain), "GBP")}</span> {gain >= 0 ? "gain" : "loss"} <Change value={gainPercent} /> <span className="text-soft">since you bought</span></p>}
           <PortfolioSource from={from} updated={updated} />
           {missing > 0 && missing === rows.length && <p role="alert" className="mt-2 text-sm text-loss">No prices loaded. Your holdings are safe. Try again in a few minutes.</p>}
           {missing > 0 && missing < rows.length && <p role="alert" className="mt-2 text-sm text-loss">{missing === 1 ? "One price" : `${missing} prices`} didn&apos;t load, so this total is too low.</p>}
         </div>
-        <h2 className="sr-only">Your shares against an S&amp;P 500 fund</h2>
-        {history.length > 20 ? <><div className="mt-5 sm:px-2"><HistoryChart rows={history} series={SERIES} label="Your shares against an S&P 500 fund, starting at 100" rebase tall /></div><p className="px-5 pb-5 text-xs text-soft sm:px-7">Both lines start at 100, in pounds. This assumes you held today&apos;s shares the whole time, so it isn&apos;t your actual return.</p></> : <p className="p-5 text-soft sm:px-7">There isn&apos;t enough price history to draw this at the moment.</p>}
+        <h2 className="mt-8 px-5 font-display text-xl font-medium sm:px-7">Are your choices beating the market?</h2>
+        {history.length > 20 ? <><div className="sm:px-2"><HistoryChart rows={history} series={SERIES} label="Your shares against an S&P 500 fund, as £100 in each" rebase tall /></div><p className="px-5 pb-5 text-xs text-soft sm:px-7">The S&amp;P 500 fund follows about 500 of America&apos;s largest companies, so it stands in for the market. The chart pretends you held today&apos;s shares the whole time. That&apos;s why it won&apos;t match your real gain above, which counts from when you bought.</p></> : <p className="p-5 text-soft sm:px-7">There isn&apos;t enough price history to draw this at the moment.</p>}
       </section>
       <div className="grid items-start gap-4 lg:grid-cols-3">
         <Panel title="Holdings" note="In pounds" className="lg:col-span-2">
