@@ -11,6 +11,15 @@ price pop-ups, music and sound effects. **One story file in → finished MP4 out
 
 `--draft` renders at low resolution for a quick check.
 
+## Two styles
+
+- **Blocky 3D** (default): the format described below.
+- **Inked cartoon** (`"style": "cartoon"`): 2D, faster to render, supports custom drawings per story. Format in
+  [`.claude/skills/daily-videos/SKILL.md`](../.claude/skills/daily-videos/SKILL.md), code in `renderer/cartoon/`.
+
+A scheduled task runs that skill every day and sends the finished videos. Daily scripts are kept in `stories/daily/`.
+Run `pipeline/contact.sh stories/daily/x.json` after the voice step to see every shot before rendering.
+
 ## How it works
 
 | Step | Tool | File |

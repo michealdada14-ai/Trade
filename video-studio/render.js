@@ -26,7 +26,7 @@ async function openPage(port) {
   const page = await browser.newPage();
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/renderer/index.html`);
+  await page.goto(`http://127.0.0.1:${port}/renderer/${story.style === 'cartoon' ? 'cartoon' : 'index'}.html`);
   await page.waitForFunction(() => window.API);
   await page.evaluate(([s, t, q]) => window.API.load(s, t, q), [story, tl, quality]);
   return { browser, page };
@@ -58,7 +58,7 @@ async function renderRange(port, f0, f1, segPath, id) {
     fs.mkdirSync(outPath, { recursive: true });
     for (const t of times) {
       const url = await page.evaluate((t) => window.API.preview(t), t);
-      fs.writeFileSync(path.join(outPath, `prev_${String(t).padStart(6, '0')}.jpg`), b64(url));
+      fs.writeFileSync(path.join(outPath, `prev_${t.toFixed(2).padStart(7, '0')}.jpg`), b64(url));
     }
     await browser.close(); server.close(); return;
   }

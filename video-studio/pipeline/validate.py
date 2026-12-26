@@ -11,6 +11,12 @@ bad = 0
 for path in sys.argv[1:]:
     errs = []
     s = json.load(open(path))
+    if s.get('style') == 'cartoon':
+        from validate_cartoon import check
+        errs = check(s)
+        print(f'{path}: {"OK" if not errs else str(len(errs)) + " problems"}  ({len(s["beats"])} beats, cartoon)')
+        for e in errs: print('   ', e)
+        bad += len(errs); continue
     cast = set(s['cast'])
     for i, b in enumerate(s['beats']):
         w = f'beat {i+1}'

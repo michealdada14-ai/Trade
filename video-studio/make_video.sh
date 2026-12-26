@@ -3,7 +3,8 @@
 # Usage: ./make_video.sh stories/my_story.json [--draft] [--workers 4]
 set -euo pipefail
 cd "$(dirname "$0")"
-STORY="$1"; shift || true
+STORY="$1"; shift
+python3 pipeline/validate.py "$STORY"
 NAME="$(basename "$STORY" .json)"
 BUILD="build/$NAME"; mkdir -p "$BUILD" output
 export NODE_PATH="${NODE_PATH:-$(npm root -g)}"

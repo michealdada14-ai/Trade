@@ -118,6 +118,9 @@ PROGS = {
     'tense': [(57, 'm'), (53, 'M'), (48, 'M'), (55, 'M')],     # Am F C G
     'upbeat': [(48, 'M'), (55, 'M'), (57, 'm'), (53, 'M')],    # C G Am F
     'mystery': [(50, 'm'), (46, 'M'), (53, 'M'), (52, 'm')],   # Dm Bb F Em
+    'epic': [(57, 'm'), (57, 'm'), (53, 'M'), (52, 'M')],      # Am Am F E
+    'sad': [(53, 'M'), (55, 'M'), (52, 'm'), (57, 'm')],       # F G Em Am
+    'funny': [(48, 'M'), (57, 'm'), (50, 'm'), (55, 'M')],     # C Am Dm G
 }
 
 
@@ -125,12 +128,12 @@ def chord(root, q):
     return [root, root + (3 if q == 'm' else 4), root + 7]
 
 
-def music(duration, mood='tense', bpm=100):
+def music(duration, mood='tense', bpm=100, shift=0):
     beat = 60 / bpm
     bar = beat * 4
     n = int(duration * SR) + SR
     out = np.zeros(n)
-    prog = PROGS.get(mood, PROGS['tense'])
+    prog = [(r + shift, q) for r, q in PROGS.get(mood, PROGS['tense'])]
     bars = int(duration / bar) + 2
     kick = np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-t_(0.3) * 30)) / SR) * env(int(0.3 * SR), 0.001, 0.12)
     snare = bp(rng.standard_normal(int(0.2 * SR)), 1200, 6000) * env(int(0.2 * SR), 0.001, 0.05) * 0.5
@@ -179,7 +182,8 @@ def main(story_path, out_dir):
     story = json.load(open(story_path))
     tl = json.load(open(os.path.join(out_dir, 'timeline.json')))
     dur = tl['duration']
-    m = music(dur, story.get('music', 'tense'), story.get('bpm', 100))
+    m = music(dur, story.get('music', 'tense'), story.get('bpm', 100),
+              sum(map(ord, story['title'])) % 7 - 3 if story.get('style') == 'cartoon' else 0)
     sf.write(os.path.join(out_dir, 'music.wav'), m.astype(np.float32), SR)
 
     out = np.zeros(int((dur + 2) * SR))
@@ -203,18 +207,22 @@ def main(story_path, out_dir):
                     put(snd, at, 0.8)
             prev_money = b['money']
         for p in b.get('popups', []):
+            p = p if isinstance(p, dict) else {}
             put('pop', st + p.get('at', 0.2) * d, 0.7)
+        for p in b.get('props', []):
+            if isinstance(p, dict) and p.get('anim') in ('pop', 'drop'):
+                put('pop' if p['anim'] == 'pop' else 'boom', st + p.get('delay', 0) * d + (0.3 if p['anim'] == 'drop' else 0), 0.6)
         fx = set(b.get('fx', []))
         if fx & {'flash', 'shake', 'redflash'}:
             put('boom', st, 0.9)
-        if fx & {'confetti', 'coins'}:
+        if fx & {'confetti', 'coins', 'cash'}:
             put('sparkle', st, 0.8)
         if b.get('label'):
             put('ding', st, 0.6)
         for s in b.get('sfx', []):
             name, _, frac = s.partition('@')
             put(name, st + (float(frac) if frac else 0.0) * d)
-        if 'rain' in fx or (b['set'] == 'street' and b.get('rain', True) is not False):
+        if 'rain' in fx or (story.get('style') != 'cartoon' and b['set'] == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
             rain = bp(rng.standard_normal(n1 - n0), 1500, 8000) * 0.06
             rain *= np.minimum(1, np.minimum(np.arange(n1 - n0), np.arange(n1 - n0)[::-1]) / (0.2 * SR))

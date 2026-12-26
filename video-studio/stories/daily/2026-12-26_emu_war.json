@@ -1,0 +1,586 @@
+{
+ "style": "cartoon",
+ "true_story": true,
+ "title": "The army that lost a war to birds",
+ "hook": "Australia declared war on birds. And lost.",
+ "music": "funny",
+ "bpm": 112,
+ "seed": 4,
+ "sources": [
+  "https://en.wikipedia.org/wiki/Emu_War",
+  "https://www.nationalgeographic.com/history/article/australian-emu-war-history",
+  "https://www.scientificamerican.com/blog/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/"
+ ],
+ "post": {
+  "caption": "The army brought machine guns. The birds brought legs. 🪶 Who would you have bet on?",
+  "hashtags": "#history #emuwar #australia #truestory #cartoon"
+ },
+ "cast": {
+  "major": {
+   "outfit": "uniform",
+   "color": "#8a7a4a",
+   "hat": "cowboy",
+   "hatColor": "#8a7a4a",
+   "moustache": "handlebar",
+   "hairColor": "#6e3a1a",
+   "medals": 3
+  },
+  "gunner": {
+   "outfit": "uniform",
+   "color": "#7d8a52",
+   "hat": "helmet",
+   "skin": "#f3d6b0"
+  },
+  "farmer": {
+   "outfit": "overalls",
+   "color": "#3f5f8a",
+   "shirt": "#c9553a",
+   "hat": "straw",
+   "hair": "short",
+   "hairColor": "#a3672e",
+   "beard": "short"
+  },
+  "boss": {
+   "species": "emu",
+   "hat": "bicorne",
+   "color": "#5a4630"
+  },
+  "e1": {
+   "species": "emu"
+  },
+  "e2": {
+   "species": "emu",
+   "color": "#7a6248"
+  },
+  "e3": {
+   "species": "emu",
+   "color": "#4f3d2a"
+  }
+ },
+ "sprites": {
+  "mgun": {
+   "h": 0.9,
+   "shapes": [
+    {
+     "d": "M-0.5 0 L-0.1 -0.5 L0.3 0",
+     "lw": 0.08
+    },
+    {
+     "d": "M-0.75 -0.68 L-0.2 -0.68 L-0.2 -0.44 L-0.6 -0.4 Z",
+     "fill": "#7d4c28"
+    },
+    {
+     "d": "M-0.25 -0.75 h0.5 v0.32 h-0.5 Z",
+     "fill": "#4a4d58"
+    },
+    {
+     "d": "M0.25 -0.72 h0.8 v0.24 h-0.8 Z",
+     "fill": "#5d616e"
+    },
+    {
+     "d": "M-0.2 -0.75 a0.24 0.09 0 1 0 0.48 0 a0.24 0.09 0 1 0 -0.48 0",
+     "fill": "#6d7282"
+    }
+   ],
+   "w": 1.9
+  },
+  "wheat": {
+   "h": 1.1,
+   "shapes": [
+    {
+     "d": "M0 0 L0 -0.7",
+     "stroke": "#a37a22",
+     "lw": 0.05
+    },
+    {
+     "d": "M0 -1.15 C0.16 -1 0.16 -0.7 0 -0.58 C-0.16 -0.7 -0.16 -1 0 -1.15 Z",
+     "fill": "#f2c14e"
+    },
+    {
+     "d": "M-0.1 -0.85 L0.1 -0.95 M-0.1 -0.72 L0.1 -0.82",
+     "lw": 0.02
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": "In nineteen thirty two, Australia went to war with birds.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "actors": [
+    {
+     "id": "major",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      -1.0,
+      0
+     ]
+    },
+    {
+     "id": "boss",
+     "face": "angry",
+     "pos": [
+      0.85,
+      0.1
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "two>crash"
+   ],
+   "autoCut": false,
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "line": "And the birds won.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "actors": [
+    {
+     "id": "boss",
+     "face": "smirk",
+     "dir": 1
+    }
+   ],
+   "cam": "close:boss",
+   "fx": [
+    "flash"
+   ],
+   "popups": [
+    {
+     "text": "BIRDS 1 - 0 ARMY",
+     "color": "gold",
+     "size": 104
+    }
+   ]
+  },
+  {
+   "line": "Twenty thousand emus marched into farm country and started eating all the wheat.",
+   "set": "farm",
+   "actors": [
+    {
+     "id": "e1",
+     "pos": [
+      -1.5,
+      0.7
+     ],
+     "move": [
+      0.6,
+      0.7
+     ],
+     "pose": "run"
+    },
+    {
+     "id": "e2",
+     "pos": [
+      -2.6,
+      0
+     ],
+     "move": [
+      -0.3,
+      0
+     ],
+     "pose": "run"
+    },
+    {
+     "id": "e3",
+     "pos": [
+      -3.4,
+      1.2
+     ],
+     "move": [
+      -0.9,
+      1.2
+     ],
+     "pose": "run"
+    }
+   ],
+   "props": [
+    {
+     "type": "wheat",
+     "x": 1.2,
+     "z": 0.2
+    },
+    {
+     "type": "wheat",
+     "x": 1.5,
+     "z": 0.5
+    },
+    {
+     "type": "wheat",
+     "x": 0.9,
+     "z": 1.4
+    }
+   ],
+   "cam": "wide>left",
+   "popups": [
+    {
+     "text": "20,000 EMUS",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "line": "The farmers begged the government for help.",
+   "set": "farm",
+   "actors": [
+    "farmer:cry:pray"
+   ],
+   "cam": "med:farmer"
+  },
+  {
+   "line": "So the government sent a major, two machine guns, and ten thousand bullets.",
+   "set": "field",
+   "actors": [
+    "gunner:determined:salute",
+    "major:smirk:hips"
+   ],
+   "props": [
+    {
+     "type": "mgun",
+     "x": 0,
+     "z": -0.7,
+     "anim": "drop",
+     "delay": 0.35
+    }
+   ],
+   "cam": [
+    "two>push",
+    "prop:0>push2"
+   ],
+   "popups": [
+    {
+     "text": "10,000 BULLETS",
+     "at": 0.7,
+     "color": "white",
+     "size": 104,
+     "y": 0.11
+    }
+   ]
+  },
+  {
+   "line": "Easy, right?",
+   "set": "field",
+   "actors": [
+    "major:smirk:shrug"
+   ],
+   "cam": "face:major",
+   "pause": 0.35
+  },
+  {
+   "line": "The guns opened fire. And the emus split up and ran in every direction.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "setSeed": 2,
+   "actors": [
+    {
+     "id": "e1",
+     "pos": [
+      0.2,
+      1.1
+     ],
+     "move": [
+      2.8,
+      1.2
+     ],
+     "pose": "run",
+     "face": "shock"
+    },
+    {
+     "id": "e2",
+     "pos": [
+      -0.2,
+      0.6
+     ],
+     "move": [
+      -2.8,
+      0.5
+     ],
+     "pose": "run",
+     "face": "shock"
+    },
+    {
+     "id": "e3",
+     "pos": [
+      0,
+      0
+     ],
+     "move": [
+      1.6,
+      -0.6
+     ],
+     "pose": "run",
+     "face": "shock"
+    }
+   ],
+   "cam": "wide",
+   "fx": [
+    "shake",
+    "speed"
+   ],
+   "sfx": [
+    "boom",
+    "boom@0.12",
+    "boom@0.24"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Then one of the guns jammed.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "actors": [
+    "gunner:shock:shocked"
+   ],
+   "props": [
+    {
+     "type": "mgun",
+     "x": 0,
+     "z": -0.8,
+     "anim": "shake"
+    },
+    {
+     "type": "smoke",
+     "at": [
+      0.4,
+      0.8,
+      -0.7
+     ],
+     "scale": 0.5
+    }
+   ],
+   "cam": "prop:0>crash",
+   "sfx": [
+    "fail@0.4"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "So they bolted a gun onto a truck, and chased them.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "actors": [
+    {
+     "id": "e1",
+     "pos": [
+      1.7,
+      0.2
+     ],
+     "move": [
+      2.1,
+      0.2
+     ],
+     "pose": "run"
+    }
+   ],
+   "props": [
+    {
+     "type": "truck",
+     "text": "ARMY",
+     "x": -0.9,
+     "z": 0.5,
+     "anim": "drive",
+     "speed": 0.4
+    },
+    {
+     "type": "mgun",
+     "at": [
+      -1.4,
+      1.75,
+      0.45
+     ],
+     "anim": "drive",
+     "speed": 0.4
+    }
+   ],
+   "cam": "wide",
+   "autoCut": false,
+   "fx": [
+    "speed"
+   ]
+  },
+  {
+   "line": "The emus were faster than the truck.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "actors": [
+    {
+     "id": "e2",
+     "face": "happy",
+     "pose": "run",
+     "pos": [
+      -0.3,
+      0
+     ],
+     "move": [
+      0.3,
+      0
+     ]
+    }
+   ],
+   "cam": "med:e2",
+   "fx": [
+    "speed"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "line": "After thousands of bullets, most of the emus were still walking around.",
+   "set": "farm",
+   "actors": [
+    {
+     "id": "e1",
+     "pos": [
+      -1.1,
+      0.4
+     ],
+     "dir": 1
+    },
+    {
+     "id": "e2",
+     "pos": [
+      0.2,
+      1
+     ],
+     "dir": -1
+    },
+    {
+     "id": "e3",
+     "pos": [
+      1.3,
+      0.2
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": "wide>push2",
+   "autoCut": false
+  },
+  {
+   "line": "The major compared them to tanks.",
+   "set": "office",
+   "actors": [
+    "major:worried:facepalm"
+   ],
+   "props": [
+    {
+     "type": "tank",
+     "x": 1.9,
+     "z": 3.2,
+     "scale": 0.6
+    }
+   ],
+   "cam": "med:major",
+   "bubble": "They face machine guns like tanks!"
+  },
+  {
+   "line": "The army packed up and went home.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "time": "sunset",
+   "actors": [
+    {
+     "id": "gunner",
+     "face": "sad",
+     "pose": "walk",
+     "pos": [
+      0.6,
+      0
+     ],
+     "move": [
+      1.6,
+      0.4
+     ]
+    },
+    {
+     "id": "major",
+     "face": "cry",
+     "pose": "walk",
+     "pos": [
+      -0.6,
+      0
+     ],
+     "move": [
+      0.5,
+      0.3
+     ]
+    }
+   ],
+   "cam": "two>pull",
+   "sfx": [
+    "fail@0.5"
+   ]
+  },
+  {
+   "line": "Final score. Emus, one. Army, nil.",
+   "set": "desert",
+   "setOpts": {
+    "cactus": false
+   },
+   "time": "sunset",
+   "actors": [
+    {
+     "id": "boss",
+     "face": "angry",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "e1",
+     "pos": [
+      -1.3,
+      0.9
+     ]
+    },
+    {
+     "id": "e2",
+     "pos": [
+      1.2,
+      1
+     ],
+     "dir": -1
+    }
+   ],
+   "props": [
+    {
+     "type": "medal",
+     "at": [
+      0.15,
+      1.0,
+      -0.2
+     ],
+     "scale": 0.55,
+     "anim": "pop"
+    }
+   ],
+   "cam": "low:boss>push2",
+   "fx": [
+    "confetti"
+   ],
+   "autoCut": false
+  }
+ ]
+}

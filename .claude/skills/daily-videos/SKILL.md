@@ -1,0 +1,68 @@
+---
+name: daily-videos
+description: Makes finished vertical story videos (script, voiceover, animation, captions, music, sound effects) with the video-studio folder and hands over the MP4s. Use for the daily video batch, or whenever the user asks for a new story video, short, reel or TikTok.
+---
+
+# Daily videos
+
+One run = **3 new videos**, unless asked for a different number: 2 inked cartoons telling TRUE stories
+(`"style": "cartoon"`) and 1 blocky 3D fictional drama (no `style` key, format in `video-studio/README.md`).
+The user wants to do nothing except download. Never stop to ask; choose and carry on.
+
+## Steps
+
+1. **Setup:** `cd video-studio && ./setup.sh` (seconds if already installed).
+2. **Avoid repeats:** `grep -h '"title"' stories/*.json stories/daily/*.json`. Never reuse a story, or a twist, from that list.
+   Vary the subject across the batch and from the last few days: crime, animals, war, money, science, inventions, sport, food, royalty, survival.
+3. **Pick and check true stories:** search the web. Every factual line must be backed by at least 2 independent sources, listed in
+   `sources`. Drop or soften ("maybe", "legend says") anything the sources dispute. Do not use a story that accuses or mocks a living
+   private person, or that turns a recent tragedy into comedy. Do not copy a story seen in someone else's video.
+4. **Write the JSON** to `stories/daily/<YYYY-MM-DD>_<slug>.json`, then `python3 pipeline/validate.py stories/daily/<date>_*.json` until OK.
+5. **Voice, then look at every shot before rendering:**
+   `mkdir -p build/N && python3 pipeline/voice.py stories/daily/N.json build/N && pipeline/contact.sh stories/daily/N.json`, then Read each
+   `build/N/sheet_*.jpg`. Fix cropped faces, props covering faces, popups over faces, empty shots and pictures that don't match the line. Re-check.
+   (The first popup frame can look tiny: it is mid-animation.)
+6. **Render:** `./make_video.sh stories/daily/N.json --workers 4 > build/N.log 2>&1`, one at a time, in the background.
+   A cartoon takes about 1-2 minutes, a blocky 3D one about 5-8.
+7. **Check the file:** `ffprobe` shows video and audio, 1206x2622, and a length matching `timeline.json`. Look at 3-4 frames from the MP4.
+8. **Deliver:** SendUserFile with all the MP4s, then for each video its title, post caption and hashtags, ready to paste.
+   Never commit MP4s: the repository is public.
+9. **Save the scripts:** commit only `stories/daily/*.json` (that is what prevents repeats) and push. If the push fails, still deliver and say so.
+
+If one video cannot be made, deliver the others and say plainly which failed and why.
+
+## What makes these work
+
+- 85-140 words, 13-18 beats, 30-50 seconds for a cartoon. One idea per line, spoken English, mostly under 14 words.
+- Line 1 is the strangest true fact in the story, not background. Line 2 raises the stakes or flips it.
+- Every 2-3 lines something changes: a new place, a setback, a number. Hold the twist until about 80%. End on a short punchline.
+- Each picture shows exactly what that line says. New set or new camera almost every beat; never two identical framings in a row.
+- 1-3 custom `sprites` per story for the object the story is about. That is what stops the videos looking alike.
+- Different narrator character colours, `seed`, `music` and `time` of day for every video.
+
+## Cartoon format
+
+Working examples: `stories/daily/2026-12-26_lemon_robber.json`, `stories/daily/2026-12-26_emu_war.json`.
+The full lists of names live at the top of `renderer/cartoon/people.js`, `world.js` and in `props.js`; the validator prints valid choices.
+
+Top level: `style:"cartoon"`, `true_story`, `title`, `hook` (12 words max), `music` (tense upbeat mystery epic sad funny), `bpm`, `seed`,
+`currency`, `sources`, `post:{caption, hashtags}`, `cast`, `sprites`, `beats`. Leave `voice` out: the default narrator is the one the user chose.
+
+**cast** (id -> look): `outfit` suit vest coat tshirt uniform dress gown robe prisoner labcoat apron armor toga spacesuit overalls sweater plain;
+`hat`, `hair`, `moustache` (normal pencil handlebar), `beard` (short long), `glasses`, `monocle`, `eyepatch`, `medals`, `cape`, `scarf`, `height`, `width`;
+colours as `#rrggbb`: `color`, `skin`, `hairColor`, `hatColor`, `hatBand`, `pants`, `shirt`, `tie` ("none" allowed).
+`head`: bear dog cat pig monkey rabbit robot, for a person-shaped animal. `species`: a real animal (emu, horse, camel, elephant, pigeon...).
+`voice`: only for a character who speaks a line (`am_onyx` deep man, `am_michael` man, `af_heart` woman, `bm_george` British man).
+
+**beats:** `line` (numbers as words), `set`, `time` (day sunset night dawn storm), `setSeed`, `actors`, `props`, `cam`, plus optional
+`speaker`, `crowd:{n, mood}`, `label`, `popups`, `bubble`, `money`, `fx` (flash shake confetti coins cash rain snow dark redflash speed sepia),
+`sfx` (`"boom@0.5"`), `pause`, `autoCut:false` (keeps one shot on a long line).
+
+- **actors:** `"id:face:pose"` or `{id, face, pose, pos:[x,z], move:[x,z], dir:-1|1, facing:"id", scale, y, enter:"drop"|"rise"}`.
+  The visible width is about x -1.8 to 1.8 in a wide shot, -1 to 1 in `med`. Bigger z is further away.
+- **props:** `{type, at, text, color, scale, anim, delay}`. `at` = `"hand:id"`, `"carry:id"`, `"table"`, `"wall"`, `[x,y,z]`, or use `x`,`z` for the floor.
+  `anim`: pop drop spin swing float shake rise drive sink tip. Do not put an actor behind a table prop that is the subject.
+- **cam:** `kind:target>move`, or a list for cuts. Kinds: wide med close face low high two group prop:N tilt extreme. Moves: push push2 pull left right up down crash.
+  Show tall landmarks (eiffel, castle, liberty, volcano) outdoors only, at z 10-20, with `wide`, `tilt` or `extreme`.
+- **sprites:** `name: {h, w, shapes:[{d, fill, stroke, lw} | {text, x, y, size, color}]}`. SVG paths, base centre at 0,0, y negative = up, a person is 2.1 tall.
+  Outlines are added automatically; set `lw: 0.02` for fine detail and `0` for none.

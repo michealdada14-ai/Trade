@@ -1,0 +1,477 @@
+{
+ "style": "cartoon",
+ "true_story": true,
+ "title": "The bank robber who wore lemon juice",
+ "hook": "He robbed two banks wearing lemon juice",
+ "music": "mystery",
+ "bpm": 104,
+ "seed": 11,
+ "sources": [
+  "https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies",
+  "https://www.iflscience.com/dunning-kruger-and-the-calamitous-lemon-juice-bank-robbery-that-launched-a-new-cognitive-bias-84242",
+  "https://dangerousminds.net/pop-culture/police-farce-rob-bank-lemon-juice/"
+ ],
+ "post": {
+  "caption": "He was 100% sure cameras couldn't see him 🍋 Know anyone this confident?",
+  "hashtags": "#truestory #psychology #dunningkruger #history #cartoon"
+ },
+ "cast": {
+  "man": {
+   "outfit": "coat",
+   "color": "#4a5a7a",
+   "tie": "none",
+   "hair": "bald",
+   "skin": "#e8bf94",
+   "moustache": "pencil",
+   "voice": "am_onyx"
+  },
+  "teller": {
+   "outfit": "dress",
+   "color": "#b8424f",
+   "hair": "bun",
+   "hairColor": "#5a3a1e",
+   "glasses": true
+  },
+  "cop": {
+   "outfit": "uniform",
+   "color": "#2f4a86",
+   "hat": "police",
+   "moustache": "normal",
+   "hairColor": "#3a2416"
+  },
+  "prof": {
+   "outfit": "sweater",
+   "color": "#4b8a5c",
+   "hair": "curly",
+   "hairColor": "#8a8a8a",
+   "glasses": true,
+   "beard": "short",
+   "beardColor": "#8a8a8a"
+  }
+ },
+ "sprites": {
+  "lemon": {
+   "h": 0.6,
+   "shapes": [
+    {
+     "d": "M-0.42 -0.3 C-0.36 -0.34 -0.3 -0.56 0 -0.57 C0.3 -0.56 0.34 -0.34 0.44 -0.3 C0.34 -0.26 0.3 -0.02 0 -0.02 C-0.3 -0.02 -0.36 -0.26 -0.42 -0.3 Z",
+     "fill": "#ffe03a"
+    },
+    {
+     "d": "M-0.14 -0.45 C-0.05 -0.5 0.05 -0.5 0.1 -0.48",
+     "stroke": "#fffbd0",
+     "lw": 0.05
+    },
+    {
+     "d": "M0 -0.57 C0.05 -0.75 0.22 -0.78 0.32 -0.7 C0.22 -0.6 0.1 -0.56 0 -0.57 Z",
+     "fill": "#5fae4a"
+    }
+   ]
+  },
+  "cctv": {
+   "h": 0.5,
+   "shapes": [
+    {
+     "d": "M0.3 -0.5 L0.3 -0.8",
+     "lw": 0.1
+    },
+    {
+     "d": "M-0.4 -0.5 L0.45 -0.5 L0.45 -0.12 L-0.4 -0.12 Z",
+     "fill": "#dfe3ea"
+    },
+    {
+     "d": "M-0.4 -0.46 L-0.62 -0.52 L-0.62 -0.1 L-0.4 -0.16 Z",
+     "fill": "#3a3d48"
+    },
+    {
+     "d": "M0.24 -0.32 a0.05 0.05 0 1 0 0.1 0 a0.05 0.05 0 1 0 -0.1 0",
+     "fill": "#ff3b3b",
+     "lw": 0.02
+    }
+   ]
+  },
+  "blankphoto": {
+   "h": 0.9,
+   "shapes": [
+    {
+     "d": "M-0.36 0 h0.72 v-0.9 h-0.72 Z",
+     "fill": "#ffffff"
+    },
+    {
+     "d": "M-0.29 -0.25 h0.58 v-0.58 h-0.58 Z",
+     "fill": "#8fa3b8",
+     "lw": 0.022
+    },
+    {
+     "d": "M-0.29 -0.45 L0.29 -0.62 M-0.29 -0.35 L0.29 -0.5",
+     "stroke": "#a9bac9",
+     "lw": 0.05
+    }
+   ]
+  },
+  "polaroid": {
+   "h": 0.6,
+   "shapes": [
+    {
+     "d": "M-0.32 0 h0.64 v-0.3 l-0.1 -0.26 h-0.44 l-0.1 0.26 Z",
+     "fill": "#f3ecd8"
+    },
+    {
+     "d": "M-0.32 -0.12 h0.64",
+     "lw": 0.05,
+     "stroke": "#d23a4a"
+    },
+    {
+     "d": "M-0.13 -0.3 a0.13 0.13 0 1 0 0.26 0 a0.13 0.13 0 1 0 -0.26 0",
+     "fill": "#26222c"
+    },
+    {
+     "d": "M0.14 -0.5 h0.1 v0.1 h-0.1 Z",
+     "fill": "#8fd0f5",
+     "lw": 0.02
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": "This man robbed two banks in one day. With no mask.",
+   "set": "bank",
+   "actors": [
+    {
+     "id": "teller",
+     "face": "shock",
+     "pose": "handsup",
+     "pos": [
+      1.0,
+      0.3
+     ]
+    },
+    {
+     "id": "man",
+     "face": "smirk",
+     "pose": "point",
+     "pos": [
+      -0.8,
+      0
+     ],
+     "dir": 1
+    }
+   ],
+   "cam": "two>crash",
+   "sfx": [
+    "gasp@0.3"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "And he wasn't worried about the cameras. At all.",
+   "set": "bank",
+   "actors": [
+    "man:happy:wave"
+   ],
+   "props": [
+    {
+     "type": "cctv",
+     "at": [
+      0.95,
+      2.1,
+      0.4
+     ],
+     "scale": 0.8
+    }
+   ],
+   "cam": "med:man>push2"
+  },
+  {
+   "line": "Because he was sure he was invisible.",
+   "set": "bank",
+   "actors": [
+    "man:smirk:hips"
+   ],
+   "cam": "face:man",
+   "popups": [
+    {
+     "text": "INVISIBLE?",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "line": "His secret weapon? Lemon juice.",
+   "set": "studio",
+   "actors": [],
+   "props": [
+    {
+     "type": "lemon",
+     "anim": "drop"
+    }
+   ],
+   "cam": "prop:0>push2",
+   "fx": [
+    "flash"
+   ],
+   "popups": [
+    {
+     "text": "LEMON JUICE",
+     "at": 0.6,
+     "color": "gold"
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "You can write invisible ink with lemon juice. So he thought it would hide his face too.",
+   "set": "kitchen",
+   "actors": [
+    "man:excited:think"
+   ],
+   "props": [
+    {
+     "type": "letter",
+     "text": "SECRET",
+     "x": -0.9,
+     "at": [
+      -0.75,
+      1.75,
+      0.3
+     ],
+     "anim": "float",
+     "scale": 0.8
+    },
+    {
+     "type": "lemon",
+     "at": [
+      0.8,
+      1.75,
+      0.2
+     ],
+     "anim": "float",
+     "scale": 0.75
+    }
+   ],
+   "cam": [
+    "med:man",
+    "close:man"
+   ]
+  },
+  {
+   "line": "He rubbed it all over his face, and tested it with a selfie.",
+   "set": "kitchen",
+   "actors": [
+    "man:sleepy:hold"
+   ],
+   "props": [
+    {
+     "type": "polaroid",
+     "at": "hand:man"
+    }
+   ],
+   "cam": [
+    "close:man",
+    "med:man"
+   ],
+   "fx": [
+    "flash"
+   ],
+   "sfx": [
+    "pop@0.7"
+   ]
+  },
+  {
+   "line": "He wasn't in the photo.",
+   "set": "kitchen",
+   "actors": [
+    "man:shock:hold"
+   ],
+   "props": [
+    {
+     "type": "blankphoto",
+     "at": "hand:man"
+    }
+   ],
+   "cam": [
+    "prop:0",
+    "face:man"
+   ],
+   "sfx": [
+    "sparkle@0.4"
+   ]
+  },
+  {
+   "line": "Maybe he just pointed the camera the wrong way.",
+   "set": "police",
+   "actors": [
+    "cop:neutral:shrug"
+   ],
+   "cam": "med:cop",
+   "sfx": [
+    "fail@0.6"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "But he had his proof. So he walked into both banks, face dripping with juice.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "man",
+     "face": "determined",
+     "pose": "walk",
+     "pos": [
+      -0.9,
+      0
+     ],
+     "move": [
+      0.9,
+      0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "sack",
+     "at": "hand:man",
+     "scale": 0.6
+    }
+   ],
+   "cam": [
+    "wide>right",
+    "close:man"
+   ]
+  },
+  {
+   "line": "The cameras saw everything.",
+   "set": "police",
+   "actors": [],
+   "props": [
+    {
+     "type": "tv",
+     "text": "HELLO!",
+     "at": "table",
+     "color": "#5a7fa8"
+    }
+   ],
+   "cam": "prop:0>crash",
+   "label": "MEANWHILE"
+  },
+  {
+   "line": "His face went on the evening news. The police had him soon after.",
+   "set": "newsroom",
+   "actors": [
+    {
+     "id": "man",
+     "face": "worried",
+     "pose": "handsup",
+     "pos": [
+      -0.8,
+      0
+     ]
+    },
+    {
+     "id": "cop",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      0.9,
+      0
+     ]
+    }
+   ],
+   "cam": "two",
+   "autoCut": false,
+   "sfx": [
+    "boom@0.6"
+   ]
+  },
+  {
+   "line": "When they showed him the tape, he couldn't believe it.",
+   "set": "police",
+   "actors": [
+    "man:shock:shocked"
+   ],
+   "cam": "close:man>push2",
+   "autoCut": false
+  },
+  {
+   "line": "But I wore the juice!",
+   "speaker": "man",
+   "set": "police",
+   "actors": [
+    "man:cry:shrug"
+   ],
+   "cam": "face:man",
+   "bubble": "But I wore the juice!",
+   "pause": 0.5
+  },
+  {
+   "line": "The story caught the eye of two psychologists.",
+   "set": "classroom",
+   "actors": [
+    "prof:excited:think"
+   ],
+   "props": [
+    {
+     "type": "newspaper",
+     "text": "WORE THE JUICE",
+     "at": "hand:prof",
+     "scale": 0.6
+    }
+   ],
+   "cam": "med:prof"
+  },
+  {
+   "line": "They went on to show that people who know the least are often the most confident.",
+   "set": "classroom",
+   "actors": [
+    "prof:smile:present"
+   ],
+   "props": [
+    {
+     "type": "chart",
+     "text": "CONFIDENCE",
+     "dir": "up",
+     "at": [
+      1.0,
+      1.5,
+      0.6
+     ],
+     "scale": 0.65
+    }
+   ],
+   "cam": [
+    "two>left",
+    "close:prof"
+   ]
+  },
+  {
+   "line": "So if you're ever one hundred percent sure. Check the photo.",
+   "set": "prison",
+   "time": "night",
+   "actors": [
+    {
+     "id": "man",
+     "face": "sad",
+     "pose": "hold"
+    }
+   ],
+   "props": [
+    {
+     "type": "lemon",
+     "at": "hand:man",
+     "scale": 0.7
+    },
+    {
+     "type": "bars",
+     "at": [
+      0,
+      0,
+      -0.6
+     ]
+    }
+   ],
+   "cam": "med:man>pull",
+   "autoCut": false
+  }
+ ]
+}
