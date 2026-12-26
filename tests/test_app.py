@@ -1,4 +1,7 @@
+import time
+
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from invest import data, research
@@ -15,6 +18,7 @@ def test_key_mistakes_are_explained(monkeypatch, tmp_path, key, expected):
     import anthropic
     import httpx2
 
+    st.cache_resource.clear()
     seen = []
 
     def reject(f, who, client, progress):
@@ -30,6 +34,11 @@ def test_key_mistakes_are_explained(monkeypatch, tmp_path, key, expected):
     at.run()
     at.text_input[0].input("ACME")
     at.button[0].click().run()
+    for _ in range(20):
+        if at.error:
+            break
+        time.sleep(0.1)
+        at.run()
     assert not at.exception
     assert expected in at.error[0].value and key.strip() not in at.error[0].value
     if key.strip() == GOOD:

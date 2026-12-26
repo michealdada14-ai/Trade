@@ -1,8 +1,10 @@
 """Two Claude calls: web research, then a structured assessment. Holdings are only sent to the second, offline one."""
 import datetime as dt
 import os
+import time
 from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
+from urllib.parse import urlparse
 
 import anthropic
 from pydantic import ValidationError
@@ -14,10 +16,10 @@ from .schema import Assessment
 
 MODEL = os.environ.get("INVEST_MODEL", DEFAULT_MODEL)
 MAX_RESUMES = 5
-TOOLS = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10},
-         {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 8, "max_content_tokens": 40000}]
-COMMON = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default", thinking={"type": "adaptive"},
-              output_config={"effort": "high"})
+TIME_LIMIT = 12 * 60  # seconds for each step
+TOOLS = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 8},
+         {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 5, "max_content_tokens": 25000}]
+COMMON = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default", thinking={"type": "adaptive"})
 
 RESEARCH_PROMPT = """You research listed companies for a private long-term investor (5+ years, no day trading).
 Search the web and write a factual memo. Prefer primary sources: annual and quarterly reports, SEC filings, London Stock
@@ -61,15 +63,33 @@ def _check(response, step: str) -> None:
         raise ResearchError(f"The {step} step stopped early ({response.stop_reason}). Try again.")
 
 
-def gather(client, f: Facts, usage: Usage) -> str:
+def _finish(stream, step: str, progress: Callable[[str], None], deadline: float):
+    """Read the stream to the end, reporting each search and giving up at the deadline."""
+    for event in stream:
+        if time.monotonic() > deadline:
+            raise ResearchError(f"The {step} step took too long and was stopped. Try again later.")
+        block = getattr(event, "content_block", None) if event.type == "content_block_stop" else None
+        if getattr(block, "type", "") != "server_tool_use":
+            continue
+        args = block.input if isinstance(block.input, dict) else {}
+        if block.name == "web_search" and args.get("query"):
+            progress(f"Searching: {args['query']}")
+        elif block.name == "web_fetch" and args.get("url"):
+            progress(f"Reading: {urlparse(str(args['url'])).netloc}")
+    return stream.get_final_message()
+
+
+def gather(client, f: Facts, usage: Usage, progress: Callable[[str], None] = lambda _: None) -> str:
+    deadline = time.monotonic() + TIME_LIMIT
     messages = [{"role": "user", "content": f"Today is {dt.date.today()}. Research this company.\n\n"
                                             f"<data_feed>\n{facts_text(f)}\n</data_feed>"}]
     text, container = [], None
     for _ in range(MAX_RESUMES + 1):
         extra = {"container": container} if container else {}
         with client.beta.messages.stream(model=MODEL, max_tokens=32000, system=RESEARCH_PROMPT, tools=TOOLS,
-                                         messages=messages, **COMMON, **extra) as stream:
-            response = stream.get_final_message()
+                                         messages=messages, output_config={"effort": "medium"}, **COMMON,
+                                         **extra) as stream:
+            response = _finish(stream, "research", progress, deadline)
         usage.add(response.usage)
         text += [b.text for b in response.content if b.type == "text"]
         if response.stop_reason != "pause_turn":
@@ -89,8 +109,9 @@ def assess(client, f: Facts, memo: str, investor: str, usage: Usage) -> Assessme
                f"<investor>\n{investor}\n</investor>\n\nAssess {f.name}.")
     try:
         with client.beta.messages.stream(model=MODEL, max_tokens=32000, system=ASSESS_PROMPT, output_format=Assessment,
-                                         messages=[{"role": "user", "content": content}], **COMMON) as stream:
-            response = stream.get_final_message()
+                                         messages=[{"role": "user", "content": content}],
+                                         output_config={"effort": "high"}, **COMMON) as stream:
+            response = _finish(stream, "assessment", lambda _: None, time.monotonic() + TIME_LIMIT)
     except (ValidationError, ValueError) as e:
         raise ResearchError("The assessment came back in the wrong format. Try again.") from e
     usage.add(response.usage)
@@ -119,6 +140,6 @@ def run(f: Facts, investor: str, client: Optional[anthropic.Anthropic] = None,
         progress: Callable[[str], None] = lambda _: None) -> Tuple[Assessment, str, Usage]:
     client, usage = client or anthropic.Anthropic(), Usage()
     progress("Reading filings, results and news")
-    memo = gather(client, f, usage)
+    memo = gather(client, f, usage, progress)
     progress("Scoring the company and testing the bear case")
     return assess(client, f, memo, investor, usage), memo, usage

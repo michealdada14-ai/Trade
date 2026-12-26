@@ -11,7 +11,7 @@ import anthropic
 import pandas as pd
 import streamlit as st
 
-from invest import research, track
+from invest import jobs, research, track
 from invest.data import DataError, facts_text, fetch
 from invest.valuation import REQUIRED_RETURN, YEARS, evaluate
 
@@ -177,51 +177,74 @@ def show(run: dict, holdings: list) -> None:
                "Structured research, not regulated financial advice.")
 
 
+@st.cache_resource
+def runner() -> jobs.Runner:
+    return jobs.Runner()
+
+
+def explain(e: Exception, key: str) -> str:
+    if isinstance(e, (DataError, research.ResearchError)):
+        return str(e)
+    if isinstance(e, anthropic.AuthenticationError):
+        return f"Claude rejected the API key. {key_problem(key)}"
+    if isinstance(e, anthropic.RateLimitError):
+        return "Claude is rate limiting this key. Try again in a few minutes."
+    if isinstance(e, anthropic.APIStatusError):
+        return f"Claude returned an error ({e.status_code}): {e.message}"
+    if isinstance(e, anthropic.APIConnectionError):
+        return "Couldn't reach Claude. Check the connection and try again."
+    return f"Something went wrong ({type(e).__name__}). Try again."
+
+
+def analyse(ticker: str, key: str, holdings: list, progress) -> dict:
+    """Runs in a background thread, so it must not call Streamlit."""
+    f = fetch(ticker)
+    if f.kind != "EQUITY" or not key:
+        return {"facts": f}
+    client = anthropic.Anthropic(api_key=key)
+    a, memo, usage = research.run(f, research.investor_text(PROFILE, holdings, f.ticker), client, progress)
+    r = evaluate(f, a)
+    track.save({"date": f.as_of, "ticker": f.ticker, "name": f.name, "price": f.price, "currency": f.currency,
+                "rating": r.rating, "verdict": r.verdict, "entry_low": r.entry_low, "entry_high": r.entry_high,
+                "fair_value": r.fair, "facts": asdict(f), "assessment": a.model_dump()})
+    return {"facts": f, "assessment": a, "result": r, "memo": memo, "usage": usage}
+
+
+@st.fragment(run_every=2)
+def show_progress(job: jobs.Job) -> None:
+    if not job.running:
+        st.rerun()
+    with st.container(border=True):
+        st.markdown(f"**Analysing {safe(job.ticker)}** · {job.elapsed}")
+        st.write(safe(job.message))
+        st.caption("This usually takes several minutes. You can lock your phone or switch apps, then come back to this page.")
+
+
 def analyse_tab(holdings: list) -> None:
     with st.form("analyse"):
         ticker = st.text_input("Ticker", placeholder="AAPL, or TSCO.L for UK shares").strip().upper()
         go = st.form_submit_button("Analyse", type="primary")
-    key = secret("ANTHROPIC_API_KEY").strip().strip("\"'“”‘’").strip()
     if go and ticker:
-        st.session_state.pop("run", None)
-        try:
-            with st.status("Getting the company's figures", expanded=False) as status:
-                f = fetch(ticker)
-                if f.kind != "EQUITY":
-                    status.update(label="Not a company share", state="complete")
-                    st.info(f"{safe(f.name)} is a fund or other product. This tool only rates individual companies.")
-                    return
-                if key and (not key.isascii() or not key.startswith("sk-ant-") or "..." in key):
-                    status.update(label="API key problem", state="error")
-                    st.error(f"The Claude API key isn't right. {key_problem(key)}")
-                    return
-                if not key:
-                    status.update(label="Figures loaded", state="complete")
-                    st.info("No Claude API key is set up yet, so here are the raw figures without a rating.")
-                    st.text(facts_text(f))
-                    return
-                client = anthropic.Anthropic(api_key=key)
-                a, memo, usage = research.run(f, research.investor_text(PROFILE, holdings, f.ticker), client,
-                                              lambda m: status.update(label=m))
-                result = evaluate(f, a)
-                status.update(label="Done", state="complete")
-        except (DataError, research.ResearchError) as e:
-            st.error(safe(e)); return
-        except anthropic.AuthenticationError:
-            st.error(f"Claude rejected the API key. {key_problem(key)}"); return
-        except anthropic.RateLimitError:
-            st.error("Claude is rate limiting this key. Try again in a few minutes."); return
-        except anthropic.APIStatusError as e:
-            st.error(f"Claude returned an error ({e.status_code}): {safe(e.message)}"); return
-        except anthropic.APIConnectionError:
-            st.error("Couldn't reach Claude. Check the connection and try again."); return
-        track.save({"date": f.as_of, "ticker": f.ticker, "name": f.name, "price": f.price, "currency": f.currency,
-                    "rating": result.rating, "verdict": result.verdict, "entry_low": result.entry_low,
-                    "entry_high": result.entry_high, "fair_value": result.fair, "facts": asdict(f),
-                    "assessment": a.model_dump()})
-        st.session_state.run = {"facts": f, "assessment": a, "result": result, "memo": memo, "usage": usage}
-    if "run" in st.session_state:
-        show(st.session_state.run, holdings)
+        key = secret("ANTHROPIC_API_KEY").strip().strip("\"'“”‘’").strip()
+        if key and (not key.isascii() or not key.startswith("sk-ant-") or "..." in key):
+            st.error(f"The Claude API key isn't right. {key_problem(key)}")
+            return
+        if not runner().start(ticker, lambda progress: analyse(ticker, key, holdings, progress), lambda e: explain(e, key)):
+            st.warning("An analysis is already running. Wait for it to finish first.")
+    job = runner().job
+    if not job:
+        return
+    if job.running:
+        show_progress(job)
+    elif job.error:
+        st.error(f"{safe(job.ticker)}: {safe(job.error)}")
+    elif "result" in job.result:
+        show(job.result, holdings)
+    elif job.result["facts"].kind != "EQUITY":
+        st.info(f"{safe(job.result['facts'].name)} is a fund or other product. This tool only rates individual companies.")
+    else:
+        st.info("No Claude API key is set up yet, so here are the raw figures without a rating.")
+        st.text(facts_text(job.result["facts"]))
 
 
 def portfolio_tab(holdings: list) -> None:

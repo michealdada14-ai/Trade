@@ -99,6 +99,7 @@ class FakeClient:
         class S:
             def __enter__(s): return s
             def __exit__(s, *a): return False
+            def __iter__(s): return iter(getattr(r, "events", []))
             def get_final_message(s): return r
         return S()
 
@@ -134,3 +135,26 @@ def test_track_compares_in_pounds(tmp_path):
     assert track.compare(e, lambda t, s: g[t])["difference"] == pytest.approx(0.03)
     with pytest.raises((ValueError, KeyError)):
         track.parse(json.dumps({"date": "bad"}))
+
+
+def test_progress_and_time_limit(monkeypatch):
+    r, seen = reply("memo"), []
+    r.events = [NS(type="text"), NS(type="content_block_stop", content_block=NS(
+        type="server_tool_use", name="web_search", input={"query": "acme results"}))]
+    research.gather(FakeClient(r), facts(), research.Usage(), seen.append)
+    assert seen == ["Searching: acme results"]
+    monkeypatch.setattr(research, "TIME_LIMIT", -1)
+    with pytest.raises(research.ResearchError, match="too long"):
+        research.gather(FakeClient(r), facts(), research.Usage())
+
+
+def test_only_one_job_at_a_time():
+    import threading
+    from invest.jobs import Runner
+    gate, r = threading.Event(), Runner()
+    assert r.start("A", lambda p: gate.wait(5), str)
+    assert not r.start("B", lambda p: None, str)
+    gate.set(); r.job._thread.join(5)
+    assert r.job.result is True and r.start("B", lambda p: 1 / 0, lambda e: "bad")
+    r.job._thread.join(5)
+    assert r.job.error == "bad"
