@@ -52,6 +52,27 @@ def word_times(text, start, dur):
     return out
 
 
+def bleep(d=0.30):
+    t = np.arange(int(d * SR)) / SR
+    return (0.11 * np.sin(2 * np.pi * 1000 * t) * np.minimum(1, np.minimum(t, d - t) / 0.008)).astype(np.float32)
+
+
+def speak(k, text, start, **kw):
+    """Audio + word times for a line. A {F***ING} token becomes a bleep with that caption; the word is never spoken."""
+    out, words, t = [], [], start
+    for part in re.split(r'(\{[^}]+\}[.,!?]?)', text):
+        if not part.strip(' .,!?'):
+            continue
+        if part.startswith('{'):
+            a = bleep(); w = [{'w': part.replace('{', '').replace('}', ''), 's': round(t, 3), 'e': round(t + len(a) / SR, 3)}]
+        else:
+            a, sr = k.create(part.strip(), lang='en-us', **kw)
+            assert sr == SR
+            a = trim(a.astype(np.float32)); a = a * min(1.6, 0.6 / max(1e-6, np.abs(a).max())); w = word_times(part.strip(), t, len(a) / SR)
+        out.append(a); words += w; t += len(a) / SR
+    return np.concatenate(out), words
+
+
 def resolve_voice(k, v):
     """'am_fenrir*0.6+am_puck*0.4' -> blended style vector; plain name -> name."""
     if '+' not in v and '*' not in v:
@@ -104,13 +125,20 @@ def main(story_path, out_dir):
         text = b['line'].strip()
         voice = b.get('voice') or (cast.get(b.get('speaker'), {}).get('voice') if b.get('speaker') else None) or narrator
         sp, pz = auto_pace(text, speed) if pace == 'auto' else (speed, 0.14)
-        audio, sr = k.create(text, voice=resolve_voice(k, voice), speed=b.get('speed', sp), lang='en-us')
-        assert sr == SR
-        audio = trim(audio.astype(np.float32))
+        if pace == 'fast':   # comedy: no air between lines; set "pause" on the punchlines
+            sp, pz = speed + (0.06 if len(text.split()) > 12 else 0), 0.05
+        if '{' in text:
+            audio, ws = speak(k, text, t, voice=resolve_voice(k, voice), speed=b.get('speed', sp))
+        else:
+            audio, sr = k.create(text, voice=resolve_voice(k, voice), speed=b.get('speed', sp), lang='en-us')
+            assert sr == SR
+            audio, ws = trim(audio.astype(np.float32)), None
+            if pace == 'fast':
+                audio = audio * min(1.6, 0.6 / max(1e-6, np.abs(audio).max()))
         dur = len(audio) / SR
         pause = b.get('pause', pz)
         start = t
-        words += word_times(text, start, dur)
+        words += ws or word_times(text, start, dur)
         chunks.append(audio)
         chunks.append(np.zeros(int(pause * SR), dtype=np.float32))
         t += dur + pause

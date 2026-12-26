@@ -1,0 +1,1263 @@
+{
+ "style": "cartoon",
+ "true_story": true,
+ "title": "POV: you're an island and four countries want you",
+ "hook": "POV: you're a brand new island",
+ "music": "funny",
+ "bpm": 132,
+ "seed": 58,
+ "sources": [
+  "https://en.wikipedia.org/wiki/Graham_Island_(Mediterranean_Sea)",
+  "https://www.amusingplanet.com/2017/01/the-lost-island-of-ferdinandea.html",
+  "https://www.ingv.it/en/Ferdinand-Island",
+  "https://www.geolsoc.org.uk/Geoscientist/Media-Monitor/From-out-the-azure-main",
+  "https://time.com/archive/6954637/fire-from-the-sea",
+  "https://www.jw.org/en/library/magazines/g20040408/The-Island-That-Appeared-and-Disappeared/"
+ ],
+ "post": {
+  "caption": "Her name is NOT Graham 😤🌋 (true story, 1831)",
+  "hashtags": "#funny #pov #truestory #history #volcano #geography #cartoon"
+ },
+ "cast": {
+  "brit": {
+   "outfit": "uniform",
+   "color": "#24407a",
+   "hat": "bicorne",
+   "hatColor": "#1c2340",
+   "hair": "short",
+   "hairColor": "#c9803a",
+   "skin": "#f6d3b8",
+   "medals": true
+  },
+  "king": {
+   "outfit": "robe",
+   "color": "#8a2f6a",
+   "hat": "crown",
+   "hair": "curly",
+   "hairColor": "#2a1a12",
+   "beard": "short",
+   "beardColor": "#2a1a12",
+   "skin": "#e3b286",
+   "width": 1.15,
+   "cape": "#c9a23c"
+  },
+  "french": {
+   "outfit": "coat",
+   "color": "#3f6fb0",
+   "hat": "tophat",
+   "hatColor": "#2c2c38",
+   "moustache": "pencil",
+   "hair": "slick",
+   "hairColor": "#1c1614",
+   "skin": "#f3d0ac"
+  },
+  "spain": {
+   "outfit": "vest",
+   "color": "#b8322a",
+   "hat": "fedora",
+   "hatColor": "#3a2416",
+   "moustache": "handlebar",
+   "hairColor": "#1c1614",
+   "skin": "#d9a273"
+  },
+  "fish1": {
+   "species": "fish",
+   "color": "#f08a3c"
+  },
+  "fish2": {
+   "species": "fish",
+   "color": "#e2c23c"
+  }
+ },
+ "sprites": {
+  "isle_happy": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.47 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M-0.37 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.12999999999999998 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M0.22999999999999998 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.25 -0.68 Q0 -0.42 0.25 -0.68 Z",
+     "fill": "#7a1c2a",
+     "lw": 0.04
+    }
+   ]
+  },
+  "isle_side": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.47 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M-0.3 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.12999999999999998 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M0.3 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.47 -1.22 h0.34 M0.13 -1.22 h0.34",
+     "lw": 0.07
+    },
+    {
+     "d": "M-0.18 -0.6 h0.36",
+     "lw": 0.055
+    }
+   ]
+  },
+  "isle_shock": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.51 -1.02 a0.21 0.21 0 1 0 0.42 0 a0.21 0.21 0 1 0 -0.42 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M-0.37 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.09 -1.02 a0.21 0.21 0 1 0 0.42 0 a0.21 0.21 0 1 0 -0.42 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M0.22999999999999998 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.15 -0.55 a0.15 0.15 0 1 0 0.3 0 a0.15 0.15 0 1 0 -0.3 0 Z",
+     "fill": "#7a1c2a",
+     "lw": 0.04
+    }
+   ]
+  },
+  "isle_angry": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.47 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M-0.37 -0.99 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.12999999999999998 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M0.22999999999999998 -0.99 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.5 -1.29 L-0.13 -1.1400000000000001 M0.5 -1.29 L0.13 -1.1400000000000001",
+     "lw": 0.08
+    },
+    {
+     "d": "M-0.2 -0.52 Q0 -0.7 0.2 -0.52",
+     "lw": 0.055
+    }
+   ]
+  },
+  "isle_sleep": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.44999999999999996 -1.02 q0.15 0.12 0.3 0",
+     "lw": 0.05
+    },
+    {
+     "d": "M0.15 -1.02 q0.15 0.12 0.3 0",
+     "lw": 0.05
+    },
+    {
+     "d": "M-0.12 -0.62 q0.12 0.08 0.24 0",
+     "lw": 0.05
+    }
+   ]
+  },
+  "isle_up": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.47 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M-0.37 -1.1 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.12999999999999998 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M0.22999999999999998 -1.1 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.47 -1.22 h0.34 M0.13 -1.22 h0.34",
+     "lw": 0.07
+    },
+    {
+     "d": "M-0.18 -0.58 h0.36",
+     "lw": 0.055
+    }
+   ]
+  },
+  "isle_smirk": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.47 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M-0.3 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.12999999999999998 -1.02 a0.17 0.17 0 1 0 0.34 0 a0.17 0.17 0 1 0 -0.34 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.035
+    },
+    {
+     "d": "M0.3 -1.02 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.47 -1.22 h0.34 M0.13 -1.22 h0.34",
+     "lw": 0.07
+    },
+    {
+     "d": "M-0.2 -0.62 Q0.08 -0.5 0.28 -0.72",
+     "lw": 0.055
+    }
+   ]
+  },
+  "flaguk": {
+   "h": 2.2,
+   "w": 1.4,
+   "shapes": [
+    {
+     "d": "M-0.05 0 h0.1 v-2.2 h-0.1 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M0.05 -2.15 h1.2 v0.8 h-1.2 Z",
+     "fill": "#24407a"
+    },
+    {
+     "d": "M0.08 -2.12 L1.22 -1.38 M1.22 -2.12 L0.08 -1.38",
+     "stroke": "#ffffff",
+     "lw": 0.13
+    },
+    {
+     "d": "M0.65 -2.15 v0.8 M0.05 -1.75 h1.2",
+     "stroke": "#ffffff",
+     "lw": 0.24
+    },
+    {
+     "d": "M0.65 -2.14 v0.78 M0.06 -1.75 h1.18",
+     "stroke": "#c9253a",
+     "lw": 0.13
+    }
+   ]
+  },
+  "flagfr": {
+   "h": 2.2,
+   "w": 1.4,
+   "shapes": [
+    {
+     "d": "M-0.05 0 h0.1 v-2.2 h-0.1 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M0.05 -2.15 h0.4 v0.8 h-0.4 Z",
+     "fill": "#2f4aa0",
+     "lw": 0.02
+    },
+    {
+     "d": "M0.45 -2.15 h0.4 v0.8 h-0.4 Z",
+     "fill": "#ffffff",
+     "lw": 0.02
+    },
+    {
+     "d": "M0.85 -2.15 h0.4 v0.8 h-0.4 Z",
+     "fill": "#c9253a",
+     "lw": 0.02
+    }
+   ]
+  },
+  "flagsi": {
+   "h": 2.2,
+   "w": 1.4,
+   "shapes": [
+    {
+     "d": "M-0.05 0 h0.1 v-2.2 h-0.1 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M0.05 -2.15 h1.2 v0.8 h-1.2 Z",
+     "fill": "#ffffff"
+    },
+    {
+     "d": "M0.45 -2.0 h0.4 v0.25 q0 0.2 -0.2 0.28 q-0.2 -0.08 -0.2 -0.28 Z",
+     "fill": "#c9253a",
+     "lw": 0.03
+    },
+    {
+     "d": "M0.47 -2.02 l0.03 -0.1 l0.08 0.06 l0.07 -0.08 l0.07 0.08 l0.08 -0.06 l0.03 0.1 Z",
+     "fill": "#f4c430",
+     "lw": 0.015
+    }
+   ]
+  },
+  "warplane": {
+   "h": 1.5,
+   "w": 3.4,
+   "shapes": [
+    {
+     "d": "M-1.4 -0.6 L-1.65 -1.4 L-1.2 -1.4 L-0.65 -0.75 Z",
+     "fill": "#76828f"
+    },
+    {
+     "d": "M-1.5 -0.35 C-1.4 -0.75 -0.6 -0.8 0.4 -0.78 C1.0 -0.75 1.4 -0.6 1.75 -0.4 C1.3 -0.25 0.2 -0.2 -1.5 -0.3 Z",
+     "fill": "#94a1af"
+    },
+    {
+     "d": "M0.45 -0.78 C0.6 -1.05 1.0 -1.02 1.2 -0.66 Z",
+     "fill": "#cfeaf5"
+    },
+    {
+     "d": "M0.4 -0.42 L-0.75 0.05 L-1.0 0.02 L-0.45 -0.42 Z",
+     "fill": "#76828f"
+    },
+    {
+     "d": "M-0.88 -0.52 a0.13 0.13 0 1 0 0.26 0 a0.13 0.13 0 1 0 -0.26 0 Z",
+     "fill": "#24407a",
+     "lw": 0.02
+    },
+    {
+     "text": "★",
+     "x": -0.75,
+     "y": -0.515,
+     "size": 0.2,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  "ashtop": {
+   "h": 1.0,
+   "w": 6,
+   "shapes": [
+    {
+     "d": "M-3.4 0.6 C-2.8 -0.5 -1.9 -0.78 -0.9 -0.8 L1.0 -0.82 C2.0 -0.76 2.8 -0.4 3.4 0.6 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-1.9 -0.45 l0.3 0.12 M-0.6 -0.5 l0.35 0.1 M0.7 -0.4 l0.3 -0.1 M1.7 -0.35 l0.3 0.14 M-0.1 -0.15 l0.3 0.08",
+     "stroke": "#7d7476",
+     "lw": 0.05
+    }
+   ]
+  },
+  "bubble1": {
+   "h": 0.3,
+   "shapes": [
+    {
+     "d": "M-0.13 -0.15 a0.13 0.13 0 1 0 0.26 0 a0.13 0.13 0 1 0 -0.26 0 Z",
+     "stroke": "#ffffff",
+     "lw": 0.035
+    }
+   ]
+  },
+  "stone": {
+   "h": 1.2,
+   "w": 1.9,
+   "shapes": [
+    {
+     "d": "M-0.9 0 h1.8 v-1.15 h-1.8 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M-0.8 -0.1 h1.6 v-0.95 h-1.6 Z",
+     "lw": 0.02
+    },
+    {
+     "text": "THIS BELONGS",
+     "x": 0,
+     "y": -0.75,
+     "size": 0.2,
+     "color": "#3a3440"
+    },
+    {
+     "text": "TO SICILY. FOREVER.",
+     "x": 0,
+     "y": -0.42,
+     "size": 0.155,
+     "color": "#3a3440"
+    }
+   ]
+  },
+  "broken": {
+   "h": 1.2,
+   "w": 2.3,
+   "shapes": [
+    {
+     "d": "M-1.0 0 L-1.05 -0.6 L-0.55 -0.75 L-0.4 -0.1 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M-0.45 -0.85 L-0.95 -1.1 L-0.2 -1.25 L-0.1 -0.8 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M-0.25 -0.05 L-0.3 -0.65 L0.25 -0.7 L0.3 -0.1 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M0.1 -0.85 L0.05 -1.2 L0.75 -1.25 L0.65 -0.8 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M0.45 -0.05 L0.45 -0.65 L1.05 -0.7 L1.0 0 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "text": "BEL",
+     "x": -0.7,
+     "y": -0.4,
+     "size": 0.2,
+     "color": "#3a3440"
+    },
+    {
+     "text": "ONG",
+     "x": 0,
+     "y": -0.38,
+     "size": 0.2,
+     "color": "#3a3440"
+    },
+    {
+     "text": "S?",
+     "x": 0.74,
+     "y": -0.38,
+     "size": 0.22,
+     "color": "#3a3440"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": "You're a brand new island. You're two weeks old, and you're already on fire.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>push2",
+   "props": [
+    {
+     "type": "isle_happy",
+     "x": 0,
+     "z": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "smoke",
+     "at": [
+      0,
+      2.0,
+      2.1
+     ],
+     "scale": 0.8
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "You popped out of the sea near Sicily, and you just want to relax.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>left",
+   "props": [
+    {
+     "type": "isle_happy",
+     "x": 0,
+     "z": 2
+    },
+    {
+     "type": "boat",
+     "x": 1.7,
+     "z": 9
+    }
+   ],
+   "time": "sunset",
+   "autoCut": false,
+   "label": "SICILY, 1831"
+  },
+  {
+   "line": "Then a British guy climbs on you, sticks a {F***ING} flag in your head, and names you Graham.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "brit",
+     "face": "smirk",
+     "pose": "salute",
+     "pos": [
+      -0.25,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5
+    }
+   ],
+   "cam": [
+    "wide>push",
+    "prop:0"
+   ],
+   "props": [
+    {
+     "type": "isle_shock",
+     "x": 0,
+     "z": 2
+    },
+    {
+     "type": "flaguk",
+     "at": [
+      0.3,
+      1.75,
+      2.05
+     ],
+     "scale": 0.55,
+     "anim": "drop",
+     "delay": 0.4
+    }
+   ],
+   "setSeed": 2
+  },
+  {
+   "line": "You don't feel like a Graham.",
+   "set": "sea",
+   "actors": [],
+   "cam": "prop:0>push2",
+   "props": [
+    {
+     "type": "isle_side",
+     "x": 0,
+     "z": 2
+    },
+    {
+     "type": "flaguk",
+     "at": [
+      0.3,
+      1.75,
+      2.05
+     ],
+     "scale": 0.55
+    }
+   ],
+   "pause": 0.35,
+   "setSeed": 2
+  },
+  {
+   "line": "Next, the king of Sicily says, excuse me, that's my island.",
+   "set": "palace",
+   "actors": [
+    {
+     "id": "king",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:king",
+    "close:king"
+   ],
+   "speaker": "king"
+  },
+  {
+   "line": "So now you're called Ferdinandea. Because his name is Ferdinand.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "king",
+     "face": "happy",
+     "pose": "hips",
+     "pos": [
+      -0.25,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5
+    }
+   ],
+   "cam": "wide>push2",
+   "props": [
+    {
+     "type": "isle_up",
+     "x": 0,
+     "z": 2
+    },
+    {
+     "type": "flagsi",
+     "at": [
+      0.35,
+      1.75,
+      2.05
+     ],
+     "scale": 0.55,
+     "anim": "drop"
+    }
+   ],
+   "time": "sunset",
+   "popups": [
+    {
+     "text": "FERDINANDEA",
+     "color": "gold",
+     "at": 0.25
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Then the French show up. Now you're Julia.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "french",
+     "face": "happy",
+     "pose": "wave",
+     "pos": [
+      -0.25,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5
+    }
+   ],
+   "cam": "wide>right",
+   "props": [
+    {
+     "type": "isle_angry",
+     "x": 0,
+     "z": 2
+    },
+    {
+     "type": "flagfr",
+     "at": [
+      0.35,
+      1.75,
+      2.05
+     ],
+     "scale": 0.55,
+     "anim": "drop"
+    }
+   ],
+   "popups": [
+    {
+     "text": "JULIA",
+     "color": "white",
+     "at": 0.7
+    }
+   ],
+   "autoCut": false,
+   "setSeed": 4
+  },
+  {
+   "line": "You've got three names, and you don't even have a {F***ING} tree.",
+   "set": "sea",
+   "actors": [],
+   "cam": "prop:0>push2",
+   "props": [
+    {
+     "type": "isle_angry",
+     "x": 0,
+     "z": 2
+    }
+   ],
+   "pause": 0.25,
+   "setSeed": 4
+  },
+  {
+   "line": "Then Spain walks in. Nobody knows who invited Spain.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "spain",
+     "face": "happy",
+     "pose": "wave",
+     "pos": [
+      0,
+      0
+     ],
+     "y": 0.7
+    }
+   ],
+   "cam": "close:spain>push",
+   "props": [
+    {
+     "type": "ashtop",
+     "x": 0,
+     "z": 0.15
+    }
+   ],
+   "setSeed": 7,
+   "time": "sunset",
+   "autoCut": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "line": "Now four countries are screaming at each other, on your head.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "brit",
+     "face": "angry",
+     "pose": "angry",
+     "pos": [
+      -0.72,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5
+    },
+    {
+     "id": "king",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      -0.25,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5
+    },
+    {
+     "id": "french",
+     "face": "angry",
+     "pose": "angry",
+     "pos": [
+      0.25,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5
+    },
+    {
+     "id": "spain",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      0.72,
+      1.9
+     ],
+     "y": 1.83,
+     "scale": 0.5,
+     "dir": -1
+    }
+   ],
+   "cam": "wide>push",
+   "props": [
+    {
+     "type": "isle_up",
+     "x": 0,
+     "z": 2
+    }
+   ],
+   "time": "storm",
+   "autoCut": false,
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "line": "And not one of them has asked what you're made of.",
+   "set": "sea",
+   "actors": [],
+   "cam": "prop:0>push2",
+   "props": [
+    {
+     "type": "isle_side",
+     "x": 0,
+     "z": 2
+    }
+   ],
+   "time": "storm",
+   "pause": 0.3
+  },
+  {
+   "line": "It's ash. You're a {F***ING} sandcastle.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>crash",
+   "props": [
+    {
+     "type": "isle_shock",
+     "x": 0,
+     "z": 2,
+     "anim": "shake"
+    }
+   ],
+   "time": "storm",
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "boom@0.7"
+   ],
+   "pause": 0.25,
+   "autoCut": false
+  },
+  {
+   "line": "Every wave takes a bite. You'd tell them, but you're an island.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>push",
+   "props": [
+    {
+     "type": "isle_shock",
+     "at": [
+      0,
+      -0.55,
+      2
+     ],
+     "anim": "shake"
+    }
+   ],
+   "time": "storm",
+   "fx": [
+    "rain"
+   ],
+   "autoCut": false,
+   "setSeed": 3
+  },
+  {
+   "line": "By Christmas, you're gone. Nobody wins. Great job, everyone.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "brit",
+     "face": "cry",
+     "pose": "sad",
+     "pos": [
+      -0.8,
+      0
+     ],
+     "y": -0.75
+    },
+    {
+     "id": "french",
+     "face": "shock",
+     "pose": "shocked",
+     "pos": [
+      0.0,
+      0.2
+     ],
+     "y": -0.75
+    },
+    {
+     "id": "spain",
+     "face": "happy",
+     "pose": "wave",
+     "pos": [
+      0.85,
+      0
+     ],
+     "y": -0.75
+    }
+   ],
+   "cam": [
+    "wide>push",
+    "group"
+   ],
+   "props": [
+    {
+     "type": "flaguk",
+     "at": [
+      -1.6,
+      -1,
+      1.5
+     ],
+     "anim": "sink",
+     "scale": 0.8
+    }
+   ],
+   "time": "dawn",
+   "label": "5 MONTHS LATER",
+   "sfx": [
+    "fail@0.4"
+   ]
+  },
+  {
+   "line": "So now you live underwater. It's quiet. It's lovely. You nap for a hundred and fifty years.",
+   "set": "underwater",
+   "actors": [
+    {
+     "id": "fish1",
+     "face": "happy",
+     "pose": "idle",
+     "pos": [
+      -1.2,
+      0.3
+     ],
+     "move": [
+      1.2,
+      0.3
+     ],
+     "y": 1.6
+    },
+    {
+     "id": "fish2",
+     "face": "happy",
+     "pose": "idle",
+     "pos": [
+      1.4,
+      1
+     ],
+     "move": [
+      -1.0,
+      1
+     ],
+     "y": 2.3
+    }
+   ],
+   "props": [
+    {
+     "type": "isle_sleep",
+     "x": 0,
+     "z": 1.6
+    },
+    {
+     "type": "bubble1",
+     "at": [
+      0.9,
+      1.6,
+      1
+     ],
+     "anim": "rise"
+    },
+    {
+     "type": "bubble1",
+     "at": [
+      -0.9,
+      1.2,
+      1
+     ],
+     "anim": "rise",
+     "scale": 0.7
+    }
+   ],
+   "cam": "wide>push2",
+   "autoCut": false
+  },
+  {
+   "line": "Then in nineteen eighty six, an American plane reportedly goes, is that a submarine?",
+   "set": "sky",
+   "actors": [],
+   "cam": "wide",
+   "props": [
+    {
+     "type": "warplane",
+     "at": [
+      0,
+      1.7,
+      0.5
+     ],
+     "anim": "float",
+     "scale": 0.95
+    }
+   ],
+   "label": "1986",
+   "autoCut": false
+  },
+  {
+   "line": "And {F***ING} bombs you.",
+   "set": "underwater",
+   "actors": [],
+   "props": [
+    {
+     "type": "isle_shock",
+     "x": 0,
+     "z": 1.6,
+     "anim": "shake"
+    },
+    {
+     "type": "explosion",
+     "at": [
+      0,
+      1.7,
+      1.4
+     ],
+     "anim": "pop",
+     "scale": 0.9
+    }
+   ],
+   "cam": "wide>crash",
+   "fx": [
+    "flash",
+    "shake"
+   ],
+   "sfx": [
+    "boom",
+    "boom@0.5"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "You were asleep.",
+   "set": "underwater",
+   "actors": [],
+   "props": [
+    {
+     "type": "isle_angry",
+     "x": 0,
+     "z": 1.6
+    },
+    {
+     "type": "smoke",
+     "at": [
+      0,
+      1.8,
+      1.7
+     ],
+     "scale": 0.5
+    }
+   ],
+   "cam": "prop:0>push2",
+   "pause": 0.45
+  },
+  {
+   "line": "Then Sicily lowers a giant stone on you that says, this belongs to us, forever.",
+   "set": "underwater",
+   "actors": [
+    {
+     "id": "fish1",
+     "face": "shock",
+     "pose": "idle",
+     "pos": [
+      1.35,
+      0.6
+     ],
+     "y": 2.2,
+     "dir": -1
+    }
+   ],
+   "props": [
+    {
+     "type": "isle_up",
+     "x": 0,
+     "z": 1.6
+    },
+    {
+     "type": "stone",
+     "at": [
+      0,
+      1.8,
+      1.4
+     ],
+     "anim": "drop",
+     "scale": 0.95
+    }
+   ],
+   "cam": "wide>push",
+   "autoCut": false
+  },
+  {
+   "line": "A few months later, it's in pieces. Nobody knows who did it.",
+   "set": "underwater",
+   "actors": [],
+   "props": [
+    {
+     "type": "isle_side",
+     "x": 0,
+     "z": 1.6
+    },
+    {
+     "type": "broken",
+     "at": [
+      0,
+      1.8,
+      1.4
+     ],
+     "anim": "shake",
+     "scale": 0.8
+    }
+   ],
+   "cam": "wide>push",
+   "autoCut": false,
+   "sfx": [
+    "boom@0.3"
+   ]
+  },
+  {
+   "line": "You know who did it.",
+   "set": "underwater",
+   "actors": [],
+   "props": [
+    {
+     "type": "isle_smirk",
+     "x": 0,
+     "z": 1.6
+    }
+   ],
+   "cam": "prop:0>push2",
+   "pause": 0.35,
+   "sfx": [
+    "ding@0.6"
+   ]
+  },
+  {
+   "line": "And your name is not {F***ING} Graham.",
+   "set": "underwater",
+   "actors": [
+    {
+     "id": "fish1",
+     "face": "happy",
+     "pose": "idle",
+     "pos": [
+      -1.3,
+      0.6
+     ],
+     "y": 2.2
+    }
+   ],
+   "props": [
+    {
+     "type": "isle_angry",
+     "x": 0,
+     "z": 1.6
+    }
+   ],
+   "cam": "wide>crash",
+   "autoCut": false,
+   "fx": [
+    "shake"
+   ],
+   "sfx": [
+    "boom@0.8"
+   ]
+  }
+ ],
+ "captions": "word",
+ "pace": "fast",
+ "speed": 1.3
+}

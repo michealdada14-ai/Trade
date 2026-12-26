@@ -5,7 +5,7 @@ import { PROPS } from './props.js';
 export const SKY = { day: ['#4aa3e0', '#cfeefa'], sunset: ['#e8794a', '#ffe0a3'], night: ['#10163a', '#3a4a80'], dawn: ['#8a86c8', '#ffd9c0'], storm: ['#39424f', '#8a96a3'], space: ['#05060f', '#0c1024'] };
 export const TINT = { sunset: 'rgba(255,150,60,.17)', night: 'rgba(24,32,110,.42)', dawn: 'rgba(255,170,170,.12)', storm: 'rgba(40,52,80,.34)' };
 export const SETS = ['street', 'city', 'oldwest', 'village', 'field', 'battlefield', 'forest', 'desert', 'beach', 'sea', 'shipdeck', 'harbour', 'snow', 'moon', 'space', 'sky', 'garden', 'farm', 'graveyard', 'road',
-  'room', 'office', 'bank', 'palace', 'dining', 'bedroom', 'kitchen', 'prison', 'courtroom', 'police', 'museum', 'lab', 'classroom', 'stage', 'tavern', 'shop', 'hospital', 'cabin', 'train', 'warehouse', 'newsroom', 'cave', 'studio'];
+  'room', 'office', 'bank', 'palace', 'dining', 'bedroom', 'kitchen', 'prison', 'courtroom', 'police', 'museum', 'lab', 'classroom', 'stage', 'tavern', 'shop', 'hospital', 'cabin', 'train', 'warehouse', 'newsroom', 'cave', 'studio', 'underwater'];
 const prop = (name, p = {}) => (g, t) => PROPS[name].d(g, p, t);
 
 // ---- interiors: wall colour, lower panel, floor, plus wall/floor items
@@ -123,6 +123,10 @@ export function buildSet(name, S) {
     case 'sky': return out({ noGround: true, items: [...clouds(sd, -6), ...clouds(sd + 20, 0), ...clouds(sd + 40, 7)] });
     case 'graveyard': return out({ sky: S.time ? sky : SKY.storm, ground: { c: '#6f8a5c' }, items: [...clouds(sd), ...hills(['#5f7a66']), ...scatter(sd, 12, 'gravestone', { x: 1.6, dx: 3, z0: 2, dz: 9 }), { x: -3.6, z: 9, s: 1.3, d: g => { L(g, [[0, 0], [0, -2.6]], INK, 0.32); [[-1, -3.4], [0.9, -3.6], [-0.7, -2.4], [1.1, -2.6]].forEach(q => L(g, [[0, -1.8], q], INK, 0.13)); } }] });
     case 'road': return out({ ground: { c: '#8fbd62' }, path: '#63656f', items: [...clouds(sd), ...hills(['#8cc0a0', '#76b06a']), ...scatter(sd, 10, 'tree', { x: 3.2, z0: 3 })] });
+    case 'underwater': return out({ sky: ['#2f9fc4', '#0f4a78'], noSun: true, ground: { c: '#c9b98a' }, items: [
+      { z: 30, raw: (g, pj, t) => { for (let i = 0; i < 5; i++) { const x = -9 + i * 4.5 + Math.sin(t * 0.5 + i) * 0.5; pj.poly([[x - 9, 60, 29], [x - 7.4, 60, 29], [x + 4.6, 0, 29], [x + 1.2, 0, 29]], 'rgba(255,255,255,.10)', 0); } } },
+      ...hills(['#1c6088', '#24709a'], 26, 4), ...scatter(sd + 2, 5, 'rock', { x: 2.2, z0: 3, p: { color: '#6f8a94' } }),
+      ...[-2.3, -1.9, 1.9, 2.4, -3.1, 3.2].map((x, i) => ({ x, z: 2.4 + (i % 3), d: (g, t) => { const h = 1.3 + (i % 3) * 0.5, w = Math.sin(t * 1.4 + i) * 0.22; D(g, `M-0.1 0 C-0.35 ${-h * 0.4} ${0.2 + w} ${-h * 0.6} ${w} ${-h} C${0.4 + w} ${-h * 0.6} ${-0.05} ${-h * 0.35} 0.14 0Z`, i % 2 ? '#3f9a5a' : '#2f7d4a'); } }))] });
     case 'cave': return out({ sky: ['#1d1822', '#2c2530'], ground: { c: '#5a4d4a' }, items: [{ z: 10, raw: (g, pj) => { pj.poly([[-6, 0, 9], [-3.4, 3.5, 9], [-1.2, 5.2, 9], [1.4, 5, 9], [3.6, 3.2, 9], [6, 0, 9], [12, 0, 9], [12, 14, 9], [-12, 14, 9], [-12, 0, 9]], '#4a3f44'); } }, ...scatter(sd, 8, 'rock', { x: 1.8, z0: 2, dz: 6, p: { color: '#6f6260' } }), ...[-2.6, -1.1, 1.4, 2.8].map((x, i) => ({ x, y: 7, z: 4 + i, d: g => P(g, [[-0.5, -1], [0.5, -1], [0, 1.4 + i * 0.3]], '#4a3f44') }))] });
   }
   return buildSet('field', S);

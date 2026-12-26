@@ -43,6 +43,18 @@ If one video cannot be made, deliver the others and say plainly which failed and
 - 1-3 custom `sprites` per story for the object the story is about. That is what stops the videos looking alike.
 - Different narrator character colours, `seed`, `music` and `time` of day for every video.
 
+## Comedy style (the user asked for this on 2026-12-26: make the videos funny like this)
+
+Use it for every cartoon, true or fictional. Examples: `stories/daily/2026-12-26_funny_*.json`. It overrides the word and length numbers above.
+- Top level: `"captions":"word"`, `"pace":"fast"`, `"speed":1.3`, `"music":"funny"`. 220-250 words, 22-24 beats, 50-60 seconds.
+- Second person, present tense: "You're a brand new island. You're two weeks old, and you're already on fire." Put the viewer inside the story.
+- Ordinary, relatable problem, then every line makes it worse. Deadpan voice, oddly exact details ("nine minutes", "four scarves").
+- Joke shape: set-up line, then a very short line that undercuts it ("You are not fine."), with `pause` 0.2-0.5 on the short one only.
+- Plant a small detail early (Kevin, Graham, the beret) and bring it back as the last line.
+- About 5 bleeps per video, on the punch word: write `{F***ING}` in the line. It plays a bleep; the swear word is never spoken.
+- Give objects faces (sprites with several expressions). Show the reaction right after the joke.
+- True stories: the events stay sourced and true; only the reactions and comparisons are jokes. Invent everything else; never reuse another creator's story.
+
 ## Cartoon format
 
 Working examples: `stories/daily/2026-12-26_lemon_robber.json`, `stories/daily/2026-12-26_emu_war.json`.

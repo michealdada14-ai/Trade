@@ -1,0 +1,971 @@
+{
+ "style": "cartoon",
+ "true_story": true,
+ "title": "POV: you cheat at the Olympics and the winner is worse",
+ "hook": "POV: you're the worst Olympic cheat ever",
+ "music": "funny",
+ "bpm": 138,
+ "seed": 37,
+ "sources": [
+  "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/",
+  "https://olympics.com/en/news/st-louis-marathon-the-strangest-race-in-olympic-history",
+  "https://www.olympics.com/ioc/news/the-strange-case-of-the-st-louis-1904-marathon",
+  "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+  "https://www.olympedia.org/athletes/66766",
+  "https://www.popsci.com/health/olympic-runner-rat-poison-thomas-hicks/",
+  "https://www.todayifoundout.com/?p=46424"
+ ],
+ "post": {
+  "caption": "The guy who took a CAR was the normal one 😭 (1904 Olympics, look it up)",
+  "hashtags": "#funny #pov #truestory #olympics #marathon #history #cartoon"
+ },
+ "cast": {
+  "lorz": {
+   "outfit": "tshirt",
+   "color": "#f2f2ee",
+   "pants": "#2f4a86",
+   "hair": "side",
+   "hairColor": "#6b3f1d",
+   "skin": "#f3d0ac",
+   "tie": "none"
+  },
+  "cuba": {
+   "outfit": "tshirt",
+   "color": "#e9c33f",
+   "pants": "#c98f5e",
+   "hat": "beret",
+   "hatColor": "#a8322f",
+   "hair": "short",
+   "hairColor": "#1e1614",
+   "moustache": "pencil",
+   "skin": "#c98f5e",
+   "height": 0.88
+  },
+  "hicks": {
+   "outfit": "tshirt",
+   "color": "#cfe0f0",
+   "pants": "#a8322f",
+   "hair": "short",
+   "hairColor": "#2a1c14",
+   "skin": "#efc7a0",
+   "tie": "none"
+  },
+  "len": {
+   "outfit": "tshirt",
+   "color": "#3f8f5a",
+   "pants": "#f2f2ee",
+   "hair": "short",
+   "hairColor": "#15100e",
+   "skin": "#7a4a2c"
+  },
+  "coach": {
+   "outfit": "vest",
+   "color": "#5a3820",
+   "hat": "bowler",
+   "moustache": "handlebar",
+   "hairColor": "#4a2c18"
+  },
+  "coach2": {
+   "outfit": "suit",
+   "color": "#4a5672",
+   "hat": "straw",
+   "beard": "short",
+   "hairColor": "#7a4a24"
+  },
+  "dog": {
+   "species": "dog",
+   "color": "#8a5a34"
+  },
+  "dog2": {
+   "species": "dog",
+   "color": "#4a4038"
+  },
+  "fan": {
+   "outfit": "coat",
+   "color": "#7a2f5c",
+   "hat": "tophat",
+   "moustache": "normal",
+   "hairColor": "#2a1c14"
+  },
+  "boss": {
+   "outfit": "suit",
+   "color": "#26303f",
+   "hat": "tophat",
+   "beard": "long",
+   "beardColor": "#d8d8dc",
+   "hairColor": "#d8d8dc",
+   "monocle": true
+  }
+ },
+ "sprites": {
+  "badapple": {
+   "h": 0.75,
+   "w": 1.0,
+   "shapes": [
+    {
+     "d": "M0 -0.55 C-0.2 -0.68 -0.42 -0.5 -0.36 -0.26 C-0.32 -0.06 -0.14 0.02 0 -0.04 C0.14 0.02 0.32 -0.06 0.36 -0.26 C0.42 -0.5 0.2 -0.68 0 -0.55 Z",
+     "fill": "#8fae3a"
+    },
+    {
+     "d": "M0 -0.55 q0.02 -0.14 0.1 -0.2",
+     "lw": 0.05
+    },
+    {
+     "d": "M-0.25 -0.3 a0.09 0.09 0 1 0 0.18 0 a0.09 0.09 0 1 0 -0.18 0 Z",
+     "fill": "#6b4a22",
+     "lw": 0.02
+    },
+    {
+     "d": "M0.08000000000000002 -0.18 a0.06 0.06 0 1 0 0.12 0 a0.06 0.06 0 1 0 -0.12 0 Z",
+     "fill": "#6b4a22",
+     "lw": 0.02
+    },
+    {
+     "d": "M0.2 -0.42 q0.12 -0.14 0.2 -0.02 t0.18 -0.04",
+     "stroke": "#e88aa0",
+     "lw": 0.07
+    }
+   ]
+  },
+  "poison": {
+   "h": 1.0,
+   "w": 0.7,
+   "shapes": [
+    {
+     "d": "M-0.28 0 V-0.55 Q-0.28 -0.68 -0.1 -0.7 V-0.86 H0.1 V-0.7 Q0.28 -0.68 0.28 -0.55 V0 Z",
+     "fill": "#7a5aa8"
+    },
+    {
+     "d": "M-0.12 -0.86 h0.24 v-0.12 h-0.24 Z",
+     "fill": "#b98045"
+    },
+    {
+     "d": "M-0.22 -0.52 h0.44 v0.42 h-0.44 Z",
+     "fill": "#f8f2df",
+     "lw": 0.02
+    },
+    {
+     "d": "M-0.11 -0.36 a0.11 0.11 0 1 0 0.22 0 a0.11 0.11 0 1 0 -0.22 0 Z",
+     "fill": "#ffffff",
+     "lw": 0.02
+    },
+    {
+     "d": "M-0.073 -0.36 a0.028 0.028 0 1 0 0.056 0 a0.028 0.028 0 1 0 -0.056 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M0.016999999999999998 -0.36 a0.028 0.028 0 1 0 0.056 0 a0.028 0.028 0 1 0 -0.056 0 Z",
+     "fill": "#26222c",
+     "lw": 0
+    },
+    {
+     "d": "M-0.12 -0.2 L0.12 -0.13 M0.12 -0.2 L-0.12 -0.13",
+     "lw": 0.03
+    }
+   ]
+  },
+  "finish": {
+   "h": 3.2,
+   "w": 4.2,
+   "shapes": [
+    {
+     "d": "M-2 0 h0.14 v-3 h-0.14 Z",
+     "fill": "#f2f2ee"
+    },
+    {
+     "d": "M1.86 0 h0.14 v-3 h-0.14 Z",
+     "fill": "#f2f2ee"
+    },
+    {
+     "d": "M-2.05 -3.15 h4.1 v0.7 h-4.1 Z",
+     "fill": "#c9253a"
+    },
+    {
+     "text": "FINISH",
+     "x": 0,
+     "y": -2.8,
+     "size": 0.5,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  "banned": {
+   "h": 0.9,
+   "w": 2.4,
+   "shapes": [
+    {
+     "d": "M-1.2 0 h2.4 v-0.9 h-2.4 Z",
+     "fill": "#c9253a"
+    },
+    {
+     "text": "BANNED",
+     "x": 0,
+     "y": -0.44,
+     "size": 0.62,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": "You're at the nineteen oh four Olympics, and you signed up for the {F***ING} marathon.",
+   "set": "village",
+   "actors": [
+    {
+     "id": "len",
+     "face": "determined",
+     "pose": "run",
+     "pos": [
+      -1.1,
+      0.4
+     ]
+    },
+    {
+     "id": "lorz",
+     "face": "worried",
+     "pose": "wave",
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "hicks",
+     "face": "sleepy",
+     "pose": "run",
+     "pos": [
+      1.1,
+      0.4
+     ]
+    }
+   ],
+   "cam": [
+    "wide>push2",
+    "close:lorz"
+   ]
+  },
+  {
+   "line": "It's ninety degrees, the road is made of dust, and your coach says, you'll be fine.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "worried",
+     "pose": "run",
+     "pos": [
+      -0.7,
+      0
+     ]
+    },
+    {
+     "id": "coach",
+     "face": "happy",
+     "pose": "cheer",
+     "pos": [
+      0.85,
+      0.2
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "two",
+    "close:coach"
+   ],
+   "speaker": "coach"
+  },
+  {
+   "line": "You are not fine.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "dead",
+     "pose": "idle",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:lorz>push2",
+   "pause": 0.25,
+   "sfx": [
+    "fail@0.4"
+   ]
+  },
+  {
+   "line": "The guy next to you is a mailman, and he's wearing a beret.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "cuba",
+     "face": "happy",
+     "pose": "run",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "med:cuba>push2",
+   "setSeed": 3
+  },
+  {
+   "line": "Nine miles in, your legs file for divorce.",
+   "set": "field",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "dead",
+     "pose": "lie",
+     "pos": [
+      0.1,
+      0
+     ]
+    }
+   ],
+   "cam": "wide>push2",
+   "autoCut": false,
+   "sfx": [
+    "boom@0.7"
+   ]
+  },
+  {
+   "line": "So you get in a {F***ING} car.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "smirk",
+     "pose": "hips",
+     "pos": [
+      0.1,
+      0
+     ],
+     "y": 0.62
+    }
+   ],
+   "cam": "wide>crash",
+   "props": [
+    {
+     "type": "oldcar",
+     "x": 0,
+     "z": -0.25,
+     "color": "#a8322f",
+     "anim": "pop"
+    }
+   ],
+   "setSeed": 9,
+   "pause": 0.25,
+   "sfx": [
+    "cash@0.6"
+   ]
+  },
+  {
+   "line": "It's fine. Technically, you're still moving.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "smirk",
+     "pose": "shrug",
+     "pos": [
+      0.1,
+      0
+     ],
+     "y": 0.62
+    }
+   ],
+   "cam": "close:lorz>push",
+   "props": [
+    {
+     "type": "oldcar",
+     "x": 0,
+     "z": -0.25,
+     "color": "#a8322f"
+    }
+   ],
+   "setSeed": 9
+  },
+  {
+   "line": "You wave at the other runners. They do not wave back.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "laugh",
+     "pose": "wave",
+     "pos": [
+      0.1,
+      0
+     ],
+     "y": 0.62
+    },
+    {
+     "id": "hicks",
+     "face": "angry",
+     "pose": "run",
+     "pos": [
+      -1.35,
+      1.1
+     ]
+    },
+    {
+     "id": "len",
+     "face": "angry",
+     "pose": "run",
+     "pos": [
+      1.5,
+      1.3
+     ]
+    }
+   ],
+   "cam": [
+    "wide>left",
+    "close:hicks"
+   ],
+   "props": [
+    {
+     "type": "oldcar",
+     "x": 0,
+     "z": -0.25,
+     "color": "#a8322f"
+    }
+   ],
+   "setSeed": 12,
+   "pause": 0.2
+  },
+  {
+   "line": "Out the window, the mailman ate some bad apples, and now he's fighting for his life.",
+   "set": "garden",
+   "actors": [
+    {
+     "id": "cuba",
+     "face": "shock",
+     "pose": "hold",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:cuba",
+    "face:cuba"
+   ],
+   "props": [
+    {
+     "type": "badapple",
+     "at": "hand:cuba",
+     "scale": 0.9
+    }
+   ],
+   "sfx": [
+    "gasp@0.6"
+   ]
+  },
+  {
+   "line": "Another guy is getting chased by {F***ING} dogs. He's not even in this race anymore.",
+   "set": "farm",
+   "actors": [
+    {
+     "id": "len",
+     "face": "shock",
+     "pose": "run",
+     "pos": [
+      0.5,
+      0
+     ],
+     "move": [
+      1.5,
+      0
+     ]
+    },
+    {
+     "id": "dog",
+     "face": "angry",
+     "pose": "run",
+     "pos": [
+      -1.0,
+      0.3
+     ],
+     "move": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "id": "dog2",
+     "face": "angry",
+     "pose": "run",
+     "pos": [
+      -2.0,
+      0.8
+     ],
+     "move": [
+      -0.9,
+      0.8
+     ]
+    }
+   ],
+   "cam": "wide>right",
+   "fx": [
+    "speed"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "And the guy in the lead is running on brandy, and rat poison.",
+   "set": "village",
+   "actors": [
+    {
+     "id": "hicks",
+     "face": "dead",
+     "pose": "hold",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:hicks",
+    "close:hicks"
+   ],
+   "props": [
+    {
+     "type": "poison",
+     "at": "hand:hicks",
+     "scale": 0.9
+    }
+   ]
+  },
+  {
+   "line": "His own trainers gave it to him. On purpose.",
+   "set": "village",
+   "actors": [
+    {
+     "id": "coach",
+     "face": "happy",
+     "pose": "present",
+     "pos": [
+      -0.75,
+      0
+     ]
+    },
+    {
+     "id": "coach2",
+     "face": "smirk",
+     "pose": "hips",
+     "pos": [
+      0.8,
+      0.1
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": "two>push2",
+   "props": [
+    {
+     "type": "poison",
+     "at": "hand:coach",
+     "scale": 0.8
+    }
+   ],
+   "pause": 0.25,
+   "setSeed": 4
+  },
+  {
+   "line": "Suddenly, you're the most normal person here.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "neutral",
+     "pose": "crossed",
+     "pos": [
+      0.1,
+      0
+     ],
+     "y": 0.62
+    }
+   ],
+   "cam": "face:lorz>push2",
+   "props": [
+    {
+     "type": "oldcar",
+     "x": 0,
+     "z": -0.25,
+     "color": "#a8322f"
+    }
+   ],
+   "setSeed": 14,
+   "pause": 0.2
+  },
+  {
+   "line": "Then the car dies.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "shock",
+     "pose": "shocked",
+     "pos": [
+      -1.0,
+      0.2
+     ]
+    }
+   ],
+   "cam": "wide>push",
+   "props": [
+    {
+     "type": "oldcar",
+     "x": 0.75,
+     "z": 0.5,
+     "color": "#a8322f",
+     "anim": "shake"
+    },
+    {
+     "type": "smoke",
+     "at": [
+      1.3,
+      1,
+      0.4
+     ],
+     "scale": 0.7
+    }
+   ],
+   "setSeed": 12,
+   "sfx": [
+    "boom"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "So you jog into the stadium, and everybody starts screaming. You won.",
+   "set": "field",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "shock",
+     "pose": "handsup",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "wide>push2",
+    "close:lorz"
+   ],
+   "props": [
+    {
+     "type": "finish",
+     "x": 0,
+     "z": 0.6
+    }
+   ],
+   "crowd": {
+    "n": 9,
+    "mood": "cheer"
+   },
+   "fx": [
+    "confetti"
+   ],
+   "setSeed": 3
+  },
+  {
+   "line": "You should probably say something.",
+   "set": "field",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "worried",
+     "pose": "idle",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:lorz>push",
+   "crowd": {
+    "n": 9,
+    "mood": "cheer"
+   },
+   "setSeed": 3,
+   "pause": 0.4
+  },
+  {
+   "line": "You do not say something.",
+   "set": "field",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "laugh",
+     "pose": "celebrate",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "low:lorz>push2",
+   "crowd": {
+    "n": 9,
+    "mood": "cheer"
+   },
+   "fx": [
+    "confetti"
+   ],
+   "setSeed": 3
+  },
+  {
+   "line": "They're about to hand you the gold, when some guy yells, he took a car!",
+   "set": "stage",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "shock",
+     "pose": "shocked",
+     "pos": [
+      -0.7,
+      0
+     ]
+    },
+    {
+     "id": "fan",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      0.9,
+      0.1
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "wide>push",
+    "close:fan"
+   ],
+   "props": [
+    {
+     "type": "medal",
+     "at": [
+      -0.7,
+      2.45,
+      -0.1
+     ],
+     "anim": "swing",
+     "scale": 0.8
+    }
+   ],
+   "speaker": "fan",
+   "sfx": [
+    "gasp@0.8"
+   ]
+  },
+  {
+   "line": "So you go, it's a prank.",
+   "set": "stage",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "shy",
+     "pose": "shrug",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:lorz",
+   "speaker": "lorz",
+   "bubble": "It's a prank!",
+   "pause": 0.45
+  },
+  {
+   "line": "They ban you for {F***ING} life.",
+   "set": "stage",
+   "actors": [
+    {
+     "id": "boss",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      0.85,
+      0.1
+     ],
+     "dir": -1
+    },
+    {
+     "id": "lorz",
+     "face": "cry",
+     "pose": "sad",
+     "pos": [
+      -0.75,
+      0
+     ]
+    }
+   ],
+   "cam": "wide>crash",
+   "props": [
+    {
+     "type": "banned",
+     "at": [
+      0,
+      3.0,
+      0.3
+     ],
+     "anim": "drop",
+     "scale": 0.75
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "The medal goes to rat poison guy. They had to carry him over the line.",
+   "set": "field",
+   "actors": [
+    {
+     "id": "coach",
+     "face": "worried",
+     "pose": "carry",
+     "pos": [
+      -0.95,
+      0.1
+     ],
+     "dir": 1
+    },
+    {
+     "id": "hicks",
+     "face": "dead",
+     "pose": "handsup",
+     "pos": [
+      0,
+      0
+     ],
+     "y": 0.25
+    },
+    {
+     "id": "coach2",
+     "face": "worried",
+     "pose": "carry",
+     "pos": [
+      0.95,
+      0.1
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "wide>push",
+    "close:hicks"
+   ],
+   "props": [
+    {
+     "type": "finish",
+     "x": 0,
+     "z": 0.8
+    }
+   ],
+   "setSeed": 8
+  },
+  {
+   "line": "And the mailman, with the stomach ache? Fourth. In a beret.",
+   "set": "village",
+   "actors": [
+    {
+     "id": "cuba",
+     "face": "smirk",
+     "pose": "hips",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "low:cuba>push2",
+   "popups": [
+    {
+     "text": "4TH PLACE",
+     "color": "gold",
+     "at": 0.6
+    }
+   ],
+   "setSeed": 6,
+   "pause": 0.25
+  },
+  {
+   "line": "Next year, they let you back in, and you win the Boston Marathon. For real. No car.",
+   "set": "city",
+   "actors": [
+    {
+     "id": "lorz",
+     "face": "excited",
+     "pose": "run",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "wide>right",
+    "close:lorz"
+   ],
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "line": "And they still checked the {F***ING} parking lot.",
+   "set": "city",
+   "actors": [
+    {
+     "id": "fan",
+     "face": "angry",
+     "pose": "hold",
+     "pos": [
+      -0.75,
+      0
+     ]
+    },
+    {
+     "id": "lorz",
+     "face": "angry",
+     "pose": "crossed",
+     "pos": [
+      0.95,
+      0.1
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": "two>push2",
+   "props": [
+    {
+     "type": "magnifier",
+     "at": "hand:fan"
+    },
+    {
+     "type": "oldcar",
+     "x": 1.6,
+     "z": 5,
+     "color": "#a8322f"
+    }
+   ],
+   "setSeed": 2,
+   "sfx": [
+    "ding@0.8"
+   ]
+  }
+ ],
+ "captions": "word",
+ "pace": "fast",
+ "speed": 1.3
+}

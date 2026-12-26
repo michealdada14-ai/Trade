@@ -112,7 +112,7 @@ function drawSky(g, set, W, H, t, cam) {
   if (set.indoor) return;
   if (set.stars || st.beat.time === 'night') { const r = rng(77); for (let i = 0; i < 110; i++) { const x = r() * W, y = r() * H * (set.noGround ? 1 : 0.6); g.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.5 + i)); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, W * (0.001 + r() * 0.0022), 0, 7); g.fill(); } g.globalAlpha = 1; }
   const x = W * 0.76 - cam.x * W * 0.01, y = hy - H * 0.33, R0 = W * 0.075;
-  if (set.stars) return;
+  if (set.stars || set.noSun) return;
   if (st.beat.time === 'night') { g.fillStyle = '#fdf6d8'; g.beginPath(); g.arc(x, y, R0, 0, 7); g.fill(); g.fillStyle = 'rgba(190,180,140,.45)';[[-0.3, -0.2, 0.22], [0.3, 0.25, 0.16]].forEach(([a, b, c]) => { g.beginPath(); g.arc(x + a * R0, y + b * R0, c * R0, 0, 7); g.fill(); }); }
   else if (st.beat.time !== 'storm') { const gr = g.createRadialGradient(x, y, 0, x, y, R0 * 4); gr.addColorStop(0, 'rgba(255,248,205,.9)'); gr.addColorStop(1, 'rgba(255,248,205,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = '#fff6cf'; g.beginPath(); g.arc(x, y, R0, 0, 7); g.fill(); }
 }
@@ -195,12 +195,12 @@ function overlay(g, t, OH, TOP) {
   if (st.story.hook && t < 2.6) { const o = t > 2.3 ? 1 - (t - 2.3) / 0.3 : 1; g.save(); g.globalAlpha = clamp(o, 0, 1); g.font = '74px "Lilita One"'; const lines = ['']; st.story.hook.split(' ').forEach(w => { const q = (lines[lines.length - 1] + ' ' + w).trim(); if (g.measureText(q).width > 820) lines.push(w); else lines[lines.length - 1] = q; }); const h = lines.length * 86 + 56, w = Math.max(...lines.map(l => g.measureText(l).width)) + 90, k = 0.9 + 0.1 * ease(t / 0.2); g.translate(OW / 2, 290 + TOP + h / 2 - 40); g.scale(k, k); rr(g, -w / 2, -h / 2, w, h, 26); g.fillStyle = '#fffdf4'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); lines.forEach((l, i) => text(l, 0, (i - (lines.length - 1) / 2) * 86 + 4, 74, INK, 0)); g.restore(); }
   // captions: short phrase, active word highlighted
   const ph = st.phrases.find(p => t >= p.s && t < p.e);
-  if (ph) { let size = 104; const ws = ph.w.map(w => w.w.replace(/["“”]/g, '')); g.font = `${size}px "Lilita One"`; const sp = size * 0.27; let tot = ws.reduce((a, w) => a + g.measureText(w).width, 0) + sp * (ws.length - 1); if (tot > 960) { size *= 960 / tot; g.font = `${size}px "Lilita One"`; tot = 960; } const k = clamp((t - ph.s) / 0.1, 0, 1), s = 0.86 + 0.14 * k; g.save(); g.translate(OW / 2, OH * 0.7); g.scale(s, s); let x = -tot / 2; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const pos = ws.map(w => { const q = x; x += g.measureText(w).width + size * 0.27; return q; }); g.lineWidth = size * 0.26; g.strokeStyle = INK; ws.forEach((w, i) => g.strokeText(w, pos[i], 0)); ws.forEach((w, i) => { g.fillStyle = t >= ph.w[i].s && (i === ws.length - 1 || t < ph.w[i + 1].s) ? '#ffd93b' : '#fff'; g.fillText(w, pos[i], 0); }); g.restore(); }
+  if (ph) { const one = st.story.captions === 'word'; let size = one ? 138 : 104; const ws = ph.w.map(w => w.w.replace(/["“”]/g, '')); g.font = `${size}px "Lilita One"`; const sp = size * 0.27; let tot = ws.reduce((a, w) => a + g.measureText(w).width, 0) + sp * (ws.length - 1); if (tot > 960) { size *= 960 / tot; g.font = `${size}px "Lilita One"`; tot = 960; } const k = clamp((t - ph.s) / 0.1, 0, 1), s = 0.86 + 0.14 * k; g.save(); g.translate(OW / 2, OH * 0.7); g.scale(s, s); let x = -tot / 2; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const pos = ws.map(w => { const q = x; x += g.measureText(w).width + size * 0.27; return q; }); g.lineWidth = size * 0.26; g.strokeStyle = INK; ws.forEach((w, i) => g.strokeText(w, pos[i], 0)); ws.forEach((w, i) => { g.fillStyle = t >= ph.w[i].s && (i === ws.length - 1 || t < ph.w[i + 1].s) && !one ? '#ffd93b' : '#fff'; g.fillText(w, pos[i], 0); }); g.restore(); }
 }
 function buildPhrases(words) {
   const out = []; let cur = [];
   const flush = () => { if (cur.length) { out.push({ w: cur, s: cur[0].s, e: cur[cur.length - 1].e + 0.3 }); cur = []; } };
-  for (const w of words) { const len = cur.reduce((a, q) => a + q.w.length + 1, 0) + w.w.length; if (cur.length >= 3 || len > 16) flush(); cur.push(w); if (/[.,!?;:…]$/.test(w.w)) flush(); }
+  for (const w of words) { const len = cur.reduce((a, q) => a + q.w.length + 1, 0) + w.w.length; if (cur.length >= (st.story.captions === 'word' ? 1 : 3) || len > 16) flush(); cur.push(st.story.captions === 'word' ? { ...w, w: w.w.toUpperCase() } : w); if (/[.,!?;:…]$/.test(w.w)) flush(); }
   flush(); out.forEach((p, i) => { if (out[i + 1]) p.e = Math.min(p.e, out[i + 1].s); }); return out;
 }
 
