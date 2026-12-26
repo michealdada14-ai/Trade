@@ -1,5 +1,5 @@
 import { day } from "../format";
-import type { Details, FinancialYear, Kind, Line, Match, Quote, Story } from "./types";
+import type { Details, FinancialYear, Found, Kind, Line, Match, Quote, Screen, Story } from "./types";
 
 /** Turns Yahoo Finance's replies into this site's types. No network calls here, so every rule can be tested. */
 export const SOURCE = "Yahoo Finance";
@@ -41,10 +41,14 @@ export function parseQuote(json: Json): Quote | null {
     const [date, amount] = [num(at(d, "date")), num(at(d, "amount"))];
     return date === null || amount === null ? [] : [{ date: isoDay(date), amount: amount / divide }];
   }).sort((a, b) => a.date.localeCompare(b.date));
+  const splits = Object.values((at(result, "events", "splits") ?? {}) as Record<string, Json>).flatMap((s) => {
+    const [date, to, from] = [num(at(s, "date")), num(at(s, "numerator")), num(at(s, "denominator"))];
+    return date === null || !to || !from ? [] : [{ date: isoDay(date), ratio: to / from }];
+  }).sort((a, b) => a.date.localeCompare(b.date));
   return {
     ticker, kind, name: text(at(meta, "longName")) ?? text(at(meta, "shortName")) ?? ticker, exchange: text(at(meta, "fullExchangeName")) ?? "",
     price: { value: price, currency, period: "Latest price", source: SOURCE, updated: today, kind: "market" },
-    dayChange: before ? price / before - 1 : null, history, dividends,
+    dayChange: before ? price / before - 1 : null, history, dividends, splits,
   };
 }
 
@@ -61,6 +65,12 @@ const SECTORS: Record<string, string> = {
   communication_services: "Communication", financial_services: "Financial", utilities: "Utilities", industrials: "Industrial", energy: "Energy", healthcare: "Healthcare",
 };
 
+const LABELS: Record<string, string> = {
+  "Real Estate": "Property", "Consumer Cyclical": "Consumer goods", "Basic Materials": "Materials", "Consumer Defensive": "Everyday essentials", "Communication Services": "Communication", "Financial Services": "Financial", Industrials: "Industrial",
+};
+/** Companies and funds name the same sectors differently, so both use these. */
+export const sectorName = (sector: string | null) => (sector ? (LABELS[sector] ?? sector) : "Unknown");
+
 export function parseDetails(json: Json, price: number): Details {
   const r = at(json, "quoteSummary", "result", 0);
   const [about, stats, money, summary] = ["assetProfile", "defaultKeyStatistics", "financialData", "summaryDetail"].map((m) => at(r, m));
@@ -70,7 +80,7 @@ export function parseDetails(json: Json, price: number): Details {
   const quarter = text(at(stats, "mostRecentQuarter", "fmt"));
   const holdings = list(at(r, "topHoldings", "holdings")).flatMap((h) => {
     const [name, share] = [text(at(h, "holdingName")) ?? text(at(h, "symbol")), num(at(h, "holdingPercent"))];
-    return name && share ? [{ name, share }] : [];
+    return name && share ? [{ ticker: text(at(h, "symbol")), name, share }] : [];
   });
   const sectors = list(at(r, "topHoldings", "sectorWeightings")).flatMap((s) => Object.entries((s ?? {}) as Record<string, Json>)).flatMap(([key, value]) => {
     const share = num(value);
@@ -90,6 +100,45 @@ export function parseDetails(json: Json, price: number): Details {
       expected: { revenueGrowth: num(at(next, "revenueEstimate", "growth")), earningsGrowth: num(at(next, "growth")), forwardPE: num(at(summary, "forwardPE")) },
     } : null,
   };
+}
+
+const between = (field: string, low?: number, high?: number): Json[] => [
+  ...(low === undefined ? [] : [{ operator: "GT", operands: [field, low] }]), ...(high === undefined ? [] : [{ operator: "LT", operands: [field, high] }]),
+];
+const either = (field: string, values: string[]): Json => ({ operator: "OR", operands: values.map((v) => ({ operator: "EQ", operands: [field, v] })) });
+
+/** Only main exchanges, because the same company often also trades on smaller ones. */
+export function screenQuery(s: Screen): Json {
+  const exchanges = [...(s.market === "UK" ? [] : ["NMS", "NGM", "NCM", "NYQ", "ASE"]), ...(s.market === "US" ? [] : ["LSE"])];
+  return { operator: "AND", operands: [
+    either("exchange", exchanges),
+    ...(s.sector ? [{ operator: "EQ", operands: ["sector", s.sector] }] : []),
+    ...(s.industry ? [{ operator: "EQ", operands: ["industry", s.industry.replace(" - ", "—")] }] : []),
+    ...between("intradaymarketcap", s.minSize ?? 1, s.maxSize), // preferred shares have no size, so this leaves them out
+    ...between("peratio.lasttwelvemonths", s.maxPE === undefined ? undefined : 0, s.maxPE),
+    ...between("forward_dividend_yield", s.minYield), ...between("totalrevenues1yrgrowth.lasttwelvemonths", s.minGrowth),
+    ...between("returnonequity.lasttwelvemonths", s.minReturn), ...between("netincomemargin.lasttwelvemonths", s.minMargin),
+    ...between("totaldebtequity.lasttwelvemonths", undefined, s.maxDebt),
+  ] };
+}
+
+export function parseScreen(json: Json): { total: number; found: Found[] } {
+  const result = at(json, "finance", "result", 0);
+  if (!result) throw new Error("Yahoo Finance gave no screener result");
+  const seen = new Set<string>();
+  const found = list(at(result, "quotes")).flatMap((q) => {
+    const [ticker, code, price, size] = [text(at(q, "symbol")), text(at(q, "currency")), num(at(q, "regularMarketPrice")), num(at(q, "marketCap"))];
+    const name = text(at(q, "longName")) ?? text(at(q, "shortName"));
+    if (!ticker || !code || !name || price === null || !size || seen.has(name)) return []; // some companies have two kinds of share
+    seen.add(name);
+    const { currency, divide } = major(code);
+    const [dividend, year] = [num(at(q, "dividendYield")), num(at(q, "fiftyTwoWeekChangePercent"))];
+    return [{
+      ticker, name, exchange: text(at(q, "fullExchangeName")) ?? "", price: price / divide, currency, size, pe: num(at(q, "trailingPE")), forwardPE: num(at(q, "forwardPE")),
+      dividendYield: dividend === null ? null : dividend / 100, yearChange: year === null ? null : year / 100,
+    }];
+  });
+  return { total: num(at(result, "total")) ?? found.length, found };
 }
 
 /** Yahoo's names for each yearly line. */
@@ -145,13 +194,16 @@ export function parseFinancials(json: Json, sharesNow: number | null): Financial
   });
 }
 
-/** Keeps stories Yahoo tags with this company, or that name it, because its search also returns loosely related ones. */
+/** Headlines that name the company. If there are only a few, ones Yahoo merely tags with it are added, though those can be loosely related. */
 export function parseNews(json: Json, ticker: string, name: string): Story[] {
-  const word = name.split(/[\s,]+/).find((w) => w.length > 3 && !/^(the|holdings|group)$/i.test(w))?.toLowerCase();
-  return list(at(json, "news")).flatMap((n) => {
+  const word = name.split(/[\s,.]+/).find((w) => w.length > 2 && !/^(the|holdings|group|inc|plc)$/i.test(w))?.toLowerCase();
+  const stories = list(at(json, "news")).flatMap((n) => {
     const [title, url, time] = [text(at(n, "title")), text(at(n, "link")), num(at(n, "providerPublishTime"))];
     if (!title || !url?.startsWith("https://") || time === null) return [];
-    const tagged = list(at(n, "relatedTickers")).includes(ticker) || (word !== undefined && title.toLowerCase().includes(word));
-    return tagged ? [{ title, url, date: isoDay(time), source: text(at(n, "publisher")) ?? "Unknown source", ticker }] : [];
-  }).sort((a, b) => b.date.localeCompare(a.date));
+    const named = word !== undefined && title.toLowerCase().includes(word);
+    return [{ named, tagged: list(at(n, "relatedTickers")).includes(ticker), story: { title, url, date: isoDay(time), source: text(at(n, "publisher")) ?? "Unknown source", ticker } }];
+  });
+  const named = stories.filter((s) => s.named);
+  const extra = stories.filter((s) => !s.named && s.tagged).slice(0, Math.max(0, 4 - named.length));
+  return [...named, ...extra].map((s) => s.story).sort((a, b) => b.date.localeCompare(a.date));
 }

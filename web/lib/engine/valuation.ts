@@ -19,6 +19,13 @@ export type Inputs = {
 };
 export type Blocked = "fund" | "bank" | "property" | "missing";
 
+export const WHY_NOT: Record<Blocked, string> = {
+  fund: "A fund holds many companies, so it has no fair value of its own.",
+  bank: "Banks and insurers need a different method, because their cash flows are mostly other people's money. The price ratios below still help, especially price to book and P/E.",
+  property: "Property companies need a different method, based on what their buildings are worth. The price ratios below still help.",
+  missing: "There isn't enough data to estimate a fair value for this company.",
+};
+
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
 /** The middle value, so one unusual year can't distort the starting point. */

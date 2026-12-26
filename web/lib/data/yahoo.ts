@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import type { DataProvider } from "./types";
-import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseSearch, SOURCE } from "./yahoo-parse";
+import type { DataProvider, Screen } from "./types";
+import { ANNUAL, parseDetails, parseFinancials, parseNews, parseQuote, parseScreen, parseSearch, screenQuery, SOURCE } from "./yahoo-parse";
 
 /** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
 const HOST = "https://query1.finance.yahoo.com";
@@ -10,8 +10,9 @@ const MINUTE = 60;
 
 class Refused extends Error {}
 
-async function get(path: string, params: Record<string, string>, headers: Record<string, string> = BROWSER): Promise<unknown> {
-  const response = await fetch(`${HOST}${path}?${new URLSearchParams(params)}`, { headers, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+async function get(path: string, params: Record<string, string>, headers: Record<string, string> = BROWSER, body?: unknown): Promise<unknown> {
+  const send = body === undefined ? { headers } : { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) };
+  const response = await fetch(`${HOST}${path}?${new URLSearchParams(params)}`, { ...send, cache: "no-store", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (response.status === 401) throw new Refused("Yahoo Finance refused the token");
   if (!response.ok) throw new Error(`Yahoo Finance replied ${response.status}`);
@@ -33,14 +34,14 @@ async function newToken() {
   return { cookie, crumb };
 }
 
-async function withToken(path: string, params: Record<string, string>): Promise<unknown> {
+async function withToken(path: string, params: Record<string, string>, body?: unknown): Promise<unknown> {
   for (let attempt = 1; ; attempt++) {
     try {
       const { cookie, crumb } = await (token ??= newToken());
-      return await get(path, { ...params, crumb }, { ...BROWSER, cookie });
+      return await get(path, { ...params, crumb }, { ...BROWSER, cookie }, body);
     } catch (error) {
       token = undefined;
-      if (attempt === 4) throw error;
+      if (attempt === 6) throw error;
     }
   }
 }
@@ -50,11 +51,11 @@ function saved<A extends string[], T>(name: string, minutes: number, run: (...ar
   return (...args: A): Promise<T> => {
     const seconds = minutes * MINUTE;
     const slot = String(Math.floor(Date.now() / 1000 / seconds));
-    return unstable_cache(() => run(...args), ["yahoo-2", name, slot, ...args], { revalidate: seconds })();
+    return unstable_cache(() => run(...args), ["yahoo-4", name, slot, ...args], { revalidate: seconds })();
   };
 }
 
-const quote = saved("quote", 15, async (ticker) => parseQuote(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { range: "5y", interval: "1d", events: "div" }))));
+const quote = saved("quote", 15, async (ticker) => parseQuote(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { range: "5y", interval: "1d", events: "div|split" }))));
 
 const details = saved("details", 6 * 60, async (ticker) => {
   const price = (await quote(ticker))?.price.value ?? 0;
@@ -70,9 +71,14 @@ const financials = saved("financials", 12 * 60, async (ticker) => {
   return parseFinancials(json, shares);
 });
 
+const screen = saved("screen", 6 * 60, async (text) => parseScreen(await withToken("/v1/finance/screener", { lang: "en-US", region: "US" }, {
+  size: 100, offset: 0, sortField: "intradaymarketcap", sortType: "DESC", quoteType: "EQUITY", query: screenQuery(JSON.parse(text) as Screen), userId: "", userIdType: "guid",
+})));
+
 export const yahoo: DataProvider = {
   name: SOURCE,
   quote, details, financials,
+  screen: (s) => screen(JSON.stringify(s)),
   search: saved("search", 60, async (q) => parseSearch(await again(() => get("/v1/finance/search", { q, quotesCount: "12", newsCount: "0" })))),
   news: saved("news", 60, async (ticker, name) => parseNews(await again(() => get("/v1/finance/search", { q: ticker, quotesCount: "0", newsCount: "20" })), ticker, name)),
   exchange: saved("exchange", 60, async (from, to) => {

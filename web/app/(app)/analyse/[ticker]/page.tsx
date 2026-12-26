@@ -1,26 +1,26 @@
 import Link from "next/link";
 import { HighlightList } from "@/components/company/highlight-list";
+import { RiskList } from "@/components/company/risk-list";
+import { Total } from "@/components/company/score";
+import { Shares } from "@/components/company/shares";
 import { TrendLabel } from "@/components/company/metric-list";
 import { HistoryChart } from "@/components/history-chart";
 import { Origin, Panel } from "@/components/ui";
 import { YearChart } from "@/components/year-chart";
 import { type CompanyParams, companyTitle, loadCompany } from "@/lib/company";
-import { highlights } from "@/lib/engine/highlights";
-import { metrics } from "@/lib/engine/metrics";
-import { money, share, show, symbolFor } from "@/lib/format";
+import { strengths } from "@/lib/engine/highlights";
+import { money, show, symbolFor } from "@/lib/format";
+import { reportOn } from "@/lib/report";
 
 export const generateMetadata = (props: CompanyParams) => companyTitle(props);
 const KEY = ["revenue", "eps", "operatingMargin", "roic", "roe", "debtToEquity", "freeCashFlow"];
 
-function Shares({ rows }: { rows: { name: string; share: number }[] }) {
-  return <ul className="space-y-3 p-4">{rows.map((r) => <li key={r.name}><div className="flex justify-between gap-3 text-sm"><span>{r.name}</span><span className="num">{share(r.share)}</span></div><div aria-hidden="true" className="mt-1 h-1.5 bg-raised"><div className="h-full rounded-r-sm bg-series-1" style={{ width: `${Math.min(100, r.share * 100)}%` }} /></div></li>)}</ul>;
-}
-
 export default async function Overview(props: CompanyParams) {
   const { company, years, latest } = await loadCompany(props);
   const { profile, snapshot, fund } = company;
-  const all = metrics(years, profile.industry);
-  const { strengths, concerns } = highlights(all, years, profile.industry);
+  const report = latest ? await reportOn(company, years) : null;
+  const all = report?.metrics ?? [];
+  const warnings = report?.risks.filter((r) => r.level !== "fine") ?? [];
   const currency = company.price.currency ?? "GBP";
   const year = company.history.slice(-252).map((p) => p.value);
   const facts: [string, string][] = [
@@ -30,8 +30,15 @@ export default async function Overview(props: CompanyParams) {
   ];
   const sentences = profile.description?.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
   const intro = sentences.slice(0, 2).join("").trim() || profile.description;
+  const answers: [string, string, React.ReactNode][] = report ? [
+    ["Is it a good business?", "scores", <Total key="q" score={report.quality} />],
+    ["Is it a good price?", "scores", <Total key="a" score={report.attractiveness} />],
+    ["What might it be worth?", "valuation", report.fair === null ? <span className="text-soft">No estimate</span> : <span className="num">{money(report.fair, currency)}</span>],
+    ["What could go wrong?", "risks", <><span className="num">{report.risks.filter((r) => r.level === "serious").length}</span><span className="text-soft"> serious warnings</span></>],
+  ] : [];
   return (
     <div className="grid gap-4 lg:grid-cols-3">
+      {answers.length > 0 && <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-3 lg:grid-cols-4">{answers.map(([question, page, answer]) => <li key={question}><Link href={`/analyse/${company.ticker}/${page}`} className="block h-full bg-panel p-4 hover:bg-raised"><span className="block text-sm text-soft">{question}</span><span className="text-xl">{answer}</span></Link></li>)}</ul>}
       <Panel title="Share price" note={currency} className="lg:col-span-2">
         <HistoryChart rows={company.history.map((p) => ({ date: p.date, price: p.value }))} series={[{ key: "price", name: company.name, color: "var(--color-series-1)" }]} label={`${company.name} share price`} prefix={symbolFor(currency)} />
       </Panel>
@@ -42,11 +49,11 @@ export default async function Overview(props: CompanyParams) {
           <dl className="space-y-1.5 border-t border-line pt-3 text-sm">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-soft">{k}</dt><dd className="text-right">{v}</dd></div>)}</dl>
         </div>
       </Panel>
-      {fund && <Panel title="Largest holdings" className="lg:col-span-2">{fund.holdings.length ? <Shares rows={fund.holdings} /> : <p className="p-4 text-soft">Not available.</p>}</Panel>}
-      {fund && <Panel title="By sector">{fund.sectors.length ? <Shares rows={fund.sectors} /> : <p className="p-4 text-soft">Not available.</p>}</Panel>}
+      {fund && <Panel title="Largest holdings" className="lg:col-span-2"><Shares rows={fund.holdings} /></Panel>}
+      {fund && <Panel title="By sector"><Shares rows={fund.sectors} /></Panel>}
       {latest && <>
-        <Panel title="Strengths" note="From fixed rules"><HighlightList items={strengths} good empty="No rule for a strength was met." /></Panel>
-        <Panel title="Concerns" note="From fixed rules"><HighlightList items={concerns} good={false} empty="No rule for a concern was met. That doesn't mean there are no risks." /></Panel>
+        <Panel title="Strengths" note="From fixed rules"><HighlightList items={strengths(all, years, profile.industry)} empty="No rule for a strength was met." /></Panel>
+        <Panel title="Warnings" note={warnings.length > 5 ? `First 5 of ${warnings.length}` : "From fixed rules"}><RiskList risks={warnings.slice(0, 5)} empty="No warnings from these checks. That doesn't mean there are no risks." /></Panel>
         <Panel title="Key measures" note={latest.label}>
           <ul className="divide-y divide-line">{all.filter((m) => KEY.includes(m.key)).map((m) => <li key={m.key} className="grid grid-cols-[1fr_auto] gap-x-3 px-4 py-2"><span>{m.name}</span><span className="num text-right">{m.latest === null ? "–" : show(m.latest, m.unit)}</span><span className="col-span-2"><TrendLabel trend={m.trend} /></span></li>)}</ul>
           <Link href={`/analyse/${company.ticker}/health`} className="flex min-h-11 items-center border-t border-line px-4 text-sm underline underline-offset-4">See every measure</Link>

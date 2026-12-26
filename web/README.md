@@ -1,13 +1,14 @@
 # Longview website
 
-A private investment research site. **Phases 1 to 3 of 9 are done, and real
+A private investment research site. **Phases 1 to 6 of 9 are done, and real
 data was brought forward from Phase 7.** Figures come from Yahoo Finance: free, unofficial, and about four years of accounts.
 
 ## Put it online (free)
 1. Sign in to vercel.com with GitHub on the free Hobby plan, then choose **Add New → Project** and import this repository.
 2. Set **Root Directory** to `web`.
 3. Add an environment variable called `APP_PASSWORD` with at least 12 characters. Use one you don't use elsewhere.
-4. To see your portfolio, add `PORTFOLIO_JSON` as a sensitive variable. `.env.example` shows the format. Never commit the real one.
+4. Under **Storage**, create a **private** Blob store and connect it. Holdings and the watchlist are saved there, and you edit them on the site.
+   `PORTFOLIO_JSON` can fill in the holdings until the first save (`.env.example` shows the format). Never commit the real one.
 5. Deploy. Every later update to the `main` branch goes live by itself.
 
 Without `APP_PASSWORD` the site stays locked. Changing it and redeploying logs out every device.
@@ -25,8 +26,11 @@ Checks: `npm test`, `npm run typecheck`, `npm run build`.
   To use another service, change `index.ts`.
 - `lib/engine/valuation.ts`: fair value from discounted future cash, plus price ratios. It refuses banks, insurers, property and funds,
   and suggests no entry price for loss-making companies.
+- `lib/report.ts`: one place that works out everything about a company, so every page agrees.
+  `scores.ts`, `forecast.ts`, `risks.ts`, `recent.ts` and `ask.ts` (the plain-English screener) are fixed rules too.
+- `lib/store.ts`: one private file for holdings and the watchlist. It won't overwrite a newer change made on another device.
 - `lib/auth/`: password check, signed 30-day session and a limit on wrong guesses (counted per server, so approximate).
 
 ## Phases
-1 structure and design (done) · 2 company analysis (done) · 3 valuation (done) · 4 scores and forecasts · 5 rivals, risks, screener ·
-6 portfolio and watchlist (Supabase) · 7 more data: longer US history from company filings · 8 optional Claude AI with limits · 9 testing and launch
+1 structure and design (done) · 2 company analysis (done) · 3 valuation (done) · 4 scores and forecasts (done) · 5 rivals, risks, screener (done) ·
+6 portfolio and watchlist (done) · 7 more data: longer US history from company filings · 8 optional Claude AI with limits · 9 testing and launch

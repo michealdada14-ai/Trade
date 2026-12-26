@@ -1,17 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { type Company, type FinancialYear, type Line, LINES } from "@/lib/data/types";
 import { type Assumptions, cautiousGrowth, fairValue, growthAt, impliedGrowth, type Inputs, judge, pastPE, project, ratios, setUp } from "@/lib/engine/valuation";
+import { company, year, YEARS } from "./fixtures";
 
 const inputs: Inputs = { price: 10, currency: "USD", rate: 1, shares: 100, revenue: 1000, margin: 0.2, tax: 0.25, conversion: 1, cash: 0, debt: 0 };
 const flat: Assumptions = { growth: 0, margin: 0.2, discount: 0.1, terminal: 0, dilution: 0, years: 10 };
-const origin = { currency: "USD", period: "", source: "", updated: "2025-12-31", kind: "reported" as const };
-const year = (n: number, over: Partial<Record<Line, number>>): FinancialYear => ({ label: `FY${n}`, end: `${n}-12-31`, origin, lines: { ...(Object.fromEntries(LINES.map((l) => [l, null])) as Record<Line, number | null>), ...over } });
-const company = (over: Partial<Company> = {}): Company => ({
-  ticker: "T", name: "T", kind: "Company", exchange: "", price: { ...origin, value: 20, kind: "market" }, dayChange: 0, history: [], dividends: [], fund: null,
-  profile: { sector: "Technology", industry: "Semiconductors", country: null, employees: null, description: null },
-  snapshot: { currency: "USD", origin, marketCap: 2000, shares: 100, revenue: 1000, netIncome: 100, ebitda: 200, cash: 100, debt: 300, recentGrowth: 0.1, expected: { revenueGrowth: 0.1, earningsGrowth: 0.2, forwardPE: 16 } }, ...over,
-});
-const YEARS = [2022, 2023, 2024, 2025].map((n, i) => year(n, { revenue: 700 * 1.1 ** i, operatingIncome: 140 * 1.1 ** i, interest: 0, tax: 35 * 1.1 ** i, netIncome: 105 * 1.1 ** i, eps: 1.05 * 1.1 ** i, dilutedShares: 100, freeCashFlow: 80, equity: 500, debt: 300, cash: 100 }));
 
 describe("fair value, checked against hand-worked answers", () => {
   it("values level cash flows as a perpetuity: 150 a year at 10% is 1500, or 15 a share", () => {

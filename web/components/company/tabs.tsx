@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const TABS = [["", "Overview"], ["/health", "Financial health"], ["/valuation", "Valuation"], ["/statements", "Statements"], ["/dividends", "Dividends"], ["/news", "News"]] as const;
+const TABS = [["", "Overview"], ["/scores", "Scores"], ["/health", "Financial health"], ["/valuation", "Valuation"], ["/forecast", "Forecast"], ["/risks", "Risks"], ["/rivals", "Rivals"], ["/statements", "Statements"], ["/dividends", "Dividends"], ["/news", "Last 30 days"]] as const;
 
 export function CompanyTabs({ ticker, fund }: { ticker: string; fund: boolean }) {
   const path = usePathname();

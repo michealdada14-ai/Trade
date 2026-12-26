@@ -9,6 +9,7 @@ import { data } from "@/lib/data";
 import { day, money, share } from "@/lib/format";
 import { loadPortfolio } from "@/lib/holdings";
 import { attention, summarise } from "@/lib/portfolio";
+import { targetsHit } from "@/lib/targets";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -21,7 +22,7 @@ export default async function Dashboard() {
   const { problem, holdings, history, updated, companies } = await loadPortfolio();
   if (problem) return <><PageHead title="Dashboard" /><div className="mb-6"><CompanySearch /></div><NoHoldings problem={problem} /></>;
   const { total, gain, gainPercent, rows, missing } = summarise(holdings);
-  const notes = attention(holdings);
+  const notes = [...(await targetsHit()), ...attention(holdings)];
   const news = (await Promise.all(companies.slice(0, 6).map((c) => data.news(c.ticker, c.name).catch(() => [])))).flatMap((s) => s.slice(0, 2)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return (
     <>
@@ -55,6 +56,7 @@ export default async function Dashboard() {
                 <td className="px-4 py-2.5 text-right">{h.gain === null ? "–" : <Change value={h.gain} />}</td>
               </tr>))}</tbody>
           </table>
+          <Link href="/portfolio" className="flex min-h-11 items-center border-t border-line px-4 text-sm underline underline-offset-4">Edit holdings and see the spread</Link>
         </Panel>
         <Panel title="News about your companies"><NewsList stories={news} /><Link href="/news" className="flex min-h-11 items-center border-t border-line px-4 text-sm underline underline-offset-4">See all news</Link></Panel>
       </div>

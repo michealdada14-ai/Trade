@@ -50,6 +50,7 @@ export function ValuationTool({ setup, accounts }: { setup: Setup; accounts: str
               </dl>
             </>}
             <p className="mt-3 text-sm text-soft">{implied !== null ? `Today's price already assumes sales growth of about ${whole(implied)} a year for five years, with your other settings.` : "No realistic growth rate explains today's price with your other settings."}</p>
+            {profitable && verdict && verdict.safety < -1 && <p className="mt-3 border-l-2 border-brand pl-3 text-sm">The market expects far more than these starting points do. They&apos;re cautious about fast growth and use past margins, so check whether the company is changing before calling it overpriced.</p>}
             {profitable && verdict?.tooGood && <p className="mt-3 border-l-2 border-brand pl-3 text-sm">This is far above today&apos;s price. The market usually has a reason, so check whether growth and margins can really last before trusting it.</p>}
           </div>
           <table className="w-full border-t border-line text-left text-sm">

@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Shares } from "@/components/company/shares";
+import { Total } from "@/components/company/score";
+import { NoHoldings } from "@/components/no-holdings";
+import { HoldingForm, Remove } from "@/components/save-forms";
+import { Change, PageHead, Panel } from "@/components/ui";
+import { money, percent, share } from "@/lib/format";
+import { loadPortfolio } from "@/lib/holdings";
+import { summarise } from "@/lib/portfolio";
+import { loadReport } from "@/lib/report";
+import { lookInside } from "@/lib/look-inside";
+import { canSave } from "@/lib/store";
+
+export const metadata: Metadata = { title: "Portfolio" };
+
+export default async function Portfolio() {
+  const { problem, holdings, income } = await loadPortfolio();
+  const add = canSave() && <Panel title="Add a holding"><HoldingForm /></Panel>;
+  if (!holdings.length) return <><PageHead title="Portfolio" />{problem === "invalid" && <div className="mb-4"><NoHoldings problem={problem} /></div>}{!problem && <p className="mb-4 text-soft">You haven&apos;t added any holdings yet.</p>}{add || (problem === "missing" && <NoHoldings problem={problem} />)}</>;
+  const { total, gain, gainPercent, rows, missing } = summarise(holdings);
+  const [{ companies, sectors, seen }, reports] = await Promise.all([lookInside(rows), Promise.all(rows.map((h) => (h.kind === "Company" ? loadReport(h.ticker).catch(() => null) : null)))]);
+  return (
+    <>
+      <PageHead title="Portfolio" />
+      <dl className="mb-6 grid gap-px border border-line bg-line sm:grid-cols-3">
+        {([["Value", money(total, "GBP"), missing ? `${missing} prices didn't load, so this is too low` : "Not counting cash"], ["Gain", gain === null ? "No costs added" : money(gain, "GBP"), gainPercent === null ? "" : `${percent(gainPercent)} on what you paid`], ["Dividends", income ? money(income, "GBP") : "None", "What these shares paid over the last 12 months"]] as const).map(([k, v, n]) => <div key={k} className="bg-panel p-4"><dt className="text-sm text-soft">{k}</dt><dd className="num text-2xl">{v}</dd><dd className="text-xs text-soft">{n}</dd></div>)}
+      </dl>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Panel title="What you own" note="In pounds" className="lg:col-span-2">
+          <ul className="divide-y divide-line">{rows.map((h, i) => { const r = reports[i]; return (
+            <li key={h.ticker}>
+              <div className="grid grid-cols-[1fr_auto] gap-x-4 px-4 py-3 sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
+                <div><Link href={`/analyse/${h.ticker}`} className="underline decoration-line underline-offset-4 hover:decoration-brand">{h.name}</Link><p className="text-xs text-soft">{h.ticker} · {h.quantity.toLocaleString("en-GB", { maximumFractionDigits: 4 })} shares</p></div>
+                <div className="text-right"><p className="num">{h.value === null ? "No price" : money(h.value, "GBP")}</p><p className="text-sm">{h.gain === null ? <span className="text-soft">No cost added</span> : <Change value={h.gain} />}</p></div>
+                <p className="text-sm text-soft sm:text-right"><span className="num text-ink">{h.weight === null ? "–" : share(h.weight)}</span> of portfolio</p>
+                <div className="text-right text-sm">{r && <><p><span className="text-soft">Quality </span><Total score={r.quality} /></p><p><span className="text-soft">Attractiveness </span><Total score={r.attractiveness} /></p></>}</div>
+              </div>
+              {canSave() && <details><summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm text-soft hover:text-ink">Edit or remove</summary><HoldingForm ticker={h.ticker} quantity={h.quantity} cost={h.cost ?? undefined} /><Remove ticker={h.ticker} list="sell" name={h.name} /></details>}
+            </li>); })}</ul>
+        </Panel>
+        <Panel title="Biggest companies, including inside funds"><Shares rows={companies} /></Panel>
+        <Panel title="By sector, including inside funds"><Shares rows={sectors} /></Panel>
+        <p className="text-sm text-soft lg:col-span-2">Funds only publish their ten largest holdings here, so the company list covers {share(seen)} of your portfolio.</p>
+        {add && <div className="lg:col-span-2">{add}</div>}
+      </div>
+    </>
+  );
+}

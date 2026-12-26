@@ -19,7 +19,7 @@ export default function Settings() {
           </div>
         </Panel>
         <Panel title="Services in use">
-          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>Private Vercel setting</dd><dt>Claude AI</dt><dd>Off</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>None</dd></dl>
+          <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-4"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>Private Vercel storage</dd><dt>Claude AI</dt><dd>Off</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>None</dd></dl>
         </Panel>
         <Panel title="Your page visits" note="Stored in this browser only" className="md:col-span-2"><Usage /></Panel>
       </div>

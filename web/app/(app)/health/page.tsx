@@ -5,22 +5,19 @@ import { NoHoldings } from "@/components/no-holdings";
 import { PageHead, Panel } from "@/components/ui";
 import { type Metric, metrics } from "@/lib/engine/metrics";
 import { percent, show } from "@/lib/format";
-import { loadOwned } from "@/lib/owned";
+import { loadTracked } from "@/lib/report";
 
 export const metadata: Metadata = { title: "Financial health" };
 
 export default async function HealthIndex() {
-  const { rows: owned, problem, failed } = await loadOwned();
-  const rows = owned.map(({ company, years }) => {
-    const all = metrics(years, company.profile.industry);
-    return { company, get: (key: string) => all.find((m) => m.key === key) };
-  });
+  const { rows: owned, problem, failed } = await loadTracked();
+  const rows = owned.map(({ company, metrics }) => ({ company, get: (key: string) => metrics.find((m) => m.key === key) }));
   const value = (m: Metric | undefined) => (m?.latest == null ? "–" : show(m.latest, m.unit));
   return (
     <>
-      <PageHead title="Financial health">The main measures for the companies you own. Choose one to see everything.</PageHead>
-      {problem ? <NoHoldings problem={problem} /> : <Panel title="Companies you own" note="Latest financial year">
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Companies you own, scrolls sideways">
+      <PageHead title="Financial health">The main measures for the companies you own or watch. Choose one to see everything.</PageHead>
+      {problem ? <NoHoldings problem={problem} /> : <Panel title="Companies you own or watch" note="Latest financial year">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Companies you own or watch, scrolls sideways">
           <table className="w-full text-left text-sm">
             <thead className="text-soft"><tr><th scope="col" className="sticky left-0 bg-panel px-4 py-2 font-normal">Company</th>{["Sales growth, 3 yrs", "Operating margin", "Return on capital", "Debt to equity"].map((h) => <th key={h} scope="col" className="px-3 py-2 text-right font-normal">{h}</th>)}<th scope="col" className="px-4 py-2 font-normal">Margin trend</th></tr></thead>
             <tbody>{rows.map(({ company, get }) => {

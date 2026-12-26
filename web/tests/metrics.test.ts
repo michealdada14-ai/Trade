@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type FinancialYear, type Line, LINES } from "@/lib/data/types";
-import { highlights } from "@/lib/engine/highlights";
+import { strengths } from "@/lib/engine/highlights";
 import { dividendStreak, growthTrend, levelTrend, metrics, yearlyGrowth } from "@/lib/engine/metrics";
 import { show } from "@/lib/format";
 
@@ -55,14 +55,12 @@ describe("trends", () => {
   });
 });
 
-describe("highlights", () => {
-  it("flags serious problems with evidence", () => {
-    const years = [2022, 2023, 2024, 2025].map((n, i) => year(n, { netIncome: -50, freeCashFlow: -100, dilutedShares: 100 * 1.2 ** i, equity: 200 }));
-    const { concerns } = highlights(metrics(years, "Technology"), years, "Technology");
-    expect(concerns.map((c) => c.title)).toEqual(expect.arrayContaining(["Losing money", "Spending more cash than it makes", "High debt", "Your share of the company is shrinking"]));
-    expect(concerns.find((c) => c.title.startsWith("Spending"))?.evidence).toContain("3.0 years");
+describe("strengths", () => {
+  it("lists good signs with evidence, and copes with no accounts", () => {
+    const years = [2022, 2023, 2024, 2025].map((n, i) => year(n, { revenue: 1000 * 1.2 ** i, cash: 900 }));
+    expect(strengths(metrics(years, "Technology"), years, "Technology").map((s) => s.title)).toEqual(expect.arrayContaining(["Sales are growing well", "High return on the money invested", "More cash than debt"]));
+    expect(strengths([], [], "Technology")).toEqual([]);
   });
-  it("copes with no accounts", () => expect(highlights([], [], "Technology")).toEqual({ strengths: [], concerns: [] }));
   it("counts dividend rises up to the latest year", () => {
     expect(dividendStreak([0.1, 0.3, 0.2, 0.3, 0.4].map((d, i) => year(2021 + i, { dividendPerShare: d })))).toBe(2);
     expect(dividendStreak([year(2024), year(2025)])).toBe(0);

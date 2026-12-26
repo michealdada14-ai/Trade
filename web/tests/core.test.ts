@@ -44,7 +44,7 @@ describe("private access", () => {
 });
 
 describe("portfolio", () => {
-  const own = (ticker: string, value: number | null, cost: number | null, kind: Holding["kind"] = "Company"): Holding => ({ ticker, name: ticker, kind, value, cost });
+  const own = (ticker: string, value: number | null, cost: number | null, kind: Holding["kind"] = "Company"): Holding => ({ ticker, name: ticker, kind, quantity: 1, value, cost });
   it("adds up and flags large and falling positions", () => {
     const holdings = [own("FUND", 8000, 6000, "Fund"), own("BIG", 1500, 1000), own("DOWN", 500, 1000)];
     const s = summarise(holdings);

@@ -14,9 +14,11 @@ export type Match = { ticker: string; name: string; exchange: string; kind: Kind
 export type Kind = "Company" | "Fund";
 export type Point = { date: string; value: number };
 export type Dividend = { date: string; amount: number };
+/** 2 means each share became two. Below 1, shares were merged, usually to prop up a falling price. */
+export type Split = { date: string; ratio: number };
 
 /** Prices in pounds, dollars and so on, never pence. */
-export type Quote = { ticker: string; name: string; kind: Kind; exchange: string; price: Figure; dayChange: number | null; history: Point[]; dividends: Dividend[] };
+export type Quote = { ticker: string; name: string; kind: Kind; exchange: string; price: Figure; dayChange: number | null; history: Point[]; dividends: Dividend[]; splits: Split[] };
 
 export type Profile = { sector: string | null; industry: string | null; country: string | null; employees: number | null; description: string | null };
 
@@ -29,7 +31,7 @@ export type Snapshot = {
   /** Analysts' averages for next year. Always estimates. */
   expected: { revenueGrowth: number | null; earningsGrowth: number | null; forwardPE: number | null };
 };
-export type FundMix = { holdings: { name: string; share: number }[]; sectors: { name: string; share: number }[] };
+export type FundMix = { holdings: { ticker: string | null; name: string; share: number }[]; sectors: { name: string; share: number }[] };
 export type Details = { profile: Profile; snapshot: Snapshot | null; fund: FundMix | null };
 
 export type Company = Quote & Details;
@@ -45,6 +47,14 @@ export type FinancialYear = { label: string; end: string; origin: Origin; lines:
 
 export type Story = { title: string; date: string; source: string; url: string; ticker: string };
 
+export const MARKETS = { US: "US", UK: "UK", both: "US and UK" } as const;
+/** Percentages are plain numbers here, so 15 means 15%. Sizes are in the share's own currency. */
+export type Screen = {
+  market: keyof typeof MARKETS; sector?: string; industry?: string; minSize?: number; maxSize?: number;
+  maxPE?: number; minYield?: number; minGrowth?: number; minReturn?: number; minMargin?: number; maxDebt?: number;
+};
+export type Found = { ticker: string; name: string; exchange: string; price: number; currency: string; size: number; pe: number | null; forwardPE: number | null; dividendYield: number | null; yearChange: number | null };
+
 /** Any data service, free or paid, only has to provide these. Pages never talk to a service directly. */
 export interface DataProvider {
   readonly name: string;
@@ -55,6 +65,8 @@ export interface DataProvider {
   /** Yearly accounts, oldest first. */
   financials(ticker: string): Promise<FinancialYear[]>;
   news(ticker: string, name: string): Promise<Story[]>;
+  /** Largest first. `total` counts every match, not only the ones returned. */
+  screen(screen: Screen): Promise<{ total: number; found: Found[] }>;
   /** How many of `to` one `from` buys, by day. */
   exchange(from: string, to: string): Promise<Point[]>;
 }

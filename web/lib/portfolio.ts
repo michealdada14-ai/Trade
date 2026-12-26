@@ -1,22 +1,21 @@
 import { z } from "zod";
 import type { Kind, Point } from "./data/types";
 
-/** What you own, set privately in Vercel. `cost` is the total you paid, in pounds. */
-const Owned = z.array(z.object({
-  ticker: z.string().trim().toUpperCase().regex(/^[A-Z0-9.-]{1,12}$/), quantity: z.number().positive(), cost: z.number().nonnegative().optional(),
-})).max(100);
-export type Owned = z.infer<typeof Owned>[number];
+/** What you own. `cost` is the total you paid, in pounds. */
+export const Ticker = z.string().trim().toUpperCase().regex(/^[A-Z0-9.-]{1,12}$/);
+export const OwnedList = z.array(z.object({ ticker: Ticker, quantity: z.number().positive(), cost: z.number().nonnegative().optional() })).max(100);
+export type Owned = z.infer<typeof OwnedList>[number];
 
 export function readHoldings(raw: string | undefined): { holdings: Owned[]; problem: "missing" | "invalid" | null } {
   if (!raw?.trim()) return { holdings: [], problem: "missing" };
   try {
-    const parsed = Owned.safeParse(JSON.parse(raw.replace(/[“”]/g, '"')));
+    const parsed = OwnedList.safeParse(JSON.parse(raw.replace(/[“”]/g, '"')));
     return parsed.success ? { holdings: parsed.data, problem: null } : { holdings: [], problem: "invalid" };
   } catch { return { holdings: [], problem: "invalid" }; }
 }
 
 /** `value` is null when today's price couldn't be loaded. */
-export type Holding = { ticker: string; name: string; kind: Kind; value: number | null; cost: number | null };
+export type Holding = { ticker: string; name: string; kind: Kind; quantity: number; value: number | null; cost: number | null };
 export type Note = { title: string; detail: string };
 export const MAX_COMPANY = 0.08;
 
