@@ -1,29 +1,35 @@
-# Long-term stock analyser
+# Longview: long-term stock research
 
-Enter a ticker and get a rating out of 10, a suggested entry range, the case for and against, and sources.
+Three questions about every company: is it a good business, is it a good price, and can it last?
 
-## Run it on a computer
+## Run it
 ```bash
 pip install -r requirements.txt
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # add your Claude API key and choose a password
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # add a password, and a Claude API key for the AI parts
 streamlit run invest_app.py
 ```
+To use it on a phone, deploy on Streamlit Community Cloud with `invest_app.py` as the main file and paste your secrets into
+the app's Secrets setting. Hosted copies lose saved files on restart, so keep holdings in `PORTFOLIO_JSON` and download the log.
 
-## Use it on a phone
-Deploy the repo on Streamlit Community Cloud with `invest_app.py` as the main file, and paste the contents of your
-`secrets.toml` into the app's Secrets setting. Hosted copies lose saved files when they restart, so put holdings in
-`PORTFOLIO_JSON` and download the rating log now and then.
+## What's in it
+| Area | Where it comes from | Cost |
+|---|---|---|
+| Performance, ratios, trends, quality score, red flags | Code, from Yahoo Finance accounts | Free |
+| Fair value (P/E and DCF), entry range, sensitivity, 5/10/15 year scenarios, adjustable assumptions | Code | Free |
+| Headlines, filings, insider trades, analyst forecasts and ratings | Yahoo Finance | Free |
+| Screener, portfolio, practice portfolio, score history, track record | Yahoo Finance and code | Free |
+| Written report, news impact, wider risks, choice of rivals | One call to a low-cost Claude model | Usually under 1 US cent |
+| Questions to the analyst, plain-English screening | Same model | A small fraction of a cent |
+| Optional web check | Up to 3 paid searches | A few cents |
 
-## How it works
-1. `invest/data.py` gets figures from Yahoo Finance, converts currencies and flags suspicious values.
-2. `invest/research.py` has Claude research the company on the web, then return scores and assumptions in a fixed format.
-3. `invest/valuation.py` calculates the rating, fair value and entry range in ordinary code.
-4. `invest/track.py` compares past ratings with an S&P 500 fund.
+The AI interprets figures and suggests assumptions. Code limits those assumptions and does every calculation.
+AI spending stops at `DAILY_LIMIT_USD` (default 0.25), checked before each request. The counter resets if the app restarts,
+so also keep auto-reload off in the Claude Console.
 
-Fair value = revenue per share grown for 5 years x profit margin x P/E, discounted at 10% a year less the dividend yield.
-The entry range takes a further 15-50% off depending on risk. It doesn't suit banks, insurers, REITs or investment
-trusts, so those get no entry range.
+## Known limits
+- Free data covers about 4 years of accounts, not 10, and has no market share figures.
+- Banks, insurers and property companies get no fair value, because they need a different method.
+- Score history covers quality only and a few dates per company, so it proves little on its own.
+- Not built yet: alerts, UK tax treatment.
 
-Keys, holdings and the rating log are ignored by git. This is decision support, not regulated financial advice.
-
-Tests: `python -m pytest tests`
+Decision support, not regulated financial advice. Tests: `python -m pytest tests`

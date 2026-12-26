@@ -1,11 +1,15 @@
-"""Rating log, compared with buying an S&P 500 fund (VUAG) on the same day. Everything in GBP, dividends included."""
+"""Rating log and score history, compared with an S&P 500 fund (VUAG). In pounds, dividends included."""
 import datetime as dt
 import json
 from pathlib import Path
 from typing import List
 
+from .data import Facts
+from .metrics import quality, quality_total
+
 LOG = Path("ratings.jsonl")
 BENCHMARK = "VUAG.L"
+REPORTING_DELAY = 120  # days after year end before the accounts would have been public
 
 
 def save(entry: dict, path: Path = LOG) -> None:
@@ -17,7 +21,7 @@ def parse(text: str) -> List[dict]:
     rows = [json.loads(line) for line in text.splitlines() if line.strip()]
     for r in rows:
         dt.date.fromisoformat(r["date"])
-        str(r["ticker"]), str(r["currency"]), float(r["rating"]), str(r["verdict"])
+        str(r["ticker"]), str(r["currency"]), str(r["verdict"])
     return rows
 
 
@@ -39,3 +43,17 @@ def compare(entry: dict, growth=growth) -> dict:
     stock = growth(entry["ticker"], entry["date"]) * fx - 1
     fund = growth(BENCHMARK, entry["date"]) - 1
     return {"stock": stock, "fund": fund, "difference": stock - fund}
+
+
+def backtest(f: Facts, growth=growth) -> List[dict]:
+    """Quality score using only accounts public at the time, then what the share did up to today."""
+    rows = []
+    for i in range(len(f.years) - 1):
+        start = dt.date.fromisoformat(f.years[i]["year_end"]) + dt.timedelta(days=REPORTING_DELAY)
+        score = quality_total(quality(f.years[i:], f.info.get("sector") or ""))
+        if score is None or start > dt.date.today() - dt.timedelta(days=90):
+            continue
+        c = compare({"ticker": f.ticker, "currency": f.currency, "date": start.isoformat()}, growth)
+        rows.append({"Scored on": start.isoformat(), "Quality score": score, "Share since": c["stock"],
+                     "S&P 500 fund since": c["fund"]})
+    return rows

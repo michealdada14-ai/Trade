@@ -34,4 +34,4 @@ Decision support only. Not financial advice.
 - Warns if the stop is on the wrong side of entry, the entry is far from market price, or the stop is tighter than half the M5 ATR. TP1 under 1.5R caps the rating at 6, and under 1R at 4.
 
 ## Long-term investing
-There is a separate app for researching shares to hold for years: see [INVESTING.md](INVESTING.md).
+Longview is a separate app for researching shares to hold for years: see [INVESTING.md](INVESTING.md).

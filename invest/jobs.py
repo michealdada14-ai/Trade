@@ -1,4 +1,5 @@
 """Runs an analysis in the background, so it survives a phone locking or switching apps."""
+import datetime as dt
 import threading
 import time
 from typing import Callable, Optional
@@ -36,7 +37,8 @@ class Runner:
 
     def __init__(self):
         self.job: Optional[Job] = None
-        self.memos: dict = {}
+        self.reports: dict = {}  # finished reports by ticker, date and mode, so repeats are free
+        self._spent: dict = {}
         self._lock = threading.Lock()
 
     def start(self, ticker: str, work: Callable, explain: Callable[[Exception], str]) -> bool:
@@ -46,3 +48,10 @@ class Runner:
             self.job = Job(ticker, work, explain)
             self.job._thread.start()
             return True
+
+    def spent_today(self) -> float:
+        return self._spent.get(dt.date.today(), 0.0)
+
+    def record(self, cost: float) -> None:
+        with self._lock:
+            self._spent[dt.date.today()] = self.spent_today() + cost
