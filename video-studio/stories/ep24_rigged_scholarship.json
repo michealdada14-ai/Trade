@@ -1,0 +1,39 @@
+{
+  "title": "I had the highest grades in school… but the scholarship went to the principal's son",
+  "hook": "I had the best grades in the school. The scholarship went to the principal's son",
+  "music": "tense",
+  "bpm": 104,
+  "school": { "letter": "A", "color": "#4a1a1a", "name": "ASHFORD ACADEMY", "trim": "#e8c25a" },
+  "cast": {
+    "me":     { "hair": "bun", "hairColor": "#2a1a10", "eyeColor": "#5a3b1c", "skin": "#6e4428", "skirt": true, "outfit": "uniform", "glasses": true },
+    "logan":  { "hair": "slick", "hairColor": "#5a3518", "skin": "#f3d2b3", "outfit": "uniform", "voice": "am_echo" },
+    "princ":  { "hair": "slick", "hairColor": "#8a8a8a", "skin": "#f1cfae", "outfit": "suit", "color": "#22252e", "glasses": true, "voice": "am_onyx" },
+    "clerk":  { "hair": "ponytail", "hairColor": "#d9b25f", "skin": "#f7dcc6", "outfit": "suit", "color": "#3a5a7a", "voice": "af_sky" },
+    "board":  { "hair": "bob", "hairColor": "#cfcfcf", "skin": "#9a6440", "outfit": "suit", "color": "#1d2a4a", "voice": "af_sarah" }
+  },
+  "beats": [
+    { "line": "Four years. Straight A's. Every single class.", "set": "bedroom", "night": true, "actors": ["me:sleepy:hold"], "props": [{"type": "laptop", "at": "table"}], "cam": "close:me", "popups": [{"text": "GPA 4.0", "target": "me", "color": "green", "size": 110, "at": 0.5}] },
+    { "line": "The Ashford scholarship was worth one hundred and sixty thousand dollars. It goes to the top student.", "set": "auditorium", "actors": [], "cam": "screen", "screen": {"title": "ASHFORD SCHOLARSHIP", "lines": [], "headline": "$160,000"}, "money": 0 },
+    { "line": "That was me. Everyone knew it.", "set": "hallway", "actors": ["me:smile:idle"], "crowd": {"n": 10, "mood": "happy"}, "cam": "close:me" },
+    { "line": "At the ceremony, the principal opened the envelope.", "set": "auditorium", "actors": ["princ:smile:hold"], "props": [{"type": "envelope", "at": "hand:princ"}], "crowd": {"n": 14, "mood": "neutral"}, "cam": ["wide", "close:princ"], "label": "CEREMONY" },
+    { "line": "This year's winner is, Logan Pierce.", "set": "auditorium", "speaker": "princ", "actors": ["princ:smile:present"], "cam": "face:princ", "fx": ["redflash"], "sfx": ["boom@0.3"] },
+    { "line": "Logan. The principal's son.", "set": "auditorium", "actors": ["logan:smirk:cheer"], "props": [{"type": "trophy", "at": "hand:logan"}], "cam": "close:logan" },
+    { "line": "Logan, who copied my chemistry homework every week.", "set": "auditorium", "actors": ["me:shock:shocked"], "crowd": {"n": 14, "mood": "shock"}, "cam": ["face:me", "wide"], "sfx": ["gasp@0.4"] },
+    { "line": "When I asked why, the principal said there was a mistake in my records.", "set": "office", "actors": [{"id": "princ", "face": "smirk", "pose": "crossed", "pos": "desk"}, {"id": "me", "face": "angry", "pos": [-1, 0], "facing": "princ"}], "cam": ["ots:me>princ", "face:princ"] },
+    { "line": "Your grades were lower than you think. Accept it.", "set": "office", "speaker": "princ", "actors": [{"id": "princ", "face": "smirk", "pose": "point", "pos": "desk"}], "cam": "face:princ" },
+    { "line": "But I'd saved every report card. Every single one.", "set": "bedroom", "night": true, "actors": ["me:determined:hold"], "props": [{"type": "envelope", "at": "hand:me"}], "cam": "close:me", "fx": ["dark"] },
+    { "line": "So I requested my official transcript.", "set": "office", "actors": ["clerk:neutral:hold"], "props": [{"type": "card", "at": "hand:clerk", "text": "TRANSCRIPT"}], "cam": "close:clerk" },
+    { "line": "Three of my A's had been changed to C's. Last week.", "set": "office", "actors": [], "props": [{"type": "card", "at": "table", "text": "A → C"}], "cam": "prop:0", "push": true, "fx": ["shake", "redflash"], "sfx": ["boom@0.2"] },
+    { "line": "The clerk looked at the screen. Then she whispered something.", "set": "office", "actors": ["clerk:worried:idle"], "cam": "face:clerk", "pause": 0.3 },
+    { "line": "Every change leaves a log. It shows who made it.", "set": "office", "speaker": "clerk", "actors": ["clerk:worried:point"], "cam": "face:clerk" },
+    { "line": "The log said, changed by user, principal Pierce.", "set": "auditorium", "actors": [], "cam": "screen", "screen": {"title": "GRADE CHANGE LOG", "lines": [], "headline": "USER: PIERCE_M"}, "sfx": ["heartbeat@0.3"] },
+    { "line": "The school board meeting was on Thursday. It was open to the public.", "set": "auditorium", "actors": ["board:neutral:crossed"], "crowd": {"n": 14, "mood": "neutral"}, "cam": ["wide", "close:board"], "label": "THURSDAY" },
+    { "line": "I walked up to the microphone. My hands were shaking.", "set": "auditorium", "actors": ["me:worried:hold"], "props": [{"type": "envelope", "at": "hand:me"}], "cam": "face:me", "sfx": ["heartbeat@0.2"] },
+    { "line": "Then I put four years of report cards on the table. And the log.", "set": "auditorium", "actors": ["me:determined:present"], "props": [{"type": "card", "at": "table", "text": "USER: PIERCE_M"}], "cam": ["close:me", "prop:0"] },
+    { "line": "The principal stood up to argue. Then he sat back down.", "set": "auditorium", "actors": ["princ:shock:shocked"], "cam": "face:princ", "fx": ["shake"] },
+    { "line": "The board voted that same night.", "set": "auditorium", "speaker": "board", "actors": ["board:determined:point"], "cam": "face:board", "pause": 0.3 },
+    { "line": "Principal Pierce was suspended. The scholarship was mine.", "set": "auditorium", "actors": ["me:shock:celebrate"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["low:me", "wide"], "money": 160000, "moneySfx": "cash", "fx": ["confetti", "flash"] },
+    { "line": "And Logan? He came up to me after. He said he never even applied. His dad did it for him.", "set": "hallway", "actors": ["logan:sad:shrug"], "cam": "close:logan" },
+    { "line": "He apologized. Then he asked if I could help him with chemistry. For real this time.", "set": "hallway", "actors": ["logan:shy:present", "me:smirk:crossed"], "cam": "two", "label": "THE END" }
+  ]
+}

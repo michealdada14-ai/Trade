@@ -1,0 +1,1210 @@
+{
+ "title": "I Was The Poorest Student At The Richest School… Until I Made $1 Million",
+ "hook": "I Was The Poorest Student At The Richest School… Until I Made $1 Million",
+ "hookSeconds": 5.0,
+ "voice": "am_fenrir*0.6+am_puck*0.4",
+ "speed": 1.15,
+ "music": "tense",
+ "bpm": 104,
+ "school": {
+  "letter": "K",
+  "color": "#1c2e5a",
+  "name": "KINGSLEY ACADEMY",
+  "trim": "#cfd6e2"
+ },
+ "cast": {
+  "me": {
+   "hair": "spiky",
+   "hairColor": "#3b2414",
+   "eyeColor": "#d9a62e",
+   "skin": "#f1cfae"
+  },
+  "madison": {
+   "hair": "long",
+   "hairColor": "#e6c88a",
+   "eyeColor": "#3b6aa8",
+   "skin": "#f7dcc6",
+   "skirt": true,
+   "plaid": [
+    "#1c2e5a",
+    "#cfd6e2",
+    "#8a1a2a"
+   ],
+   "voice": "af_bella"
+  },
+  "head": {
+   "hair": "slick",
+   "hairColor": "#a8a8a8",
+   "eyeColor": "#3f7a4a",
+   "skin": "#e8b98f",
+   "outfit": "suit",
+   "color": "#22252e",
+   "glasses": true,
+   "watchChain": true
+  },
+  "dad": {
+   "hair": "buzz",
+   "hairColor": "#3b2414",
+   "eyeColor": "#5a3b1c",
+   "skin": "#e8b98f",
+   "outfit": "hoodie",
+   "color": "#5a6270",
+   "pants": "#2e3440",
+   "height": 1.08
+  },
+  "sterling": {
+   "hair": "slick",
+   "hairColor": "#d9c38a",
+   "eyeColor": "#3b6aa8",
+   "skin": "#f3d2b3",
+   "outfit": "suit",
+   "color": "#0f1424",
+   "tie": "#c9a23c",
+   "watchChain": true,
+   "height": 1.08
+  },
+  "chad": {
+   "hair": "slick",
+   "hairColor": "#5a3518",
+   "skin": "#e8b98f"
+  },
+  "brooke": {
+   "hair": "ponytail",
+   "hairColor": "#141414",
+   "skin": "#c68a5f",
+   "skirt": true,
+   "plaid": [
+    "#1c2e5a",
+    "#cfd6e2",
+    "#8a1a2a"
+   ]
+  }
+ },
+ "extras": {
+  "outfit": "uniform"
+ },
+ "beats": [
+  {
+   "line": "Everyone at Kingsley Academy was rich.",
+   "set": "courtyard",
+   "actors": [
+    "madison:smirk:crossed",
+    "chad:smirk"
+   ],
+   "crowd": {
+    "n": 12,
+    "mood": "neutral"
+   },
+   "cam": "wide"
+  },
+  {
+   "line": "Some students arrived in Lamborghinis,",
+   "set": "courtyard",
+   "actors": [
+    {
+     "id": "chad",
+     "face": "smirk",
+     "pose": "wave",
+     "pos": [
+      2.5,
+      0.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "color": "#f2c230",
+     "scale": 2.4,
+     "x": -1.5,
+     "z": 1.2,
+     "rot": 20
+    }
+   ],
+   "cam": "prop:0",
+   "popups": [
+    {
+     "text": "$400,000",
+     "target": "prop0",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": "others wore watches worth more than my house,",
+   "set": "courtyard",
+   "actors": [
+    "chad:smirk:hold"
+   ],
+   "props": [
+    {
+     "type": "watch",
+     "at": "hand:chad"
+    }
+   ],
+   "cam": "close:chad",
+   "popups": [
+    {
+     "text": "$250,000",
+     "target": "chad",
+     "at": 0.45
+    }
+   ]
+  },
+  {
+   "line": "and one girl even complained that her private jet was delayed.",
+   "set": "courtyard",
+   "actors": [
+    "brooke:angry:phone"
+   ],
+   "props": [
+    {
+     "type": "phone",
+     "at": "hand:brooke"
+    }
+   ],
+   "cam": "med:brooke",
+   "popups": [
+    {
+     "text": "JET DELAYED",
+     "target": "brooke",
+     "color": "red",
+     "size": 80,
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "line": "Meanwhile, I was taking the bus to school every morning.",
+   "set": "courtyard",
+   "actors": [
+    {
+     "id": "me",
+     "face": "neutral",
+     "pos": [
+      3,
+      3
+     ],
+     "move": [
+      0.5,
+      1
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "bus",
+     "x": -3,
+     "z": -5,
+     "rot": 10
+    }
+   ],
+   "cam": [
+    "wide",
+    "close:me"
+   ]
+  },
+  {
+   "line": "Nobody really spoke to me,",
+   "set": "hallway",
+   "actors": [
+    "me:sad:sad"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "neutral"
+   },
+   "cam": "med:me"
+  },
+  {
+   "line": "until our headmaster announced the biggest competition the school had ever held.",
+   "set": "auditorium",
+   "actors": [
+    "head:smile:present"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "shock"
+   },
+   "cam": [
+    "screen",
+    "close:head"
+   ],
+   "screen": {
+    "title": "KINGSLEY ACADEMY · INVESTING CHALLENGE",
+    "lines": [
+     {
+      "name": "MARKET",
+      "from": 40,
+      "to": 70
+     }
+    ],
+    "headline": "THE BIGGEST COMPETITION IN KINGSLEY HISTORY"
+   },
+   "sfx": [
+    "boom@0.3"
+   ]
+  },
+  {
+   "line": "Every student would receive a thousand dollars to invest in the stock market.",
+   "set": "auditorium",
+   "actors": [
+    "head:smile:present"
+   ],
+   "props": [
+    {
+     "type": "cash",
+     "at": "table",
+     "n": 5
+    }
+   ],
+   "cam": [
+    "med:head",
+    "prop:0"
+   ],
+   "money": 1000,
+   "popups": [
+    {
+     "text": "$1,000",
+     "target": "prop0",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "line": "Whoever turned their money into the highest amount by the end of the month, would win one million dollars!",
+   "set": "auditorium",
+   "actors": [
+    "head:excited:point"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "shock"
+   },
+   "cam": [
+    "wide",
+    "close:head"
+   ],
+   "screen": {
+    "title": "KINGSLEY ACADEMY · INVESTING CHALLENGE",
+    "lines": [
+     {
+      "name": "PRIZE",
+      "from": 0,
+      "to": 1000000,
+      "curve": 1.3,
+      "noise": 0
+     }
+    ],
+    "headline": "GRAND PRIZE: $1,000,000"
+   },
+   "fx": [
+    "flash"
+   ],
+   "popups": [
+    {
+     "text": "$1,000,000",
+     "target": "head",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "line": "Everyone started laughing when they saw my name on the participant list.",
+   "set": "hallway",
+   "actors": [
+    "me:worried"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "laugh"
+   },
+   "cam": [
+    "wide",
+    "close:me"
+   ]
+  },
+  {
+   "line": "Especially my classmate, Madison.",
+   "set": "hallway",
+   "actors": [
+    "madison:laugh:laugh"
+   ],
+   "crowd": {
+    "n": 6,
+    "mood": "laugh"
+   },
+   "cam": "close:madison",
+   "push": true
+  },
+  {
+   "line": "She was the richest girl in school, and she made sure everyone knew it.",
+   "set": "hallway",
+   "actors": [
+    "madison:smirk:hold"
+   ],
+   "props": [
+    {
+     "type": "bag",
+     "at": "hand:madison",
+     "color": "#f4c2d0"
+    },
+    {
+     "type": "card",
+     "x": 0.8,
+     "z": 1.4
+    }
+   ],
+   "crowd": 8,
+   "cam": [
+    "med:madison",
+    "face:madison"
+   ]
+  },
+  {
+   "line": "She walked over to me and said,",
+   "set": "hallway",
+   "actors": [
+    {
+     "id": "madison",
+     "face": "smirk",
+     "pos": [
+      3.5,
+      0.5
+     ],
+     "move": [
+      1.4,
+      0
+     ]
+    },
+    {
+     "id": "me",
+     "face": "neutral",
+     "pos": [
+      -1.6,
+      0
+     ],
+     "rot": 40
+    }
+   ],
+   "crowd": {
+    "n": 8,
+    "mood": "neutral"
+   },
+   "cam": "two"
+  },
+  {
+   "line": "You should probably just keep your thousand dollars. You're going to need it more than the rest of us.",
+   "set": "hallway",
+   "speaker": "madison",
+   "actors": [
+    {
+     "id": "madison",
+     "face": "smirk",
+     "pose": "crossed"
+    }
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "laugh"
+   },
+   "cam": [
+    "close:madison",
+    "face:madison"
+   ]
+  },
+  {
+   "line": "I ignored her.",
+   "set": "hallway",
+   "actors": [
+    "me:determined"
+   ],
+   "cam": "face:me",
+   "push": true
+  },
+  {
+   "line": "For the first week, everyone was making thousands.",
+   "set": "auditorium",
+   "actors": [],
+   "crowd": {
+    "n": 12,
+    "mood": "happy"
+   },
+   "cam": [
+    "screen",
+    "wide"
+   ],
+   "label": "WEEK 1",
+   "screen": {
+    "title": "KINGSLEY ACADEMY · LEADERBOARD",
+    "lines": [
+     {
+      "name": "MADISON",
+      "from": 1,
+      "to": 18
+     },
+     {
+      "name": "CHAD",
+      "from": 1,
+      "to": 9
+     },
+     {
+      "name": "ME",
+      "from": 1,
+      "to": 1.2,
+      "curve": 1
+     }
+    ],
+    "ticker": [
+     "MADISON $18,000 ▲",
+     "CHAD $9,400 ▲",
+     "BROOKE $6,100 ▲",
+     "ME $1,200"
+    ]
+   }
+  },
+  {
+   "line": "Madison had already turned her thousand dollars into eighteen thousand,",
+   "set": "auditorium",
+   "actors": [
+    "madison:excited:cheer"
+   ],
+   "crowd": {
+    "n": 8,
+    "mood": "happy"
+   },
+   "cam": "close:madison",
+   "popups": [
+    {
+     "text": "$18,000",
+     "target": "madison",
+     "color": "green",
+     "at": 0.6
+    }
+   ],
+   "screen": {
+    "title": "KINGSLEY ACADEMY · LEADERBOARD",
+    "lines": [
+     {
+      "name": "MADISON",
+      "from": 1,
+      "to": 18
+     }
+    ]
+   }
+  },
+  {
+   "line": "while I was still sitting at just twelve hundred.",
+   "set": "auditorium",
+   "actors": [
+    "me:worried"
+   ],
+   "cam": "close:me",
+   "money": 1200,
+   "moneySfx": "ding"
+  },
+  {
+   "line": "People started calling me the school's biggest failure.",
+   "set": "hallway",
+   "actors": [
+    "me:sad:sad"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "laugh"
+   },
+   "cam": [
+    "wide",
+    "face:me"
+   ],
+   "popups": [
+    {
+     "text": "BIGGEST FAILURE",
+     "target": "me",
+     "color": "red",
+     "size": 76,
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "line": "But I wasn't losing. I was waiting.",
+   "set": "hallway",
+   "actors": [
+    "me:smirk"
+   ],
+   "cam": "face:me",
+   "push": true,
+   "pause": 0.45
+  },
+  {
+   "line": "I'd spent months studying the market with my dad,",
+   "set": "bedroom",
+   "actors": [
+    "dad:smile:point",
+    "me:determined"
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "at": "table"
+    }
+   ],
+   "cam": [
+    "two",
+    "prop:0"
+   ],
+   "label": "AT HOME"
+  },
+  {
+   "line": "who used to work in finance, before losing everything.",
+   "set": "bedroom",
+   "actors": [
+    "dad:sad:sad"
+   ],
+   "cam": "close:dad",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "line": "On the fifteenth day, I noticed something nobody else had.",
+   "set": "bedroom",
+   "actors": [
+    "me:shock:shocked"
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "at": "table"
+    }
+   ],
+   "cam": [
+    "prop:0",
+    "face:me"
+   ],
+   "label": "DAY 15",
+   "sfx": [
+    "heartbeat@0.4"
+   ]
+  },
+  {
+   "line": "A small company that everyone had ignored, was about to announce a massive breakthrough.",
+   "set": "auditorium",
+   "actors": [],
+   "cam": "screen",
+   "screen": {
+    "title": "NOVA LABS · SMALL CAP",
+    "lines": [
+     {
+      "name": "NOVA",
+      "from": 3,
+      "to": 3.4,
+      "curve": 1,
+      "noise": 0.05
+     }
+    ],
+    "headline": "NOVA LABS TO ANNOUNCE BREAKTHROUGH TOMORROW"
+   }
+  },
+  {
+   "line": "I invested every single dollar I had.",
+   "set": "bedroom",
+   "actors": [
+    "me:determined:point"
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "at": "table"
+    }
+   ],
+   "cam": [
+    "close:me",
+    "prop:0"
+   ],
+   "push": true,
+   "sfx": [
+    "boom@0.8"
+   ]
+  },
+  {
+   "line": "The next morning, my account jumped from twelve hundred dollars, to forty-seven thousand!",
+   "set": "auditorium",
+   "actors": [
+    "me:shock:shocked"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "shock"
+   },
+   "cam": [
+    "screen",
+    "close:me"
+   ],
+   "money": 47000,
+   "moneyAt": 0.55,
+   "fx": [
+    "coins"
+   ],
+   "screen": {
+    "title": "KINGSLEY ACADEMY · LEADERBOARD",
+    "lines": [
+     {
+      "name": "ME",
+      "from": 1.2,
+      "to": 47,
+      "curve": 3
+     },
+     {
+      "name": "MADISON",
+      "from": 18,
+      "to": 19
+     }
+    ],
+    "headline": "NOVA LABS STOCK SOARS 3,800%"
+   }
+  },
+  {
+   "line": "By lunchtime, it was over two hundred thousand.",
+   "set": "auditorium",
+   "actors": [
+    "me:excited:cheer"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "happy"
+   },
+   "cam": "close:me",
+   "money": 200000,
+   "fx": [
+    "confetti"
+   ],
+   "popups": [
+    {
+     "text": "$200,000",
+     "target": "me",
+     "color": "green",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "line": "Suddenly, everyone wanted to know how I'd done it.",
+   "set": "hallway",
+   "actors": [
+    "me:smile"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "shock"
+   },
+   "cam": [
+    "wide",
+    "close:me"
+   ]
+  },
+  {
+   "line": "Madison wasn't laughing anymore.",
+   "set": "hallway",
+   "actors": [
+    "madison:angry:angry"
+   ],
+   "cam": "face:madison",
+   "push": true
+  },
+  {
+   "line": "But she wasn't going to let me win.",
+   "set": "hallway",
+   "actors": [
+    "madison:smirk:crossed"
+   ],
+   "cam": "close:madison",
+   "fx": [
+    "dark"
+   ],
+   "sfx": [
+    "heartbeat@0.3"
+   ],
+   "pause": 0.4
+  },
+  {
+   "line": "That evening, someone accessed my account, and sold every single one of my investments.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "sterling",
+     "face": "smirk",
+     "pose": "phone",
+     "pos": [
+      0,
+      -1
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "phone",
+     "at": "hand:sterling",
+     "screen": "#ff3b3b"
+    }
+   ],
+   "cam": [
+    "med:sterling",
+    "face:sterling"
+   ],
+   "fx": [
+    "dark"
+   ],
+   "label": "THAT NIGHT"
+  },
+  {
+   "line": "I woke up to find my balance, at just fifty dollars.",
+   "set": "bedroom",
+   "actors": [
+    "me:shock:shocked"
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "at": "table"
+    }
+   ],
+   "cam": [
+    "prop:0",
+    "face:me"
+   ],
+   "money": 50,
+   "moneyAt": 0.5,
+   "fx": [
+    "redflash",
+    "shake"
+   ],
+   "popups": [
+    {
+     "text": "$50",
+     "target": "me",
+     "color": "red",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": "I immediately reported it to the headmaster,",
+   "set": "office",
+   "actors": [
+    {
+     "id": "head",
+     "face": "neutral",
+     "pos": "desk"
+    },
+    {
+     "id": "me",
+     "face": "worried",
+     "pos": [
+      -1,
+      0
+     ],
+     "facing": "head"
+    }
+   ],
+   "cam": "ots:me>head"
+  },
+  {
+   "line": "but he said there was no proof anyone had hacked my account.",
+   "set": "office",
+   "actors": [
+    {
+     "id": "head",
+     "face": "neutral",
+     "pose": "shrug",
+     "pos": "desk"
+    }
+   ],
+   "cam": "close:head",
+   "sfx": [
+    "fail@0.6"
+   ]
+  },
+  {
+   "line": "I thought the competition was over.",
+   "set": "street",
+   "actors": [
+    "me:cry:sad"
+   ],
+   "cam": "med:me",
+   "pause": 0.4
+  },
+  {
+   "line": "Until I received a message from an anonymous number.",
+   "set": "street",
+   "actors": [
+    "me:shock:phone"
+   ],
+   "props": [
+    {
+     "type": "phone",
+     "at": "hand:me",
+     "text": "Check the security cameras. Madison wasn't alone."
+    }
+   ],
+   "cam": "close:me",
+   "sfx": [
+    "ding@0.3"
+   ],
+   "bubble": {
+    "text": "Check the security cameras. Madison wasn't alone.",
+    "from": "Unknown Number"
+   },
+   "bubbleAt": 0.5
+  },
+  {
+   "line": "It said, Check the security cameras. Madison wasn't alone.",
+   "set": "street",
+   "actors": [],
+   "props": [
+    {
+     "type": "phone",
+     "at": "table",
+     "scale": 2.2,
+     "text": "Check the security cameras. Madison wasn't alone."
+    }
+   ],
+   "cam": "prop:0",
+   "push": true,
+   "sfx": [
+    "heartbeat@0.1"
+   ],
+   "pause": 0.4,
+   "bubble": {
+    "text": "Check the security cameras. Madison wasn't alone.",
+    "from": "Unknown Number"
+   }
+  },
+  {
+   "line": "I showed the headmaster, and he finally agreed to investigate.",
+   "set": "office",
+   "actors": [
+    {
+     "id": "head",
+     "face": "determined",
+     "pose": "hold",
+     "pos": "desk"
+    },
+    {
+     "id": "me",
+     "face": "determined",
+     "pos": [
+      -1,
+      0
+     ],
+     "facing": "head"
+    }
+   ],
+   "props": [
+    {
+     "type": "phone",
+     "at": "hand:head",
+     "text": "Check the security cameras. Madison wasn't alone."
+    }
+   ],
+   "cam": [
+    "wide",
+    "close:head"
+   ]
+  },
+  {
+   "line": "The following morning, he called an emergency assembly.",
+   "set": "auditorium",
+   "actors": [
+    "head:determined:present"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "neutral"
+   },
+   "cam": [
+    "screen",
+    "close:head"
+   ],
+   "label": "NEXT MORNING",
+   "screen": {
+    "title": "KINGSLEY ACADEMY",
+    "lines": [],
+    "headline": "EMERGENCY ASSEMBLY"
+   }
+  },
+  {
+   "line": "He announced that the person responsible had been caught.",
+   "set": "auditorium",
+   "actors": [
+    "head:angry:point"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "shock"
+   },
+   "cam": [
+    "close:head",
+    "wide"
+   ],
+   "screen": {
+    "title": "KINGSLEY ACADEMY",
+    "lines": [],
+    "headline": "EMERGENCY ASSEMBLY"
+   },
+   "sfx": [
+    "gasp@0.6"
+   ]
+  },
+  {
+   "line": "And when he revealed the footage, the entire school went silent.",
+   "set": "auditorium",
+   "actors": [],
+   "crowd": {
+    "n": 14,
+    "mood": "shock"
+   },
+   "cam": [
+    "screen",
+    "wide"
+   ],
+   "screen": {
+    "footage": true
+   },
+   "sfx": [
+    "heartbeat@0.2"
+   ],
+   "pause": 0.5
+  },
+  {
+   "line": "It wasn't Madison.",
+   "set": "auditorium",
+   "actors": [
+    "madison:worried"
+   ],
+   "cam": "face:madison",
+   "pause": 0.35
+  },
+  {
+   "line": "It was her father.",
+   "set": "auditorium",
+   "actors": [
+    "sterling:shock:shocked"
+   ],
+   "cam": "close:sterling",
+   "push": true,
+   "fx": [
+    "shake",
+    "redflash"
+   ],
+   "screen": {
+    "footage": true,
+    "reveal": true
+   },
+   "pause": 0.35
+  },
+  {
+   "line": "He had secretly accessed my account, because he knew his daughter was about to lose the competition.",
+   "set": "auditorium",
+   "actors": [
+    "sterling:angry:angry",
+    "madison:cry:sad"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "shock"
+   },
+   "cam": [
+    "two",
+    "face:madison"
+   ]
+  },
+  {
+   "line": "But what happened next, shocked everyone even more.",
+   "set": "auditorium",
+   "actors": [
+    "me:shock"
+   ],
+   "cam": "face:me",
+   "push": true,
+   "sfx": [
+    "heartbeat@0.4"
+   ]
+  },
+  {
+   "line": "The headmaster announced that my original investment history had been recovered.",
+   "set": "auditorium",
+   "actors": [
+    "head:smile:present"
+   ],
+   "crowd": {
+    "n": 12,
+    "mood": "shock"
+   },
+   "cam": [
+    "screen",
+    "close:head"
+   ],
+   "money": 200000,
+   "moneyAt": 0.6,
+   "screen": {
+    "title": "KINGSLEY ACADEMY · LEADERBOARD",
+    "lines": [
+     {
+      "name": "ME",
+      "from": 1.2,
+      "to": 200,
+      "curve": 3
+     }
+    ],
+    "headline": "ACCOUNT HISTORY RESTORED"
+   }
+  },
+  {
+   "line": "And because the rules stated that cheating resulted in immediate disqualification,",
+   "set": "auditorium",
+   "actors": [
+    "head:angry:point"
+   ],
+   "cam": "close:head"
+  },
+  {
+   "line": "Madison was officially removed from the competition.",
+   "set": "auditorium",
+   "actors": [
+    "madison:cry:sad"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "shock"
+   },
+   "cam": "face:madison",
+   "fx": [
+    "redflash"
+   ],
+   "popups": [
+    {
+     "text": "DISQUALIFIED",
+     "target": "madison",
+     "color": "red",
+     "size": 90,
+     "at": 0.45
+    }
+   ],
+   "sfx": [
+    "fail@0.5"
+   ]
+  },
+  {
+   "line": "I was declared the winner!",
+   "set": "auditorium",
+   "actors": [
+    "me:excited:cheer"
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "at": "hand:me"
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "happy"
+   },
+   "cam": [
+    "wide",
+    "close:me"
+   ],
+   "money": 1000000,
+   "moneyAt": 0.4,
+   "fx": [
+    "confetti",
+    "flash"
+   ],
+   "popups": [
+    {
+     "text": "$1,000,000",
+     "target": "me",
+     "color": "green",
+     "at": 0.45
+    }
+   ]
+  },
+  {
+   "line": "But I didn't take the million dollars for myself.",
+   "set": "auditorium",
+   "actors": [
+    "me:smile"
+   ],
+   "cam": "close:me"
+  },
+  {
+   "line": "I gave half to help my dad start his own business again.",
+   "set": "office",
+   "night": false,
+   "actors": [
+    {
+     "id": "dad",
+     "face": "cry",
+     "pose": "present",
+     "pos": "desk"
+    },
+    {
+     "id": "me",
+     "face": "happy",
+     "pos": [
+      -1,
+      0
+     ],
+     "facing": "dad"
+    }
+   ],
+   "cam": [
+    "wide",
+    "close:dad"
+   ],
+   "money": 500000,
+   "moneyAt": 0.5,
+   "moneySfx": "sparkle",
+   "popups": [
+    {
+     "text": "+$500,000 FOR DAD",
+     "target": "dad",
+     "color": "green",
+     "size": 74,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": "And for the first time in my life, when I walked into Kingsley Academy, nobody laughed at me.",
+   "set": "hallway",
+   "actors": [
+    {
+     "id": "me",
+     "face": "smile",
+     "pos": [
+      0,
+      -1.5
+     ],
+     "move": [
+      0,
+      1.5
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "happy"
+   },
+   "cam": [
+    "wide",
+    "med:me"
+   ],
+   "fx": [
+    "confetti"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Our substitute teacher was secretly an undercover detective… and he was after someone in my class",
+  "hook": "Our new substitute wasn't really a teacher…",
+  "music": "tense",
+  "bpm": 100,
+  "school": { "letter": "H", "color": "#2e2e48", "name": "HAWTHORNE HIGH", "trim": "#d84a4a" },
+  "cast": {
+    "me":     { "hair": "ponytail", "hairColor": "#5a3518", "eyeColor": "#3f7a4a", "skin": "#f1cfae", "skirt": true, "outfit": "uniform" },
+    "sub":    { "hair": "buzz", "hairColor": "#2a1a10", "skin": "#9a6440", "outfit": "suit", "color": "#3a3a3a", "glasses": true, "voice": "am_onyx" },
+    "mason":  { "hair": "slick", "hairColor": "#d9b25f", "skin": "#f3d2b3", "outfit": "suit", "color": "#7a1f2a", "voice": "am_echo" },
+    "principal": { "hair": "bob", "hairColor": "#8a8a8a", "skin": "#e8b98f", "outfit": "suit", "color": "#1d2a4a", "voice": "af_sarah" }
+  },
+  "beats": [
+    { "line": "Our math teacher went on vacation. And Mister Grant showed up.", "set": "auditorium", "actors": ["sub:neutral:crossed"], "crowd": {"n": 10, "mood": "neutral"}, "cam": ["wide", "close:sub"] },
+    { "line": "He didn't know any math. Like, at all.", "set": "auditorium", "actors": ["sub:worried:shrug"], "crowd": {"n": 10, "mood": "laugh"}, "cam": "face:sub", "sfx": ["fail@0.5"] },
+    { "line": "But he knew every student's name on the first day. And where they sat.", "set": "auditorium", "actors": ["sub:smirk:point"], "cam": "close:sub" },
+    { "line": "I noticed he kept watching one kid. Mason.", "set": "auditorium", "actors": ["mason:smirk:phone"], "props": [{"type": "phone", "at": "hand:mason"}], "cam": "close:mason", "push": true },
+    { "line": "Mason was the richest kid in our grade. New car every month.", "set": "street", "rain": false, "actors": ["mason:smirk:present"], "props": [{"type": "car", "color": "#d8b44a"}], "cam": ["wide", "close:mason"], "popups": [{"text": "NEW CAR #4", "target": "mason", "color": "gold", "at": 0.5}] },
+    { "line": "His parents? Both teachers.", "set": "street", "rain": false, "actors": ["me:worried:think"], "cam": "face:me", "pause": 0.35 },
+    { "line": "One day after class, I saw Mister Grant's notebook on the desk.", "set": "auditorium", "actors": [], "props": [{"type": "card", "at": "table", "text": "CASE 0417"}], "cam": "prop:0", "push": true, "sfx": ["heartbeat@0.3"] },
+    { "line": "It wasn't lesson plans. It was a case file. With Mason's photo inside.", "set": "auditorium", "actors": ["me:shock:shocked"], "cam": "face:me", "fx": ["shake", "redflash"], "sfx": ["boom@0.2"] },
+    { "line": "Then a hand closed the notebook.", "set": "auditorium", "actors": ["sub:angry:crossed"], "cam": "face:sub", "fx": ["dark"] },
+    { "line": "You didn't see that. Understand?", "set": "auditorium", "speaker": "sub", "actors": ["sub:angry:point"], "cam": "close:sub" },
+    { "line": "But I couldn't stop thinking about it.", "set": "bedroom", "night": true, "actors": ["me:worried:think"], "cam": "close:me", "fx": ["dark"] },
+    { "line": "Students' lunch cards had been getting hacked. Thousands of dollars, gone.", "set": "hallway", "actors": [], "crowd": {"n": 10, "mood": "angry"}, "cam": "wide", "popups": [{"text": "-$14,000 STOLEN", "color": "red", "at": 0.5}] },
+    { "line": "And Mason was always on his laptop at lunch.", "set": "hallway", "actors": ["mason:smirk:hold"], "props": [{"type": "laptop", "at": "table"}], "cam": ["prop:0", "close:mason"] },
+    { "line": "So I went to Mister Grant. I told him I could help.", "set": "office", "actors": [{"id": "sub", "face": "neutral", "pose": "crossed", "pos": "desk"}, {"id": "me", "face": "determined", "pos": [-1, 0], "facing": "sub"}], "cam": ["ots:me>sub", "face:sub"] },
+    { "line": "Mason sits next to me in chemistry. I can see his screen.", "set": "office", "speaker": "me", "actors": ["me:determined:point"], "cam": "face:me" },
+    { "line": "Mister Grant thought about it. Then he handed me a tiny camera.", "set": "office", "actors": [{"id": "sub", "face": "smirk", "pose": "present", "pos": "desk"}], "props": [{"type": "key", "at": "hand:sub"}], "cam": "close:sub", "sfx": ["sparkle@0.5"] },
+    { "line": "In chemistry, Mason opened a website I'd never seen.", "set": "auditorium", "actors": ["mason:smirk:hold"], "props": [{"type": "laptop", "at": "table"}], "cam": "prop:0", "push": true, "label": "CHEMISTRY" },
+    { "line": "A list of every student's lunch card. Including mine.", "set": "auditorium", "actors": ["me:shock"], "cam": "face:me", "fx": ["redflash"], "sfx": ["heartbeat@0.2"] },
+    { "line": "I recorded everything.", "set": "auditorium", "actors": ["me:determined:phone"], "props": [{"type": "phone", "at": "hand:me"}], "cam": "close:me" },
+    { "line": "The next morning, three police cars pulled up to the school.", "set": "courtyard", "actors": [], "crowd": {"n": 14, "mood": "shock"}, "props": [{"type": "car", "color": "#1d2a4a"}], "cam": "wide", "fx": ["redflash", "flash"], "label": "NEXT MORNING" },
+    { "line": "They walked Mason out in handcuffs. In front of everyone.", "set": "courtyard", "actors": ["mason:cry:sad"], "crowd": {"n": 14, "mood": "shock"}, "cam": "face:mason", "sfx": ["gasp@0.4"] },
+    { "line": "He'd stolen over forty thousand dollars from three different schools.", "set": "courtyard", "actors": ["sub:determined:crossed"], "cam": "close:sub", "popups": [{"text": "$40,000+", "target": "sub", "color": "red", "size": 100, "at": 0.5}] },
+    { "line": "Every student got their money back. Plus a reward for the tip.", "set": "office", "actors": ["principal:happy:present", "me:excited:cheer"], "props": [{"type": "envelope", "at": "hand:principal"}], "cam": ["two", "close:me"], "money": 2500, "fx": ["confetti"] },
+    { "line": "Mister Grant left that Friday. But before he did, he gave me a business card.", "set": "hallway", "actors": ["sub:smirk:present"], "props": [{"type": "card", "at": "hand:sub", "text": "DET. GRANT"}], "cam": ["close:sub", "prop:0"] },
+    { "line": "On the back, it said, when you're eighteen, call me.", "set": "hallway", "actors": ["me:smirk"], "cam": "face:me", "label": "PART 2?" }
+  ]
+}

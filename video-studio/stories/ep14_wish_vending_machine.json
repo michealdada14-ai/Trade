@@ -1,0 +1,39 @@
+{
+  "title": "Our school vending machine grants one wish a day… I found out the price",
+  "hook": "The vending machine at my school grants wishes. But there's a price",
+  "music": "mystery",
+  "bpm": 94,
+  "school": { "letter": "L", "color": "#4a2a6e", "name": "LUNAR HEIGHTS HIGH", "trim": "#7fe0ff" },
+  "cast": {
+    "me":    { "hair": "spiky", "hairColor": "#b8432e", "eyeColor": "#3f7a4a", "skin": "#f7dcc6", "outfit": "hoodie", "color": "#2a4a6a", "goggles": true },
+    "zoe":   { "hair": "bun", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "skirt": true, "voice": "af_jessica" },
+    "derek": { "hair": "slick", "hairColor": "#5a3518", "skin": "#f3d2b3", "voice": "am_echo" },
+    "old":   { "hair": "buzz", "hairColor": "#e0e0e0", "skin": "#e8b98f", "outfit": "coverall", "color": "#3a3a3a", "patch": "LEN", "glasses": true, "voice": "bm_lewis" }
+  },
+  "beats": [
+    { "line": "In the basement of my school, there's a vending machine that doesn't take money.", "set": "hallway", "night": true, "actors": [], "props": [{"type": "locker", "number": "WISH", "rusty": false, "color": "#2a6cff", "x": 0, "z": 0}], "cam": "prop:0", "fx": ["dark"], "sfx": ["heartbeat@0.4"] },
+    { "line": "You type a wish. It gives you a can. And the wish comes true.", "set": "hallway", "night": true, "actors": ["me:shock:hold"], "props": [{"type": "giftbox", "at": "hand:me", "color": "#2a6cff"}], "cam": "close:me" },
+    { "line": "I didn't believe it either. So I wished for a hundred dollars.", "set": "hallway", "night": true, "actors": ["me:smirk:point"], "cam": "face:me", "money": 0 },
+    { "line": "The can was cold. When I opened it, it was full of hundred dollar bills.", "set": "hallway", "night": true, "actors": ["me:shock:counting"], "props": [{"type": "cash", "at": "hand:me", "n": 3}], "cam": "close:me", "money": 100, "fx": ["coins", "flash"] },
+    { "line": "The next day, I wished for an A on my math test.", "set": "auditorium", "actors": ["me:excited:cheer"], "cam": "close:me", "popups": [{"text": "A+", "target": "me", "color": "green", "size": 130, "at": 0.6}], "label": "DAY 2" },
+    { "line": "Then, for Zoe to notice me. She did.", "set": "hallway", "actors": ["zoe:happy:wave", "me:shy"], "cam": ["two", "close:zoe"], "label": "DAY 3" },
+    { "line": "By day ten, I had new shoes, a new phone, and five thousand dollars.", "set": "bedroom", "actors": ["me:excited:celebrate"], "props": [{"type": "sneaker", "at": "table", "color": "#2a6cff"}], "cam": ["close:me", "prop:0"], "money": 5000, "label": "DAY 10" },
+    { "line": "But something strange was happening.", "set": "hallway", "actors": ["me:worried"], "crowd": {"n": 10, "mood": "neutral"}, "cam": "face:me", "fx": ["dark"], "pause": 0.35 },
+    { "line": "Every time I made a wish, someone else at school lost something.", "set": "hallway", "actors": ["derek:cry:sad"], "cam": "close:derek" },
+    { "line": "Derek lost his wallet. The day I got my hundred dollars.", "set": "hallway", "actors": ["derek:sad:shrug"], "cam": "face:derek", "popups": [{"text": "-$100", "target": "derek", "color": "red", "at": 0.5}] },
+    { "line": "Zoe's best friend stopped talking to her. The day Zoe noticed me.", "set": "hallway", "actors": ["zoe:cry:sad"], "cam": "face:zoe", "fx": ["redflash"] },
+    { "line": "The machine wasn't making things. It was taking them.", "set": "hallway", "night": true, "actors": ["me:shock:shocked"], "cam": "face:me", "push": true, "fx": ["shake"], "sfx": ["boom@0.3"] },
+    { "line": "I went to old Len, the janitor. He'd been here forty years.", "set": "office", "actors": [{"id": "old", "face": "neutral", "pose": "crossed", "pos": "desk"}, {"id": "me", "face": "worried", "pos": [-1, 0], "facing": "old"}], "cam": ["ots:me>old", "close:old"] },
+    { "line": "That machine always takes back what it gives. Plus a little extra.", "set": "office", "speaker": "old", "actors": [{"id": "old", "face": "worried", "pose": "point", "pos": "desk"}], "cam": "face:old" },
+    { "line": "I asked him how to stop it. He said there was only one way.", "set": "office", "actors": [{"id": "old", "face": "sad", "pos": "desk"}], "cam": "close:old", "pause": 0.3 },
+    { "line": "One final wish. To undo everything.", "set": "office", "speaker": "old", "actors": [{"id": "old", "face": "determined", "pos": "desk"}], "cam": "face:old", "push": true },
+    { "line": "That meant losing the money. The grades. And Zoe.", "set": "bedroom", "actors": ["me:cry:sad"], "cam": "face:me", "money": 5000 },
+    { "line": "At midnight, I walked back down to the basement.", "set": "hallway", "night": true, "actors": [{"id": "me", "face": "determined", "pos": [0, 4], "move": [0, 1.5]}], "props": [{"type": "locker", "number": "WISH", "rusty": false, "color": "#2a6cff", "x": 0, "z": -1}], "cam": "wide", "label": "MIDNIGHT", "fx": ["dark"] },
+    { "line": "I typed. Give everyone back what I took.", "set": "hallway", "night": true, "actors": [], "props": [{"type": "locker", "number": "WISH", "rusty": false, "color": "#2a6cff", "x": 0, "z": 0}], "cam": "prop:0", "push": true, "bubble": {"text": "Give everyone back what I took.", "from": "WISH"} },
+    { "line": "The lights flickered. The machine went dark. Forever.", "set": "hallway", "night": true, "actors": ["me:shock:shocked"], "cam": "face:me", "money": 0, "fx": ["flash", "shake"], "sfx": ["boom@0.3"] },
+    { "line": "The next morning, Derek found his wallet. Zoe and her friend were laughing again.", "set": "courtyard", "actors": ["derek:happy:cheer", "zoe:laugh:laugh"], "crowd": {"n": 10, "mood": "happy"}, "cam": ["two", "close:zoe"], "label": "NEXT MORNING" },
+    { "line": "And I was back to zero. Or so I thought.", "set": "courtyard", "actors": ["me:sad:idle"], "cam": "close:me" },
+    { "line": "Then Zoe walked over. And she still remembered my name.", "set": "courtyard", "actors": ["zoe:smile:wave", "me:shock"], "cam": ["two", "face:zoe"] },
+    { "line": "Some things, you don't need a wish for.", "set": "courtyard", "actors": ["me:happy", "zoe:happy"], "cam": "two", "fx": ["confetti"], "label": "THE END" }
+  ]
+}
