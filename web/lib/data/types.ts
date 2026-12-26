@@ -1,3 +1,4 @@
+import type { Listing } from "@/lib/engine/search";
 import type { Happening } from "@/lib/engine/events";
 
 /** Every financial figure carries where it came from, so estimates can never pass as reported results. */
@@ -62,6 +63,10 @@ export type Found = { ticker: string; name: string; exchange: string; price: num
 export interface DataProvider {
   readonly name: string;
   search(text: string): Promise<Match[]>;
+  /** Tickers of every company in one market that passes a first, loose filter. */
+  candidates(market: "UK" | "US"): Promise<string[]>;
+  /** Funds listed in London. */
+  funds(): Promise<Listing[]>;
   /** null means there's no such ticker. A service failure throws instead, so the two are never confused. */
   quote(ticker: string): Promise<Quote | null>;
   details(ticker: string): Promise<Details>;

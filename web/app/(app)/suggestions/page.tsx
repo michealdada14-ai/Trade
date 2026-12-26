@@ -80,7 +80,7 @@ async function Elsewhere({ mine, owned, weights, total, fund }: { mine: Suggesti
   return (
     <div className="p-5">
       {options.length > 0 && <ul className="mb-3 flex flex-wrap gap-2">{options.map((o) => <li key={o.ticker}><Link href={`/analyse/${o.ticker}`} className="chip">{o.name} <span className="num ml-1.5">{o.rating}/10</span></Link></li>)}</ul>}
-      <p className="max-w-2xl text-sm">{options.length ? `${options.length === 1 ? "This is" : "These are"} a buy on these rules at today's price. ` : "No single company you own or watch, or that the daily search found, is a buy at today's price. "}{steady} You can also leave it as cash until something you like gets cheaper.</p>
+      <p className="max-w-2xl text-sm">{options.length ? `${options.length === 1 ? "This is" : "These are"} a buy on these rules at today's price. ` : "No single company you own or watch, or that the background search found, is a buy at today's price. "}{steady} You can also leave it as cash until something you like gets cheaper.</p>
       <p className="mt-2 max-w-2xl text-sm text-soft">Selling inside a Stocks and Shares ISA isn&apos;t taxed, and the money keeps its tax-free place as long as you don&apos;t withdraw it. There&apos;s no rush, so sleep on it first.</p>
     </div>
   );

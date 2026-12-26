@@ -1,5 +1,6 @@
 import { day } from "../format";
 import type { Details, FinancialYear, Found, Kind, Line, Match, Quote, Screen, Split, Story } from "./types";
+import type { Listing } from "@/lib/engine/search";
 
 /** Turns Yahoo Finance's replies into this site's types. No network calls here, so every rule can be tested. */
 export const SOURCE = "Yahoo Finance";
@@ -129,6 +130,19 @@ export function screenQuery(s: Screen): Json {
     ...between("returnonequity.lasttwelvemonths", s.minReturn), ...between("netincomemargin.lasttwelvemonths", s.minMargin),
     ...between("totaldebtequity.lasttwelvemonths", undefined, s.maxDebt),
   ] };
+}
+
+/** Funds listed in London worth at least half a billion. */
+export const FUND_QUERY: Json = { operator: "AND", operands: [{ operator: "EQ", operands: ["exchange", "LSE"] }, { operator: "GT", operands: ["fundnetassets", 5e8] }] };
+export function parseFunds(json: Json): { total: number; found: Listing[] } {
+  const result = at(json, "finance", "result", 0);
+  if (!result) throw new Error("Yahoo Finance gave no fund list");
+  const found = list(at(result, "quotes")).flatMap((q): Listing[] => {
+    const [ticker, name, code, size, first] = [text(at(q, "symbol")), text(at(q, "longName")), text(at(q, "currency")), num(at(q, "netAssets")), num(at(q, "firstTradeDateMilliseconds"))];
+    if (!ticker || !name || !code || !size || /^0[A-Z0-9]{3}\.L$/.test(ticker)) return []; // London's copies of US funds, which UK investors can't buy
+    return [{ ticker, name, currency: major(code).currency, fee: num(at(q, "netExpenseRatio")), size, since: first === null ? null : new Date(first).getUTCFullYear() }];
+  });
+  return { total: num(at(result, "total")) ?? 0, found };
 }
 
 export function parseScreen(json: Json): { total: number; found: Found[] } {

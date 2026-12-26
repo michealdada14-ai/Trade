@@ -2,7 +2,8 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { merge } from "../engine/find";
 import type { DataProvider, Match, Screen } from "./types";
-import { ANNUAL, parseDetails, parseFinancials, newsName, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
+import { FUND_QUERY, parseFunds, ANNUAL, parseDetails, parseFinancials, newsName, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
+import { once } from "./direct";
 
 /** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
 const HOST = "https://query1.finance.yahoo.com";
@@ -52,6 +53,8 @@ async function withToken(path: string, params: Record<string, string>, body?: un
 /** The time is part of the key, so an old reply is never shown past its limit. */
 function saved<A extends string[], T>(name: string, minutes: number, run: (...args: A) => Promise<T>) {
   return (...args: A): Promise<T> => {
+    const direct = once(JSON.stringify([name, ...args]), () => run(...args));
+    if (direct) return direct;
     const seconds = minutes * MINUTE;
     const slot = String(Math.floor(Date.now() / 1000 / seconds));
     return unstable_cache(() => run(...args), ["yahoo-8", name, slot, ...args], { revalidate: seconds })();
@@ -77,6 +80,18 @@ const financials = saved("financials", 12 * 60, async (ticker) => {
 const screen = saved("screen", 6 * 60, async (text) => parseScreen(await withToken("/v1/finance/screener", { lang: "en-US", region: "US" }, {
   size: 100, offset: 0, sortField: "intradaymarketcap", sortType: "DESC", quoteType: "EQUITY", query: screenQuery(JSON.parse(text) as Screen), userId: "", userIdType: "guid",
 })));
+
+/** Every company in one market that's profitable and not wildly priced or indebted. The background search scores them one by one. */
+const LOOSE: Omit<Screen, "market"> = { minSize: 1e8, minReturn: 10, minGrowth: 3, minMargin: 5, maxDebt: 150, maxPE: 30 };
+async function pages<T>(quoteType: string, sortField: string, query: unknown, parse: (json: unknown) => { total: number; found: T[] }): Promise<T[]> {
+  const found: T[] = [];
+  for (let offset = 0; offset < 2500; offset += 250) {
+    const page = parse(await withToken("/v1/finance/screener", { lang: "en-US", region: "US" }, { size: 250, offset, sortField, sortType: "DESC", quoteType, query, userId: "", userIdType: "guid" }));
+    found.push(...page.found);
+    if (offset + 250 >= page.total) break;
+  }
+  return found;
+}
 
 /** Every split since the share was listed, needed to compare old share counts with today's. */
 export const allSplits = saved("splits", 24 * 60, async (ticker) => parseSplits(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { period1: "0", period2: String(Math.floor(Date.now() / 1000)), interval: "3mo", events: "split" }))));
@@ -110,6 +125,8 @@ async function search(text: string): Promise<Match[]> {
 export const yahoo: Omit<DataProvider, "notices"> = {
   name: SOURCE,
   quote, details, financials, search,
+  candidates: async (market) => (await pages("EQUITY", "intradaymarketcap", screenQuery({ market, ...LOOSE }), parseScreen)).map((f) => f.ticker),
+  funds: () => pages("ETF", "fundnetassets", FUND_QUERY, parseFunds),
   screen: (s) => screen(JSON.stringify(s)),
   news: saved("news-2", 60, async (ticker, name) => parseNews(await again(() => get("/v1/finance/search", { q: newsName(ticker, name) ?? ticker, quotesCount: "0", newsCount: "50" })), ticker, name)),
   exchange: saved("exchange", 60, async (from, to) => {

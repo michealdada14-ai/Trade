@@ -27,7 +27,7 @@ export function strengths(all: Metric[], years: FinancialYear[], industry: strin
   if (margin?.latest != null && margin.latest > 0 && margin.trend === "Improving") found.push({
     title: "Margins are widening", evidence: `Operating margin is ${percent(margin.latest)}${margin.spans[3].value === null ? "" : `, from ${percent(margin.spans[3].value)} three years ago`}.`,
   });
-  if (!isBank(industry) && now.cash !== null && now.debt !== null && now.cash > now.debt) found.push({ title: "More cash than debt", evidence: `${amount(now.cash)} in cash against ${amount(now.debt)} of debt.` });
+  if (!isBank(industry, years) && now.cash !== null && now.debt !== null && now.cash > now.debt) found.push({ title: "More cash than debt", evidence: `${amount(now.cash)} in cash against ${amount(now.debt)} of debt.` });
   if (years.length >= 8 && years.every((y) => (y.lines.netIncome ?? 0) > 0)) found.push({ title: "Profitable every year", evidence: `Made a profit in each of the last ${years.length} years.` });
   const streak = dividendStreak(years);
   if (streak >= 3) found.push({ title: "Growing dividend", evidence: `Raised ${streak} years in a row.` });

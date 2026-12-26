@@ -33,7 +33,7 @@ export function quality(company: Company, years: FinancialYear[], all: Metric[])
   const find = (key: string) => all.find((m) => m.key === key);
   const latest = (key: string) => find(key)?.latest;
   const growth = (key: string) => { const s = find(key)?.spans; return s?.[3].value ?? s?.[1].value; };
-  const bank = isBank(company.profile.industry);
+  const bank = isBank(company.profile.industry, years);
   const first = years.at(-4)?.lines.dilutedShares;
   const last = years.at(-1)?.lines.dilutedShares;
   const margins = years.flatMap((y) => (y.lines.revenue && y.lines.operatingIncome !== null ? [y.lines.operatingIncome / y.lines.revenue] : []));

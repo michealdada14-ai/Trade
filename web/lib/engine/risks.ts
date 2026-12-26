@@ -9,7 +9,7 @@ export type Risk = { title: string; level: Level; evidence: string };
 export function risks(company: Company, years: FinancialYear[], all: Metric[]): Risk[] {
   const now = years.at(-1)?.lines;
   const currency = years.at(-1)?.origin.currency ?? "GBP";
-  const bank = isBank(company.profile.industry);
+  const bank = isBank(company.profile.industry, years);
   const amount = (v: number) => show(v, { kind: "money", currency });
   const percent = (v: number) => show(v, { kind: "percent" });
   const find = (key: string) => all.find((m) => m.key === key);

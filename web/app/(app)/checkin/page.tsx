@@ -23,8 +23,9 @@ async function Money({ mine }: { mine: Awaited<ReturnType<typeof loadMine>> }) {
     <div className="space-y-3 p-5">
       {options === null ? <p role="alert" className="text-loss">The companies didn&apos;t load. Try again in a few minutes.</p>
         : options.length ? <><p className="text-sm">A buy on these rules at today&apos;s price:</p><ul className="flex flex-wrap gap-2">{options.map((o) => <li key={o.ticker}><Link href={`/analyse/${o.ticker}`} className="chip">{o.name} <span className="num ml-1.5">{o.rating}/10</span></Link></li>)}</ul></>
-        : <p className="text-sm">No single company you own or watch, or that the daily search found, is a buy today.</p>}
+        : <p className="text-sm">No single company you own or watch, or that the background search found, is a buy today.</p>}
       <p className="text-sm">{fund ? `${fund} is the steady choice` : "A broad, low-cost fund is the steady choice"} for most of your money, whatever the month looked like.</p>
+      <p><Link href="/finds" className="link inline-flex min-h-11 items-center">See everything the search has found</Link></p>
       <p><Link href="/plan" className="link inline-flex min-h-11 items-center">{plan ? `Split this month's ${money(plan.monthly, "GBP", 0)}` : "Plan this month's money"}</Link></p>
     </div>
   );

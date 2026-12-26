@@ -65,7 +65,12 @@ const SPECS: Spec[] = [
 ];
 
 /** Banks and insurers borrow and lend for a living, so several measures would mislead. */
-export const isBank = (industry: string | null) => /^(Banks|Insurance)/.test(industry ?? "");
+export const isBank = (industry: string | null, years: FinancialYear[]) => /^(Banks|Insurance)/.test(industry ?? "") || holdsDeposits(years);
+/** Some companies filed under technology or payments, such as Wise, also hold customers' money. Their cash and cash flow aren't really theirs, and their size against sales gives it away. */
+export function holdsDeposits(years: FinancialYear[]): boolean {
+  const l = years.at(-1)?.lines;
+  return Boolean(l?.revenue && l.revenue > 0 && l.totalAssets && l.totalLiabilities && l.totalAssets > 4 * l.revenue && l.totalLiabilities > 0.85 * l.totalAssets);
+}
 
 /** Average yearly growth between two values. */
 export function yearlyGrowth(from: number | null | undefined, to: number | null | undefined, years: number): Reading {
@@ -108,7 +113,7 @@ export function growthTrend(values: (number | null)[]): Trend {
 
 export function metrics(years: FinancialYear[], industry: string | null): Metric[] {
   const currency = years.at(-1)?.origin.currency ?? "GBP";
-  return SPECS.filter((s) => !(s.notForBanks && isBank(industry))).map((s) => {
+  return SPECS.filter((s) => !(s.notForBanks && isBank(industry, years))).map((s) => {
     const values = years.map(s.pick);
     const n = values.length - 1;
     const growth = s.group === "Growth";

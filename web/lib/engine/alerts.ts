@@ -14,7 +14,7 @@ export type Candidate = {
   kind: "own" | "watch" | "idea" | "target"; // `target` is a price you set yourself
   answer: string; cheap?: boolean;
 };
-export type Alert = { key: string; title: string; body: string; href: string };
+export type Alert = { key: string; title: string; body: string; href: string; quiet?: boolean }; // quiet ones are listed on the site but never sent to your phone
 
 const Level = z.enum(["near", "met", "review", "trim", "sell"]);
 const Sent = z.record(z.string(), z.object({ level: Level, date: z.string() }));
@@ -63,7 +63,7 @@ export function decide(list: Candidate[], sent: Sent, today: string): { alerts: 
     if (c.price > c.limit * RESET) delete next[key];
     if (!level || next[key]?.level === "met" || next[key]?.level === level) continue;
     next[key] = { level, date: today };
-    alerts.push({ key, ...word(c, level) });
+    alerts.push({ key, ...word(c, level), ...(c.kind === "idea" && { quiet: true }) });
   }
   return { alerts, sent: next };
 }

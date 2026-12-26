@@ -115,13 +115,14 @@ export async function checkPrices(run?: string): Promise<{ checked: number; aler
   const reported = results.map((r): Alert => ({ key: `results:${r.ticker}`, title: `${r.name} results: ${VERDICT[r.verdict]}`, body: r.lines.join(" "), href: "/checkin#results" }));
   const month = monthOf(now);
   const review = book.month && book.month < month ? [monthMessage(monthBefore(month), monthGrowth(history, monthBefore(month)), parts.length)] : [];
-  const [alerts, sent] = [[...review, ...leaving.alerts, ...reported, ...prices.alerts], leaving.sent];
+  const [alerts, sent]: [Alert[], typeof leaving.sent] = [[...review, ...leaving.alerts, ...reported, ...prices.alerts], leaving.sent];
+  const loud = alerts.filter((a) => !a.quiet);
   const tries = [];
-  for (const message of bundle(alerts)) tries.push(await send(book, { title: message.title, body: message.body, href: message.href }, message.key));
+  for (const message of bundle(loud)) tries.push(await send(book, { title: message.title, body: message.body, href: message.href }, message.key));
   const reached = tries.reduce((sum, r) => sum + r.reached, 0);
   const gone = tries.flatMap((r) => r.gone);
   // If you have a device but nothing got through, they count as unsent and the next check tries again.
-  const lost = alerts.length > 0 && book.devices.length > gone.length && reached === 0;
+  const lost = loud.length > 0 && book.devices.length > gone.length && reached === 0;
   const closest = [...new Map(list.map((c) => [c.ticker, c])).values()].sort((a, b) => a.price / a.limit - b.price / b.limit).slice(0, 6).map(({ ticker, name, price, limit, currency }) => ({ ticker, name, price, limit, currency }));
   await file.change((b) => ({
     ...b, sent: lost ? b.sent : sent, marks: lost ? b.marks : marks, month: lost ? b.month : month, results: lost ? b.results : [...results, ...(b.results ?? [])].slice(0, 60), found, devices: b.devices.filter((d) => !gone.includes(d.endpoint)),
@@ -129,5 +130,5 @@ export async function checkPrices(run?: string): Promise<{ checked: number; aler
     log: lost ? b.log : [...alerts.map(({ title, body, href }) => ({ title, body, href, at: now.toISOString() })), ...b.log].slice(0, 40),
     last: { at: now.toISOString(), checked: new Set(list.map((c) => c.ticker)).size, failed, run, closest },
   }));
-  return { checked: list.length, alerts: alerts.length, reached };
+  return { checked: list.length, alerts: loud.length, reached };
 }

@@ -4,6 +4,7 @@ export type Section = { path: string; name: string; group: string; };
 export const SECTIONS: Section[] = [
   { path: "/", name: "Dashboard", group: "Overview" },
   { path: "/checkin", name: "Monthly check-in", group: "Overview" },
+  { path: "/finds", name: "Finds", group: "Overview" },
   { path: "/news", name: "News", group: "Overview" },
   { path: "/alerts", name: "Alerts", group: "Overview" },
   { path: "/analyse", name: "Analyse a company", group: "Research" },

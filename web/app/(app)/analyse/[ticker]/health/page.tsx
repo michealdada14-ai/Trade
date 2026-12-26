@@ -19,7 +19,7 @@ export default async function Health(props: CompanyParams) {
   const all = metrics(years, company.profile.industry);
   return (
     <div className="space-y-4">
-      {isBank(company.profile.industry) && <p className="notice text-sm">Banks and insurers work differently, because handling other people&apos;s money is their business. Measures such as debt to equity and free cash flow would mislead, so they&apos;re left out.</p>}
+      {isBank(company.profile.industry, years) && <p className="notice text-sm">Banks, insurers and companies that hold customers&apos; money work differently, because handling other people&apos;s money is their business. Measures such as debt to equity and free cash flow would mislead, so they&apos;re left out.</p>}
       {years.length < 11 && <p className="notice text-sm">The free data covers {years.length} years of accounts for this company, so longer comparisons are left out.</p>}
       <Panel title="See any measure over time" note="Reported years only"><MetricExplorer metrics={all} /></Panel>
       {GROUPS.map(([group, title, note]) => {

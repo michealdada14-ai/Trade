@@ -21,7 +21,7 @@ export type Blocked = "fund" | "bank" | "property" | "missing";
 
 export const WHY_NOT: Record<Blocked, string> = {
   fund: "A fund holds many companies, so it has no fair value of its own.",
-  bank: "Banks and insurers need a different method, because their cash flows are mostly other people's money. The price ratios below still help, especially price to book and P/E.",
+  bank: "Banks, insurers and companies that hold customers' money need a different method, because their cash flows are mostly other people's money. The price ratios below still help, especially price to book and P/E.",
   property: "Property companies need a different method, based on what their buildings are worth. The price ratios below still help.",
   missing: "There isn't enough data to estimate a fair value for this company.",
 };
@@ -81,7 +81,7 @@ export type Setup = { inputs: Inputs; cases: Record<Case, Assumptions>; profitab
 export function setUp(company: Company, years: FinancialYear[], rate: number, dollars: number): { blocked: Blocked } | { blocked: null; setup: Setup } {
   const { snapshot: s, profile } = company;
   if (company.kind === "Fund") return { blocked: "fund" };
-  if (isBank(profile.industry)) return { blocked: "bank" };
+  if (isBank(profile.industry, years)) return { blocked: "bank" };
   if (profile.sector === "Real Estate") return { blocked: "property" };
   const latest = years.at(-1)?.lines;
   const revenue = s?.revenue ?? latest?.revenue;
@@ -142,7 +142,7 @@ export function ratios(company: Company, years: FinancialYear[], rate: number): 
   if (!s?.marketCap) return [];
   const cap = s.marketCap / rate; // in the accounts' currency, so everything below matches
   const over = (value: number | null | undefined, top = cap) => (value != null && value > 0 && top > 0 ? top / value : null);
-  const bank = isBank(company.profile.industry);
+  const bank = isBank(company.profile.industry, years);
   const pe = over(s.netIncome);
   const { earningsGrowth, forwardPE } = s.expected;
   const all: Ratio[] = [
