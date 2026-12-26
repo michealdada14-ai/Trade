@@ -16,6 +16,12 @@ function signingKey(): Buffer | null {
 
 export const isConfigured = () => signingKey() !== null;
 
+/** Why the site is locked for everyone. Never says anything about a password that works. */
+export function setupProblem(): "missing" | "short" | null {
+  if (isConfigured()) return null;
+  return process.env.APP_PASSWORD ? "short" : "missing";
+}
+
 const sign = (payload: string, key: Buffer) => createHmac("sha256", key).update(payload).digest();
 
 export function passwordMatches(given: string): boolean {

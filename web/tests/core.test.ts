@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { visits } from "@/lib/browser-store";
 import { clearFailures, isBlocked, recordFailure } from "@/lib/auth/limit";
-import { createToken, isConfigured, passwordMatches, safePath, tokenIsValid } from "@/lib/auth/session";
+import { createToken, isConfigured, passwordMatches, safePath, setupProblem, tokenIsValid } from "@/lib/auth/session";
 import { mockProvider, series } from "@/lib/data/mock";
 import { attention, summarise } from "@/lib/portfolio";
 
@@ -27,6 +27,7 @@ describe("private access", () => {
     for (const weak of ["", "short"]) {
       vi.stubEnv("APP_PASSWORD", weak);
       expect(isConfigured()).toBe(false);
+      expect(setupProblem()).toBe(weak ? "short" : "missing");
       expect(passwordMatches(weak)).toBe(false);
     }
   });

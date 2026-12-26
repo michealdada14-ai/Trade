@@ -15,7 +15,7 @@ const Login = z.object({
 export type LoginState = { error?: string };
 
 export async function login(_: LoginState, form: FormData): Promise<LoginState> {
-  if (!isConfigured()) return { error: "The site has no password yet. Add APP_PASSWORD in Vercel, then redeploy." };
+  if (!isConfigured()) return { error: "The site is locked until it has a password of at least 12 characters. Set APP_PASSWORD in Vercel, then redeploy." };
   const visitor = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (isBlocked(visitor)) return { error: "Too many wrong passwords. Wait 15 minutes and try again." };
   const parsed = Login.safeParse(Object.fromEntries(form));
