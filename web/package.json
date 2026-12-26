@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
     "@vercel/blob": "^3.0.1",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",

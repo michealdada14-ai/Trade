@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AskAgain, AskForm } from "@/components/ask-form";
+import { TopUp } from "@/components/top-up";
 import { PageHead, Panel } from "@/components/ui";
 import { analystOn, monthlyLimit, readBook } from "@/lib/analyst";
 import { type AnalystReport, EMPTY, MODES, PER_DAY, type Reply, SOURCES, spentIn } from "@/lib/engine/book";
@@ -50,6 +51,7 @@ export default async function Analyst({ searchParams }: { searchParams: Promise<
         {query.report && !open && book && <p className="notice">That report isn&apos;t saved any more.</p>}
         {on && <Panel title={open ? "Ask something else" : "Ask a question"} note={`${dollars(spent)} of $${monthlyLimit().toFixed(2)} used this month · ${today} of ${PER_DAY} questions today`} className="max-w-3xl">
           <AskForm key={open?.id ?? "new"} ticker={open?.ticker ?? (Ticker.safeParse(query.t).data ?? "")} costs={[{ mode: "quick", name: "Quick", about: "Usually well under 1 cent" }, { mode: "deep", name: "Deep", about: "Better reasoning, usually 5 to 15 cents" }]} />
+          <TopUp className="border-t border-line p-5" />
         </Panel>}
         {!analystOn() && <Panel title="Not switched on" className="max-w-3xl"><div className="space-y-3 p-5"><p>It needs a Claude key, which is charged separately from this site. Everything else here works without it.</p><ol className="list-decimal space-y-1 pl-5"><li>Create a key in the Claude Console and add a small amount of credit, with auto-reload off.</li><li>In Vercel, add it as a sensitive variable called <code className="num text-sm">ANTHROPIC_API_KEY</code>.</li><li>Redeploy. The limit is ${monthlyLimit().toFixed(2)} a month unless you set <code className="num text-sm">AI_MONTHLY_LIMIT</code>.</li></ol></div></Panel>}
         <Panel title="Saved reports" note="Free to reopen" className="max-w-3xl">

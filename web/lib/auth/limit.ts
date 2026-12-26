@@ -1,3 +1,5 @@
+import { passwordMatches } from "./session";
+
 /** Slows down password guessing. Held in memory, so each server instance counts separately. */
 const WINDOW = 15 * 60_000;
 const MAX_FAILURES = 5;
@@ -15,3 +17,13 @@ export function recordFailure(visitor: string, now = Date.now()): void {
 }
 
 export const clearFailures = (visitor: string) => failures.delete(visitor);
+
+/** The only place a typed password is checked, so guesses count the same wherever they're made. */
+export async function checkPassword(headers: Headers, password: string): Promise<"right" | "wrong" | "wait"> {
+  const visitor = headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  if (isBlocked(visitor)) return "wait";
+  if (passwordMatches(password)) { clearFailures(visitor); return "right"; }
+  recordFailure(visitor);
+  await new Promise((done) => setTimeout(done, 800));
+  return "wrong";
+}

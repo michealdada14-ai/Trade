@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { COOKIE, tokenIsValid } from "@/lib/auth/session";
 
 /** Everything is private except these pages and files. None of them contain any of your data. */
-const PUBLIC = /^\/(login|login\/check|privacy|terms|robots\.txt|sitemap\.xml|icon\.svg|apple-icon|opengraph-image)$/;
+const PUBLIC = /^\/(login|login\/check|login\/face|login\/face\/start|privacy|terms|robots\.txt|sitemap\.xml|icon\.svg|apple-icon|opengraph-image)$/;
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

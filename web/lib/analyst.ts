@@ -81,7 +81,7 @@ function read(response: Anthropic.Message): Reply | null {
 
 function failure(status: number | undefined, message: string): string {
   if (!status) return "Claude didn't reply in time. The most it could have cost has been counted, to be safe.";
-  if (status === 402 || /credit balance/i.test(message)) return "Your Claude account is out of credit, so nothing was charged. Add some in the Claude Console.";
+  if (status === 402 || /credit balance/i.test(message)) return "Your Claude account is out of credit, so nothing was charged. Use the top-up link on this page to add some.";
   if (status === 401 || status === 403) return "Claude refused the key. Check ANTHROPIC_API_KEY in Vercel, or create a new one.";
   if (status === 429 || status === 529) return "Claude is busy or limiting requests. Nothing was charged. Try again in a minute.";
   return "Claude couldn't answer that. Nothing was charged. Try again in a moment.";

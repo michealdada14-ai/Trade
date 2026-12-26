@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { FaceKeys, FaceSetup } from "@/components/face-setup";
+import { TopUp } from "@/components/top-up";
 import { Usage } from "@/components/usage";
 import { PageHead, Panel } from "@/components/ui";
 import { logout } from "@/lib/auth/actions";
+import { unlockName } from "@/lib/auth/device";
+import { readKeys, siteFrom } from "@/lib/auth/passkeys";
 import { SESSION_DAYS } from "@/lib/auth/session";
 import { analystOn, monthlyLimit } from "@/lib/analyst";
 import { isLinked, loadBroker, TROUBLE } from "@/lib/broker";
 import { data } from "@/lib/data";
+import { day } from "@/lib/format";
+import { canSave } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function Settings() {
-  const broker = await loadBroker();
+  const sent = await headers();
+  const name = unlockName(sent.get("user-agent"));
+  const host = siteFrom(sent)?.host;
+  const [broker, keys] = await Promise.all([loadBroker(), readKeys().catch(() => null)]);
   return (
     <>
       <PageHead title="Settings" />
@@ -21,8 +31,18 @@ export default async function Settings() {
             <form action={logout}><button className="button-quiet">Log out</button></form>
           </div>
         </Panel>
-        <Panel title="Services in use">
+        <Panel title={name === "Face ID" ? "Face ID login" : "Passkey login"} note={keys?.some((k) => k.host === host) ? "On" : "Off"}>
+          <div className="space-y-4 p-5">
+            {keys === null ? <p role="alert" className="text-loss">Your saved devices didn&apos;t load. Try again in a moment.</p> : <>
+              {keys.length > 0 && <FaceKeys keys={keys.map((k) => ({ id: k.id, name: k.name, about: `Added ${day(k.added)}${k.used ? `, last used ${day(k.used)}` : ""}${k.host === host ? "" : `, for ${k.host}`}` }))} />}
+              {canSave() ? <FaceSetup name={name} more={keys.some((k) => k.host === host)} /> : <p>This needs private storage, which isn&apos;t set up.</p>}
+            </>}
+            <p className="text-sm text-soft">Your password still works. {name === "Face ID" ? "Your iPhone accepts its passcode if Face ID fails, so keep that private." : "Your device may accept its PIN instead, so keep that private."} Changing the site&apos;s password turns this off everywhere.</p>
+          </div>
+        </Panel>
+        <Panel title="Services in use" className="md:col-span-2">
           <dl className="grid grid-cols-[1fr_auto] gap-y-2 p-5"><dt>Financial data</dt><dd>{data.name}</dd><dt>Your holdings</dt><dd>{isLinked() ? "Trading 212, view only" : "Private Vercel storage"}</dd><dt>Claude AI</dt><dd>{analystOn() ? `On, up to $${monthlyLimit().toFixed(2)} a month` : "Off"}</dd><dt>Database</dt><dd>Off</dd><dt>Paid services</dt><dd>{analystOn() ? "Claude AI only" : "None"}</dd></dl>
+          {analystOn() && <TopUp className="border-t border-line p-5" />}
         </Panel>
         <Panel title="Trading 212" note={broker ? (broker.trouble ? "Problem" : "Linked") : "Not linked"} className="md:col-span-2">
           <div className="space-y-3 p-5">

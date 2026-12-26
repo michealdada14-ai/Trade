@@ -22,6 +22,9 @@ export function setupProblem(): "missing" | "short" | null {
   return process.env.APP_PASSWORD ? "short" : "missing";
 }
 
+/** Shared by every way of logging in. */
+export const sessionCookie = () => ({ httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86_400 }) as const;
+
 const sign = (payload: string, key: Buffer) => createHmac("sha256", key).update(payload).digest();
 
 export function passwordMatches(given: string): boolean {
@@ -44,6 +47,17 @@ export function tokenIsValid(token: string | undefined, now = Date.now()): boole
   const given = Buffer.from(signature, "base64url");
   const expected = sign(`${expires}.${nonce}`, key);
   return given.length === expected.length && timingSafeEqual(given, expected) && Number(expires) > now;
+}
+
+/** A signature only this site can make. The label stops one kind passing as another, and changing the password breaks them all. */
+export function seal(kind: "owner" | "passkey" | "challenge", value: string): string | null {
+  const key = signingKey();
+  return key && sign(`${kind} ${value}`, key).toString("base64url");
+}
+
+export function sealMatches(kind: Parameters<typeof seal>[0], value: string, given: string): boolean {
+  const [a, b] = [Buffer.from(seal(kind, value) ?? ""), Buffer.from(given)];
+  return a.length > 0 && a.length === b.length && timingSafeEqual(a, b);
 }
 
 /** Only allow redirects to pages inside this site. */
