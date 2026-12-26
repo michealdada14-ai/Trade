@@ -1,3 +1,5 @@
+import { mockFinancials, PROFILES } from "./mock-financials";
+import { random } from "./random";
 import type { Company, DataProvider, Figure, Holding, Market, Point, Story } from "./types";
 
 /** Invented companies, so nobody can mistake sample figures for real ones. */
@@ -16,16 +18,6 @@ const SEEDS: Seed[] = [
   ["THMS.L", "Thames & Forth Bank", "UK", "Financial Services", 6.07, 0.07, 0.012, "A UK high street bank and mortgage lender."],
   ["KEST.L", "Kestrel Instruments", "UK", "Industrials", 31.5, 0.13, 0.014, "Makes precision sensors for factories."],
 ];
-
-function random(seed: string): () => number {
-  let h = [...seed].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619), 2166136261);
-  return () => {
-    h = (h + 0x6d2b79f5) | 0;
-    let t = Math.imul(h ^ (h >>> 15), 1 | h);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** A repeatable, made-up daily price history that ends exactly at `last`. */
 export function series(seed: string, last: number, yearlyGrowth: number, swing: number, days = DAYS): Point[] {
@@ -70,9 +62,11 @@ export const mockProvider: DataProvider = {
   isSample: true,
   companies: async () => companies,
   company: async (ticker) => companies.find((c) => c.ticker === ticker.toUpperCase()) ?? null,
+  profile: async (ticker) => PROFILES[ticker.toUpperCase()] ?? null,
+  financials: async (ticker) => mockFinancials(ticker.toUpperCase()),
   prices: async (ticker) => histories.get(ticker.toUpperCase()) ?? [],
   watchlist: async () => companies.filter((c) => ["KEST.L", "MERI", "HLXN", "NRTH.L"].includes(c.ticker)),
-  news: async () => NEWS,
+  news: async (ticker) => (ticker ? NEWS.filter((n) => n.ticker === ticker) : NEWS),
   portfolio: async () => {
     const holdings = HOLDINGS.map(([ticker, name, kind, sector, value, cost]): Holding =>
       ({ ticker, name, kind, sector, value: figure(value, "GBP"), cost: figure(cost, "GBP") }));

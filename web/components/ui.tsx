@@ -1,4 +1,4 @@
-import type { Figure } from "@/lib/data/types";
+import type { Origin as Source } from "@/lib/data/types";
 import { day, percent } from "@/lib/format";
 
 export function Panel({ title, note, children, className = "" }: { title: string; note?: string; children: React.ReactNode; className?: string }) {
@@ -17,7 +17,7 @@ export function Change({ value, digits }: { value: number; digits?: number }) {
   return <span className={`num ${value > 0 ? "text-gain" : value < 0 ? "text-loss" : "text-soft"}`}>{percent(value, digits)}</span>;
 }
 
-export function Origin({ figure }: { figure: Figure }) {
+export function Origin({ figure }: { figure: Source }) {
   const kind = { reported: "Reported", estimated: "Estimate", sample: "Made-up sample" }[figure.kind];
   return <p className="text-xs text-soft">{kind} · {figure.source}{figure.currency && ` · ${figure.currency}`} · {figure.period} · updated {day(figure.updated)}</p>;
 }
