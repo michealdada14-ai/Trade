@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrokerLink } from "@/components/broker-link";
 import { Total } from "@/components/company/score";
 import { Remove, WatchForm } from "@/components/save-forms";
 import { Change, PageHead, Panel } from "@/components/ui";
@@ -35,7 +36,7 @@ export default async function Watchlist() {
           ];
           return (
             <li key={w.ticker} className="min-w-0 card">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-5 py-3"><h2><Link href={`/analyse/${w.ticker}`} className="link">{quote?.name ?? w.ticker}</Link></h2><p className="text-xs text-soft">{w.ticker} · added {day(w.added)}</p></div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-5 py-3"><h2><Link href={`/analyse/${w.ticker}`} className="link">{quote?.name ?? w.ticker}</Link></h2><p className="text-xs text-soft"><BrokerLink ticker={w.ticker} /> · added {day(w.added)}</p></div>
               {hit && <p className="border-b border-line px-5 py-2 font-medium text-gain">At or below your price</p>}
               <dl className="space-y-1.5 p-5 text-sm">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-soft">{k}</dt><dd className="text-right">{v}</dd></div>)}</dl>
               {w.note && <p className="px-5 pb-5 text-sm">{w.note}</p>}

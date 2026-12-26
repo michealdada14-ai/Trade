@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
+import { BrokerLink } from "@/components/broker-link";
 import { type Choice, grow, splitMoney } from "@/lib/engine/plan";
 import { money } from "@/lib/format";
 import { savePlan } from "@/lib/save-actions";
 import { Slider } from "./slider";
 import { Panel } from "./ui";
 
-type Props = { monthly: number; core: number; funds: number; companies: number; fundName: string; choices: Choice[]; canSave: boolean };
+type Props = { monthly: number; core: number; funds: number; companies: number; fund: { name: string; ticker: string | null }; choices: Choice[]; canSave: boolean };
 const pounds = (v: number) => money(v, "GBP", Number.isInteger(v) ? 0 : 2);
 
-export function PlanTool({ monthly, core: wanted, funds, companies, fundName, choices, canSave }: Props) {
+export function PlanTool({ monthly, core: wanted, funds, companies, fund, choices, canSave }: Props) {
   const [typed, type] = useState(String(monthly));
   const [core, setCore] = useState(Math.round(wanted * 100));
   const [years, setYears] = useState(15);
@@ -20,8 +21,8 @@ export function PlanTool({ monthly, core: wanted, funds, companies, fundName, ch
   const valid = Number.isFinite(amount) && amount >= 1 && amount <= 1_000_000;
   const total = funds + companies;
   const split = splitMoney(valid ? amount : 0, funds, companies, core / 100, choices);
-  const lines = [...(split.fund > 0 ? [{ key: "fund", name: fundName, amount: split.fund, detail: "A fund, so you own a little of hundreds of companies." }] : []),
-    ...split.companies.map(({ choice, amount: part }) => ({ key: choice.ticker, name: `${choice.name} (${choice.ticker})`, amount: part, detail: `${choice.why}${choice.fee ? ` About ${money(part * choice.fee, "GBP")} goes on fees or tax.` : ""}` }))];
+  const lines = [...(split.fund > 0 ? [{ key: "fund", name: fund.name, ticker: fund.ticker, amount: split.fund, detail: "A fund, so you own a little of hundreds of companies." }] : []),
+    ...split.companies.map(({ choice, amount: part }) => ({ key: choice.ticker, name: choice.name, ticker: choice.ticker, amount: part, detail: `${choice.why}${choice.fee ? ` About ${money(part * choice.fee, "GBP")} goes on fees or tax.` : ""}` }))];
   const why = split.reason === "funds first" ? `Funds are ${total ? ((funds / total) * 100).toFixed(0) : 0}% of your portfolio and you want ${core}%, so they come first.`
     : split.reason === "none ready" ? "There's room for companies, but none you own or watch passes every rule at today's price. The fund keeps your money working while you wait." : "There's room for companies that pass every rule at today's price. No more than half of a payment goes to any one of them.";
   return (
@@ -37,7 +38,7 @@ export function PlanTool({ monthly, core: wanted, funds, companies, fundName, ch
           </form>
           <div aria-live="polite">
             {!valid ? <p className="text-loss">Enter an amount of £1 or more.</p> : <>
-              <ul className="space-y-4">{lines.map((l) => <li key={l.key}><div className="flex items-baseline justify-between gap-4"><p>{l.name}</p><p className="figure text-2xl">{pounds(l.amount)}</p></div><div aria-hidden="true" className="mt-1.5 h-2 overflow-clip rounded-full bg-raised"><div className="h-full rounded-full bg-series-1 transition-[width] duration-500" style={{ width: `${(l.amount / amount) * 100}%` }} /></div><p className="mt-1.5 text-sm text-soft">{l.detail}</p></li>)}</ul>
+              <ul className="space-y-4">{lines.map((l) => <li key={l.key}><div className="flex items-baseline justify-between gap-4"><p>{l.name}{l.ticker && <span className="block text-xs text-soft"><BrokerLink ticker={l.ticker} /></span>}</p><p className="figure text-2xl">{pounds(l.amount)}</p></div><div aria-hidden="true" className="mt-1.5 h-2 overflow-clip rounded-full bg-raised"><div className="h-full rounded-full bg-series-1 transition-[width] duration-500" style={{ width: `${(l.amount / amount) * 100}%` }} /></div><p className="mt-1.5 text-sm text-soft">{l.detail}</p></li>)}</ul>
               <p className="mt-5 text-sm">{why}{split.reason === "split" && <> Before you buy, <Link href="/reasons" className="link">write down why</Link>.</>}</p>
             </>}
           </div>

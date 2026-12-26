@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TriangleAlert } from "lucide-react";
 import Link from "next/link";
+import { BrokerLink } from "@/components/broker-link";
 import { CompanySearch } from "@/components/company-search";
 import { HistoryChart } from "@/components/history-chart";
 import { NewsList } from "@/components/news-list";
@@ -50,7 +51,7 @@ export default async function Dashboard() {
             <thead className="text-xs text-soft"><tr><th scope="col" className="px-5 py-2 font-normal">Name</th><th scope="col" className="px-2 py-2 text-right font-normal">Value</th><th scope="col" className="hidden px-2 py-2 text-right font-normal sm:table-cell">Share</th><th scope="col" className="px-5 py-2 text-right font-normal">Gain</th></tr></thead>
             <tbody>{rows.map((h) => (
               <tr key={h.ticker} className="border-t border-line">
-                <th scope="row" className="px-5 py-2.5 font-normal"><Link href={`/analyse/${h.ticker}`} className="link">{h.name}</Link><span className="block text-xs text-soft">{h.ticker} · {h.kind}</span></th>
+                <th scope="row" className="px-5 py-2.5 font-normal"><Link href={`/analyse/${h.ticker}`} className="link">{h.name}</Link><span className="block text-xs text-soft"><BrokerLink ticker={h.ticker} /> · {h.kind}</span></th>
                 <td className="num px-2 py-2.5 text-right">{h.value === null ? "No price" : money(h.value, "GBP")}</td>
                 <td className="num hidden px-2 py-2.5 text-right sm:table-cell">{h.weight === null ? "–" : share(h.weight)}</td>
                 <td className="px-5 py-2.5 text-right">{h.gain === null ? "–" : <Change value={h.gain} />}</td>

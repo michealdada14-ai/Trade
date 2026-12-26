@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrokerLink } from "@/components/broker-link";
 import { Shares } from "@/components/company/shares";
 import { Dial } from "@/components/company/score";
 import { PortfolioSource } from "@/components/portfolio-source";
@@ -35,7 +36,7 @@ export default async function Portfolio() {
           <ul className="divide-y divide-line">{rows.map((h, i) => { const r = reports[i]; return (
             <li key={h.ticker}>
               <div className="grid grid-cols-[1fr_auto] gap-x-4 px-5 py-3 items-center gap-y-2 sm:grid-cols-[1.8fr_1fr_1fr_1fr]">
-                <div>{h.known === false ? h.name : <Link href={`/analyse/${h.ticker}`} className="link">{h.name}</Link>}<p className="text-xs text-soft">{h.ticker} · {h.quantity.toLocaleString("en-GB", { maximumFractionDigits: 4 })} shares</p>{h.each && <p className="text-xs text-soft">Now <span className="num">{money(h.each.price, h.each.quotedIn)}</span>{h.each.paid !== null && <>, average paid <span className="num">{money(h.each.paid, h.each.quotedIn)}</span></>}</p>}</div>
+                <div>{h.known === false ? h.name : <Link href={`/analyse/${h.ticker}`} className="link">{h.name}</Link>}<p className="text-xs text-soft">{h.known === false ? h.ticker : <BrokerLink ticker={h.ticker} />} · {h.quantity.toLocaleString("en-GB", { maximumFractionDigits: 4 })} shares</p>{h.each && <p className="text-xs text-soft">Now <span className="num">{money(h.each.price, h.each.quotedIn)}</span>{h.each.paid !== null && <>, average paid <span className="num">{money(h.each.paid, h.each.quotedIn)}</span></>}</p>}</div>
                 <div className="text-right"><p className="num">{h.value === null ? "No price" : money(h.value, "GBP")}</p><p className="text-sm">{h.gain === null ? <span className="text-soft">{h.value === null ? "–" : "No cost added"}</span> : <Change value={h.gain} />}</p></div>
                 <p className="text-sm text-soft sm:text-right"><span className="num text-ink">{h.weight === null ? "–" : share(h.weight)}</span> of portfolio</p>
                 <div className="flex justify-end gap-4 text-xs text-soft">{r && ([["Quality", r.quality], ["Price", r.attractiveness]] as const).map(([name, score]) => <p key={name} className="flex flex-col items-center gap-1"><Dial score={score} size="size-11" text="text-sm text-ink" />{name}</p>)}</div>

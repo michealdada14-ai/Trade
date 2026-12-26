@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrokerLink } from "@/components/broker-link";
 import { Forget, ReasonForm, StillTrue } from "@/components/reason-forms";
 import { Change, PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
@@ -52,7 +53,7 @@ export default async function MyReasons() {
       <div className="grid gap-4">
         {cards.map(({ ticker, name, own, reason }) => (
           <section key={ticker} id={ticker} className="card min-w-0 scroll-mt-4">
-            <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-5 pb-2 pt-5"><h2><Link href={`/analyse/${ticker}`} className="link">{name}</Link></h2><p className="text-xs text-soft">{ticker} · {own ? "you own it" : "you don't own it"}</p></header>
+            <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-5 pb-2 pt-5"><h2><Link href={`/analyse/${ticker}`} className="link">{name}</Link></h2><p className="text-xs text-soft"><BrokerLink ticker={ticker} /> · {own ? "you own it" : "you don't own it"}</p></header>
             {reason ? <Written reason={reason} own={own} today={today} /> : <ReasonForm ticker={ticker} />}
           </section>))}
         <Panel title="Before you buy something new"><p className="px-5 pt-2 text-soft">Answer these first. If you can&apos;t fill in the second one, you&apos;re not ready to buy.</p><ReasonForm /></Panel>

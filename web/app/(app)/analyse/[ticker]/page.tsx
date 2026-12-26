@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { BrokerButton } from "@/components/broker-link";
 import { HighlightList } from "@/components/company/highlight-list";
 import { RiskList } from "@/components/company/risk-list";
 import { Dial } from "@/components/company/score";
@@ -46,7 +47,7 @@ export default async function Overview(props: CompanyParams) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       {answers.length > 0 && <ul className="grid grid-cols-2 gap-3 lg:col-span-3 lg:grid-cols-4">{answers.map(([question, page, answer]) => <li key={question}><Link href={`/analyse/${company.ticker}/${page}`} className="tile flex flex-col justify-between gap-5"><span className="text-sm text-soft">{question}</span><span className="flex min-h-16 flex-wrap items-center gap-x-2">{answer}</span></Link></li>)}</ul>}
-      {report && <Link href={`/analyst?t=${company.ticker}`} className="button-quiet justify-self-start lg:col-span-3">Ask the AI analyst</Link>}
+      <div className="flex flex-wrap gap-3 empty:hidden lg:col-span-3">{report && <Link href={`/analyst?t=${company.ticker}`} className="button-quiet">Ask the AI analyst</Link>}<BrokerButton ticker={company.ticker} /></div>
       <Panel title="Share price" note={unitName(company.quotedIn)} className="lg:col-span-2">
         <HistoryChart rows={company.history.map((p) => ({ date: p.date, price: p.value }))} series={[{ key: "price", name: company.name, color: "var(--color-series-1)", ridge: "var(--color-ridge-1)" }]} label={`${company.name} share price`} currency={company.quotedIn} />
       </Panel>

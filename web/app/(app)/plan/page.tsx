@@ -49,7 +49,7 @@ export default async function NextInvestment() {
     <>
       {head}
       <div className="grid gap-4">
-        <PlanTool monthly={state.plan?.monthly ?? 100} core={state.plan?.core ?? CORE} funds={funds * total} companies={(1 - funds) * total} fundName={mainFund?.name ?? "A broad index fund"} choices={choices} canSave={canSave()} />
+        <PlanTool monthly={state.plan?.monthly ?? 100} core={state.plan?.core ?? CORE} funds={funds * total} companies={(1 - funds) * total} fund={{ name: mainFund?.name ?? "A broad index fund", ticker: mainFund?.ticker ?? null }} choices={choices} canSave={canSave()} />
         <p className="px-1 text-sm text-soft">Only companies you own or have on your <Link href="/watchlist" className="link">watchlist</Link> are considered. Add ones you like there first.</p>
         <Panel title="You against your fund">
           {compared === null || compared === "incomplete" ? <p className="p-5 text-soft">{compared === "incomplete" ? "Trading 212's list of deposits doesn't add up to what you hold, so some may be missing and a comparison would be wrong." : "This needs your full list of deposits from Trading 212, which isn't available right now."}</p> : (

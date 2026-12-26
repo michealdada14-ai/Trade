@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
 import { Suspense } from "react";
+import { BrokerLink } from "@/components/broker-link";
 import { Dial } from "@/components/company/score";
 import { AddMore } from "@/components/add-more";
 import { NoHoldings } from "@/components/no-holdings";
@@ -29,7 +30,7 @@ function Row({ report, idea, held, watch = false }: { report: Report; idea: Idea
       <div>
         <p className="mb-2 inline-flex rounded-lg bg-raised px-2.5 py-1 text-xs">{idea.label}</p>
         <p className="font-display text-xl font-medium"><Link href={`/analyse/${company.ticker}`} className="link">{company.name}</Link></p>
-        <p className="mt-1 text-sm text-soft"><span className="font-medium text-ink">{company.ticker}</span>{company.exchange && ` · ${company.exchange}`}</p>
+        <p className="mt-1 text-sm text-soft"><BrokerLink ticker={company.ticker} className="font-medium text-ink" />{company.exchange && ` · ${company.exchange}`}</p>
         {held && held.position.paid !== null && <p className="mt-2 text-sm">You paid <span className="num">{money(held.position.paid, currency)}</span> on average{held.position.gain !== null && <>. In pounds, you&apos;re <Change value={held.position.gain} /></>}</p>}
         <p className="mt-2 max-w-2xl text-sm text-soft">{idea.why}</p>
         {idea.room !== null && idea.room >= 1 && <p className="text-sm">Up to about <span className="num">{money(idea.room, "GBP")}</span> more would keep it within your {MAX_COMPANY * 100}% limit.</p>}

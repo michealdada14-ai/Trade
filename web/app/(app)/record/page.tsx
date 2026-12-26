@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrokerLink } from "@/components/broker-link";
 import { Change, PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
 import { type Entry, GROUPS, since } from "@/lib/engine/record";
@@ -46,7 +47,7 @@ export default async function TrackRecord() {
               <p className="px-5 pb-3 text-sm text-soft">{g.means}{ahead !== null && age >= 30 && <> On average they&apos;re <Change value={ahead} /> against the fund.</>}</p>
               {mine.length > 0 && <ul className="divide-y divide-line border-t border-line">{mine.map((l) => (
                 <li key={`${l.ticker}-${l.date}`} className="flex justify-between gap-4 px-5 py-3">
-                  <div className="min-w-0"><Link href={`/analyse/${l.ticker}`} className="link">{l.name}</Link><p className="text-xs text-soft">{l.ticker} · {l.label} · {day(l.date)}</p></div>
+                  <div className="min-w-0"><Link href={`/analyse/${l.ticker}`} className="link">{l.name}</Link><p className="text-xs text-soft"><BrokerLink ticker={l.ticker} /> · {l.label} · {day(l.date)}</p></div>
                   <div className="shrink-0 text-right text-sm">{l.grew === null ? <p className="text-soft">No price</p> : <p><Change value={l.grew} /></p>}{l.fund !== null && <p className="text-xs text-soft">Fund <Change value={l.fund} /></p>}</div>
                 </li>))}</ul>}
             </Panel>);
