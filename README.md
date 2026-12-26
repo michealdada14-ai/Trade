@@ -1,3 +1,12 @@
+# Longview
+
+A private platform for researching companies to own for 5 to 15 years or more. The site lives in [web/](web/README.md),
+which has the setup steps and the build plan.
+
+This repository also holds an older, separate tool for reading futures charts, described below.
+
+---
+
 # MTF Trade Analyzer (H1 · M15 · M5)
 
 Upload H1, M15 and M5 chart screenshots and get back:
@@ -32,8 +41,3 @@ Decision support only. Not financial advice.
 - Contract specs for ES/MES, NQ/MNQ, YM/MYM, RTY/M2K, GC/MGC, SI, CL/MCL, NG and 6E, used to size positions from account size and risk %
 - Delayed data from yfinance (ATR, EMAs, VWAP) cross-checks the screenshot levels
 - Warns if the stop is on the wrong side of entry, the entry is far from market price, or the stop is tighter than half the M5 ATR. TP1 under 1.5R caps the rating at 6, and under 1R at 4.
-
-## Long-term investing
-Longview is a separate app for researching shares to hold for years: see [INVESTING.md](INVESTING.md).
-
-A new private website version is being built in [web/](web/README.md).
