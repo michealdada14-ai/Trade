@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Words } from "@/components/words";
 import { type Assumptions, type Case, fairValue, impliedGrowth, judge, project, SAFETY, type Setup } from "@/lib/engine/valuation";
 import { big, money, percent, symbolFor } from "@/lib/format";
 import { Roll } from "../roll";
@@ -61,6 +62,7 @@ export function ValuationTool({ setup, accounts }: { setup: Setup; accounts: str
             <thead className="text-xs text-soft"><tr><th scope="col" className="px-5 py-2 font-normal">Case</th><th scope="col" className="px-2 py-2 text-right font-normal">Growth</th><th scope="col" className="px-2 py-2 text-right font-normal">Margin</th><th scope="col" className="px-5 py-2 text-right font-normal">Fair value</th></tr></thead>
             <tbody>{CASES.map(([key, name]) => { const v = fairValue(inputs, cases[key]); return <tr key={key} className="border-t border-line"><th scope="row" className="px-5 py-2 font-normal">{name}</th><td className="num px-2 text-right">{whole(cases[key].growth)}</td><td className="num px-2 text-right">{whole(cases[key].margin)}</td><td className="num px-5 text-right">{v > 0 ? price(v) : "Nothing"}</td></tr>; })}</tbody>
           </table>
+          <Words list={["fair", "safety", "entry", "bear", "margin", "discount"]} />
         </Panel>
         <Panel title="Your assumptions">
           <div className="p-5">

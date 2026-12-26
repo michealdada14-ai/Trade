@@ -1,3 +1,4 @@
+import { SCORE_PARTS } from "@/lib/engine/plain";
 import { band, type Score } from "@/lib/engine/scores";
 import { Roll } from "../roll";
 import { Panel } from "../ui";
@@ -32,6 +33,7 @@ export function ScorePanel({ title, note, score }: { title: string; note: string
           <li key={p.name} className="px-5 py-4">
             <div className="flex justify-between gap-4"><h3 className="font-medium">{p.name} <span className="ml-1 text-xs font-normal text-soft">{p.weight}% of the score</span></h3><span className="num">{p.score ?? "–"}</span></div>
             {p.score !== null && <div aria-hidden="true" className="my-2 h-2 overflow-clip rounded-full bg-raised"><div className="grow h-full rounded-full bg-series-1" style={{ width: `${p.score}%` }} /></div>}
+            <p className="mb-1 max-w-prose text-sm">{SCORE_PARTS[p.name]}</p>
             <p className="text-sm text-soft">{p.why.charAt(0).toUpperCase() + p.why.slice(1)}</p>
           </li>))}
       </ul>

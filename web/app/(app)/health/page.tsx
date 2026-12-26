@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Words } from "@/components/words";
 import { TrendLabel } from "@/components/company/metric-list";
 import { NoHoldings } from "@/components/no-holdings";
 import { PageHead, Panel } from "@/components/ui";
@@ -31,6 +32,7 @@ export default async function HealthIndex() {
             })}</tbody>
           </table>
         </div>
+        <Words list={["growth", "margin", "roic", "gearing"]} />
         <p className="border-t border-line p-5 text-sm text-soft">A dash means there&apos;s no figure, or the measure doesn&apos;t suit that kind of company. Sales growth is the yearly average.{failed > 0 && <span className="text-loss"> {failed} didn&apos;t load. Try again in a few minutes.</span>}</p>
       </Panel>}
     </>

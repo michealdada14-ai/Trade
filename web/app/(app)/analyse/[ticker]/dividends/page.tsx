@@ -19,14 +19,15 @@ export default async function Dividends(props: CompanyParams) {
   const before = years.at(-1 - span)?.lines.dividendPerShare;
   const streak = dividendStreak(years);
   const facts: [string, string, string][] = [
-    ["Dividend yield", recent ? share(recent / company.price.value) : "None", "Paid over the last 12 months, against today's price"],
-    ["Paid per share", money(paid, perShare(currency), currency === "GBP" ? 2 : 3), latest.label],
+    ["Dividend yield", recent ? share(recent / company.price.value) : "None", "From the last 12 months. 4% would mean £4 for every £100 of shares at today's price"],
+    ["Paid per share", money(paid, perShare(currency), currency === "GBP" ? 2 : 3), `Cash for each share you own, ${latest.label}`],
     ["Growth", before && span > 0 ? percent((paid / before) ** (1 / span) - 1) : "No data", `Average per year over ${span} years`],
     ["Raised in a row", `${streak} year${streak === 1 ? "" : "s"}`, "Up to the latest year"],
-    ["Covered by profit", cover ? `${cover.toFixed(1)}x` : "Not covered", "Below about 1.3x is a warning sign"],
+    ["Covered by profit", cover ? `${cover.toFixed(1)}x` : "Not covered", "2.0x means it earns twice what it pays out. Below about 1.3x, a bad year could mean a cut"],
   ];
   return (
     <div className="space-y-4">
+      <p className="max-w-3xl text-sm text-soft">A dividend is cash a company pays you for owning its shares, usually a few times a year. It isn&apos;t guaranteed. A very high yield can be a warning, because it often means the share price has dropped and people expect a cut.</p>
       <dl className="grid grid-cols-2 card sm:grid-cols-3 lg:grid-cols-5">{facts.map(([name, value, note]) => <div key={name} className="p-5"><dt className="text-sm text-soft">{name}</dt><dd><span className="num block text-xl">{value}</span><span className="text-xs text-soft">{note}</span></dd></div>)}</dl>
       <Panel title="Dividend per share against earnings per share" note={`${unitName(perShare(currency))} · reported years only`}>
         <YearChart rows={years.map((y) => ({ label: y.label, values: [y.lines.eps, y.lines.dividendPerShare] }))} names={["Earnings per share", "Dividend per share"]} unit={{ kind: "perShare", currency }} label="Earnings and dividend per share by year" />

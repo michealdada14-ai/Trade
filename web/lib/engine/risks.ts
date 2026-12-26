@@ -33,14 +33,14 @@ export function risks(company: Company, years: FinancialYear[], all: Metric[]): 
     if (now.equity !== null && now.equity <= 0) found.push({ title: "Owes more than it owns", level: "watch", evidence: `Shareholders' equity is ${amount(now.equity)}. That can come from losses or from buying back a lot of shares.` });
     else check(latest("debtToEquity"), (v) => v > 2.5, (v) => v > 1.5, ["High debt", "Debt looks manageable"], (v) => `Debt is ${v.toFixed(1)} times shareholders' equity.`);
     check(latest("interestCover"), (v) => v < 1.5, (v) => v < 4, ["Interest is hard to cover", "Interest is well covered"], (v) => `Operating profit covers interest ${v.toFixed(1)} times.`);
-    check(latest("currentRatio"), (v) => v < 0.5, (v) => v < 0.8, ["Bills due soon could be tight", "Can pay its bills this year"], (v) => `It has ${v.toFixed(1)} of short-term assets for every 1 due within a year.`);
-    if (now.netIncome && now.netIncome > 0 && free !== null) check(free / now.netIncome, (v) => v < 0.2, (v) => v < 0.6, ["Profits aren't turning into cash", "Profits are backed by cash"], (v) => `Free cash flow was ${percent(v)} of profit. Heavy investment can cause a low figure too.`);
+    check(latest("currentRatio"), (v) => v < 0.5, (v) => v < 0.8, ["Bills due soon could be tight", "Can pay its bills this year"], (v) => `It has ${v.toFixed(1)} in cash, stock and money owed to it for every 1 due within a year.`);
+    if (now.netIncome && now.netIncome > 0 && free !== null) check(free / now.netIncome, (v) => v < 0.2, (v) => v < 0.6, ["Profits aren't turning into cash", "Profits are backed by cash"], (v) => `The cash left over was ${percent(v)} of its profit.`);
   }
   const sales = find("revenue")?.spans;
   check(sales?.[1].value, (v) => v < -0.1, (v) => v < -0.02, ["Sales fell last year", "Sales held up last year"], (v) => `${v < 0 ? "Down" : "Up"} ${percent(Math.abs(v))}.`);
   const margin = find("operatingMargin");
   const before = margin?.spans[3].value ?? null;
-  if (margin?.latest != null && margin.latest > 0 && before !== null) check(margin.latest - before, (v) => v < -0.08, (v) => v < -0.02, ["Margins are shrinking", "Margins are holding up"], () => `Operating margin is ${percent(margin.latest ?? 0)}, against ${percent(before)} three years earlier.`);
+  if (margin?.latest != null && margin.latest > 0 && before !== null) check(margin.latest - before, (v) => v < -0.08, (v) => v < -0.02, ["Margins are shrinking", "Margins are holding up"], () => `It keeps ${percent(margin.latest ?? 0)} of its sales as profit before interest and tax, against ${percent(before)} three years earlier. This is its operating margin.`);
 
   const margins = bank ? [] : years.flatMap((y) => (y.lines.revenue && y.lines.operatingIncome !== null ? [y.lines.operatingIncome / y.lines.revenue] : []));
   const [peak, low] = [margins.at(-1) ?? 0, Math.min(...margins)];

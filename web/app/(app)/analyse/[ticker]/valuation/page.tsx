@@ -17,6 +17,7 @@ export default async function Valuation(props: CompanyParams) {
   const average = usual.length > 1 ? usual.reduce((a, b) => a + b, 0) / usual.length : null;
   return (
     <div className="space-y-4">
+      <p className="max-w-3xl text-sm text-soft">This page asks one question: are you paying too much? It estimates what a share might be worth from the cash the company could make in future, then compares that with today&apos;s price.</p>
       {!setup ? <p className="notice">{WHY_NOT[blocked ?? "missing"]}</p> : <ValuationTool setup={setup} accounts={accounts} />}
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Price ratios" note="Today's price against the figures">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Words } from "@/components/words";
 import { Origin, Panel } from "@/components/ui";
 import { type CompanyParams, companyTitle, loadCompany } from "@/lib/company";
 import { OFFICIAL } from "@/lib/data/sec-parse";
@@ -52,6 +53,7 @@ export default async function Statements({ params, searchParams }: CompanyParams
               </tr>))}</tbody>
           </table>
         </div>
+        <Words list={rows.map(([line]) => line)} />
         <div className="space-y-2 border-t border-line p-5">
           <Origin figure={latest.origin} />
           {official[0] && <p className="text-xs text-soft">Reported · {OFFICIAL} · {official[0].label} to {official.at(-1)?.label}. A dash can mean the filing defines that line differently, so it isn&apos;t shown.</p>}

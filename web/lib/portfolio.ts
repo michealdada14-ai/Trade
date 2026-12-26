@@ -36,10 +36,10 @@ export function attention(holdings: Holding[]): Note[] {
   for (const h of summarise(holdings).rows) {
     if (h.kind !== "Company") continue;
     if (h.weight !== null && h.weight > MAX_COMPANY) notes.push({
-      title: `${h.name} is a large position`, detail: `It's ${(h.weight * 100).toFixed(0)}% of your portfolio. The guide is ${MAX_COMPANY * 100}% or less in one company.`,
+      title: `${h.name} is a large position`, detail: `It's ${(h.weight * 100).toFixed(0)}% of your portfolio. The guide is ${MAX_COMPANY * 100}% or less in one company. If it halved, your whole portfolio would drop about ${(h.weight * 50).toFixed(0)}%.`,
     });
     if (h.gain !== null && h.gain < -0.3) notes.push({
-      title: `${h.name} is down ${Math.abs(h.gain * 100).toFixed(0)}%`, detail: "Check whether the reasons you bought it are still true.", href: `/reasons#${h.ticker}`,
+      title: `${h.name} is down ${Math.abs(h.gain * 100).toFixed(0)}%`, detail: "A fall isn't by itself a reason to sell, or to buy more. Check whether the reasons you bought it are still true.", href: `/reasons#${h.ticker}`,
     });
   }
   return notes;

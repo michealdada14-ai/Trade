@@ -1,7 +1,10 @@
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
 import { Suspense } from "react";
+import { RiskList } from "@/components/company/risk-list";
+import { IDEAS } from "@/lib/engine/plain";
 import { BrokerLink } from "@/components/broker-link";
 import { Dial } from "@/components/company/score";
 import { AddMore } from "@/components/add-more";
@@ -23,6 +26,7 @@ export const metadata: Metadata = { title: "Suggestions" };
 function Row({ report, idea, held, watch = false }: { report: Report; idea: Idea; held?: Held; watch?: boolean }) {
   const { company, quality, attractiveness, verdict } = report;
   const currency = company.quotedIn;
+  const serious = report.risks.filter((r) => r.level === "serious");
   const adding = idea.label === "Hold" || idea.label === "Consider more";
   const entry = verdict && (!held || adding) ? verdict.buyBelow : null; // no price to add at while the advice is not to add
   return (
@@ -33,10 +37,12 @@ function Row({ report, idea, held, watch = false }: { report: Report; idea: Idea
         <p className="mt-1 text-sm text-soft"><BrokerLink ticker={company.ticker} className="font-medium text-ink" />{company.exchange && ` · ${company.exchange}`}</p>
         {held && held.position.paid !== null && <p className="mt-2 text-sm">You paid <span className="num">{money(held.position.paid, currency)}</span> on average{held.position.gain !== null && <>. In pounds, you&apos;re <Change value={held.position.gain} /></>}</p>}
         <p className="mt-2 max-w-2xl text-sm text-soft">{idea.why}</p>
+        <p className="mt-2 max-w-2xl text-sm"><span className="font-medium">What it means: </span>{IDEAS[idea.label]}</p>
         {idea.room !== null && idea.room >= 1 && <p className="text-sm">Up to about <span className="num">{money(idea.room, "GBP")}</span> more would keep it within your {MAX_COMPANY * 100}% limit.</p>}
         {held && canSave() && <p className="mt-1 text-sm"><Link href={`/reasons#${company.ticker}`} className="link inline-flex min-h-11 items-center">Your reasons for owning it</Link></p>}
         {watch && canSave() && <WatchButton ticker={company.ticker} />}
       </div>
+      {serious.length > 0 && <details className="rounded-2xl bg-raised sm:order-last sm:col-span-2"><summary className="flex min-h-11 cursor-pointer items-center gap-1.5 px-5 text-sm">{serious.length === 1 ? "What the serious warning means" : `What the ${serious.length} serious warnings mean`}<ChevronDown aria-hidden="true" size={16} strokeWidth={1.75} className="turn" /></summary><RiskList risks={serious} empty="" /></details>}
       <dl className="flex items-start gap-5 text-xs text-soft">
         {([["Business", quality], ["Price", attractiveness]] as const).map(([name, score]) => <div key={name} className="flex flex-col-reverse items-center gap-1"><dt>{name}</dt><dd className="text-ink"><Dial score={score} size="size-14" text="text-lg" /></dd></div>)}
         <div className="min-w-24 sm:text-right"><dt>Price now</dt><dd className="num text-sm text-ink">{money(company.price.value, currency)}</dd><dt className="mt-1.5">{held ? "Add at or below" : "Suggested entry"}</dt><dd className="num text-sm text-ink">{entry !== null ? money(entry, currency) : "None"}</dd></div>

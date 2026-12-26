@@ -146,14 +146,14 @@ export function ratios(company: Company, years: FinancialYear[], rate: number): 
   const pe = over(s.netIncome);
   const { earningsGrowth, forwardPE } = s.expected;
   const all: Ratio[] = [
-    { name: "P/E", value: pe, kind: "times", explain: "What you pay for each £1 or $1 of the last year's profit.", note: pe === null ? "Loss-making" : undefined },
+    { name: "P/E", value: pe, kind: "times", explain: "What you pay for each £1 or $1 of the last year's profit. Lower is cheaper, but sometimes for a good reason.", note: pe === null ? "Loss-making" : undefined },
     { name: "Forward P/E", value: forwardPE !== null && forwardPE > 0 ? forwardPE : null, kind: "times", explain: "The same, using the profit analysts expect next year.", note: forwardPE !== null && forwardPE <= 0 ? "Loss expected" : undefined },
-    { name: "PEG", value: pe !== null && earningsGrowth !== null && earningsGrowth > 0 ? pe / (earningsGrowth * 100) : null, kind: "times", explain: "P/E against next year's expected profit growth. Around 1 or less is cheap, if the growth happens." },
-    { name: "Price to sales", value: over(s.revenue), kind: "times", explain: "What you pay for each £1 or $1 of sales." },
+    { name: "PEG", value: pe !== null && earningsGrowth !== null && earningsGrowth > 0 ? pe / (earningsGrowth * 100) : null, kind: "times", explain: "Whether the P/E is fair for how fast profit should grow. Around 1 or less is cheap, if the growth happens." },
+    { name: "Price to sales", value: over(s.revenue), kind: "times", explain: "What you pay for each £1 or $1 of sales. Useful when a company has no profit yet." },
     { name: "Price to book", value: over(latest?.equity), kind: "times", explain: "Price against what the company owns, less what it owes." },
   ];
   if (!bank) all.push(
-    { name: "EV/EBITDA", value: s.cash !== null && s.debt !== null ? over(s.ebitda, cap + s.debt - s.cash) : null, kind: "times", explain: "The whole company's price, including debt, against its core earnings." },
+    { name: "EV/EBITDA", value: s.cash !== null && s.debt !== null ? over(s.ebitda, cap + s.debt - s.cash) : null, kind: "times", explain: "The price of the whole company, including its debts, against its yearly earnings before some costs. Lower is cheaper." },
     { name: "Free cash flow yield", value: latest?.freeCashFlow != null ? latest.freeCashFlow / cap : null, kind: "percent", explain: "Cash made last financial year as a share of the price. Higher is cheaper." },
   );
   return all;

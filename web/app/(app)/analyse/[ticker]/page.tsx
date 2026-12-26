@@ -64,7 +64,7 @@ export default async function Overview(props: CompanyParams) {
         <Panel title="Strengths" note="From fixed rules"><HighlightList items={strengths(all, years, profile.industry)} empty="No rule for a strength was met." /></Panel>
         <Panel title="Warnings" note={warnings.length > 5 ? `First 5 of ${warnings.length}` : "From fixed rules"}><RiskList risks={warnings.slice(0, 5)} empty="No warnings from these checks. That doesn't mean there are no risks." /></Panel>
         <Panel title="Key measures" note={latest.label}>
-          <ul className="divide-y divide-line">{all.filter((m) => KEY.includes(m.key)).map((m) => <li key={m.key} className="grid grid-cols-[1fr_auto] gap-x-3 px-5 py-2"><span>{m.name}</span><span className="num text-right">{m.latest === null ? "–" : show(m.latest, m.unit)}</span><span className="col-span-2"><TrendLabel trend={m.trend} /></span></li>)}</ul>
+          <ul className="divide-y divide-line">{all.filter((m) => KEY.includes(m.key)).map((m) => <li key={m.key} className="grid grid-cols-[1fr_auto] gap-x-3 px-5 py-2"><span>{m.name}</span><span className="num text-right">{m.latest === null ? "–" : show(m.latest, m.unit)}</span><span className="col-span-2"><TrendLabel trend={m.trend} /></span><span className="col-span-2 text-sm text-soft">{m.explain}</span></li>)}</ul>
           <Link href={`/analyse/${company.ticker}/health`} className="flex min-h-11 items-center border-t border-line px-5 text-sm link">See every measure</Link>
         </Panel>
         <Panel title="Sales and profit" note="Reported years only, no estimates" className="lg:col-span-3">

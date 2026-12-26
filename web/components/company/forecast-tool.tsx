@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Words } from "@/components/words";
 import { outlook, type Outlook, outlooks } from "@/lib/engine/forecast";
 import type { Case, Setup } from "@/lib/engine/valuation";
 import { money, percent, symbolFor, unitName } from "@/lib/format";
@@ -53,6 +54,7 @@ export function ForecastTool({ setup }: { setup: Setup }) {
             </table>
           </div>
           <p className="border-t border-line p-5 text-sm text-soft">Today&apos;s price is {price(inputs.price)}. For scale, £1,000 at 8% a year becomes about £1,470 in 5 years and £2,160 in 10. Dividends aren&apos;t shown separately: cash the company makes is counted as part of its worth.</p>
+          <Words list={["bear", "margin", "dilutedShares"]} />
         </Panel>
         <Panel title="Your assumptions" note="Changes one case at a time">
           <div className="p-5">

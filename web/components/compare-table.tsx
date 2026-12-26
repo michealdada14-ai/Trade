@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Words } from "@/components/words";
 import type { Metric } from "@/lib/engine/metrics";
 import { money, show } from "@/lib/format";
 import type { Report } from "@/lib/report";
@@ -46,6 +47,7 @@ export function CompareTable({ reports }: { reports: Report[] }) {
           </tbody>
         </table>
       </div>
+      <Words list={["quality", "attractiveness", "value", "growth", "margin", "roic", "gearing", "pe", "forwardPE", "cashYield", "fair", "safety"]} />
       <p className="border-t border-line p-5 text-sm text-soft">A dash means there&apos;s no figure, or the measure doesn&apos;t suit that company. The best figure in one row doesn&apos;t make a company the best buy.</p>
     </>
   );

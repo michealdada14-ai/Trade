@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { z } from "zod";
+import { Words } from "@/components/words";
 import { BrokerLink } from "@/components/broker-link";
 import { Change, PageHead, Panel } from "@/components/ui";
 import { data } from "@/lib/data";
@@ -66,6 +67,7 @@ export default async function Screener({ searchParams }: { searchParams: Promise
                   <td className="num px-3 text-right">{f.dividendYield ? share(f.dividendYield) : "–"}</td><td className="px-3 text-right">{f.yearChange === null ? "–" : <Change value={f.yearChange} />}</td></tr>))}</tbody>
             </table>
           </div>
+          <Words list={["value", "pe", "forwardPE", "dividendYield", "yearChange"]} />
           <p className="border-t border-line p-5 text-sm text-soft">Yahoo Finance figures. Sizes are in each share&apos;s own currency, and a very low P/E can come from a one-off profit. Open a company to see its scores before going further.</p>
         </Panel>))}
     </>
