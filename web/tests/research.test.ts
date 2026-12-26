@@ -8,7 +8,7 @@ import { risks, worstFall } from "@/lib/engine/risks";
 import { attractiveness, band, quality } from "@/lib/engine/scores";
 import { type Inputs, setUp } from "@/lib/engine/valuation";
 import { combine } from "@/lib/look-inside";
-import { change, NOTHING, Saved } from "@/lib/saved";
+import { change, NOTHING, plainTag, Saved } from "@/lib/saved";
 import { company, year, YEARS } from "./fixtures";
 
 const all = metrics(YEARS, "Semiconductors");
@@ -123,4 +123,8 @@ it("saves changes without losing or duplicating anything", () => {
   expect(s.watchlist).toEqual([{ ticker: "C", target: 9, added: "2026-01-01" }]);
   expect(change.unwatch(change.sell(s, "A"), "C")).toMatchObject({ holdings: [{ ticker: "B" }], watchlist: [] });
   expect(Saved.safeParse({ ...s, holdings: [{ ticker: "../x", quantity: 1 }] }).success).toBe(false);
+});
+
+it("recognises a saved file's version however it was sent", () => {
+  for (const tag of ['"abc123"', 'W/"abc123"', '"abc123-gzip"', 'W/"abc123-br"']) expect(plainTag(tag), tag).toBe('"abc123"');
 });

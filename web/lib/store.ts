@@ -3,7 +3,7 @@ import { BlobPreconditionFailedError, BlobServiceNotAvailable, BlobServiceRateLi
 import { readFile, writeFile } from "node:fs/promises";
 import { cache } from "react";
 import { readHoldings } from "./portfolio";
-import { NOTHING, Saved } from "./saved";
+import { NOTHING, plainTag, Saved } from "./saved";
 
 /** Private files in Vercel's storage. On a computer, LOCAL_STORE can name a file to use instead. */
 const local = (name: string) => { const path = process.env.VERCEL ? undefined : process.env.LOCAL_STORE; return path && (name === "longview.json" ? path : `${path}.${name}`); };
@@ -18,8 +18,8 @@ export function storedFile<T>(name: string, parse: (text: string | null) => T, w
     const path = local(name);
     if (path) return readFile(path, "utf8").then((text) => ({ text, etag: "local" }), (e: NodeJS.ErrnoException) => { if (e.code === "ENOENT") return null; throw e; });
     if (!canSave()) return null;
-    const file = await get(name, { access: "private", useCache: false });
-    return file?.stream ? { text: await new Response(file.stream).text(), etag: file.blob.etag } : null;
+    const file = await get(name, { access: "private", useCache: false, headers: { "accept-encoding": "identity" } });
+    return file?.stream ? { text: await new Response(file.stream).text(), etag: plainTag(file.blob.etag) } : null;
   }
   /** Applies a change to the latest copy. If something else saved in between, or storage hiccups, it reads again and retries. */
   async function change(apply: (state: T) => T): Promise<void> {

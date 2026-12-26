@@ -22,3 +22,6 @@ export const change = {
   plan: (s: Saved, plan: Plan): Saved => ({ ...s, plan }),
   unwatch: (s: Saved, ticker: string): Saved => ({ ...s, watchlist: drop(s.watchlist, ticker) }),
 };
+
+/** Larger files are compressed on their way here, which marks their version label. Storage only accepts the unmarked one, so without this a file could never be saved again once it grew. */
+export const plainTag = (etag: string) => etag.replace(/^W\//, "").replace(/-(gzip|br|zstd|deflate)"$/, '"');
