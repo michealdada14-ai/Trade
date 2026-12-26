@@ -32,3 +32,6 @@ Decision support only. Not financial advice.
 - Contract specs for ES/MES, NQ/MNQ, YM/MYM, RTY/M2K, GC/MGC, SI, CL/MCL, NG and 6E, used to size positions from account size and risk %
 - Delayed data from yfinance (ATR, EMAs, VWAP) cross-checks the screenshot levels
 - Warns if the stop is on the wrong side of entry, the entry is far from market price, or the stop is tighter than half the M5 ATR. TP1 under 1.5R caps the rating at 6, and under 1R at 4.
+
+## Long-term investing
+There is a separate app for researching shares to hold for years: see [INVESTING.md](INVESTING.md).

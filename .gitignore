@@ -1,3 +1,7 @@
 __pycache__/
 journal.jsonl
 .env
+.streamlit/secrets.toml
+portfolio.json
+ratings.jsonl
+.pytest_cache/
