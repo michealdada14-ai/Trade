@@ -5,7 +5,9 @@ export const EACH_RUN = 20; // companies scored an hour
 const RECHECK = 5; // finds looked at again each time, oldest first
 const MOST = 60;
 
-export const Find = z.object({ ticker: z.string(), name: z.string(), currency: z.string().nullable(), price: z.number(), limit: z.number(), rating: z.number(), cheap: z.boolean(), cycles: z.boolean().optional(), since: z.string(), at: z.string() });
+/** For judging risk: size in dollars, the worst fall in up to 5 years, how long its price history is, things to watch, and last year's dividends as a share of the price. */
+const About = z.object({ size: z.number().nullable(), fall: z.number().nullable(), years: z.number(), warnings: z.number(), pays: z.number() });
+export const Find = z.object({ ticker: z.string(), name: z.string(), currency: z.string().nullable(), price: z.number(), limit: z.number(), rating: z.number(), cheap: z.boolean(), cycles: z.boolean().optional(), facts: About.optional(), since: z.string(), at: z.string() });
 export type Find = z.infer<typeof Find>;
 export const KINDS = ["world", "developed", "us", "europe", "uk", "japan", "emerging", "small"] as const;
 export type FundKind = (typeof KINDS)[number];
@@ -24,7 +26,11 @@ export function interleave(lists: string[][]): string[] {
   return [...new Set(Array.from({ length: longest }, (_, i) => lists.flatMap((l) => l[i] ?? [])).flat())];
 }
 
-export const nextUp = (s: Search) => [...new Set([...s.queue.slice(0, EACH_RUN), ...s.finds.toSorted((a, b) => a.at.localeCompare(b.at)).slice(0, RECHECK).map((f) => f.ticker)])];
+export function nextUp(s: Search): string[] {
+  const old = s.finds.filter((f) => !f.facts).slice(0, EACH_RUN); // saved before risk was noted, so these catch up first
+  const again = s.finds.filter((f) => f.facts).sort((a, b) => a.at.localeCompare(b.at)).slice(0, RECHECK);
+  return [...new Set([...s.queue.slice(0, EACH_RUN), ...[...old, ...again].map((f) => f.ticker)])];
+}
 
 /** `null` means it was checked and isn't a buy. A company that didn't load keeps its old entry. */
 export function record(s: Search, checked: { ticker: string; find: Omit<Find, "since" | "at"> | null }[], at: string): Search {

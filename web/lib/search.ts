@@ -1,9 +1,10 @@
 import "server-only";
 import { cache } from "react";
-import { data } from "./data";
+import { data, rate } from "./data";
 import { withoutSaving } from "./data/direct";
 import { callOf, ratingOf, suggest } from "./engine/ideas";
 import { junk } from "./engine/junk";
+import { worstFall } from "./engine/plan";
 import { interleave, nextUp, EACH_RUN, NO_SEARCH, pickFunds, record, Search } from "./engine/search";
 import { inTurns } from "./new-ideas";
 import { factsOf, loadReport } from "./report";
@@ -20,7 +21,17 @@ async function look(ticker: string) {
   const call = callOf(idea, facts, false);
   const rating = ratingOf(call, facts, idea.label);
   const buy = call.tone === "yes" && call.price !== null && rating !== null && junk(facts) === null;
-  return { ticker, find: buy ? { ticker: facts.ticker, name: facts.name, currency: facts.currency, price: facts.price, limit: call.price ?? 0, rating, cheap: Boolean(facts.cheap), cycles: ["Basic Materials", "Energy"].includes(report.company.profile.sector ?? "") } : null };
+  if (!buy) return { ticker, find: null };
+  const { snapshot, price, history, dividends, profile } = report.company;
+  const yearAgo = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10);
+  const first = history[0]?.date;
+  const about = {
+    size: snapshot?.marketCap ? snapshot.marketCap * (await rate(price.currency ?? "USD", "USD")) : null,
+    fall: worstFall(history)?.size ?? null, years: first ? (Date.now() - Date.parse(first)) / (365.25 * 86_400_000) : 0,
+    warnings: report.risks.filter((r) => r.level === "watch" && r.title !== "The share price has fallen hard before").length, // the fall is counted by itself
+    pays: price.value > 0 ? dividends.filter((d) => d.date > yearAgo).reduce((sum, d) => sum + d.amount, 0) / price.value : 0,
+  };
+  return { ticker, find: { ticker: facts.ticker, name: facts.name, currency: facts.currency, price: facts.price, limit: call.price ?? 0, rating, cheap: Boolean(facts.cheap), cycles: ["Basic Materials", "Energy"].includes(profile.sector ?? ""), facts: about } };
 }
 
 /** One background step: the next companies in line, then the oldest finds again. It never sends notifications. */
