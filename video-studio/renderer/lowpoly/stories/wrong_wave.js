@@ -31,7 +31,7 @@ export const beats = [
   // beat 4
   c => { st(c); const w = c.at('behind') - 0.45; c.put('guy', [0.5, -0.5, 0], WV(c), 'laugh'); c.put('tom', [-0.2, 0.3, 0], c.lt < w ? BOTH(c) : tweak(P.stand, { aR: [-2.7, 0.4, -0.5], aL: [-2.7, -0.4, -0.5], hL: 0, hR: 0, head: [0, c.ease((c.lt - w) / 0.25) * -0.35, 0] }), c.lt < w ? 'happy' : { ...F.stare, look: [-0.95, 0] }); c.push([-0.05, 1.7, 3.0], [0.0, 1.7, 2.75], [0.08, 1.52, 0.1], undefined, 46); },
   // beat 5
-  c => { st(c); c.light(0.8, 0.8, 0.9); c.put('tom', T0, tweak(P.limp, { hip: -0.02, side: S(c.t * 1.2) * 0.03, head: [0.2, 0, 0] }), { ...F.sad, sweat: 1, mouth: [0.05, 0], eye: 1.1 }); on(c, T0, { d: [1.25, 1.9], drop: 0.15 }); },
+  c => { st(c); c.light(0.8, 1.5, '#9fb8e0'); c.put('tom', T0, tweak(P.limp, { hip: -0.02, side: S(c.t * 1.2) * 0.03, head: [0.2, 0, 0] }), { ...F.sad, sweat: 1, mouth: [0.05, 0], eye: 1.1 }); on(c, T0, { d: [1.25, 1.9], drop: 0.15 }); },
   // beat 6
   c => { st(c); const p = c.at('panics') - 0.1, t = c.at('taxi') - 0.2; c.put('tom', T0, c.lt < p ? tweak(P.stand, { aR: [-2.7, 0.4, -0.5], aL: [-2.7, -0.4, -0.5], hL: 0, hR: 0 }) : tweak(P.stand, { lean: 0.15, twist: 0.35, aR: [-2.5 + S(c.t * 11) * 0.15, 0.45, -0.2], pt: 1, hR: 1, aL: [0.2, 0.3, -0.5], head: [0, 0.7, 0] }), c.lt < p ? 'stare' : { ...F.panic, look: [0.7, 0] }, { talk: c.lt > t }); on(c, T0, { d: [2.1, 1.85], drop: 0.12, fov: 46, up: 0 }); },
   // beat 7

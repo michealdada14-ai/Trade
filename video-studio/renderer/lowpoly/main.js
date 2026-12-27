@@ -16,7 +16,8 @@ function speech(t) { // mouth shape from the letters being spoken, opened by how
 function renderAt(t) {
   const B = st.tl.beats; let i = B.findIndex(b => t >= b.start && t < b.end); if (i < 0) i = B.length - 1;
   const tb = B[i], lt = t - tb.start, dur = tb.end - tb.start, words = st.tl.words.filter(w => w.s >= tb.start - 0.01 && w.s < tb.end);
-  for (const id in st.people) st.people[id].root.visible = false; for (const o of st.kit.dyn) o.visible = false; for (const n in st.kit.sets) st.kit.sets[n].visible = false;
+  for (const id in st.people) st.people[id].root.visible = false; for (const o of st.kit.dyn) o.visible = false; for (const q of Object.values(st.people)) for (const g of Object.values(q.hh.userData)) g.visible = false;   // hats go on again each frame, see wear()
+  for (const n in st.kit.sets) st.kit.sets[n].visible = false;
   const talking = words.some(w => t >= w.s && t < w.e + 0.03); let shake = 0, flash = 0;
   const DT = 1 / 45, back_ = Math.min(24, Math.floor(lt / DT)), S = {}; let cp = null, dry = true; // replay the last half second so springs carry the right momentum
   const c = {

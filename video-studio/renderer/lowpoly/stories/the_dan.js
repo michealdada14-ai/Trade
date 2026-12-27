@@ -46,7 +46,7 @@ export const beats = [
   // beat 9
   c => { c.set('street'); const p = c.at('photo') - 0.2; c.show('frame', 0.1, 1.06, 0); photo(c, 0.1, 1.42, -0.12); c.put('barb', [-0.62, 0.45, 0.7], tweak(P.hips, {}), 'happy'); c.lt < p ? c.push([-0.1, 1.8, 3.7], [-0.1, 1.75, 3.4], [-0.15, 1.35, 0.2], undefined, 46) : c.push([0.0, 1.65, 3.1], [0.05, 1.6, 2.6], [0.08, 1.32, 0], undefined, 42); },
   // beat 10
-  c => { c.set('street'); const n = c.at('the') - 0.15; c.show('frame', 0.1, 1.06, 0); photo(c, 0.1, 1.42, -0.12); if (c.lt > n) { const q = c.back((c.lt - n) / 0.3); c.show('tag', 0.1, 1.12, 0.42, 0, 0, 0.06, q); } c.push([0.1, 1.65, 2.6], [0.1, 1.6, 2.25], [0.1, 1.36, 0.1], undefined, 44); },
+  c => { c.set('street'); const n = c.at('the') - 0.15; c.show('frame', 0.1, 1.06, 0); photo(c, 0.1, 1.42, -0.12); if (c.lt > n) { const q = c.back((c.lt - n) / 0.3); c.show('tag', 0.1, 1.27, 0.44, 0, 0, 0.06, q); } c.push([0.1, 1.65, 2.6], [0.1, 1.6, 2.25], [0.1, 1.36, 0.1], undefined, 44); },
   // beat 11
   c => { const g = c.at('give') - 0.1; c.set('street'); c.show('frame', 0.45, 1.06, 0); photo(c, 0.45, 1.42, -0.12); c.show('tag', 0.45, 0.42, 0.42); const a = [-0.35, 0.85, 0.35]; c.put('kid', a, tweak(P.stand, { aL: [-2.0, -0.35, 0], hL: 1, twist: 0.35 }), c.lt < g ? 'happy' : 'laugh', { talk: c.lt > g }); c.lt < g ? c.push([-0.15, 1.75, 4.1], [-0.12, 1.65, 3.7], [0.05, 1.2, 0.3], undefined, 44) : on(c, a, { h: H.kid, d: [1.6, 1.3], drop: 0.05 }); },
   // beat 12
@@ -56,9 +56,9 @@ export const beats = [
   // beat 14
   c => { const f = c.at('and') - 0.1; if (c.lt < f) { c.set('cab'); const h = D(c, [0.4, 0, 0], tweak(DRIVE, { lean: 0.12 }), { ...F.angry, look: [S(c.t * 2) * 0.5, 0] }); wear(h, 'hat', cap('#23222b')); c.push([0.3, 1.48, 2.4], [0.32, 1.45, 2.1], [0.36, 1.2, 0], undefined, 46); } else { c.set('city'); const h = D(c, [0, 1.0, 0], walk(c.t, 0.4), FF.unsure); wear(h, 'hat', cap('#23222b')); c.put('new', [0.5, -0.6, -0.1], P.crossed, 'smile'); c.push([-0.1, 1.95, 4.2], [-0.1, 1.85, 3.7], [0.05, 1.3, 0.4], undefined, 46); } },
   // beat 15
-  c => { const s = c.at('please') - 0.1, p = seat(c, { ...F.sad, eye: 1.12 }, { set: 'city', o: { talk: c.lt > s } }); wear(p, 'hat', cap('#23222b')).visible = false; c.push([0, 1.38, 1.7], [0, 1.35, 1.25], [0, 1.24, 0], undefined, 42); },
+  c => { const s = c.at('please') - 0.1; seat(c, { ...F.sad, eye: 1.12 }, { set: 'city', o: { talk: c.lt > s } }); c.push([0, 1.38, 1.7], [0, 1.35, 1.25], [0, 1.24, 0], undefined, 42); },
   // beat 16
-  c => { const s = c.at('he') - 0.1; const p = seat(c, F.stare, { set: 'city' }); wear(p, 'hat', cap('#23222b')).visible = false; const a = [0.42, -0.42, -0.15]; c.put('new', a, c.lt < s ? tweak(P.stand, { lean: 0.15, head: [0.15, 0.3, 0] }) : tweak(P.gasp, { lean: 0 }), c.lt < s ? { ...F.stare, look: [-0.5, -0.3] } : { ...F.shock, mouth: [0.035, 0.05] }, { talk: c.lt > s }); c.lt < s ? c.push([0.15, 1.8, 2.7], [0.15, 1.75, 2.4], [0.18, 1.35, -0.1], undefined, 46) : on(c, a, { d: [1.4, 1.15] }); },
+  c => { const s = c.at('he') - 0.1; seat(c, F.stare, { set: 'city' }); const a = [0.42, -0.42, -0.15]; c.put('new', a, c.lt < s ? tweak(P.stand, { lean: 0.15, head: [0.15, 0.3, 0] }) : tweak(P.gasp, { lean: 0 }), c.lt < s ? { ...F.stare, look: [-0.5, -0.3] } : { ...F.shock, mouth: [0.035, 0.05] }, { talk: c.lt > s }); c.lt < s ? c.push([0.15, 1.8, 2.7], [0.15, 1.75, 2.4], [0.18, 1.35, -0.1], undefined, 46) : on(c, a, { d: [1.4, 1.15] }); },
   // beat 17
   c => { c.set('city'); const n = c.at("there's", 1) - 0.1, z = -2.45; c.show('poster', 0, 1.75, z, 0, 0, 0, 1.0); D(c, [0, z + 0.03, 0, 1.68 - 1.6], tweak(P.stand, {}), 'smug'); const k = c.lt / c.dur; k < 0.42 ? c.push([0, 1.8, 1.2], [0, 1.8, 0.4], [0, 1.72, z], undefined, 46) : c.push([0, 1.8, -0.6], [0, 1.8, -0.75], [0, 1.72, z], undefined, 46); },
   // beat 18

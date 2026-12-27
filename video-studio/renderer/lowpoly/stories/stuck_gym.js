@@ -52,7 +52,7 @@ export const beats = [
   // beat 13
   c => { cls(c); c.push([0.2, 2.6, 4.6], [0.1, 3.5, 5.0], [0, 0.6, -1.0], undefined, 52); },
   // beat 14
-  c => { cls(c); const n = c.at('somebody') - 0.1; c.light(0.8, 0.7, 0.8); if (c.lt > n) for (let i = 0; i < 5; i++) c.show('cd' + i, -0.62 + (i % 2) * 0.24, 0.0 + 0, 2.5 + i * 0.12); if (c.lt < n) c.push([-0.7, 2.5, 4.0], [0.7, 2.4, 3.8], [0, 0.6, 0.2], undefined, 50); else { c.put('girl', [-0.45, 2.55, 0.5], tweak(P.stand, { lean: 0.6, aR: [-1.1, 0.1, -0.3], hR: 0.8, head: [-0.2, 0, 0], lL: [-0.4, 0.7], lR: [-0.4, 0.7], hip: -0.1 }), { ...F.smile }); c.show('cd4', -0.4, 0.62, 3.1); c.push([-0.25, 1.35, 4.9], [-0.25, 1.3, 4.5], [-0.35, 0.95, 2.6], undefined, 46); } },
+  c => { cls(c); const n = c.at('somebody') - 0.1; c.light(0.8, 1.3, '#ffcf90'); if (c.lt > n) for (let i = 0; i < 5; i++) c.show('cd' + i, -0.62 + (i % 2) * 0.24, 0.0 + 0, 2.5 + i * 0.12); if (c.lt < n) c.push([-0.7, 2.5, 4.0], [0.7, 2.4, 3.8], [0, 0.6, 0.2], undefined, 50); else { c.put('girl', [-0.45, 2.55, 0.5], tweak(P.stand, { lean: 0.6, aR: [-1.1, 0.1, -0.3], hR: 0.8, head: [-0.2, 0, 0], lL: [-0.4, 0.7], lR: [-0.4, 0.7], hip: -0.1 }), { ...F.smile }); c.show('cd4', -0.4, 0.62, 3.1); c.push([-0.25, 1.35, 4.9], [-0.25, 1.3, 4.5], [-0.35, 0.95, 2.6], undefined, 46); } },
   // beat 15
   c => { cls(c); const w = c.at('what') - 0.1, a = [0, 3.0, PI]; c.put('man', a, tweak(P.hips, c.lt > w ? { aR: [-1.5, -0.7, -0.4], aL: [-1.5, 0.7, -0.4], hL: 0, hR: 0 } : {}), c.lt < w ? 'stare' : 'rage', { talk: c.lt > w }); c.lt < w ? c.push([0.55, 2.3, 5.3], [0.5, 2.25, 5.1], [0, 1.0, 0], undefined, 50) : on(c, a, { d: [1.8, 1.4], drop: 0.12 }); },
   // beat 16
@@ -68,6 +68,6 @@ export const beats = [
   // beat 21
   c => { c.set('front'); c.put('fan1', [-0.32, 0.4, 0.1], tweak(P.hips, {}), 'happy'); c.put('fan2', [0.34, 0.4, -0.1], tweak(P.stand, { aL: [-2.7, -0.4, -0.5], pt: 0, hL: 0 }), 'laugh'); c.show('lbl1', -0.305, 1.18, 0.565, 0, 0.1); c.show('lbl2', 0.325, 1.18, 0.565, 0, -0.1); fit(c, 0, 0.4, 0, 1.5); },
   // beat 22
-  c => { c.set('gym'); c.light(0.75, 0.55, 0.7); lie(c, 'ben', 0, 0, c.k < 0.6 ? { ...F.stare, squint: 0.8 } : { ...F.sad, eye: 1.1 }); for (let i = 0; i < 5; i++) c.show('cd' + i, [-0.55, 0.55, -0.7, 0.7, 0.45][i], 0, [0.75, 0.75, 0.2, 0.2, 1.1][i]); c.push([0, 1.7, 1.6], [0, 2.9, 3.6], [0, 0.7, -0.2], undefined, 46); },
+  c => { c.set('gym'); c.light(0.7, 1.1, '#9fb0e0'); lie(c, 'ben', 0, 0, c.k < 0.6 ? { ...F.stare, squint: 0.8 } : { ...F.sad, eye: 1.1 }); for (let i = 0; i < 5; i++) c.show('cd' + i, [-0.55, 0.55, -0.7, 0.7, 0.45][i], 0, [0.75, 0.75, 0.2, 0.2, 1.1][i]); c.push([0, 1.7, 1.6], [0, 2.9, 3.6], [0, 0.7, -0.2], undefined, 46); },
 ];
 function cls(c) { c.set('class'); const ids = ['ben', 'big', 'g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9']; let n = 0; for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { const id = r === 0 ? ['big', 'ben', 'g0'][q] : ids[(r * 3 + q)]; lie(c, id, (q - 1) * 1.55, 1.6 - r * 2.0, id === 'ben' ? { ...F.panic, look: [0, -0.6] } : { ...FF.asleep, curve: 0.8 }, { bar: id === 'ben' ? 'bar' : 'b' + n++ }); } }
