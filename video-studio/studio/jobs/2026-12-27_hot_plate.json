@@ -78,16 +78,53 @@
    "why": []
   },
   "art": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 855,
+   "tokens": 243506,
+   "measured": {
+    "stills": 29,
+    "things_drawn": 29,
+    "brightness": [
+     122,
+     141,
+     116,
+     143,
+     128,
+     134,
+     146,
+     153,
+     142,
+     135,
+     123,
+     100,
+     94,
+     124,
+     125,
+     128,
+     111,
+     90,
+     108,
+     120,
+     131,
+     155,
+     134,
+     156,
+     133,
+     142,
+     116,
+     120,
+     164
+    ]
+   }
+  },
+  "review_art": {
    "state": "working",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T11:11:14+00:00",
-   "t0": 1798369874.897845
-  },
-  "review_art": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "since": "2026-12-27T11:25:30+00:00",
+   "t0": 1798370730.3332868
   },
   "animation": {
    "state": "waiting",
@@ -114,7 +151,7 @@
   "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json",
   "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person"
  ],
- "updated": "2026-12-27T11:12:34+00:00",
+ "updated": "2026-12-27T11:25:30+00:00",
  "sent_back": {
   "review_script": 2
  }

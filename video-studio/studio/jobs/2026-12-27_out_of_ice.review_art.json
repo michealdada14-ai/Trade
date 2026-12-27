@@ -1,0 +1,111 @@
+{
+ "sha": "95ddeff512eb14b2",
+ "scores": {
+  "richness": 8,
+  "same_look": 7,
+  "characters": 7,
+  "readable": 7,
+  "light": 8
+ },
+ "issues": [
+  {
+   "at": "01_home, 28_frame_end",
+   "problem": "Mom does not read as pointing at the door. Her arm comes straight at the lens, so it shrinks to a loose hand in front of her chest. This is the first picture, the last picture and the loop.",
+   "fix": "Swing the raised arm 35 to 45 degrees out to one side, on whichever side is clear of you and Dad, elbow straight, hand at shoulder height, index finger out. The whole arm must show against the window or wall. Use the same arm angle in both stills.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "06_ice_bag, 22_hand, 26_hang_night",
+   "problem": "The white shine strip on the ice bag is drawn over your wrist and looks like a stick or a plaster. You carry the bag for most of the video, so it keeps coming back.",
+   "fix": "In the bag prop, move the long shine strip to the upper shoulder of the bag, above where the arms go round, or hide it whenever the bag is held in HUG.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "14_throne, 19_wedding",
+   "problem": "The grape guy's hair comes through his blue cap: a brown lump above the peak in the throne still, brown on top in the wedding still.",
+   "fix": "Hide or flatten the front hair tuft when 'cap' is on, or make the cap crown large enough to cover it. Check from the side and the front.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "12_neighbor_august",
+   "problem": "The August people do not read as people. The one in the middle is an orange ball with two arms, the others are cut off at the frame edges. The joke that the whole street is melting is lost, and line 17 needs these same heads to come up and look at us.",
+   "fix": "Turn each head 60 to 90 degrees to the side so an eye, nose and open mouth show, cheek on the fence. Bring two whole people inside the frame: one over the fence left of the path, one over the mailbox or sitting slumped on the step.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "20_guests",
+   "problem": "The hands float as fists beside the chins instead of holding them up. A viewer would notice it a little, because the shot is held through the pause.",
+   "fix": "Bring both forearms in until the palms touch the jaw, elbows on the rug. If that cuts into the face, fold the arms flat on the rug with the chin on top.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "20_guests",
+   "problem": "The guest on the right is cut in half and covers Mom's arm.",
+   "fix": "Move the camera back, or move that guest about 0.2 to the right, so the whole face shows and Mom is clear.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "19_wedding",
+   "problem": "The heads stop just short of the table top. Few viewers would notice, because the tilted heads explain it, but touching is funnier.",
+   "fix": "Raise the three people, or lower the table edge, until hair and cap press against the wood. The priest's close-up in line 14 must show contact.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "19_wedding",
+   "problem": "The priest's and the groom's legs overlap in a dark tangle.",
+   "fix": "Cross the priest's legs under him, or move him 0.15 towards the bride and pull his feet in.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "18_medal",
+   "problem": "A little crowded at the right edge (mailbox, fence, raised arm), but the medal is clear against the house and the joke reads. Most viewers would not notice.",
+   "fix": "Move the camera so the mailbox is out of the frame and you are not touching the left edge.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "26_hang_night",
+   "problem": "The neighbor's head is hidden behind your party hat in the first picture of him in the air.",
+   "fix": "Move the camera or him to the right until his whole face is clear of the hat.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "09_mom_couch",
+   "problem": "The neighbor's hanging hand covers Mom's face.",
+   "fix": "Shift the camera sideways, or let the couch pass 0.4 further along, so her face is clear when the shot settles.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "11_neighbor_sip",
+   "problem": "The mug sits in front of his eye, not at his mustache.",
+   "fix": "End the sip with the rim at the mustache and both eyes clear.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "14_throne",
+   "problem": "The steak covers half your face, and the hands rub the air above the socks.",
+   "fix": "Hold the steak beside the crown, and lower his hands until they touch the yellow socks.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "24_bed_ice",
+   "problem": "The bag lies on top of the blanket and a thin white gap shows at your neck.",
+   "fix": "Pull the blanket up over the lower third of the bag and up to your chin.",
+   "stage": "art",
+   "must_fix": false
+  }
+ ],
+ "summary": "The places, props and light are close to the approved video, and the mayor, the bed, the passport and the birthday hand are clear at once. Four things a viewer would notice need fixing before animating: Mom's pointing arm, the white strip across the wrist, hair through the grape guy's cap, and the August people with no faces."
+}
