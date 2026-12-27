@@ -23,11 +23,21 @@
    "why": []
   },
   "voice": {
-   "state": "working",
-   "tries": 1,
-   "seconds": 2583,
-   "since": "2026-12-27T17:56:17+00:00",
-   "t0": 1798394177.8297606
+   "state": "passed",
+   "tries": 2,
+   "seconds": 3999,
+   "tokens": 0,
+   "measured": {
+    "seconds": 58.715,
+    "words_per_second": 4.15,
+    "silence": 0.127,
+    "melody": 3.6,
+    "misheard": [
+     "in"
+    ],
+    "extra_words": 0
+   },
+   "why": []
   },
   "build": {
    "state": "waiting",
@@ -47,5 +57,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T17:56:17+00:00"
+ "updated": "2026-12-27T18:20:02+00:00"
 }
