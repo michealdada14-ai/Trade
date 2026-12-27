@@ -70,3 +70,4 @@
 {"at": "2026-12-27T11:48:13+00:00", "job": "2026-12-27_first_to_leave", "stage": "animation", "agent": "animator", "attempt": 1, "seconds": 546, "tokens": 190803, "ok": true, "why": []}
 {"at": "2026-12-27T12:02:48+00:00", "job": "2026-12-27_first_to_leave", "stage": "edit", "agent": "video-editor", "attempt": 2, "seconds": 875, "tokens": 0, "ok": true, "why": []}
 {"at": "2026-12-27T15:52:07+00:00", "job": "2026-12-27_hot_plate", "stage": "voice", "agent": "voice-audio", "attempt": 1, "seconds": 15271, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T15:52:35+00:00", "job": "2026-12-27_dads_breath", "stage": "direction", "agent": "creative-director", "attempt": 1, "seconds": 14747, "tokens": 66983, "ok": true, "why": []}

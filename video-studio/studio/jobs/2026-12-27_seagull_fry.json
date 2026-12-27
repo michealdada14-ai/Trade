@@ -73,16 +73,17 @@
    }
   },
   "voice": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
-  },
-  "art": {
    "state": "working",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T11:45:56+00:00",
-   "t0": 1798371956.9899638
+   "since": "2026-12-27T15:52:20+00:00",
+   "t0": 1798386740.5249407
+  },
+  "art": {
+   "state": "waiting",
+   "tries": 0,
+   "why": [],
+   "seconds": 14786
   },
   "review_art": {
    "state": "waiting",
@@ -113,7 +114,7 @@
  "notes": [
   "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds"
  ],
- "updated": "2026-12-27T11:45:56+00:00",
+ "updated": "2026-12-27T15:52:22+00:00",
  "sent_back": {
   "review_script": 1
  }
