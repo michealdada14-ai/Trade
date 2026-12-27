@@ -101,3 +101,5 @@
 {"at": "2026-12-27T17:06:21+00:00", "job": "2026-12-27_empty_plate", "stage": "build", "agent": "video-maker", "attempt": 1, "seconds": 482, "tokens": 167563, "ok": true, "why": []}
 {"at": "2026-12-27T17:13:24+00:00", "job": "2026-12-27_geeked_supermarket", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": false, "why": ["1 swear words, needs 4 to 16", "brackets or stage directions in a spoken line"]}
 {"at": "2026-12-27T17:13:39+00:00", "job": "2026-12-27_geeked_supermarket", "stage": "script", "agent": "script-writer", "attempt": 2, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T17:15:45+00:00", "job": "2026-12-27_empty_plate", "stage": "edit", "agent": "program", "attempt": 1, "seconds": 493, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T17:16:36+00:00", "job": "2026-12-27_empty_plate", "stage": "qc", "agent": "project-manager", "attempt": 1, "seconds": 27, "tokens": 0, "ok": true, "why": []}

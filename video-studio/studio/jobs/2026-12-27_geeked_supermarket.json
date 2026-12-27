@@ -23,8 +23,10 @@
    "why": []
   },
   "voice": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T17:15:45+00:00",
+   "t0": 1798391745.3746808
   },
   "build": {
    "state": "waiting",
@@ -44,5 +46,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T17:13:39+00:00"
+ "updated": "2026-12-27T17:15:45+00:00"
 }
