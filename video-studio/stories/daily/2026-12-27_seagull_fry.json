@@ -28,7 +28,7 @@
    "line": "And if somebody takes your shit, you take theirs. That's the law."
   },
   {
-   "line": "So you walk up, and take his fish.",
+   "line": "So you take his fish.",
    "sfx": [
     "pop@=fish"
    ]
@@ -52,14 +52,14 @@
    ]
   },
   {
-   "line": "Fine. You sit on that nest all night."
+   "line": "Fine. You sit on his nest all night, out of spite."
   },
   {
    "line": "In the morning, something moves under your ass.",
    "quiet": true
   },
   {
-   "line": "It's three babies. They open their mouths.",
+   "line": "It's three babies.",
    "sfx": [
     "pop@=babies"
    ]
@@ -74,7 +74,7 @@
    ]
   },
   {
-   "line": "By Sunday he's at your mom's table, screaming in her face."
+   "line": "By Sunday the seagull's at your mom's table, in your sunglasses, screaming in her face."
   },
   {
    "line": "And she goes, \"Finally. You're opening up.\""
@@ -86,17 +86,17 @@
    "line": "You're at the window, with a worm in your mouth."
   },
   {
-   "line": "You'd kick his ass, but you've got three kids now, and they only eat fries."
+   "line": "And you've got three kids now, and they only eat fries."
   },
   {
    "line": "So Saturday, you're back at the beach, on a trash can, on one leg."
   },
   {
-   "line": "You spot an easy one. Big hat, big bag of fries, not looking.",
+   "line": "You spot an easy one. Some guy behind a newspaper, one fry sticking out the side.",
    "quiet": true
   },
   {
-   "line": "You go! Arms out, screaming your fucking head off, families diving under towels.",
+   "line": "You go! Screaming your fucking head off, families diving under towels.",
    "sfx": [
     "whoosh@=go"
    ]
@@ -108,7 +108,7 @@
    ]
   },
   {
-   "line": "He turns around.",
+   "line": "The newspaper comes down.",
    "quiet": true,
    "pause": 0.35
   },
@@ -121,11 +121,7 @@
    ]
   },
   {
-   "line": "He looks at the fry hanging out of your mouth.",
-   "quiet": true
-  },
-  {
-   "line": "And he lets you keep it.",
+   "line": "And he lets you keep the fry.",
    "quiet": true,
    "pause": 0.35
   },
@@ -142,7 +138,7 @@
   "house",
   "nest",
   "pants",
-  "night",
+  "spite",
   "ass",
   "babies",
   "wife",
@@ -158,6 +154,7 @@
   "towels",
   "seagull",
   "keep",
-  "bigger"
+  "bigger",
+  "newspaper"
  ]
 }
