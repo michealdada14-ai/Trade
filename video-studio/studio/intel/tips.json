@@ -8,7 +8,12 @@
   "why": "Popcorn at 3am: 44 s, 3.7M views, 187K shares, 50K followers. Old photo like: 45 s, 1.8M views. Few hits, all winners, so a test, not proof.",
   "after": null,
   "state": "open",
-  "used": []
+  "used": [
+   {
+    "job": "2026-12-27_seagull_fry",
+    "did": "Cut the draft towards 260 words, about one new event per two seconds; last lines return to the first fry"
+   }
+  ]
  },
  {
   "id": "t2",
@@ -50,6 +55,28 @@
   "to": "script-writer",
   "do": "Try hiding one fact: plant an ordinary object early, let someone act oddly because of it, reveal why near the end. Fake nap has no such mystery. Our own situation only. This hit ran 108 s, so 45 to 60 s is a test, not a rule.",
   "why": "Friend-keeps-you-waiting story: a hoodie named at 13 s explains everything from 78 s on. 1.6M views, 34K shares, 12K followers. One video.",
+  "after": null,
+  "state": "open",
+  "used": []
+ },
+ {
+  "id": "t6",
+  "at": "2026-12-27T11:40:59+00:00",
+  "from": "growth-analyst",
+  "to": "idea-developer",
+  "do": "Don't copy the gym story or avoid work lies because of the first five posts. Keep choosing on the idea's own strength until we have watch time and readings at the same age.",
+  "why": "Likes per view run from 0.8 to 1.3 times the usual across 5 videos, which chance alone easily explains. Read 2 to 4 hours after posting.",
+  "after": null,
+  "state": "open",
+  "used": []
+ },
+ {
+  "id": "t7",
+  "at": "2026-12-27T11:40:59+00:00",
+  "from": "growth-analyst",
+  "to": "video-editor",
+  "do": "On the next story about someone viewers know, use a send-this-to caption instead of a question. Tell the project manager which captions use it, so we can compare.",
+  "why": "All 5 captions so far ask a question: 0 of 5 got a comment, 1 of 5 was shared. Tiny audience and first hours only, so this is a test.",
   "after": null,
   "state": "open",
   "used": []
