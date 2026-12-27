@@ -123,14 +123,23 @@
    "why": []
   },
   "animation": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T11:00:40+00:00",
-   "t0": 1798369240.259841
+   "seconds": 928,
+   "tokens": 261274,
+   "measured": {
+    "scenes": 26,
+    "pictures_checked": 171,
+    "seconds_per_shot": 0.6,
+    "brightness": 131
+   },
+   "why": []
   },
   "edit": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:16:08+00:00",
+   "t0": 1798370168.2836595
   },
   "qc": {
    "state": "waiting",
@@ -152,5 +161,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T11:00:40+00:00"
+ "updated": "2026-12-27T11:16:08+00:00"
 }
