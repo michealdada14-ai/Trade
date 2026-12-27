@@ -64,19 +64,22 @@ Measured from the reference with the `watch` tool (github.com/bradautomates/clau
 ## Comedy style (requested by the user 2026-12-26; replaces the inked cartoons)
 
 The user called the flat inked cartoon versions "terrible". Make low-poly 3D comedies instead: `"style": "lowpoly"`.
-Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/stories/grandmas_funeral.js` (storyteller voice, the current standard) and
+Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/stories/grandmas_funeral.js` (older style and voice; the newest is `2026-12-27_fake_nap.json` + `fake_nap.js`) and
 `2026-12-26_called_her_mom.json` + `called_her_mom.js`. The JSON holds lines, pauses and sfx; the `.js` is the staging, one function per beat.
 - Story: an everyday embarrassment or a terrible decision (school, work, parents, shops), present tense, second or third person. Original, never another creator's story. No history lessons.
-- 20-25 beats, 60-70 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
+- 25-28 beats, 70-85 seconds. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
 - People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
 - `"quiet": true` cuts the music for awkward silences. Swearing is spoken aloud; captions soften it automatically.
-- Voice: always `"narration": "natural", "engine": "chat"`: Chatterbox Turbo in the user's usual narrator voice (`pipeline/narrator.wav`). **Pauses follow the punctuation** (user, 27 Dec):
-  about 0.2 s at a comma, 0.4 s at a full stop, 0.5 s at a question mark. So punctuate exactly how it should be said: put speech in "quotes" with a comma before it, end thoughts with a full stop,
-  use ! and ? where the voice should lift. Don't chain a sentence with and / and / and. `pause` 0.3+ is only for a real silence around a big moment. No `speed`, `rest` or `rate`.
-  195-215 words is about 75 s. Never force pitch or stretch words.
-  Recording takes 6-9 minutes for a new script, so run `voice.py` in the background; takes are saved, so changing one line only redoes its passage.
-  Check with `python3 pipeline/check_mix.py build/N build/N/voice.wav`, and again on the finished MP4: every line must be heard, and the pause table must match the punctuation.
-  If the engine is missing, run `./setup.sh`. If it cannot be installed, say so plainly on delivery; do not quietly use the old voice.
+- Voice: always `"narration": "natural", "engine": "qwen"`: Qwen3-TTS, built-in voice "Ryan", with the exact settings in `pipeline/qwen_say.py`. The user picked it by ear ("Voice 1", 27 Dec) after calling the earlier
+  Chatterbox and Kokoro narrator "just awful". Never go back to those two, and do not change its style prompt without a new sample the user has heard.
+  Pace is set in `natural.py` (`brisk`): 4.3 words a second, gaps cut to a quick breath, pitch untouched. Lines with `"quiet"` or `"calm": true` (a countdown, a whisper, the reveal) get 3.2 words a second and more air.
+  About 330 words is 83 s. Punctuate as it should be said; `pause` 0.3+ only around the two or three biggest moments, because it also starts a new recording.
+  Recording takes about 12 minutes for a new script, so run `voice.py` in the background. Takes are kept in `build/N/takes/`, so changing one line only redoes its passage.
+  It prints `misheard` and `extra` words per passage: both should be empty. Check again on the finished MP4 with `check_mix.py`.
+  If the engine is missing, run `./setup.sh`. If it cannot be installed, say so plainly on delivery; do not quietly use an old voice.
+- Characters and sets: people get `dot: 1` (small dark eyes, heavy brows). Reuse the dressed sets in `renderer/lowpoly/places.js` (`home()`, `street()`, `townhouse`, crowds). `c.light(..., rim, fill)`: keep `fill` at 0.7-1.0 indoors or faces go dark.
+  Captions are one word at a time; list the key words in the story's `"hot"` to show them in lime.
+- **See every shot:** `pipeline/shots.sh N 0.7` draws a frame every 0.7 s on big sheets in under a minute, before or after the voice exists. Look for cut-off people, hidden props and captions over the joke. Model to copy: `fake_nap.js`.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
 - Sound effects land on words: `"boom@=globe+0.1"`. Put loud or long ones (sparkle, crash) just after the word, not on it, or they cover the voice. High sounds (pop, ding, sparkle, cash, fail) wait for their word to end by themselves. `check_mix.py` lists any `covered words` by measuring them; a line that is only blank there may just be the recogniser, so trust the measurement.
   To change only the sound of a finished video: `python3 pipeline/audio.py stories/daily/N.json build/N && pipeline/mux.sh N` (seconds, no redrawing). `pipeline/finish.sh N` does the last look: heard text, file details, 16 frames.
