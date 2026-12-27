@@ -16,21 +16,21 @@
  "cast": {},
  "beats": [
   {
-   "line": "This dumbass killed off his own grandma, just to get a Friday off.",
+   "line": "So this dumbass killed off his own grandma, just to get a Friday off work.",
    "cue": "energetic, in disbelief",
    "sfx": [
     "boom@=grandma"
    ]
   },
   {
-   "line": "Josh calls his boss and goes, I can't come in. Grandma died.",
+   "line": "Josh calls his boss like, hey man, I can't come in, my grandma died.",
    "cue": "quick; fake sad on the quote",
    "sfx": [
     "chime@0"
    ]
   },
   {
-   "line": "Grandma's right there. Eating soup.",
+   "line": "Meanwhile, Grandma's right there, eating soup.",
    "cue": "dry, flat",
    "quiet": true,
    "sfx": [
@@ -38,7 +38,7 @@
    ]
   },
   {
-   "line": "And it works! Until his boss goes, I'm so sorry. What time's the funeral?",
+   "line": "And it actually works! Until his boss goes, oh man, I'm so sorry, what time's the funeral?",
    "cue": "fast, then warm and sincere",
    "pause": 0.35,
    "sfx": [
@@ -46,7 +46,7 @@
    ]
   },
   {
-   "line": "The what?",
+   "line": "Josh is like, the what?",
    "cue": "tiny, horrified",
    "quiet": true,
    "pause": 0.05,
@@ -55,14 +55,14 @@
    ]
   },
   {
-   "line": "So Josh buys a coffin.",
+   "line": "So now this idiot has to go and buy a coffin.",
    "cue": "reasonable, then deadpan",
    "sfx": [
     "boom@=coffin"
    ]
   },
   {
-   "line": "He offers Grandma forty bucks to lie in it. She says fifty, and I'm out by four. I've got bingo.",
+   "line": "And he offers Grandma forty bucks to lie in it, and she goes, make it fifty, and I'm out of there by four, I've got bingo.",
    "cue": "quick; Grandma is all business",
    "sfx": [
     "cash@=fifty",
@@ -70,12 +70,12 @@
    ]
   },
   {
-   "line": "Friday. He's expecting one guy.",
+   "line": "So it's Friday, and he's expecting, like, one guy.",
    "cue": "calm before it goes wrong",
    "rate": 0.96
   },
   {
-   "line": "The boss brings the whole fucking office.",
+   "line": "And his boss brings the whole fucking office.",
    "cue": "hit 'whole'",
    "sfx": [
     "crash@=whole",
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "line": "Flowers. A choir. Janet from accounting is on the floor, bawling. She never even met her!",
+   "line": "There's flowers, there's a choir, and Janet from accounting is on the floor, bawling, and she never even met her!",
    "cue": "building, then outraged",
    "rate": 1.06,
    "sfx": [
@@ -94,18 +94,18 @@
    ]
   },
   {
-   "line": "But Grandma? Not a twitch.",
+   "line": "But Grandma? She does not move.",
    "cue": "proud"
   },
   {
-   "line": "Then the boss says a few words. It is not a few words.",
+   "line": "Then the boss gets up to say a few words, and oh my god, he does not stop.",
    "cue": "ominous",
    "sfx": [
     "whoosh@=not"
    ]
   },
   {
-   "line": "Three thirty, he's crying. Three forty five, he's singing.",
+   "line": "By three thirty he's crying. By three forty five, he's singing.",
    "cue": "clipped, each one worse",
    "sfx": [
     "ding@0",
@@ -113,11 +113,11 @@
    ]
   },
   {
-   "line": "And Josh can see the damn clock.",
+   "line": "And Josh is just staring at the damn clock.",
    "cue": "tense",
    "pause": 0.3,
    "sfx": [
-    "heartbeat@=see"
+    "heartbeat@=staring"
    ]
   },
   {
@@ -131,20 +131,20 @@
    ]
   },
   {
-   "line": "Grandma sits up.",
+   "line": "And Grandma sits up.",
    "cue": "quieter",
    "rate": 0.9,
    "quiet": true,
    "pause": 0.35
   },
   {
-   "line": "And goes, lovely speech, sweetheart. I've got bingo.",
+   "line": "She goes, that was a lovely speech, sweetheart, but I've got bingo.",
    "cue": "sweet as anything",
    "quiet": true,
    "pause": 0.3
   },
   {
-   "line": "Everybody loses their shit. The priest goes straight out the window.",
+   "line": "Everybody loses their shit, and the priest goes straight out the window.",
    "cue": "explosive, fast",
    "rate": 1.06,
    "sfx": [
@@ -154,14 +154,14 @@
    ]
   },
   {
-   "line": "And Josh, this absolute genius, goes, it's a miracle!",
+   "line": "And Josh, this absolute genius, yells, it's a miracle!",
    "cue": "sarcastic",
    "sfx": [
     "sparkle@=miracle"
    ]
   },
   {
-   "line": "Grandma goes, miracle my ass. You owe me fifty bucks.",
+   "line": "And Grandma goes, miracle my ass, you owe me fifty bucks.",
    "cue": "flat, deadly",
    "pause": 0.3,
    "sfx": [
@@ -170,23 +170,24 @@
    ]
   },
   {
-   "line": "So yeah, Josh got his Friday off. All of them.",
+   "line": "So yeah, Josh got his Friday off. He got all of them off, actually.",
    "cue": "dry",
    "sfx": [
     "fail@=all"
    ]
   },
   {
-   "line": "And his boss needed someone who shows up, shuts up, and leaves at four.",
+   "line": "And his boss? He needed somebody who shows up, shuts up, and leaves at four.",
    "cue": "set up the last line"
   },
   {
-   "line": "Grandma starts Monday.",
+   "line": "So Grandma starts Monday.",
    "cue": "land it, no rush",
    "sfx": [
     "boom@=monday"
    ]
   }
  ],
- "rest": 0.85
+ "rest": 0.85,
+ "engine": "chat"
 }

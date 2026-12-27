@@ -17,12 +17,23 @@ def rs(a, sr, to):
 
 
 class Studio:
-    def __init__(self, models):
+    def __init__(self, models, threads=4):
         import sherpa_onnx as s
         d, z = os.path.join(models, 'supertonic', ''), os.path.join(models, 'aligner', ''); self.s = s
-        m = s.OfflineTtsModelConfig(num_threads=4); m.supertonic = s.OfflineTtsSupertonicModelConfig(**{k: d + f for k, f in dict(duration_predictor='duration_predictor.int8.onnx', text_encoder='text_encoder.int8.onnx', vector_estimator='vector_estimator.int8.onnx', vocoder='vocoder.int8.onnx', tts_json='tts.json', unicode_indexer='unicode_indexer.bin', voice_style='voice.bin').items()})
+        m = s.OfflineTtsModelConfig(num_threads=threads); m.supertonic = s.OfflineTtsSupertonicModelConfig(**{k: d + f for k, f in dict(duration_predictor='duration_predictor.int8.onnx', text_encoder='text_encoder.int8.onnx', vector_estimator='vector_estimator.int8.onnx', vocoder='vocoder.int8.onnx', tts_json='tts.json', unicode_indexer='unicode_indexer.bin', voice_style='voice.bin').items()})
         self.tts = s.OfflineTts(s.OfflineTtsConfig(model=m))
-        self.asr = s.OfflineRecognizer.from_transducer(encoder=z + 'encoder.onnx', decoder=z + 'decoder.onnx', joiner=z + 'joiner.onnx', tokens=z + 'tokens.txt', num_threads=4, decoding_method='greedy_search')
+        self.asr = s.OfflineRecognizer.from_transducer(encoder=z + 'encoder.onnx', decoder=z + 'decoder.onnx', joiner=z + 'joiner.onnx', tokens=z + 'tokens.txt', num_threads=threads, decoding_method='greedy_search')
+
+        d = os.path.join(models, 'pocket', ''); self.talk = None
+        if os.path.exists(d + 'vocab.json'):
+            import soundfile as sf
+            m = s.OfflineTtsModelConfig(num_threads=threads); m.pocket = s.OfflineTtsPocketModelConfig(lm_flow=d + 'lm_flow.onnx', lm_main=d + 'lm_main.onnx', encoder=d + 'encoder.onnx', decoder=d + 'decoder.onnx', text_conditioner=d + 'text_conditioner.onnx', vocab_json=d + 'vocab.json', token_scores_json=d + 'token_scores.json')
+            self.talk = s.OfflineTts(s.OfflineTtsConfig(model=m)); self.ref, self.refsr = sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'narrator.wav'), dtype='float32')
+
+    def chat(self, text, seed):
+        """conversational engine: its own rhythm and breaths, left alone"""
+        g = self.s.GenerationConfig(); g.reference_audio = self.ref; g.reference_sample_rate = self.refsr; g.num_steps = 5; g.extra = {'temperature': '0.7', 'max_reference_audio_len': '14', 'seed': str(seed)}
+        r = self.talk.generate(text, g); return trim(rs(np.array(r.samples, np.float32), r.sample_rate, SR))
 
     def say(self, text, sid, speed):
         g = self.s.GenerationConfig(); g.sid = sid; g.speed = speed; g.num_steps = 12; g.extra = {'lang': 'en'}
@@ -66,6 +77,7 @@ def caption(w):
     k = norm(w); return re.sub(re.escape(k), SWEAR[k], w, flags=re.I) if k in SWEAR else w.replace('{', '').replace('}', '')
 
 
+SPLIT = {'dumbass', 'fucking', 'bullshit', 'asshole', "o'clock"}   # heard as two words
 LAG = 0.02   # measured against audio with known word times
 
 
@@ -101,6 +113,47 @@ def breathe(a, words, tm, scale=1):
     seg = a[prev:].copy(); f = min(120, len(seg)); seg[:f] *= np.linspace(0, 1, f) if prev else 1; return np.concatenate(out + [seg]), new
 
 
+def trim(a):
+    e = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, 'same')); on = np.where(e > np.percentile(e, 95) * 0.04)[0]; return a[max(0, on[0] - 960):on[-1] + 2400].copy()
+
+
+def tone(a, n):
+    """n samples of the take's own quietest background, so a pause is a room and not a hole in the sound"""
+    k = 1200; e = np.convolve(a ** 2, np.ones(k), 'valid')[::120]; i = int(e.argmin()) * 120; q = a[i:i + k]; q = np.concatenate([q, q[::-1]]); return np.tile(q, n // len(q) + 1)[:n].astype(np.float32)
+
+
+JOIN = {'and', 'but', 'so', 'then', 'until', 'because', 'which', 'like', 'meanwhile'}
+
+
+def settle(a, words, tm):
+    """Leave the speaker's timing alone. Only a full stop that was run over gets room, and how much depends on the thought: it flows on, or it lands."""
+    e = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, 'same')); q = e < np.percentile(e, 95) * 0.06; r = np.random.default_rng(len(a)); out, new, prev, shift = [], [], 0, 0.0
+    for i, w in enumerate(words):
+        new.append((tm[i][0] + shift, tm[i][1] + shift))
+        if i == len(words) - 1 or w[-1] not in '.!?': continue
+        lo, hi = int(max(tm[i][0] + 0.08, tm[i + 1][0] - 0.45) * SR), int((tm[i + 1][0] + 0.06) * SR); best = (0, lo + int(np.argmin(e[lo:hi]))); c = 0
+        for k in range(lo, hi):
+            c = c + 1 if q[k] else 0
+            if c > best[0]: best = (c, k - c // 2)
+        want = (r.uniform(0.16, 0.3) if norm(words[i + 1]) in JOIN else r.uniform(0.28, 0.48)); add = int(max(0, want * SR - best[0]))
+        if add > 480: out += [a[prev:best[1]], tone(a, add)]; prev = best[1]; shift += add / SR
+    return np.concatenate(out + [a[prev:]]), new
+
+
+def extra(want, heard):
+    """how many words were said that are not in the script: conversational engines sometimes repeat or add a phrase"""
+    want = [norm(w) for w in want]; heard = [norm(h[0]) for h in heard]; sm = difflib.SequenceMatcher(None, want, heard, autojunk=False)
+    ops = [(i1, i2, j1, j2) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal' and not (i1 == i2 == j1 == 0 and j2 == 1)]   # a lone word before the start is the recogniser's
+    return sum(max(0, (j2 - j1) - (i2 - i1) - sum(want[q] in SPLIT for q in range(i1, i2))) for i1, i2, j1, j2 in ops)
+
+
+def _one(job):
+    """one take in a worker process: (score, audio, word times, misheard, melody, extra words)"""
+    models, text, say, seed = job; global _ST
+    if '_ST' not in globals(): _ST = Studio(models, 1)
+    a = _ST.chat(text, seed); tm, miss = _ST.align(a, say); m = melody(a); x = extra(say, _ST.hear(a)); return -len(miss) * 3 - x * 4 - abs(m - 3.8), a, tm, miss, m, x
+
+
 def melody(a):
     x = rs(a, SR, 16000); v = []
     for i in range(0, len(x) - 640, 320):
@@ -112,21 +165,30 @@ def melody(a):
 
 
 def narrate(story, models):
-    st = Studio(models); sid, speed = story.get('sid', 5), story.get('speed', 1.35); groups, cur = [], []
+    st = Studio(models); chat = story.get('engine') == 'chat'; sid, speed = story.get('sid', 5), story.get('speed', 1.35); groups, cur = [], []
     for i, b in enumerate(story['beats']):
         cur.append(i)
-        if b.get('pause', 0) >= 0.3 or sum(len(story['beats'][j]['line']) for j in cur) > 185: groups.append(cur); cur = []
+        if b.get('pause', 0) >= 0.3 or sum(len(story['beats'][j]['line']) for j in cur) >  (170 if chat else 185): groups.append(cur); cur = []
     if cur: groups.append(cur)
+    text_of = lambda g: [w for i in g for w in story['beats'][i]['line'].split()]
+    if chat:
+        from multiprocessing import get_context
+        takes = story.get('takes', 8); jobs = [(models, ' '.join(re.sub(r'\{[^}]+\}', 'freaking', w) for w in text_of(g)), [re.sub(r'\{[^}]+\}', 'freaking', w) for w in text_of(g)], 100 * g[0] + k + story.get('take_seed', 0)) for g in groups for k in range(takes)]
+        with get_context('spawn').Pool(min(4, os.cpu_count() or 1)) as pool: got = pool.map(_one, jobs, chunksize=1)
+        ready = {g[0]: max(got[n * takes:(n + 1) * takes], key=lambda r: r[0]) for n, g in enumerate(groups)}
+        bad = [text_of(g) for g in groups if ready[g[0]][5] > 1]
+        if bad: raise SystemExit(f'narrator keeps repeating or adding words, reword these lines: {[" ".join(b) for b in bad]}')
     t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []
     for g in groups:
         ws = [w for i in g for w in story['beats'][i]['line'].split()]; text = ' '.join(re.sub(r'\{[^}]+\}', 'freaking', w) for w in ws); say = text.split(); best = None
-        for take in range(story.get('takes', 6)):
+        for take in range(0 if chat else story.get('takes', 6)):
             a = tighten(st.say(text, sid, speed * story['beats'][g[0]].get('rate', 1))); tm, miss = st.align(a, say); m = melody(a); score = -len(miss) * 3 - abs(m - 3.8)
             if best is None or score > best[0]: best = (score, a, tm, miss, m)
-        _, a, tm, miss, m = best; print(f'{len(a)/SR:5.1f}s melody {m:.1f} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = breathe(a, ws, tm, story.get('rest', 1))
+        if chat: best = ready[g[0]]; say = text.split()
+        _, a, tm, miss, m = best[:5]; print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.12 if chat else 0.4
         q = 0; s0 = 0.0
         for x, i in enumerate(g):
-            n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0) + (0.4 if x == len(g) - 1 and i < len(story['beats']) - 1 else 0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR
+            n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0) + (gap if x == len(g) - 1 and i < len(story['beats']) - 1 else 0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR
             if x < len(g) - 1:   # cut in the quietest spot next to the boundary
                 lo = int(max(tm[q + n - 1][0] + 0.06, s1 - 0.12) * SR); hi = int((s1 + 0.02) * SR); e = np.convolve(a[lo:hi] ** 2, np.ones(240), 'same'); s1 = (lo + int(e.argmin())) / SR
             seg = a[int(s0 * SR):int(s1 * SR)].copy()
@@ -135,5 +197,5 @@ def narrate(story, models):
                 if '{' in w:
                     c0, c1 = max(0, int((u - 0.03) * SR)), min(len(seg), int((v - 0.005) * SR)); k = np.arange(c1 - c0); seg[c0:c1] = 0.16 * np.sin(2 * np.pi * 1000 * k / SR) * np.minimum(1, np.minimum(k, k[::-1]) / 144)
                 W.append({'w': caption(w), 's': round(t + u, 3), 'e': round(t + v, 3)})
-            out += [seg, np.zeros(int(pause * SR), np.float32)]; d = (len(seg) + int(pause * SR)) / SR; B[i] = {'start': round(t if i else 0.0, 3), 'end': round(t + d, 3), 'voice': 'natural'}; t += d; q += n; s0 = s1
+            out += [seg, quiet(int(pause * SR))]; d = (len(seg) + int(pause * SR)) / SR; B[i] = {'start': round(t if i else 0.0, 3), 'end': round(t + d, 3), 'voice': 'natural'}; t += d; q += n; s0 = s1
     return np.concatenate(out), W, B

@@ -55,10 +55,12 @@ Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/s
 - 20-25 beats, 60-70 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
 - People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
 - `"quiet": true` cuts the music for awkward silences. Swearing is spoken aloud; captions soften it automatically.
-- Voice: always `"narration": "natural"`, `"speed": 1.4, "rest": 0.85` (`pipeline/natural.py`; `rest` scales every pause, `rate` on the first beat of a passage changes that passage's speed, `cue` is a performance note that is never read out).
-  The user asked for unhurried speech: a full stop gets about 0.5 s, a comma 0.2 s (`breathe()` does this from the punctuation, so punctuate the way it should be said). Cut words to save time; never take `rest` below 0.85. Never force pitch or stretch words: the user rejected both line-by-line narration ("static")
-  and hand-directed pitch (unnatural). Let the writing and punctuation carry it. `pause` 0.3+ only for real silences; keep a punchline in the same passage as its set-up.
-  Read the "misheard" list in the log: rewrite any line that keeps failing.
+- Voice: always `"narration": "natural", "engine": "chat"` (`pipeline/natural.py`): a conversational engine that keeps its own rhythm and breaths. The user called the older
+  version robotic because every pause was cut and replaced by silences of fixed length with the voice sped up. Never go back to that: no `speed`, `rest` or `rate`, no pause at every comma.
+  Write for the ear: flowing sentences joined with and / but / so / like, the way someone tells a friend. Strings of clipped fragments ("Grandma died. Eating soup.") sound robotic in any voice;
+  keep one or two tiny lines for real comic beats. `pause` 0.3+ only for a real silence before or after a big moment. Never force pitch or stretch words.
+  Read the log: "misheard" should be near empty and "extra" 0-1. The run stops if the narrator repeats itself; echoing phrases ("a few words, and it is not a few words") cause that, so reword.
+  Recording takes about 3 minutes, so run it in the background.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
 - Sound effects land on words: `"boom@=globe+0.1"`.
 - Look and motion: soft vinyl-toy characters. Springs in `main.js` smooth every pose and face change, lips follow the voice (`o.talk`), so staging only sets target poses: change
@@ -72,7 +74,7 @@ Sound like a real person telling a friend the most ridiculous thing they've ever
 - **Hook:** the first sentence is the strongest genuine moment of the story. No greeting, no intro, no character description. A different hook shape every video.
 - **Order:** hook, only the context needed, escalation, a narrator reaction, a new development, climax, ending. Every line advances, escalates, reveals or gets a reaction; delete the rest.
 - **Swearing:** fuck, shit, hell, dumbass, bullshit, asshole, bastard, damn. Natural and varied, for disbelief, anger or a reveal; strongest at the biggest moments. Not in every sentence, and never the same construction twice.
-- **Spoken rhythm:** short and medium sentences, contractions, fragments, the odd rhetorical question. Vary the openings. Quick through routine detail, slower just before a reveal, then straight back to pace. Don't shout every line.
+- **Spoken rhythm:** short and medium sentences that run into each other, contractions, a rare fragment, the odd rhetorical question. Vary the openings. Quick through routine detail, slower just before a reveal, then straight back to pace. Don't shout every line.
 - **Open loops:** only ones the story pays off. No fake cliffhangers and no random twists.
 - **Pictures:** never say a reveal before it is on screen, don't describe what is already visible, and leave room for a reaction shot.
 - **Banned:** "But here's the thing", "Little did he know", motivational lines, constant outrage, stacked adjectives, explaining a joke, summaries.
