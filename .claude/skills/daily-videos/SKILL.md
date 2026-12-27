@@ -5,8 +5,10 @@ description: Makes finished vertical story videos (script, voiceover, animation,
 
 # Daily videos
 
-One run = **3 new videos**, unless asked for a different number: 2 inked cartoons telling TRUE stories
-(`"style": "cartoon"`) and 1 blocky 3D fictional drama (no `style` key, format in `video-studio/README.md`).
+One run = **3 new videos**, unless asked for a different number, all in the low-poly 3D comedy style (`"style": "lowpoly"`,
+see "Comedy style" below). The user rejected the inked cartoons, so use those or the older blocky 3D style only when asked.
+Steps 3 and the "Cartoon format" section apply only to true stories and cartoons. Three good videos beat three rushed ones:
+if time runs short, deliver fewer and say so.
 The user wants to do nothing except download. Never stop to ask; choose and carry on.
 
 ## Steps
@@ -26,11 +28,12 @@ The user wants to do nothing except download. Never stop to ask; choose and carr
    `build/N/sheet_*.jpg`. Fix cropped faces, props covering faces, popups over faces, empty shots and pictures that don't match the line. Re-check.
    (The first popup frame can look tiny: it is mid-animation.)
 6. **Render:** `./make_video.sh stories/daily/N.json --workers 4 > build/N.log 2>&1`, one at a time, in the background.
-   A cartoon takes about 1-2 minutes, a blocky 3D one about 5-8.
+   A low-poly 3D one takes about 6-8 minutes, a blocky one 5-8, a cartoon 1-2.
 7. **Check the file:** `ffprobe` shows video and audio, 1206x2622, and a length matching `timeline.json`. Look at 3-4 frames from the MP4.
 8. **Deliver:** SendUserFile with all the MP4s, then for each video its title, post caption and hashtags, ready to paste.
    Never commit MP4s: the repository is public.
-9. **Save the scripts:** commit only `stories/daily/*.json` (that is what prevents repeats) and push. If the push fails, still deliver and say so.
+9. **Save the work:** commit and push each video's `stories/daily/*.json`, its staging in `renderer/lowpoly/stories/*.js` (without it the video
+   cannot be remade), any engine changes, and a line in the `PROJECT_NOTES.md` log. If the push fails, still deliver, say so first and send a patch.
 
 If one video cannot be made, deliver the others and say plainly which failed and why.
 
