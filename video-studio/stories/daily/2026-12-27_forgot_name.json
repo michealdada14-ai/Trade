@@ -1,0 +1,131 @@
+{
+ "style": "lowpoly",
+ "module": "forgot_name",
+ "title": "He forgot his coworker's name. That was six years ago.",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "funny",
+ "bpm": 110,
+ "tail": 1.4,
+ "post": {
+  "caption": "Whose name have you been avoiding? 😬",
+  "hashtags": "#funny #storytime #work #coworker #awkward #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "He's about to give a speech at her wedding, and he doesn't know her fucking name.",
+   "sfx": [
+    "boom@=name+0.3"
+   ]
+  },
+  {
+   "line": "They met at work, six years ago. She said it once. A phone rang.",
+   "sfx": [
+    "chime@=rang"
+   ]
+  },
+  {
+   "line": "And you get about a week to ask again. After that, you're screwed."
+  },
+  {
+   "line": "So he calls her \"buddy\". For six years.",
+   "pause": 0.3,
+   "sfx": [
+    "fail@=years+0.2"
+   ]
+  },
+  {
+   "line": "He tries everything. He hands her his phone, and goes, \"Put your number in.\""
+  },
+  {
+   "line": "She saves it as, \"Me.\"",
+   "sfx": [
+    "ding@=me+0.3"
+   ]
+  },
+  {
+   "line": "He asks her, \"How do you spell your name again?\" And she says, \"The normal way.\""
+  },
+  {
+   "line": "So he looks at her coffee cup. It says, \"Greg.\"",
+   "sfx": [
+    "pop@=greg+0.3"
+   ]
+  },
+  {
+   "line": "He nearly calls her Greg.",
+   "pause": 0.3
+  },
+  {
+   "line": "And she's lovely! She remembers his birthday. She brings him soup when he's sick."
+  },
+  {
+   "line": "Then one day she hugs him, and she says, \"You're my best friend. Will you do the speech?\"",
+   "sfx": [
+    "heartbeat@=speech+0.3"
+   ]
+  },
+  {
+   "line": "So now it's the wedding. He checks the invitation. It says, \"The happy couple.\"",
+   "sfx": [
+    "pop@=couple+0.3"
+   ]
+  },
+  {
+   "line": "He checks the cake. It says, \"Mr. and Mrs.\"",
+   "sfx": [
+    "pop@=cake+0.3"
+   ]
+  },
+  {
+   "line": "Oh, come on!",
+   "pause": 0.3
+  },
+  {
+   "line": "He stands up. Two hundred people. He's got the damn microphone.",
+   "sfx": [
+    "heartbeat@=people"
+   ]
+  },
+  {
+   "line": "And he goes, \"What can I say about, this woman?\""
+  },
+  {
+   "line": "He talks for nine minutes. He never says it once. Everybody's in tears."
+  },
+  {
+   "line": "She runs up, she grabs him, and she says, \"That was so beautiful.\"",
+   "sfx": [
+    "sparkle@=beautiful+0.4"
+   ]
+  },
+  {
+   "line": "\"Thank you so much, Marcus.\"",
+   "pause": 0.4,
+   "sfx": [
+    "ding@=marcus+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "His name is Steve.",
+   "pause": 0.5,
+   "sfx": [
+    "boom@=steve+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "He looks at her. She looks at him.",
+   "quiet": true
+  },
+  {
+   "line": "And they both go, \"Buddy!\"",
+   "sfx": [
+    "laugh@=buddy+0.4"
+   ]
+  }
+ ]
+}

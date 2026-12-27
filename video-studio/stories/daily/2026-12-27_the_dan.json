@@ -1,0 +1,139 @@
+{
+ "style": "lowpoly",
+ "module": "the_dan",
+ "title": "He hated his haircut, but he said 'I love it'",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "funny",
+ "bpm": 114,
+ "tail": 1.4,
+ "post": {
+  "caption": "Be honest: have you ever told a barber you loved it? 💇",
+  "hashtags": "#funny #storytime #barber #haircut #badhaircut #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "This man has the worst haircut in the world, and it's named after him.",
+   "sfx": [
+    "boom@=haircut+0.4"
+   ]
+  },
+  {
+   "line": "He asks for a trim. And the barber goes, \"Trust me.\"",
+   "sfx": [
+    "ding@=trust+0.5"
+   ]
+  },
+  {
+   "line": "Forty minutes later, he spins the chair around.",
+   "pause": 0.35,
+   "sfx": [
+    "whoosh@=spins"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Holy shit.",
+   "pause": 0.3,
+   "sfx": [
+    "crash@0.5"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "It looks like he lost a fight with a lawnmower."
+  },
+  {
+   "line": "The barber's smiling. He goes, \"So? What do you think?\""
+  },
+  {
+   "line": "And Dan, who wants to cry, says what we all say. \"I love it.\"",
+   "sfx": [
+    "sparkle@=love+0.5"
+   ]
+  },
+  {
+   "line": "He tips him twenty bucks! Then he cries in the car.",
+   "sfx": [
+    "cash@=bucks+0.2"
+   ]
+  },
+  {
+   "line": "But the barber's so proud, he puts Dan's photo in the window.",
+   "sfx": [
+    "pop@=window+0.2"
+   ]
+  },
+  {
+   "line": "And he gives it a name. He calls it, \"The Dan.\"",
+   "pause": 0.3,
+   "sfx": [
+    "ding@=dan+0.2"
+   ]
+  },
+  {
+   "line": "The next day, some kid walks in, points at it, and goes, \"Give me that one.\""
+  },
+  {
+   "line": "By the weekend, the whole damn town's got it. The mailman. The mayor. A baby!",
+   "sfx": [
+    "pop@=mailman+0.3",
+    "pop@=mayor+0.3",
+    "pop@=baby+0.3"
+   ]
+  },
+  {
+   "line": "Dan can't even leave the house. People keep shaking his hand."
+  },
+  {
+   "line": "So he drives two hours, to a city where nobody knows him, and he finds a new barber.",
+   "sfx": [
+    "whoosh@=drives"
+   ]
+  },
+  {
+   "line": "He sits down, and says, \"Please. Fix this.\"",
+   "pause": 0.3
+  },
+  {
+   "line": "And the new guy goes very quiet. He says, \"Oh my god. It's you.\"",
+   "sfx": [
+    "heartbeat@=quiet"
+   ]
+  },
+  {
+   "line": "There's a poster. There's a fucking poster!",
+   "sfx": [
+    "boom@=poster+0.3"
+   ]
+  },
+  {
+   "line": "Ten years later, the old barber's retiring. So Dan goes to say goodbye.",
+   "sfx": [
+    "chime@0.2"
+   ]
+  },
+  {
+   "line": "And he finally asks him. \"Why did you do it? What were you thinking?\"",
+   "quiet": true
+  },
+  {
+   "line": "The old man looks at the floor, and says, \"Honestly? I sneezed.\"",
+   "pause": 0.5,
+   "sfx": [
+    "fail@=sneezed+0.4"
+   ]
+  },
+  {
+   "line": "Dan looks at him. He looks in the mirror."
+  },
+  {
+   "line": "And he goes, \"Same again, please.\"",
+   "sfx": [
+    "ding@=please+0.3"
+   ]
+  }
+ ]
+}

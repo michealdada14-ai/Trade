@@ -1,0 +1,145 @@
+{
+ "style": "lowpoly",
+ "module": "the_beep",
+ "title": "He destroyed his whole house because of one little beep",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "tense",
+ "bpm": 108,
+ "tail": 1.4,
+ "post": {
+  "caption": "You know that beep. 🔋",
+  "hashtags": "#funny #storytime #smokealarm #beep #house #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "This man destroyed his entire house, because of one little beep.",
+   "sfx": [
+    "ding@=beep+0.3"
+   ]
+  },
+  {
+   "line": "It's three in the morning. He's fast asleep. And then he hears it.",
+   "pause": 0.4,
+   "sfx": [
+    "ding@=it+0.4"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "You know that noise. That's a smoke alarm with a dying battery."
+  },
+  {
+   "line": "So he climbs up, he rips the battery out, and he goes back to bed.",
+   "pause": 0.4,
+   "sfx": [
+    "pop@=out+0.1"
+   ]
+  },
+  {
+   "line": "Beep!",
+   "pause": 0.3,
+   "sfx": [
+    "ding@=beep+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "There's no battery in it! What the hell is beeping?"
+  },
+  {
+   "line": "So he smashes the alarm. He puts the pieces in the freezer. And he gets back into bed.",
+   "pause": 0.4,
+   "sfx": [
+    "crash@=smashes+0.3"
+   ]
+  },
+  {
+   "line": "Beep!",
+   "pause": 0.3,
+   "sfx": [
+    "ding@=beep+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Now he's got a hammer, because he thinks it's in the walls.",
+   "sfx": [
+    "heartbeat@=hammer+0.2"
+   ]
+  },
+  {
+   "line": "By sunrise, there are no walls.",
+   "sfx": [
+    "crash@=walls+0.2"
+   ]
+  },
+  {
+   "line": "His wife comes down, and goes, \"What the fuck are you doing?\" And he whispers, \"Listen.\"",
+   "pause": 0.3,
+   "quiet": true
+  },
+  {
+   "line": "Nothing. Not a sound. She thinks he's lost his mind.",
+   "quiet": true
+  },
+  {
+   "line": "The second she leaves the room.",
+   "pause": 0.35,
+   "quiet": true
+  },
+  {
+   "line": "Beep!",
+   "pause": 0.3,
+   "sfx": [
+    "ding@=beep+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Day three. He's ripped up the floor. He's stopped washing. He's having a fist fight with the fridge.",
+   "sfx": [
+    "punch@=fight+0.2",
+    "punch@=fridge+0.2"
+   ]
+  },
+  {
+   "line": "Day five. The roof's gone. The neighbors brought chairs.",
+   "sfx": [
+    "crash@=gone+0.2"
+   ]
+  },
+  {
+   "line": "And he's sitting there in the dirt, where his kitchen used to be. And it's quiet. It's finally quiet!",
+   "quiet": true
+  },
+  {
+   "line": "He's crying. He's laughing. He won!",
+   "sfx": [
+    "sparkle@=won+0.2"
+   ]
+  },
+  {
+   "line": "And his wife goes, \"Babe? What time is it?\"",
+   "pause": 0.3,
+   "quiet": true
+  },
+  {
+   "line": "So he looks down at his watch.",
+   "pause": 0.6,
+   "sfx": [
+    "heartbeat@=watch+0.1"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Beep!",
+   "sfx": [
+    "ding@=beep+0.3"
+   ],
+   "quiet": true
+  }
+ ]
+}

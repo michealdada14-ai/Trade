@@ -1,0 +1,131 @@
+{
+ "style": "lowpoly",
+ "module": "stuck_gym",
+ "title": "He got stuck at the gym and was too embarrassed to say help",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "funny",
+ "bpm": 120,
+ "tail": 1.4,
+ "post": {
+  "caption": "Would you ask for help or start a class? 😂",
+  "hashtags": "#funny #storytime #gym #gymfail #embarrassing #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "This guy's been stuck under a bar for nine hours, because he's too embarrassed to say, \"Help.\"",
+   "sfx": [
+    "boom@=stuck+0.4"
+   ]
+  },
+  {
+   "line": "It's his first day at the gym, and he wants to look like he knows what the hell he's doing."
+  },
+  {
+   "line": "So he copies the biggest guy in there. Same bench. Same weight.",
+   "sfx": [
+    "punch@=weight+0.3"
+   ]
+  },
+  {
+   "line": "The bar comes down. The bar does not go back up.",
+   "pause": 0.4,
+   "sfx": [
+    "crash@=down+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Now it's just lying on his chest."
+  },
+  {
+   "line": "A girl walks past, and goes, \"Are you okay?\""
+  },
+  {
+   "line": "And Ben says, \"Yeah. Just resting.\"",
+   "sfx": [
+    "ding@=resting+0.4"
+   ]
+  },
+  {
+   "line": "Resting! Under a hundred kilos!",
+   "pause": 0.3
+  },
+  {
+   "line": "An hour goes by. He can't feel his arms. He shuts his eyes, so nobody asks any questions."
+  },
+  {
+   "line": "Then the big guy stops, and stares at him, and goes, \"Bro. Is that a breathing thing?\""
+  },
+  {
+   "line": "And Ben's got no air left, so he just whispers, \"Yes.\"",
+   "pause": 0.35,
+   "sfx": [
+    "pop@=yes+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "So the big guy lies down on the next bench, and puts a bar on his own chest.",
+   "sfx": [
+    "punch@=chest+0.2"
+   ]
+  },
+  {
+   "line": "By lunchtime, there's twelve of them.",
+   "sfx": [
+    "boom@=twelve+0.3"
+   ]
+  },
+  {
+   "line": "Nobody's moving. Somebody lights a candle.",
+   "sfx": [
+    "sparkle@=candle+0.3"
+   ]
+  },
+  {
+   "line": "The manager walks in, and says, \"What the fuck is this?\""
+  },
+  {
+   "line": "And the girl goes, \"Shh! It's a class.\"",
+   "pause": 0.3
+  },
+  {
+   "line": "By Friday, it's eighty bucks a month. There's a waiting list!",
+   "sfx": [
+    "cash@=month+0.2"
+   ]
+  },
+  {
+   "line": "Then a lady from a magazine leans in, and asks Ben for his secret."
+  },
+  {
+   "line": "And he finally says it. \"Please, help me.\"",
+   "pause": 0.4,
+   "sfx": [
+    "heartbeat@0.2"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "She writes it down. She's crying. She goes, \"That's so powerful.\"",
+   "sfx": [
+    "pencil@=down+0.2"
+   ]
+  },
+  {
+   "line": "It's on the T-shirts now.",
+   "sfx": [
+    "cash@=now+0.2"
+   ]
+  },
+  {
+   "line": "He's still under there.",
+   "sfx": [
+    "fail@=there+0.3"
+   ]
+  }
+ ]
+}
