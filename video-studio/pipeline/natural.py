@@ -23,7 +23,8 @@ class Studio:
         d, z = os.path.join(models, 'supertonic', ''), os.path.join(models, 'aligner', ''); self.s = s
         m = s.OfflineTtsModelConfig(num_threads=threads); m.supertonic = s.OfflineTtsSupertonicModelConfig(**{k: d + f for k, f in dict(duration_predictor='duration_predictor.int8.onnx', text_encoder='text_encoder.int8.onnx', vector_estimator='vector_estimator.int8.onnx', vocoder='vocoder.int8.onnx', tts_json='tts.json', unicode_indexer='unicode_indexer.bin', voice_style='voice.bin').items()})
         self.tts = s.OfflineTts(s.OfflineTtsConfig(model=m))
-        self.asr = s.OfflineRecognizer.from_transducer(encoder=z + 'encoder.onnx', decoder=z + 'decoder.onnx', joiner=z + 'joiner.onnx', tokens=z + 'tokens.txt', num_threads=threads, decoding_method='greedy_search')
+        k = os.path.join(models, 'parakeet', ''); self.good = os.path.exists(k + 'encoder.int8.weights') and os.path.exists(k + 'tokens.txt'); self.lag = PLAG if self.good else LAG   # Parakeet hears fast speech and swearing word for word
+        self.asr = s.OfflineRecognizer.from_transducer(encoder=k + 'encoder.int8.onnx', decoder=k + 'decoder.int8.onnx', joiner=k + 'joiner.int8.onnx', tokens=k + 'tokens.txt', model_type='nemo_transducer', num_threads=threads) if self.good else s.OfflineRecognizer.from_transducer(encoder=z + 'encoder.onnx', decoder=z + 'decoder.onnx', joiner=z + 'joiner.onnx', tokens=z + 'tokens.txt', num_threads=threads, decoding_method='greedy_search')
 
 
     def say(self, text, sid, speed):
@@ -36,13 +37,18 @@ class Studio:
         for tk, t in zip(st.result.tokens, st.result.timestamps):
             if tk[0] in ' ▁' or not out: out.append([tk.strip(' ▁').lower(), t - 0.3])
             else: out[-1][0] += tk.lower()
-        return [o for o in out if o[0]]
+        out = [[NUM.get(re.sub(r'[^0-9]', '', w), w), t] for w, t in out]; return [o for o in out if norm(o[0])]
 
     def align(self, a, words):
         """start/end per word: matched words anchor, the rest are spread between anchors by length"""
         h = self.hear(a); want = [norm(w) for w in words]; sm = difflib.SequenceMatcher(None, want, [x[0] for x in h], autojunk=False); st = [None] * len(words)
         for b in sm.get_matching_blocks():
-            for q in range(b.size): st[b.a + q] = max(0, h[b.b + q][1] + LAG)
+            for q in range(b.size): st[b.a + q] = max(0, h[b.b + q][1] + self.lag)
+        if self.good:   # a word heard a little differently ("you've" as "you") is not a slip
+            for op, i1, i2, j1, j2 in sm.get_opcodes():
+                if op == 'replace' and i2 - i1 == j2 - j1:
+                    for q in range(i2 - i1):
+                        if difflib.SequenceMatcher(None, want[i1 + q], norm(h[j1 + q][0])).ratio() >= 0.65: st[i1 + q] = max(0, h[j1 + q][1] + self.lag)
         miss = [want[i] for i in range(len(want)) if st[i] is None and want[i] not in SWEAR]   # the recogniser does not know swear words
         e = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, 'same')); on = np.where(e > np.percentile(e, 95) * 0.05)[0]; first, last = on[0] / SR, on[-1] / SR
         if st[0] is None: st[0] = first
@@ -70,6 +76,8 @@ def caption(w):
 
 SPLIT = {'dumbass', 'fucking', 'bullshit', 'asshole', "o'clock"}   # heard as two words
 LAG = 0.02   # measured against audio with known word times
+PLAG = -0.02   # it reports words 0.04 s later than the first recogniser (446 words compared)
+NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '20': 'twenty', '30': 'thirty', '40': 'forty', '50': 'fifty', '100': 'hundred'}
 
 
 def tighten(a, breath=0.15):
@@ -181,7 +189,7 @@ def record(models, build, passages, takes, seed0, engine='chat', calm=()):
         if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
         for g, ws in bad:
             for k in ks:
-                a, sr = sf.read(name(ws, k), dtype='float32'); a = (brisk(a, sr, len(ws), 3.2, 0.34) if g in calm else brisk(a, sr, len(ws))) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
+                a, sr = sf.read(name(ws, k), dtype='float32'); a = (brisk(a, sr, len(ws), 3.2, 0.34) if g in calm else brisk(a, sr, len(ws))) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); slow = max(0, (3.2 if g in calm else 4.3) - len(ws) / (len(a) / SR)) if qwen else 0; r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m) - slow * 4, a, tm, miss, m, x)   # a take that drags loses to one at the chosen pace
                 if g not in best or r[0] > best[g][0]: best[g] = r
                 never[g] = set(miss) & never.get(g, set(miss))
         bad = [(g, ws) for g, ws in bad if best[g][5] or (best[g][3] and not (done >= 4 and set(best[g][3]) <= never[g]))]   # a word missed in every take is one the recogniser does not know, so more takes will not help

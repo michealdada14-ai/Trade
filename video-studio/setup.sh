@@ -20,6 +20,8 @@ if [ ! -s models/chatterbox/ready ]; then (
   python3 -m venv models/cbenv && models/cbenv/bin/pip install -q chatterbox-tts==0.1.7 "setuptools<81" &&
   models/cbenv/bin/python -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox-turbo', revision='749d1c1a46eb10492095d68fbcf55691ccf137cd', local_dir='models/chatterbox', token=False, allow_patterns=['t3_turbo_v1.safetensors', 's3gen_meanflow.safetensors', 've.safetensors', '*.json', '*.txt', 'conds.pt'])" &&
   echo ok > models/chatterbox/ready ) || echo "WARNING: voice engine not installed"; fi
+# better listening for the voice check: hears fast speech and swearing (Parakeet TDT 0.6b v2, CC-BY-4.0)
+if [ ! -s models/parakeet/tokens.txt ]; then mkdir -p models/parakeet; curl -sL $SH/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 | tar xj -C models/parakeet --strip-components=1; rm -rf models/parakeet/test_wavs; fi
 # the narrator the user chose on 27 Dec: Qwen3-TTS, voice "Ryan" (Apache 2.0, about 11 GB with its own Python). Needs huggingface.co allowed. Never stops the rest of the setup.
 if [ ! -s models/qwen/CustomVoice/ready ]; then (
   python3 -m venv models/qwenenv && models/qwenenv/bin/python -m pip install -q qwen-tts==0.1.1 &&
