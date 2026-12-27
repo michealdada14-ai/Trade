@@ -1,0 +1,198 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "hot_plate",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "The waiter said the plate was hot, so you touched it",
+ "takes": 2,
+ "post": {
+  "caption": "Be honest, you touch it every time 🍽️",
+  "hashtags": "#funny #storytime #restaurant #waiter #relatable #animation #family"
+ },
+ "beats": [
+  {
+   "line": "The waiter puts down your lasagna, and goes, \"Careful, hot plate.\" So you touch it.",
+   "sfx": [
+    "ding@=touch*0.4"
+   ]
+  },
+  {
+   "line": "Because a plate's not hot till you've checked that shit yourself."
+  },
+  {
+   "line": "Steam comes out of your ears. You go, \"It's fine.\"",
+   "sfx": [
+    "whoosh@=steam*0.6"
+   ]
+  },
+  {
+   "line": "Nobody in the history of restaurants has ever admitted it was hot."
+  },
+  {
+   "line": "Now your dad's got to check. He uses two fingers, because he's a fucking man."
+  },
+  {
+   "line": "His mustache curls up like a party blower. \"That's nothing,\" he says.",
+   "sfx": [
+    "pop@=curls"
+   ]
+  },
+  {
+   "line": "Your grandma puts her whole hand on it, and asks if the heating's on."
+  },
+  {
+   "line": "The waiter stands there, with his little oven glove. Thirty years, and not one asshole's ever listened.",
+   "quiet": true
+  },
+  {
+   "line": "A guy in the corner's down on one knee. He goes, \"Hold that thought,\" and comes over."
+  },
+  {
+   "line": "So the waiter puts up a sign. Do not touch.",
+   "sfx": [
+    "punch@=sign*0.5"
+   ]
+  },
+  {
+   "line": "Oh, you poor bastard.",
+   "quiet": true,
+   "pause": 0.3
+  },
+  {
+   "line": "A bus pulls over. Sixty people get off, touch it, and get back on.",
+   "sfx": [
+    "whoosh@=bus*0.5"
+   ]
+  },
+  {
+   "line": "The smoke alarm goes off. Nine firefighters run in, and take off nine gloves.",
+   "sfx": [
+    "chime@=alarm",
+    "crash@=run*0.3"
+   ]
+  },
+  {
+   "line": "By Sunday the damn thing's glowing, and your grandma's sunbathing next to it."
+  },
+  {
+   "line": "The whole town's calling the waiter a liar. So he takes your ass to court.",
+   "sfx": [
+    "boom@=court"
+   ]
+  },
+  {
+   "line": "The judge wants to see the plate. The waiter goes, \"If it's not hot, you carry it.\""
+  },
+  {
+   "line": "Nobody fucking moves.",
+   "quiet": true,
+   "pause": 0.3
+  },
+  {
+   "line": "So the court comes to the restaurant. The judge bangs a breadstick.",
+   "sfx": [
+    "punch@=bangs"
+   ]
+  },
+  {
+   "line": "Your dad swears it's not hot, with his hand in the ice bucket."
+  },
+  {
+   "line": "The jury has to check. Twelve people, whistling like kettles.",
+   "sfx": [
+    "whoosh@=whistling*0.7"
+   ]
+  },
+  {
+   "line": "A little girl goes, \"He said it was hot. So I didn't touch it.\"",
+   "quiet": true
+  },
+  {
+   "line": "Everybody looks at her like she's from another planet."
+  },
+  {
+   "line": "Your turn. One hand on the menu. The judge goes, \"Is it hot?\"",
+   "quiet": true,
+   "sfx": [
+    "heartbeat@=menu"
+   ],
+   "pause": 0.35
+  },
+  {
+   "line": "You look at the waiter, and his little glove, and you go, \"Yeah. It's hot.\"",
+   "quiet": true,
+   "calm": true,
+   "pause": 0.35
+  },
+  {
+   "line": "Holy shit, the place goes nuts! Firefighters are crying. The guy in the corner gets a yes.",
+   "sfx": [
+    "sparkle@=nuts*0.6"
+   ]
+  },
+  {
+   "line": "The waiter hangs up his glove, and walks out the door, a free man.",
+   "pause": 0.3
+  },
+  {
+   "line": "You take one bite.",
+   "quiet": true,
+   "pause": 0.4
+  },
+  {
+   "line": "And you go, \"Excuse me? This is cold.\"",
+   "quiet": true,
+   "calm": true,
+   "sfx": [
+    "boom@=cold+0.2"
+   ]
+  }
+ ],
+ "hot": [
+  "lasagna",
+  "touch",
+  "check",
+  "steam",
+  "fine",
+  "history",
+  "fucking",
+  "curls",
+  "grandma",
+  "heating",
+  "glove",
+  "listened",
+  "knee",
+  "thought",
+  "sign",
+  "bus",
+  "sixty",
+  "firefighters",
+  "gloves",
+  "glowing",
+  "sunbathing",
+  "liar",
+  "court",
+  "carry",
+  "moves",
+  "breadstick",
+  "bucket",
+  "kettles",
+  "girl",
+  "planet",
+  "menu",
+  "hot",
+  "nuts",
+  "yes",
+  "free",
+  "bite",
+  "cold"
+ ]
+}

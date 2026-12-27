@@ -9,18 +9,30 @@
  "created": "2026-12-27T11:02:35+00:00",
  "stages": {
   "script": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T11:02:35+00:00",
-   "t0": 1798369355.976231
+   "seconds": 128,
+   "tokens": 0,
+   "measured": {
+    "lines": 28,
+    "words": 342,
+    "swears": 8,
+    "you": 17,
+    "first_line_words": 15
+   },
+   "why": []
   },
   "facts": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:04:43+00:00",
+   "t0": 1798369483.790803
   },
   "review_script": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:04:43+00:00",
+   "t0": 1798369483.8348253
   },
   "approval": {
    "state": "waiting",
@@ -60,5 +72,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T11:02:35+00:00"
+ "updated": "2026-12-27T11:04:43+00:00"
 }
