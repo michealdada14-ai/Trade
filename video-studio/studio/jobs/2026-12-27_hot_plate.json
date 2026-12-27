@@ -149,16 +149,24 @@
    }
   },
   "animation": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 1254,
+   "tokens": 311260,
+   "measured": {
+    "scenes": 27,
+    "pictures_checked": 170,
+    "seconds_per_shot": 0.73,
+    "brightness": 122
+   }
+  },
+  "edit": {
    "state": "working",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T15:52:07+00:00",
-   "t0": 1798386727.604281
-  },
-  "edit": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "since": "2026-12-27T16:13:01+00:00",
+   "t0": 1798387981.3375826
   },
   "qc": {
    "state": "waiting",
@@ -176,7 +184,7 @@
   "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person",
   "back to art: photos, coat, window hands, grandma's skirt"
  ],
- "updated": "2026-12-27T15:52:07+00:00",
+ "updated": "2026-12-27T16:13:01+00:00",
  "sent_back": {
   "review_script": 2,
   "review_art": 1

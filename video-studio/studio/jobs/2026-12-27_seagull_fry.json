@@ -84,7 +84,7 @@
    "tries": 1,
    "why": [],
    "seconds": 15725,
-   "tokens": 0,
+   "tokens": 281240,
    "measured": {
     "stills": 41,
     "things_drawn": 41,
@@ -164,7 +164,7 @@
  "notes": [
   "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds"
  ],
- "updated": "2026-12-27T16:12:24+00:00",
+ "updated": "2026-12-27T16:13:01+00:00",
  "sent_back": {
   "review_script": 1
  }
