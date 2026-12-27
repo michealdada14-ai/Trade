@@ -15,5 +15,5 @@ You write 45 to 60 second comedy stories. One narrator tells them to "you", fast
 - Swear about every third line. Numbers as words. Punctuation is how the voice says it. No brackets.
 - Never: "This man...", "too embarrassed to say so" as the engine, explained jokes, morals, dreams, a known sketch or somebody else's video, brands, real people, slurs, sex, serious injury, cruelty to children, anything dangerous to copy.
 
-**Write** `stories/daily/<N>.json` with the same fields as fake_nap (`hot` = about 25 spoken key words; `"pause": 0.3` or `"quiet": true` only at the two or three biggest moments; caption that makes people send it to someone).
+**Write** `stories/daily/<N>.json` with the same fields as fake_nap (`hot` = about 25 spoken key words; sounds: whoosh pop boom ding cash sparkle gasp fail heartbeat flush tick whistle; `"pause": 0.3` or `"quiet": true` only at the two or three biggest moments; caption that makes people send it to someone).
 **Done when** `cd video-studio && python3 studio/studio.py finish <N> script` passes for each. Fix only what it names. Report one line per script.

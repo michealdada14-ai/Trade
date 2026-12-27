@@ -5,7 +5,7 @@ FACES = {'neutral', 'smile', 'happy', 'laugh', 'shock', 'sad', 'cry', 'angry', '
 POSES = {'idle', 'hold', 'present', 'point', 'cheer', 'wave', 'crossed', 'shrug', 'facepalm', 'think', 'shocked', 'sad', 'angry', 'laugh', 'phone', 'walk', 'run', 'celebrate', 'counting', 'kneel'}
 PROPS = set('glasses bag cash bill wallet phone rock geode crate goldbar goldpile coin car trophy envelope watch laptop painting sneaker ring chest card giftbox key locker safe pedestal sign box sandwich stand pizza bus'.split())
 FX = {'flash', 'shake', 'confetti', 'coins', 'rain', 'dark', 'redflash'}
-SFX = {'whoosh', 'cash', 'pop', 'boom', 'fail', 'sparkle', 'ding', 'gasp', 'heartbeat', 'flush', 'none'}
+SFX = {'whoosh', 'cash', 'pop', 'boom', 'fail', 'sparkle', 'ding', 'gasp', 'heartbeat', 'flush', 'tick', 'whistle', 'none'}
 CAMS = {'wide', 'close', 'face', 'med', 'low', 'high', 'two', 'group', 'ots', 'prop', 'screen'}
 bad = 0
 for path in sys.argv[1:]:

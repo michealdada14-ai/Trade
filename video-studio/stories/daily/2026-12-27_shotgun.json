@@ -31,7 +31,10 @@
    "line": "He yells it first. Again. The bastard."
   },
   {
-   "line": "The guy at the wheel looks at his watch. Something's ticking."
+   "line": "The guy at the wheel looks at his watch. Something's ticking.",
+   "sfx": [
+    "tick@0*0.8"
+   ]
   },
   {
    "line": "Fine. You yell shotgun for tomorrow. He yells it for Christmas."
@@ -59,12 +62,15 @@
   },
   {
    "line": "It goes dead quiet. Just the ticking.",
-   "quiet": true
+   "quiet": true,
+   "sfx": [
+    "tick@0*0.8"
+   ]
   },
   {
    "line": "The whistle blows! He grabs your pants. You leave the fucking pants.",
    "sfx": [
-    "whoosh@=blows"
+    "whistle@=blows"
    ]
   },
   {
@@ -87,7 +93,10 @@
    "line": "You kiss the dashboard! You put your feet up! Best damn seat of your life!"
   },
   {
-   "line": "And the guy at the wheel finally turns his head."
+   "line": "And the guy at the wheel finally turns his head.",
+   "sfx": [
+    "tick@0*0.8"
+   ]
   },
   {
    "line": "He taps the meter. It stops ticking.",

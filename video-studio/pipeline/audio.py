@@ -112,6 +112,18 @@ def sfx_gasp():
     return x * np.sin(np.pi * np.minimum(1, t * 1.3)) ** 2 * 0.5
 
 
+def sfx_tick():
+    out = np.zeros(int(2.6 * SR))   # five clock ticks, soft enough to sit under speech
+    for k in range(5):
+        tt = t_(0.03); c = np.sin(2 * np.pi * (2400 if k % 2 else 1900) * tt) * env(len(tt), 0.0005, 0.006); i = int(k * 0.5 * SR); out[i:i + len(c)] += c
+    return out * 0.45
+
+
+def sfx_whistle():
+    tt = t_(0.55); f = 2350 + 130 * np.sin(2 * np.pi * 32 * tt)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, np.minimum(tt / 0.02, (0.55 - tt) / 0.06)) * 0.3
+
+
 def sfx_heartbeat():
     out = np.zeros(int(1.0 * SR))
     for st in (0.0, 0.25):
@@ -152,7 +164,7 @@ def recorded(name):
 
 
 SFX = {'flush': sfx_flush, 'pencil': sfx_pencil, 'chime': sfx_chime, 'crash': sfx_crash, 'punch': sfx_punch, 'laugh': recorded('laugh'), 'laugh_man': recorded('laugh_man'), 'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
-       'sparkle': sfx_sparkle, 'ding': sfx_ding, 'gasp': sfx_gasp, 'heartbeat': sfx_heartbeat}
+       'sparkle': sfx_sparkle, 'ding': sfx_ding, 'gasp': sfx_gasp, 'heartbeat': sfx_heartbeat, 'tick': sfx_tick, 'whistle': sfx_whistle}
 
 
 # ------------------------------------------------------------------ MUSIC
@@ -236,7 +248,7 @@ def main(story_path, out_dir):
 
     out = np.zeros(int((dur + 2) * SR))
 
-    HIGH = ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'); vp = os.path.join(out_dir, 'voice.wav'); V, VR = sf.read(vp, dtype='float32') if os.path.exists(vp) else (None, 1)
+    HIGH = ('whistle', 'pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'); vp = os.path.join(out_dir, 'voice.wav'); V, VR = sf.read(vp, dtype='float32') if os.path.exists(vp) else (None, 1)
 
     def spoken_end(w):   # word times run on into the pause after them; the recording says where the sound stops
         if V is None: return w['e']
