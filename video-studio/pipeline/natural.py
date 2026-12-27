@@ -229,7 +229,7 @@ def narrate(story, models, build='build'):
     if cur: groups.append(cur)
     text_of = lambda g: [w for i in g for w in story['beats'][i]['line'].split()]
     if chat:
-        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0), story['engine'], {g[0] for g in groups if all(story['beats'][i].get('quiet') or story['beats'][i].get('calm') for i in g)})   # quiet passages (a countdown, a whisper, the reveal) keep room to breathe
+        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0), story['engine'], {g[0] for g in groups if story.get('pace') == 'easy' or all(story['beats'][i].get('quiet') or story['beats'][i].get('calm') for i in g)})   # quiet passages (a countdown, a whisper, the reveal) keep room to breathe
         bad = [text_of(g) for g in groups if ready[g[0]][5] > 1]
         if bad: raise SystemExit(f'narrator keeps repeating or adding words, reword these lines: {[" ".join(b) for b in bad]}')
     report = []; t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []

@@ -96,7 +96,7 @@ export function animal({ c = '#8a8a92', belly = '#f4efe4', ears = 'point', s = 0
   const o = group(); g.scale.setScalar(s); o.add(g); o.userData = { head: hd, tail: tl }; return o;
 }
 // something fixed to a person's head (hat, wild haircut, beard), built once. Head centre is 0,0,0, about 0.17 wide each way, face towards +z
-export const wear = (who, key, make) => { if (!who.hh.userData[key]) { const g = make(); who.hh.userData[key] = g; who.hh.add(g); } who.hh.userData[key].visible = true; return who.hh.userData[key]; };
+export const wear = (who, key, make) => { if (!who.hh.userData[key]) { const g = make(); if (who.s.big) { g.scale.set(who.E[0] / 0.16, who.D.r / 0.178, who.E[2] / 0.155); g.position.y = who.D.r * 0.22; } who.hh.userData[key] = g; who.hh.add(g); } who.hh.userData[key].visible = true; return who.hh.userData[key]; };
 export const cap = (c = '#4c9ed9', logo) => () => group(at(mesh(new THREE.SphereGeometry(0.187, 20, 12, 0, PI * 2, 0, PI * 0.46), c), 0, 0.045, -0.008), at(box(0.24, 0.02, 0.17, c, 0, 0, 0), 0, 0.075, 0.21), ...(logo ? [ball(0.035, logo, 0, 0.13, 0.165, 1, 1, 0.4)] : []));
 export const beanie = (c = '#c9503f', pom = '#ffffff') => () => group(at(mesh(new THREE.SphereGeometry(0.192, 20, 12, 0, PI * 2, 0, PI * 0.5), c), 0, 0.04, -0.01), at(mesh(new THREE.TorusGeometry(0.182, 0.028, 8, 24), pom), 0, 0.055, -0.01, 0, PI / 2), ball(0.06, pom, 0, 0.25, -0.01));
 export const topHat = (c = '#23222b') => () => group(cyl(0.26, 0.02, c, 0, 0.13, 0), cyl(0.15, 0.24, c, 0, 0.25, 0, 0.165), cyl(0.157, 0.05, '#c9253a', 0, 0.16, 0));
@@ -109,3 +109,8 @@ export const passing = (c, v = 5, n = 10, x = 4.2, L = 26) => { for (let i = 0; 
 export const fjord = (seaZ = -3) => { const g = outside({ sky: ['#8fb8d6', '#e6eff4'], ground: '#eef4f7', road: 0 }); const w = new THREE.Mesh(new THREE.PlaneGeometry(76, 40), new THREE.MeshStandardMaterial({ color: '#3f7f9a', roughness: 0.35 })); w.rotation.x = -PI / 2; w.position.set(0, 0.03, seaZ - 20); w.receiveShadow = true; g.add(w); for (let i = 0; i < 9; i++) { const h = 6 + (i * 5) % 7, x = -20 + i * 5; g.add(mesh(new THREE.ConeGeometry(h * 0.62, h, 6), '#6f8794', x, h / 2 - 0.4, -27 - (i % 3) * 2), mesh(new THREE.ConeGeometry(h * 0.262, h * 0.42, 6), '#ffffff', x, h * 0.79 - 0.38, -27 - (i % 3) * 2)); } return g; };
 export const boat = (c = '#c9503f', trim = '#ffffff') => { const g = group(), hull = new THREE.Shape(); hull.moveTo(-1.5, 0.62); hull.quadraticCurveTo(-1.45, 0, -1.0, 0); hull.lineTo(1.0, 0); hull.quadraticCurveTo(1.6, 0.1, 1.95, 0.78); hull.lineTo(1.5, 0.62); hull.lineTo(-1.5, 0.62); const m = mesh(new THREE.ExtrudeGeometry(hull, { depth: 0.9, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.1, bevelSegments: 2 }), c, 0, 0, -0.45); g.add(m, box(3.0, 0.07, 1.12, trim, -0.02, 0.63, 0), box(0.9, 0.75, 0.8, '#ffffff', -0.85, 1.0, 0), box(1.05, 0.07, 0.95, c, -0.85, 1.4, 0), at(glow(0.55, 0.35, '#9fd8f5'), -0.85, 1.08, 0.41), cyl(0.03, 1.3, '#8a5a34', -0.5, 2.0, 0)); return g; };
 export const noShadow = m => { m.traverse(o => { o.castShadow = false; }); return m; };
+
+// ---- the evening look (story file: "look": "dusk"): call at the start of a set. Heads of big people (cast: big: 1) are at BIG
+export const BIG = 1.17;
+export const dusk = (c, o = {}) => c.light(o.hemi ?? 1.35, o.sun ?? 2.3, o.key || '#ffc894', o.sky || '#c0b4ee', o.ground || '#a06a80', o.rim ?? 2.2, o.fill ?? 1.15);
+export const HIGH = { nb: 1, squint: 0.5, mouth: [0.034, 0], curve: 0.25, low: 0.1 };          // stoned: heavy lids, no blinking, half a smile

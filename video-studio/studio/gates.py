@@ -60,8 +60,9 @@ def voice(j):
     if len(miss) > 3: bad.append(f'the listener did not hear these words: {miss}')
     if extra: bad.append(f'{extra} words said that are not in the script')
     wps = round(W / (t['duration'] - d.get('tail', 1.2)), 2); a, sr = sf.read(B + '/voice.wav', dtype='float32'); h = sr // 50; e = np.array([np.sqrt((a[i:i + h] ** 2).mean()) for i in range(0, len(a) - h, h)]); quiet = round(float((e < np.percentile(e, 95) * 0.05).mean()), 3); mel = round(float(np.mean([p['melody'] for p in r['passages']])), 1)
-    if not 3.7 <= wps <= 4.7: bad.append(f'{wps} words a second: the approved pace is about 4')
-    if quiet > 0.16: bad.append(f'{round(quiet * 100)}% silence, needs under 16% (approved video: 12%)')
+    easy = d.get('pace') == 'easy'; lo, hi, most = (2.6, 3.9, .3) if easy else (3.7, 4.7, .16)   # easy: the relaxed "geeked" stories
+    if not lo <= wps <= hi: bad.append(f'{wps} words a second, needs {lo} to {hi}')
+    if quiet > most: bad.append(f'{round(quiet * 100)}% silence, needs under {round(most * 100)}%')
     if mel < 2.5: bad.append(f'flat delivery (melody {mel}, needs 2.5 or more)')
     if not 42 <= t['duration'] <= 95: bad.append(f'{t["duration"]} seconds, needs 42 to 95')
     cov = [c for c in check_mix.covered(B) if float(re.findall(r'\((\d+)%', c)[0]) >= 60]

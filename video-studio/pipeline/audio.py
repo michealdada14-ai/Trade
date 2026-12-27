@@ -236,8 +236,14 @@ def main(story_path, out_dir):
     story = json.load(open(story_path))
     tl = json.load(open(os.path.join(out_dir, 'timeline.json')))
     dur = tl['duration']
-    m = music(dur, story.get('music', 'tense'), story.get('bpm', 100),
-              sum(map(ord, story['title'])) % 7 - 3 if story.get('style') == 'cartoon' else 0)
+    song = os.path.join(out_dir, '..', story['song']) if story.get('song') else ''   # a looped song kept on this machine only (never in the public repo); without it our own music plays
+    if song and os.path.exists(song):
+        import soundfile, scipy.signal as ss
+        x, r = soundfile.read(song); x = ss.resample_poly(x if x.ndim == 1 else x.mean(1), SR, r); n = int(dur * SR); m = np.tile(x, n // len(x) + 1)[:n] * 0.34   # far under the voice
+        f = int(1.2 * SR); m[-f:] *= np.linspace(1, 0, f)
+    else:
+        m = music(dur, story.get('music', 'tense'), story.get('bpm', 100),
+                  sum(map(ord, story['title'])) % 7 - 3 if story.get('style') == 'cartoon' else 0)
     gain = np.ones(len(m))   # "quiet": true on a beat cuts the music, for awkward silences
     for b, tb in zip(story['beats'], tl['beats']):
         if b.get('quiet'): gain[int(tb['start'] * SR):int(tb['end'] * SR)] = 0

@@ -4,7 +4,7 @@
 #   studio/line.sh render N [N ...]    renders, mixes, makes the phone copy and the check sheet build/N/quick.jpg
 cd "$(dirname "$0")/.."; export NODE_PATH="${NODE_PATH:-$(npm root -g)}"; do=$1; shift
 for N in "$@"; do
-  if [ $do = voice ]; then mkdir -p build/$N; python3 studio/studio.py start $N voice
+  if [ $do = voice ]; then flock build/.render true; mkdir -p build/$N; python3 studio/studio.py start $N voice
     flock build/.heavy python3 pipeline/voice.py stories/daily/$N.json build/$N > build/$N.voice 2>&1 && python3 pipeline/audio.py stories/daily/$N.json build/$N > /dev/null
     python3 studio/studio.py finish $N voice
   else python3 studio/studio.py start $N edit

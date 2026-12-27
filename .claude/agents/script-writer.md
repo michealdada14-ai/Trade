@@ -17,3 +17,12 @@ You write 45 to 60 second comedy stories. One narrator tells them to "you", fast
 
 **Write** `stories/daily/<N>.json` with the same fields as fake_nap (`hot` = about 25 spoken key words; sounds: whoosh pop boom ding cash sparkle gasp fail heartbeat flush tick whistle; `"pause": 0.3` or `"quiet": true` only at the two or three biggest moments; caption that makes people send it to someone).
 **Done when** `cd video-studio && python3 studio/studio.py finish <N> script` passes for each. Fix only what it names. Report one line per script.
+
+## The "geeked" style (what the user wants now: use it unless the brief says otherwise)
+Copy the fields and the feel of `stories/daily/2026-12-27_geeked_supermarket.json` (read it instead of fake_nap); keep `"look": "dusk"`, `"pace": "easy"`, `"song": "song.wav"`.
+- Line 1: "You're so fucking geeked at [everyday place] that [one dumb thing you are already doing]." Relaxed, British, like a mate telling it: bro, mate, fair play.
+- Lines 2-3: the next dumb detail, then ONE small want ("All you want is a window seat").
+- Then four to six silly mix-ups in one place, each a tiny scene: do it, look at it, short reaction. Things and animals get treated as people, and you copy them.
+- Someone in charge runs over. Twist: you have been the important person here all along, and earlier lines were clues.
+- Last line: his answer to your small want, and it is the biggest laugh.
+- 18 to 26 lines, 190 to 240 words, short sentences, 5 to 8 swears placed for surprise. Never show or name drugs. Never reuse another creator's jokes or lines.

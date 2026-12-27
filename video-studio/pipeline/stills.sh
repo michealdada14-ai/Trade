@@ -6,7 +6,7 @@ cp renderer/lowpoly/stories/$M.js $B/st/m.mjs; NAMES=$(node -e "const s=require(
 python3 - "$N" "$M" $NAMES <<'P'
 import json,sys
 N,M,*n=sys.argv[1:]; B=f'build/{N}/st/'
-json.dump({'title':N,'style':'lowpoly','module':M,'stills':1,'beats':[{'line':x} for x in n]},open(B+'s.json','w')); json.dump({'duration':len(n),'beats':[{'start':i,'end':i+1} for i in range(len(n))],'words':[],'env':[0]*(len(n)*50+60)},open(B+'t.json','w'))
+json.dump({'title':N,'style':'lowpoly','module':M,'look':json.load(open(f'stories/daily/{N}.json')).get('look',''),'stills':1,'beats':[{'line':x} for x in n]},open(B+'s.json','w')); json.dump({'duration':len(n),'beats':[{'start':i,'end':i+1} for i in range(len(n))],'words':[],'env':[0]*(len(n)*50+60)},open(B+'t.json','w'))
 P
 C=$(echo $NAMES | wc -w); T=$(python3 -c "print(','.join(f'{i+.6:.1f}' for i in range($C)))"); node render.js $B/st/s.json $B/st/t.json $B/st/out --preview "$T" --draft 2>&1 | grep -iE "page|error" | sort | uniq -c | head -5 > $B/stills.log
 i=0; for f in $(ls $B/st/out/*.jpg | sort -V); do i=$((i+1)); mv $f $B/stills/$(printf %02d $i)_$(echo $NAMES | cut -d' ' -f$i).jpg; done

@@ -15,3 +15,6 @@ You build and animate one video, alone, in one file: `video-studio/renderer/lowp
 3. `nice -n 10 pipeline/shots.sh <N> 0.5`, look at the sheets once, fix what is wrong for the story: wrong action, face hidden or cut off, joke unreadable, something floating or empty. Run it again, look only at what you changed, stop.
 
 **Done when** `python3 studio/studio.py finish <N> build` passes. Never touch git, shared files (except adding `export`) or other videos. Report one line.
+
+## Stories with `"look": "dusk"` (the style the user wants now)
+Read `renderer/lowpoly/stories/geeked_supermarket.js` lines 1 to 75 instead of fake_nap. People have `big: 1` (huge head, heavy lids; head height `BIG`), you = green hoodie and puffs hair. One place per video, `dusk(c)` in every scene, the background blurs by itself behind what the camera looks at. Your resting face is `HIGH`. Calm shots of about 2 seconds with a slow push, long deadpan stares, eye contact. Captions sit at 66% of the height: keep faces above that.
