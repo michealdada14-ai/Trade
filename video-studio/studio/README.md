@@ -47,6 +47,7 @@ Only the project manager writes to it. View counts stay there and never go into 
 
 ## One shift
 1. `git fetch`, read `PROJECT_NOTES.md`. Read `studio/settings`, `requests` (new), `choices`, `decisions` and `metrics`. Save the settings to `build/board/settings.json`.
+   **TikTok numbers, at most every 6 hours:** Metricool connector, read only: `getBrandSettings` for the brand, then `getAnalyticsDataByMetrics` for the last 30 days with TKPO02 (posted), 05 (caption), 06 (length), 07 (views), 08 (likes), 09 (comments), 10 (shares), 11 (reach), 13 (watched to the end), 15 (average seconds watched), 16 (share from For You). Match videos by caption, write `metrics/<N>` on the dashboard (`views`, `likes`, `comments`, `shares`, `full`, `avg_seconds`), mark matched videos as posted, and save the same to `build/metrics.json`. With 3 or more measured videos and new numbers, run `growth-analyst`; its findings go into the next idea and script briefs. Never schedule, change or post anything there without the user asking. Account names and raw counts stay out of this repository.
 2. If paused, or if `max` or more finished videos have no decision: answer new requests in one line, start nothing.
 3. The user's requests, corrections and picks come first, then the best unused idea.
 4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. Three videos in progress at different stages, with one recording and one final render at a time.
