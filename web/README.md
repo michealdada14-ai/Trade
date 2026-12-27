@@ -13,6 +13,8 @@ used to check Yahoo's figures too.
    `PORTFOLIO_JSON` can fill in the holdings until the first save (`.env.example` shows the format). Never commit the real one.
 5. Deploy. Every later update to the `main` branch goes live by itself.
 
+   Only `main` is built. In the project settings, **Git → Ignored Build Step** is `[ "$VERCEL_GIT_COMMIT_REF" != "main" ]`, because other work in this repository would otherwise save a copy of the site each time.
+
 Without `APP_PASSWORD` the site stays locked. Changing it and redeploying logs out every device.
 
 ## Run it on a computer
