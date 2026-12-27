@@ -126,7 +126,7 @@
    "state": "passed",
    "tries": 1,
    "seconds": 1474,
-   "tokens": 261274,
+   "tokens": 452077,
    "measured": {
     "scenes": 26,
     "pictures_checked": 171,
@@ -136,26 +136,24 @@
    "why": []
   },
   "edit": {
-   "state": "working",
+   "state": "passed",
    "tries": 2,
-   "seconds": 1068,
+   "seconds": 1943,
    "tokens": 0,
    "measured": {
     "seconds": 85.33,
-    "cuts": 93,
-    "shot_seconds": 0.91,
-    "loudness": -14.1,
+    "cuts": 92,
+    "shot_seconds": 0.92,
+    "loudness": -14.2,
     "brightness": 129,
-    "megabytes": 90.0,
+    "megabytes": 89.4,
     "web_mb": 28.3
    },
-   "why": [],
-   "since": "2026-12-27T11:48:13+00:00",
-   "t0": 1798372093.818089
+   "why": []
   },
   "qc": {
-   "state": "waiting",
-   "tries": 1,
+   "state": "working",
+   "tries": 2,
    "seconds": 303,
    "tokens": 138391,
    "measured": {
@@ -176,7 +174,9 @@
     "must_fix": 7,
     "small_things": 4
    },
-   "why": []
+   "why": [],
+   "since": "2026-12-27T15:52:07+00:00",
+   "t0": 1798386727.5710225
   },
   "release": {
    "state": "waiting",
@@ -197,7 +197,7 @@
  "notes": [
   "back to animation: floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end"
  ],
- "updated": "2026-12-27T11:48:13+00:00",
+ "updated": "2026-12-27T15:52:07+00:00",
  "sent_back": {
   "qc": 1
  }

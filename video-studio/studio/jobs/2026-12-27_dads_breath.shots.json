@@ -1,0 +1,696 @@
+{
+ "cast": {
+  "you": "bible",
+  "dad": "bible",
+  "mom": "bible",
+  "sis": "bible",
+  "nei": "bible",
+  "dog": {
+   "animal": "animal() from stage.js, standing",
+   "c": "#b9793f",
+   "belly": "#f4efe4",
+   "ears": "floppy",
+   "collar": "#3f7fd0",
+   "s": 0.6,
+   "note": "Calm face always. Legs stiff when it skates"
+  },
+  "penguin": {
+   "build": "new",
+   "height": 0.75,
+   "back": "#1d2740",
+   "belly": "#ffffff",
+   "beak_and_feet": "#ffb000",
+   "eyes": "same dots as everyone",
+   "note": "Fat egg shape, two long flippers that move at the shoulder, beak that can hold things, short waddle. Always deadpan. Never seen before the word penguin in line 14"
+  }
+ },
+ "running_jokes": [
+  "Breath clouds: everyone in the cold has the same round white cloud, except Dad, whose mouth never shows one. He is always holding it, covering it or facing away. In May nobody has any",
+  "For the second watch, the neighbor: line 6 she walks towards the garage with an empty pink sugar bowl, line 10 she walks out with it",
+  "For the second watch, fish: a tail in Dad's back pocket in line 12, two lines before the penguin, paid out in line 18",
+  "Dad's hand always gets there first: thermostat in line 1, fan in line 22. The slipper used on the cake is missing at midnight"
+ ],
+ "geography": "HOME: living room with the couch at [0, -1.15], frosted window behind it. Thermostat on the back wall at about [1.25, 1.5 high, -1.97]; remove the plant and the small red picture there. Lines 1 to 5: you at about [0.45, -0.1], Dad at [1.15, -0.5]. Dad always leaves past the camera on the right; no front door is seen inside. Coffee table carries cake, later the fan. Fridge at [0.75, -4.15] in the kitchen, step stool on its right, light switch on the doorway frame. GARAGE: own small set, not street() itself, whose houses, fence and tree leave no room. Our blue townhouse at x 0 with its front at z -3.6, garage against its left side centred at x -4.7, front in line; next house from x -10. Drive runs to the pavement at z 2.2 with no fence across it; side door on the garage's left.",
+ "rules": [
+  "THE CLOUD, one shared builder used for every breath: 6 overlapping balls, pure white, pale blue (#bcd9ee) shaded underside and a thin blue-grey (#7f9fb8) rim so it reads on cream walls, white fridge and snow alike. Opaque about 0.9, unlit enough to stay white. Pops out at the lips in 0.2 s, grows, drifts up and forward, shrinks away by 1.1 s. Normal size 0.22 m across; sheep size 1.1 x 0.8 m; garage puff 0.3 m. Never grey, brown or see-through",
+  "Who has a cloud: you in 1, 4, 8, 15, 16; Mom 7; Sis 14; the garage in 6 and 9 to 11. Always one, about every 1.3 s, clear of the captions and of faces. NEVER from Dad's mouth in any shot, and no cloud from line 19 on",
+  "Tea steam is two thin wavy lines, never a round cloud, so the excuse is plainly a lie",
+  "The fog is breath: clean cool white, bulging at head height in time with Dad's breathing. Never from the floor or a pipe. No car, engine, pipe, fuel can or tyre marks in any shot; nobody coughs or faints",
+  "Cold in steps. ONE, lines 1 to 5: frost in the window corners only. TWO, lines 7 and 8: ice floor, icicles, frozen soup. THREE, lines 12 to 18: snow on couch and shelves, long icicles. MAY, from 21: sun, blossom, tulips, no ice anywhere. Lines 19 and 20 give nothing away: no window, ice, sun or sweat in frame",
+  "No leaks: no fog before holy in 9, no neighbor in the fog before 10, no penguin before the word in 14, no drop before 24",
+  "You keep the blue mug in both hands in lines 1 to 6, except the finger in line 1 when the other hand holds it. Every held thing sits in a closed hand, beak or flipper: mug, soup, saw, bowl, cake, slipper, balloon, cheese, fish",
+  "You wear blanket, scarf and beanie over the mustard T-shirt until line 21, then only the T-shirt. Mustard always shows. Cold and fed up, never blue or ill",
+  "Dad's blue slippers from line 1. One foot in a sock from line 13 to 18, both slippers again from 19",
+  "Candles only on the cake, away from hair, curtains and hands. Sis, an older teen here, stays well back. No fire spreads",
+  "Saw touches only the soup, hands clear, no blood. Flipper covers only the mouth, a quick slap",
+  "Captions sit at 0.615 of the height: keep mouths, clouds, thermostat, drop and penguin's face above 0.56",
+  "Shared cameras, build once: 2 and 23 waist, 3 and 23 close, 5 and 24 (waist and full), 6 and 24 garage",
+  "No words or logos on anything"
+ ],
+ "new_assets": [
+  {
+   "name": "garage",
+   "kind": "set",
+   "describe": "Assembled from the builders in places.js (townhouse, bush, fence, lampPost, skyDome, grass) and tree(), so it matches street(). Single garage 3.2 m wide, 2.6 m high, 4 m deep, same siding and roof colour as our house. Big deep-orange (#c65a1e) door that swings or rolls up, silver handle, small gap at the side. Concrete drive, porch lamp, side door on the left, recycling bin, snow shovel, sledge, gnome under snow, bushes. Inside, seen only in the last shot: bare clean floor, camping chair, shelves with about 30 mugs, tools on a pegboard, folded ladder, fish bucket, bulb. Dressings: January (snow on ground, roofs and bushes, slipper prints, night or lilac evening) and May (green lawn, blossom, tulips, sun).",
+   "why": "lines 6, 8 to 11 and the ending"
+  },
+  {
+   "name": "breath",
+   "kind": "prop",
+   "describe": "THE CLOUD, one shared builder used for every breath: 6 overlapping balls, pure white, pale blue (#bcd9ee) shaded underside and a thin blue-grey (#7f9fb8) rim so it reads on cream walls, white fridge and snow alike. Opaque about 0.9, unlit enough to stay white. Pops out at the lips in 0.2 s, grows, drifts up and forward, shrinks away by 1.1 s. Normal size 0.22 m across; sheep size 1.1 x 0.8 m; garage puff 0.3 m. Never grey, brown or see-through. Also the garage fog wall: the same balls packed into a door-sized block with a soft bulging front",
+   "why": "the running joke, in nearly half the shots"
+  },
+  {
+   "name": "penguin",
+   "kind": "prop",
+   "describe": "0.75 m tall character as in the cast list: turning head, blinking, two moving flippers, beak that opens and grips, waddle",
+   "why": "lines 14 to 18, 22 and 24"
+  },
+  {
+   "name": "cold_home",
+   "kind": "prop",
+   "describe": "Dressings laid over home(), no new room. Step one: frosted window corners, snowy night outside. Step two: pale blue glossy ice floor, short icicles on lamp, shelf and window sill. Step three: snow on couch back, shelf and lamp shade, long icicles, frosted streamers and paper hats. May: window pictures with blue sky, blossom and green trees, sun patches on the floor, tulips in a vase. Wall thermostat 0.28 m wide, cream, blue-to-red arc, needle at the bottom, no words",
+   "why": "shows the cold growing and the jump to May"
+  },
+  {
+   "name": "small_things",
+   "kind": "prop",
+   "describe": "Blue mug with thin steam lines, green-striped mug, blanket (deep blue), scarf (red), beanie, blue slippers (also loose in the hand), pink sugar bowl, saw, pot-shaped soup block with slice, bowl and spoon, cake with 50 candles and a flattened version with slipper print, red balloon limp and full, cheese wedge, fish, fridge open with fish shelves, red step stool, table fan, ice lolly, sunglasses, paper fan, light-blue sweat drop, small towel, water trickle",
+   "why": "every line has one object in someone's hand"
+  }
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "dad"
+   ],
+   "see": "FRAME ONE, readable at once: you on the left, shoulders up at your ears, blanket, scarf and beanie over the mustard T-shirt, both hands round the blue mug, shaking, one round breath cloud already popping out against the dark frosted window. Right beside you Dad, shirt sleeves and blue slippers, perfectly relaxed, one arm stretched across the big thermostat to guard it. Its needle sits at the very bottom, in the blue. Dog asleep on the rug.",
+   "light": "night"
+  },
+  {
+   "line": 1,
+   "at": "dad",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad",
+    "you"
+   ],
+   "see": "The thermostat between two hands: your shaking finger creeps in from the left, Dad's hand simply covers the dial. Behind them his face, lips closed, smug.",
+   "light": "night"
+  },
+  {
+   "line": 2,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad lifts one teaching finger. He has clearly just filled his chest and shut his lips: round cheeks, calm eyes. Moustache twitches. No cloud. This camera returns in line 23.",
+   "light": "night"
+  },
+  {
+   "line": 2,
+   "at": "if",
+   "set": "home",
+   "frame": "over",
+   "who": [
+    "dad",
+    "you"
+   ],
+   "see": "From behind Dad's bald head while he speaks: head bobs, finger wags. His mouth is never seen, no cloud either. Beyond him your face, narrowing your eyes at his mouth.",
+   "light": "night"
+  },
+  {
+   "line": 3,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your face slides forward into the lens, beanie low, eyes locked on one spot. You hold your own breath: no cloud.",
+   "light": "night"
+  },
+  {
+   "line": 3,
+   "at": "shut",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "Only moustache, lips and nose: the lips are pressed into one flat line and slowly turn a little pinker. Dad's eyes slide sideways, away from you.",
+   "light": "night"
+  },
+  {
+   "line": 4,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You give up and breathe out. The ordinary round cloud pops from your mouth and keeps growing, white against the red curtain and dark window.",
+   "light": "night"
+  },
+  {
+   "line": 4,
+   "at": "sheep",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "dad",
+    "dog"
+   ],
+   "see": "The cloud has drifted off you and hangs at couch height, exactly as big as a sheep and nearly shaped like one. The dog has woken and stares at it nose to nose. Dad looks straight past it at the wall, lips shut.",
+   "light": "night"
+  },
+  {
+   "line": 5,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad claps his hand flat over his mouth. Cheeks bulge behind it, eyebrows go up. Nothing escapes between the fingers. Same camera as line 24 on the word so.",
+   "light": "night"
+  },
+  {
+   "line": 5,
+   "at": "goes",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad",
+    "you"
+   ],
+   "see": "Hand still over his mouth, Dad walks briskly out past the camera on the right in his slippers. You turn your head after him, mug in both hands. Same camera as the last indoor shot.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "",
+   "set": "garage",
+   "frame": "full",
+   "who": [
+    "dad",
+    "nei"
+   ],
+   "see": "Dad's back disappears into the unlit garage and the big orange door drops shut behind him. The drive in front is empty and nobody remarks on it. Far left, small, the neighbor crosses the snow towards the garage's side door with an empty pink sugar bowl.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "little",
+   "set": "garage",
+   "frame": "low",
+   "who": [],
+   "see": "Low at the foot of the shut door. One small round white cloud squeezes out of the gap at the side, at head height, dark orange door behind it, and drifts up. The door rattles once.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "yells",
+   "set": "garage",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You in the open drive, blanket on. You look at the door, then slowly down into your blue mug. Its two thin steam lines are nothing like the cloud. You look up again, unconvinced.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "dog"
+   ],
+   "see": "COLD STEP TWO. The living-room floor is one sheet of pale blue ice, icicles on shelf and lamp. The dog glides across the picture on four stiff legs, turning slowly, face completely calm.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "mom's",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "mom"
+   ],
+   "see": "Kitchen counter, red cupboards behind. Mom in scarf and mittens, sleeves of her raspberry jumper pushed up, one mitten holding a pot-shaped block of orange soup by its far end, the other hand on a saw cutting through its near end. Orange ice crumbs fly. She puffs one round cloud with the effort. Hands well away from the blade.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "saw",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "mom"
+   ],
+   "see": "A neat slice of soup, carrots showing, tips over and lands upright in a bowl with a clonk. Mom's mitten sets a spoon beside it; the spoon rings off it.",
+   "light": "night"
+  },
+  {
+   "line": 8,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You on the couch under the blanket, spoon stuck to the frozen slice of soup, lifting the whole slice to your mouth. You stop dead. Eyes go to the lens. A cloud pops from your mouth and freezes in place with you.",
+   "light": "night"
+  },
+  {
+   "line": 8,
+   "at": "don't",
+   "set": "garage",
+   "frame": "wide",
+   "who": [],
+   "see": "The drive, seen straight on: empty, smooth snow without a single tyre mark. Only one line of slipper prints, running up to the shut orange door. Nothing moves.",
+   "light": "evening"
+  },
+  {
+   "line": 9,
+   "at": "",
+   "set": "garage",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "From behind you: you grab the handle with both hands and heave. The orange door swings up.",
+   "light": "evening"
+  },
+  {
+   "line": 9,
+   "at": "holy",
+   "set": "garage",
+   "frame": "wide",
+   "who": [
+    "you"
+   ],
+   "see": "A solid wall of clean white fog stands in the doorway, flat as a mattress, exactly the shape of the door. It is made of the same round clouds, packed tight. You, small in front, lean back. It bulges once, softly, at head height.",
+   "light": "evening"
+  },
+  {
+   "line": 9,
+   "at": "fog",
+   "set": "garage",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "The one big face so far: wide eyes, hair and scarf blown back by a cool puff, white glow on your cheeks. You poke the fog; it dents and springs back.",
+   "light": "evening"
+  },
+  {
+   "line": 10,
+   "at": "",
+   "set": "garage",
+   "frame": "full",
+   "who": [
+    "nei",
+    "you"
+   ],
+   "see": "The neighbor strides out of the white upright and brisk, teal dress, snowy grey bob, glasses fogged over, still holding the empty pink sugar bowl. Small clouds cling to her shoulders.",
+   "light": "evening"
+  },
+  {
+   "line": 10,
+   "at": "lost",
+   "set": "garage",
+   "frame": "waist",
+   "who": [
+    "nei",
+    "you"
+   ],
+   "see": "She stops beside you, wipes one lens clear with a thumb, looks at the houses, then at you. Furious, not ill. She hands you the sugar bowl and walks out of the picture.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "",
+   "set": "garage",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You with the pink bowl, turning your head very slowly back to the fog.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "tea",
+   "set": "garage",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "Dad's arm in green stripes, nothing else of him, pokes out of the white and holds up a mug proudly. The mug is upside down and empty; one last drop falls. The arm slides back in.",
+   "light": "evening"
+  },
+  {
+   "line": 12,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "dad",
+    "mom",
+    "sis"
+   ],
+   "see": "COLD STEP THREE: snow lies along the couch back and shelf, icicles hang like curtains. Party hats, streamers stiff with frost. You carry the cake in with both hands and set it on the low table in front of Dad. Sis stands well back by the shelf. A fish tail sticks out of Dad's back pocket, unremarked.",
+   "light": "night"
+  },
+  {
+   "line": 12,
+   "at": "fifty",
+   "set": "home",
+   "frame": "top",
+   "who": [],
+   "see": "Straight down on the cake: fifty small flames packed edge to edge, warm light on the ice around it. Around the table edge, four pairs of feet; Dad's in blue slippers.",
+   "light": "night"
+  },
+  {
+   "line": 12,
+   "at": "candles",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad's face lit gold. He begins to purse his lips, then notices. His eyes go left, right. Lips snap shut. No cloud.",
+   "light": "night"
+  },
+  {
+   "line": 13,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad",
+    "you",
+    "mom"
+   ],
+   "see": "Without breaking eye contact with you Dad lifts his foot, takes off one blue slipper and raises it over the cake. You and Mom lean away, faces tense, waiting.",
+   "light": "night"
+  },
+  {
+   "line": 13,
+   "at": "slipper",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "dad"
+   ],
+   "see": "The sole comes down flat on the cake, all the flames go out at once, cream squirts sideways. No smoke, no wisps. He lifts it: a perfect slipper print and bent candles.",
+   "light": "night"
+  },
+  {
+   "line": 14,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "sis",
+    "dad"
+   ],
+   "see": "Sis, orange pigtails with ice beads, holds out a limp, empty red balloon at arm's length, sweet smile, one round cloud. Dad takes it between two fingers.",
+   "light": "night"
+  },
+  {
+   "line": 14,
+   "at": "he",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad",
+    "penguin"
+   ],
+   "see": "Dad passes it straight down and to the side without looking. The camera follows his hand: only on the word penguin does it arrive at the penguin, standing next to him, who takes it in its beak.",
+   "light": "night"
+  },
+  {
+   "line": 15,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "penguin"
+   ],
+   "see": "The penguin square to the lens, limp balloon hanging from its beak. One slow blink.",
+   "light": "night"
+  },
+  {
+   "line": 15,
+   "at": "penguin",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "dad",
+    "mom",
+    "sis",
+    "penguin",
+    "dog"
+   ],
+   "see": "Family photograph: everyone in a row facing us, party hats on, penguin in the middle like it always lived here. The balloon in its beak is now blown up. Nobody looks at it. You alone turn your eyes down to it, one cloud.",
+   "light": "night"
+  },
+  {
+   "line": 16,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad",
+    "penguin"
+   ],
+   "see": "Dark house, blue moonlight. Seen through the kitchen doorway: Dad, one slipper and one sock, tiptoes to the fridge, the cold light of its open door on him. The penguin waits next to him on the red step stool. He lifts out a big yellow wedge of cheese and holds it.",
+   "light": "night"
+  },
+  {
+   "line": 16,
+   "at": "hit",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "Your hand slaps the switch on the door frame. Warm light bangs on: you in blanket and beanie, eyebrows down, at last. One round cloud.",
+   "light": "night"
+  },
+  {
+   "line": 17,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "The biggest face of the video: Dad at the fridge, cheese against his chest, eyes huge, mouth starting to fall open. Nothing has come out yet.",
+   "light": "night"
+  },
+  {
+   "line": 17,
+   "at": "slaps",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad",
+    "penguin"
+   ],
+   "see": "The penguin on the stool swings one flipper and it lands flat across Dad's mouth, nose clear above it. Dad's moustache sticks out over the top. Penguin looks at you, not at him. No cloud got out.",
+   "light": "night"
+  },
+  {
+   "line": 18,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad",
+    "penguin",
+    "you"
+   ],
+   "see": "Flipper still in place, Dad reaches behind his back with his free hand, takes the fish from his back pocket and slips it to the penguin, eyes innocently on the ceiling, other hand still hugging the cheese.",
+   "light": "night"
+  },
+  {
+   "line": 18,
+   "at": "fish",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "penguin"
+   ],
+   "see": "The fish goes down in one gulp. Behind it the open fridge: every shelf stacked with neat silver fish, wages for months. The penguin gives a tiny nod.",
+   "light": "night"
+  },
+  {
+   "line": 19,
+   "at": "",
+   "set": "home",
+   "frame": "over",
+   "who": [
+    "you",
+    "dad"
+   ],
+   "see": "Over your blanketed shoulder, looking at the bookshelf wall: no window, no ice, no season in sight. Dad walks right up, chest out, both slippers on, strangely proud, until he fills the picture.",
+   "light": "indoor"
+  },
+  {
+   "line": 19,
+   "at": "breathes",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad",
+    "you"
+   ],
+   "see": "Nose to nose, side view. Dad opens wide and blows a long hard breath. Your scarf and the hair under your beanie flap. There is no cloud at all.",
+   "light": "indoor"
+  },
+  {
+   "line": 20,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your face alone, eyes crossing as they search the empty air in front of you. Left. Right. Truly nothing.",
+   "light": "indoor"
+  },
+  {
+   "line": 20,
+   "at": "see",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad spreads both hands, the happiest man alive, and speaks with his mouth wide open for the first time.",
+   "light": "indoor"
+  },
+  {
+   "line": 21,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "dad",
+    "mom",
+    "sis",
+    "penguin"
+   ],
+   "see": "Cut wide and it is plainly May: sun pours through clean windows, blossom and green leaves outside, tulips on the table, not one speck of ice. Sis in sunglasses with an ice lolly, Mom waving a paper fan. In the middle you, still in blanket, scarf and beanie, a warm orange light on you. The beanie slides off.",
+   "light": "day"
+  },
+  {
+   "line": 22,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "Winter things gone, just the mustard T-shirt, hair stuck to your forehead. You stretch one arm out for the fan on the low table, fingers nearly on its button.",
+   "light": "day"
+  },
+  {
+   "line": 22,
+   "at": "fan",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "dad",
+    "penguin"
+   ],
+   "see": "Dad's hand arrives first and covers the button, exactly as on the thermostat. The penguin already sits before the fan with both flippers spread, waiting for the breeze.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Same camera as line 2: the teaching finger goes up, but his hair ring is flat and his shirt collar is open. Stiff smile. No drop visible yet.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "sweat",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Same camera as line 3: your face slides forward, eyes locked, this time on his forehead.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "Hold. One fat, shiny, light-blue drop swells on his bald forehead, rolls down the middle of his nose and hangs at the tip. His eyes cross to follow it.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "so",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Same camera as line 5: his hand claps flat, now over his forehead and nose. Eyebrows up behind it.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "goes",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad",
+    "you"
+   ],
+   "see": "Same camera and same walk as line 5: hand on forehead, slippers, out past the camera on the right. You watch him go, arm still stretched to the fan.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "car",
+   "set": "garage",
+   "frame": "full",
+   "who": [
+    "dad",
+    "penguin"
+   ],
+   "see": "Same camera as line 6, in May: green lawn, blossom. The garage is wide open and lit: bare clean floor, one camping chair, thirty empty mugs on the shelves. Dad steps in, the penguin waddles after him with a small towel, the orange door drops. In the last second a little clear trickle of water runs out from under it, just where the cloud came out. End on the picture.",
+   "light": "day"
+  }
+ ]
+}
