@@ -62,9 +62,13 @@ function renderAt(t) {
 }
 function overlay(t, flash) {
   const g = st.g, { W, H } = st; g.drawImage(st.r.domElement, 0, 0, W, H); g.drawImage(st.vig, 0, 0, W, H); { g.globalCompositeOperation = 'soft-light'; g.fillStyle = st.story.look === 'dusk' ? 'rgba(150,90,170,.12)' : 'rgba(255,190,120,.10)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; } if (flash > 0) { g.fillStyle = `rgba(255,255,255,${flash})`; g.fillRect(0, 0, W, H); }
+  if (t > st.tl.words[st.tl.words.length - 1].e + 0.2) return followCard(g);   // ask for the follow once the story is over
   const W2 = st.tl.words, i = W2.findIndex((w, j) => t >= w.s && t < Math.min(w.e + 0.35, W2[j + 1] ? W2[j + 1].s : 1e9)); if (i < 0) return;
   if (st.story.look === 'dusk') return phrase(g, t);
   const w = W2[i], txt = w.w.replace(/["“”]/g, '').toUpperCase(), k = clamp((t - w.s) / 0.08), s = W / 1080 * (0.8 + 0.2 * back(k)); const hot = st.story.hot && st.story.hot.includes(w.w.toLowerCase().replace(/[^a-z*']/g, '')); g.save(); g.translate(W / 2, H * (st.story.hot ? 0.615 : 0.665)); if (!st.story.hot) g.rotate(((i % 3) - 1) * 0.022); g.scale(s, s); let z = 122; g.font = `${z}px "Lilita One"`; const m = g.measureText(txt).width; if (m > 900) z *= 900 / m; g.font = `${z}px "Lilita One"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#0c0a10'; g.lineWidth = z * 0.3; g.strokeText(txt, 0, 6); g.fillStyle = hot ? '#d8ff3e' : '#fff'; g.fillText(txt, 0, 0); g.restore();
+}
+function followCard(g) {
+  const { W, H } = st, s = W / 1080; g.save(); g.translate(W / 2, H * 0.64); g.scale(s, s); g.font = '74px "Lilita One"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#0c0a10'; g.lineWidth = 22; g.strokeText('FOLLOW FOR THE NEXT ONE', 0, 5); g.fillStyle = '#d8ff3e'; g.fillText('FOLLOW FOR THE NEXT ONE', 0, 0); g.restore();
 }
 // two or three words at a time, as they are said: white, yellow for the punch words, red when swearing
 function phrase(g, t) {
