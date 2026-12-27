@@ -1,8 +1,8 @@
 {
- "sha": "fa545d760944d7a1",
+ "sha": "f1e41bcc7464a1ba",
  "scores": {
   "hook": 9,
-  "story": 7,
+  "story": 8,
   "jokes": 8,
   "freshness": 8,
   "can_be_shown": 8,
@@ -10,26 +10,12 @@
  },
  "issues": [
   {
-   "at": "lines 9 to 11",
-   "problem": "Better than before, but lines 5 to 9 are still dad, grandma, corner guy: three people walking up and touching it, with only the waiter's line in between. The corner guy has no reason to come over at that moment, and he uses up the idea that the sign makes it worse before the sign exists.",
-   "fix": "Move line 9 to after line 11, so the order is 8, 10, 11, 9, 12, and change its words to: A guy in the corner's proposing. He sees the sign, goes, \"Hold that thought,\" and comes over. Now it goes two touches, the waiter's hurt, he fights back with a sign, and the sign backfires on one man and then on sixty. Keep all the cues on their own lines. Picture for 'Oh, you poor bastard': the waiter turns round and the guy on one knee is already staring at the sign. Move the crowd at the window to the start of the bus line.",
-   "stage": "script",
-   "must_fix": true
-  },
-  {
-   "at": "line 14",
-   "problem": "This is the step into court, and on one hearing it blames the wrong person: the newspaper calls him a liar, but he sues you. 'Next to your stupid face' goes by too fast to explain why. You have also only been watching since line 3, so the trouble needs to be your doing.",
-   "fix": "Replace line 14 with: Your stupid face is in the newspaper, calling the waiter a liar. So he takes your ass to court. The picture in the draft still works. Keep the boom on 'court'.",
-   "stage": "script",
-   "must_fix": true
-  },
-  {
-   "at": "line 25",
-   "problem": "'A free man' sounds as if he was the one on trial, but he brought the case. The thirty years from line 8 is the stronger thing to pay off.",
-   "fix": "Replace line 25 with: Thirty years. The waiter hangs up his glove, and walks out the door. Keep the pause, and drop 'free' from the hot words.",
+   "at": "line 9",
+   "problem": "Two lines in a row now open with 'The waiter', and the sign doesn't sound like his answer to line 8.",
+   "fix": "Replace line 9 with: So he puts up a sign. Do not touch.",
    "stage": "script",
    "must_fix": false
   }
  ],
- "summary": "Much better: the waiter now wants something, the trial is funny all the way through, and the admission and 'This is cold' both land. It is one short pass away, because the touching still queues up before the sign and the step into court blames the wrong person; moving one line and rewording three fixes that, at 337 words."
+ "summary": "Good enough to make: the sign now backfires on one man and then sixty, and you cause the court case yourself, so the story follows on one hearing. The middle still leans on people touching a plate, but each touch has its own joke and the ending is the strongest part."
 }
