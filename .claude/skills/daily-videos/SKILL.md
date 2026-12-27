@@ -22,6 +22,7 @@ The user wants to do nothing except download. Never stop to ask; choose and carr
 3. **Pick and check true stories:** search the web. Every factual line must be backed by at least 2 independent sources, listed in
    `sources`. Drop or soften ("maybe", "legend says") anything the sources dispute. Do not use a story that accuses or mocks a living
    private person, or that turns a recent tragedy into comedy. Do not copy a story seen in someone else's video.
+   For comedies (the approved style), run the `script-writer` agent (`.claude/agents/script-writer.md`; the user asked for it) and have it write about 5 scripts to `stories/drafts/`. Pick the best, cut anything weak, and never film one that isn't as good as `fake_nap`.
 4. **Write the JSON** to `stories/daily/<YYYY-MM-DD>_<slug>.json`, then `python3 pipeline/validate.py stories/daily/<date>_*.json` until OK.
 5. **Voice, then look at every shot before rendering:**
    `mkdir -p build/N && python3 pipeline/voice.py stories/daily/N.json build/N && pipeline/contact.sh stories/daily/N.json`, then Read each
@@ -59,7 +60,7 @@ Measured from the reference with the `watch` tool (github.com/bradautomates/clau
 - **Shots:** a cut about every 1.5 seconds, on the phrase. Mostly waist and full shots, with the room visible and a chair or table in the foreground. Slow or still camera.
 - **Acting is deadpan.** Small calm faces, thick eyebrows, tiny mouth. No giant eyes, no screaming close-ups. Save one big reaction for the biggest moment.
 - **Few places, richly dressed:** one room full of ordinary things (dishes, plants, pictures, rug, curtains), one outdoor area, warm window light at night. The same 3-5 people throughout.
-- **One finished video, approved by the user, before any batch.**
+- The user approved `2026-12-27_fake_nap` ("perfect, keep at it"). Compare every new script, voice and look with it before sending. If a change of voice or style is ever wanted, make one video for approval first.
 
 ## Comedy style (requested by the user 2026-12-26; replaces the inked cartoons)
 
