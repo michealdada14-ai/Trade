@@ -1,0 +1,149 @@
+{
+ "updated": "2026-12-27",
+ "topic": null,
+ "trends": [
+  {
+   "id": "storytime_and_animation_lead",
+   "what": "Storytime and animation are both among the most-watched TikTok tags of the week",
+   "kind": "format",
+   "source": "https://scrollsonar.com/trends/tiktok",
+   "seen_on": "2026-12-21",
+   "evidence": "In ScrollSonar's US sweep of 865 viral TikToks, #storytime ranked first with 171.1M views over 42 posts and #animation fifth with 60.4M over 21 posts; it gives no figure for videos that use both.",
+   "how_we_could_use_it": "Our videos are exactly these two things together, so keep the story format and use both tags where they are true.",
+   "fit": 9,
+   "expires": null
+  },
+  {
+   "id": "family_and_school_skits",
+   "what": "Short skits about school scenes and family arguments, where viewers know the place and the conflict at once",
+   "kind": "format",
+   "source": "https://virlo.ai/agents/relatable-comedy-skits-y2q56p",
+   "seen_on": "2026-12-18",
+   "evidence": "Virlo's page on relatable skits lists a skit posted 18 December, siblings plotting to confront their mother over a text, at about 7.2M views, and calls school skits rising and parent-child skits steady (the page itself has no date).",
+   "how_we_could_use_it": "Mom, dad and little sister are already in the cast: start inside a family argument everyone recognises. School fits early January, when classes start again, but needs a new set.",
+   "fit": 9,
+   "expires": null
+  },
+  {
+   "id": "back_to_work_dread",
+   "what": "First days back at work: the full inbox and the brain that isn't back yet",
+   "kind": "moment",
+   "source": "https://www.news24.com/brandstory/partner-content/dont-welcome-your-employees-back-with-a-backlog-20261211/",
+   "seen_on": "2026-12-11",
+   "evidence": "The partner article cites Zoom's 2026 index, where 77% of US knowledge workers say unread messages stress them when they return from time off, and a Dayforce/Harris poll (fielded November 2025) where only about a third felt back in work mode at once.",
+   "how_we_could_use_it": "Best timed for Monday 4 January: 'you' on the first morning back, with the man in the suit as the boss. Forgetting how your own job works is the shared feeling.",
+   "fit": 9,
+   "expires": "2027-01-12"
+  },
+  {
+   "id": "back_in_your_old_bedroom",
+   "what": "Grown adults who turn into teenagers the moment they are back at their parents' house",
+   "kind": "topic",
+   "source": "https://dailydot.com/tiktoker-skit-shows-her-reverting-to-15-year-old-self-the-moment-she-comes-home-for-the-holidays",
+   "seen_on": "2026-12-21",
+   "evidence": "Daily Dot reported 1.4M views and 241,800 likes about a day after the skit was posted on 20 December.",
+   "how_we_could_use_it": "Use the shared experience, not that creator's two-versions-of-me setup: our home set and mom, dad and sister already fit it. Works until people travel home.",
+   "fit": 9,
+   "expires": "2027-01-06"
+  },
+  {
+   "id": "recurring_characters_and_lore",
+   "what": "Audiences follow recurring characters, running jokes and backstory from one post to the next",
+   "kind": "format",
+   "source": "https://musically.com/2026/12/11/tiktok-trends-for-2027-lore-appointment-drops-and-anti-slop-ai/",
+   "seen_on": "2026-12-11",
+   "evidence": "TikTok's own 2027 forecast, published 10 December, names 'My Lore Gets Longer' as a trend and urges brands to build a plotline people can follow, decode and retell; it is a forecast written for advertisers, not a measurement.",
+   "how_we_could_use_it": "The cast is fixed, so let small things carry over: the neighbour remembers, dad keeps the same grudge, an object from an earlier video sits in the background.",
+   "fit": 9,
+   "expires": null
+  },
+  {
+   "id": "quitters_day",
+   "what": "Quitter's Day, the day people are said to give up their New Year's resolutions",
+   "kind": "moment",
+   "source": "https://www.deseret.com/lifestyle/2026/12/21/new-years-resolutions-success-reframing-mental-health-habits-goals-quitters-day/",
+   "seen_on": "2026-12-21",
+   "evidence": "Deseret News says it is the second Friday in January, which is 8 January in 2027; the popular claim that 80% quit by then has no study behind it that we could find, so don't state it.",
+   "how_we_could_use_it": "A dated reason to post about a resolution that falls apart, out by 7 or 8 January. The gap between the big promise and the tiny effort is the joke.",
+   "fit": 8,
+   "expires": "2027-01-09"
+  },
+  {
+   "id": "pretending_to_love_the_gift",
+   "what": "Pretending to love a present you don't want",
+   "kind": "moment",
+   "source": "https://www.1news.co.nz/2026/12/26/christmas-gift-fails-thousands-search-online-for-unwanted-presents/",
+   "seen_on": "2026-12-26",
+   "evidence": "A Trade Me survey in New Zealand found 71% would pretend to like an unwanted present rather than tell the giver.",
+   "how_we_could_use_it": "One small polite lie that grows, which is the shape of our approved video, and it suits our deadpan faces. Our haircut video already used 'I love it', so it needs a different turn.",
+   "fit": 8,
+   "expires": "2027-01-05"
+  },
+  {
+   "id": "regifting",
+   "what": "Passing an unwanted present on to someone else",
+   "kind": "moment",
+   "source": "https://www.irishtimes.com/ireland/2026/12/26/reselling-unwanted-christmas-gifts-soars-as-online-marketplace-popularity-grows/",
+   "seen_on": "2026-12-26",
+   "evidence": "Irish consumer research found regifting is the most likely fate of an unwanted present, only 6% would ask the giver for a receipt, and about 7% plan to sell theirs online, up from 1% two years ago.",
+   "how_we_could_use_it": "The present is a ready-made returning object: it can travel through the whole cast and come back.",
+   "fit": 8,
+   "expires": "2027-01-10"
+  },
+  {
+   "id": "everyone_except_me",
+   "what": "Openings shaped like 'everyone here does this, except me', told as an animated story about one lone character",
+   "kind": "hook",
+   "source": "https://www.yahoo.com/entertainment/articles/huss-huss-huss-internets-latest-165050713.html",
+   "seen_on": "2026-12-21",
+   "evidence": "The Roblox-style animation behind 'huss huss huss', posted 13 November, had over 116M views by 21 December, but Virlo already listed the 'In this town' wording as fading on 8 December, down 89% in a week.",
+   "how_we_could_use_it": "Borrow only the shape: one strange rule everybody follows and 'you' who doesn't, in our own words. Don't use the original line, sound or character. It shows an animated story can travel this far.",
+   "fit": 7,
+   "expires": "2027-01-10"
+  },
+  {
+   "id": "asleep_before_midnight",
+   "what": "Not making it to midnight on New Year's Eve",
+   "kind": "moment",
+   "source": "https://talkerresearch.com/was-2026-a-good-year-americans-grade-it-a-c/",
+   "seen_on": "2026-12-17",
+   "evidence": "In a December survey of 2,000 Americans, 34% planned to be fully asleep when the ball drops (Talker's pages disagree on whether it ran 3-10 or 11-17 December).",
+   "how_we_could_use_it": "'You' fighting to stay awake on the couch with the whole family watching. Only works if it is out by 31 December, and it is close to the fake nap video.",
+   "fit": 7,
+   "expires": "2027-01-01"
+  },
+  {
+   "id": "havent_done_much_this_year",
+   "what": "Year recaps that open with 'I feel like I haven't done much this year' and then show the opposite",
+   "kind": "hook",
+   "source": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01",
+   "seen_on": "2026-12-01",
+   "evidence": "Chatfuel counted it on about 240,000 Reels in its 1-7 December round-up, and TrendRundown still listed it among the New Year's Eve trends on 22 December.",
+   "how_we_could_use_it": "The shape is a calm claim that the pictures contradict: 'you' say nothing happened this year while we see the disasters. Ends with the new year.",
+   "fit": 7,
+   "expires": "2027-01-05"
+  },
+  {
+   "id": "january_fitness_promises",
+   "what": "The January fitness promise",
+   "kind": "topic",
+   "source": "https://asweatlife.com/2026/12/fitness-resolutions-2027-survey/",
+   "seen_on": "2026-12-09",
+   "evidence": "A Health & Fitness Association survey released 9 December estimates 94 million Americans plan fitness goals for 2027, up from 82 million a year earlier.",
+   "how_we_could_use_it": "Very widely shared in January, but we already made a gym video, so take it home: working out in the living room with the family watching.",
+   "fit": 6,
+   "expires": "2027-01-31"
+  },
+  {
+   "id": "grapes_under_the_table",
+   "what": "Eating 12 grapes under the table at midnight for luck in love",
+   "kind": "moment",
+   "source": "https://trendrundown.com/x/new-years-eve-tiktok-trends",
+   "seen_on": "2026-12-22",
+   "evidence": "TrendRundown's list for 22 December names it among the biggest New Year's Eve TikTok trends; it is one site's pick and gives no view count.",
+   "how_we_could_use_it": "Strong picture and it fits the home set, but it must be out by 31 December. Don't make choking the joke.",
+   "fit": 6,
+   "expires": "2027-01-01"
+  }
+ ]
+}

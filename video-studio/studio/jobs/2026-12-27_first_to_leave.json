@@ -24,20 +24,34 @@
    "why": []
   },
   "facts": {
-   "state": "waiting",
-   "tries": 0
+   "state": "passed",
+   "tries": 1,
+   "seconds": 184,
+   "tokens": 106928,
+   "measured": {
+    "claims": 0,
+    "searches": 18,
+    "nearest_existing": "Dr. Seuss, \"The Zax\" (1961), https://www.wikiwand.com/en/articles/The_Zax : two stubborn creatures meet, neither will step aside, and a highway gets built around them. It shares our middle (the world ",
+    "words_checked": 333
+   },
+   "why": []
   },
   "approval": {
-   "state": "waiting",
-   "tries": 0
+   "state": "passed",
+   "tries": 0,
+   "by": "auto"
   },
   "direction": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T10:06:44+00:00",
+   "t0": 1798366004.4279823
   },
   "voice": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T10:06:44+00:00",
+   "t0": 1798366004.4571574
   },
   "art": {
    "state": "waiting",
@@ -61,5 +75,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T10:03:28+00:00"
+ "updated": "2026-12-27T10:06:44+00:00"
 }

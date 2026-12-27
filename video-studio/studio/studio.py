@@ -9,7 +9,8 @@
   studio.py approve JOB script|release [--by user|auto]     studio.py drop JOB "reason"
   studio.py log STAGE SECONDS [--tokens N] [--ok 0|1] [--note ..]   work that belongs to no single video (trends, ideas, analytics)
   studio.py check trends|ideas|growth|optimise [SECONDS] [--tokens N]   the same for shared work: checks the file and logs it
-  studio.py sha FILE | status | costs | board
+  studio.py busy AGENT ["what it is doing"]    shown on the dashboard until called again without a text
+  studio.py sha FILE | status | costs            (the dashboard itself: studio/dashboard/sync.py)
 """
 import argparse, datetime, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); os.chdir(ROOT)
@@ -91,12 +92,15 @@ def cmd_finish(a):
     if a.note: x['note'] = a.note
     x['state'] = 'failed' if bad else 'passed'; x['why'] = bad
     ledger(job=j['id'], stage=a.stage, agent=STAGES[a.stage][0], attempt=x['tries'], seconds=secs, tokens=a.tokens, ok=not bad, why=bad)
+    if a.stage == 'qc' and not bad: j['state'], j['finished'] = 'done', now()   # it goes to the user; releasing it is their decision
     if bad and x['tries'] >= LIMIT: j['state'] = 'stuck'; j['notes'].append(f'{a.stage} failed {x["tries"]} times: {bad[0]}')
     save(j); print(json.dumps({'passed': not bad, 'problems': bad, 'measured': facts}, indent=1, ensure_ascii=False)); sys.exit(1 if bad else 0)
 
 
 def cmd_back(a):
-    j = load(a.job); j['notes'].append(f'back to {a.stage}: {a.reason}'); ledger(job=j['id'], stage=a.stage, agent='quality-control', sent_back=True, ok=False, seconds=0, tokens=0, why=[a.reason])
+    j = load(a.job); j['notes'].append(f'back to {a.stage}: {a.reason}'); j['state'] = 'making'
+    if a.by == 'user': j['round'] = j.get('round', 1) + 1; j['stages'][a.stage]['tries'] = 0   # a new version of a finished video: the user judges it again
+    ledger(job=j['id'], stage=a.stage, agent='quality-control' if a.by == 'qc' else 'user', sent_back=True, ok=False, seconds=0, tokens=0, why=[a.reason])
     for s in downstream(a.stage): j['stages'][s].update(state='waiting', why=[a.reason] if s == a.stage else [])
     # voice and pictures do not depend on each other, so keep the finished one
     if j['stages'][a.stage]['tries'] >= LIMIT: j['state'] = 'stuck'
@@ -105,9 +109,8 @@ def cmd_back(a):
 
 def cmd_approve(a):
     j = load(a.job); s = {'script': 'approval', 'release': 'release'}[a.what]
-    if s not in ready(j): sys.exit(f'not ready for that: {j["stages"][s]["state"]}')
+    if s not in ready(j) and not (s == 'release' and j['state'] == 'done'): sys.exit(f'not ready for that: {j["stages"][s]["state"]}')
     j['stages'][s].update(state='passed', by=a.by)
-    if s == 'release': j['state'] = 'ready'
     save(j); print(j['id'], a.what, 'approved by', a.by)
 
 
@@ -140,14 +143,12 @@ def cmd_status(a):
     for j in jobs(): print(f"{j['id']:<34} {j['state']:<8} " + ' '.join({'passed': '+', 'working': '>', 'failed': 'x', 'waiting': '.'}[v['state']] + k for k, v in j['stages'].items()))
 
 
-def cmd_board(a):
-    """one small record per video for the dashboard (script, stage, checks, time and cost)"""
-    out, L = {}, read_ledger()
-    for j in jobs():
-        n = j['id']; f = f'stories/daily/{n}.json'; d = json.load(open(f)) if os.path.exists(f) else {}; q = f'{JOBS}/{n}.qc.json'; q = json.load(open(q)) if os.path.exists(q) else {}
-        out[n] = {'title': d.get('title') or j['title'], 'state': j['state'], 'created': j['created'], 'updated': j['updated'], 'true_story': j['true_story'], 'script': [b['line'] for b in d.get('beats', [])], 'caption': d.get('post', {}).get('caption', ''), 'hashtags': d.get('post', {}).get('hashtags', ''),
-                  'stages': {s: {'state': v['state'], 'tries': v['tries'], 'minutes': round(v.get('seconds', 0) / 60, 1), **({'why': v['why'][:3]} if v.get('why') else {})} for s, v in j['stages'].items()}, 'cost': totals([r for r in L if r.get('job') == n]), 'notes': j['notes'][-3:], 'qc': {k: q[k] for k in ('verdict', 'scores', 'summary') if k in q}}
-    print(json.dumps(out, ensure_ascii=False))
+def cmd_busy(a):
+    """shared work has no video, so it says here what it is doing (shown on the dashboard)"""
+    f = 'build/board/busy.json'; os.makedirs('build/board', exist_ok=True); b = json.load(open(f)) if os.path.exists(f) else {}
+    if a.doing: b[a.agent] = a.doing
+    else: b.pop(a.agent, None)
+    json.dump(b, open(f, 'w'))
 
 
 if __name__ == '__main__':
@@ -156,11 +157,12 @@ if __name__ == '__main__':
     x = q.add_parser('next'); x.add_argument('--json', action='store_true')
     x = q.add_parser('start'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES))
     x = q.add_parser('finish'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('--tokens', type=int, default=0); x.add_argument('--note')
-    x = q.add_parser('back'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('reason')
+    x = q.add_parser('back'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('reason'); x.add_argument('--by', default='qc', choices=['qc', 'user'])
     x = q.add_parser('approve'); x.add_argument('job'); x.add_argument('what', choices=['script', 'release']); x.add_argument('--by', default='auto')
     x = q.add_parser('drop'); x.add_argument('job'); x.add_argument('reason')
     x = q.add_parser('log'); x.add_argument('stage'); x.add_argument('seconds', type=float); x.add_argument('--tokens', type=int, default=0); x.add_argument('--ok', type=int, default=1); x.add_argument('--note')
     x = q.add_parser('check'); x.add_argument('what', choices=['trends', 'ideas', 'growth', 'optimise']); x.add_argument('seconds', type=float, nargs='?', default=0); x.add_argument('--tokens', type=int, default=0)
     x = q.add_parser('sha'); x.add_argument('file')
-    for c in ('status', 'costs', 'board'): q.add_parser(c)
+    x = q.add_parser('busy'); x.add_argument('agent'); x.add_argument('doing', nargs='?')
+    for c in ('status', 'costs'): q.add_parser(c)
     a = p.parse_args(); globals()['cmd_' + a.cmd](a)

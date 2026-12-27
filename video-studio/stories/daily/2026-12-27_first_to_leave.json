@@ -67,16 +67,23 @@
    "line": "By eight, it's just you and Greg."
   },
   {
-   "line": "Greg looks out the window. He looks at you. Then he puts his coat on, really slowly."
+   "line": "Greg looks out the window. He looks at you. Then he puts his coat on, really slowly.",
+   "quiet": true
   },
   {
    "line": "You crack your knuckles and keep typing. So Greg sits back down. In his coat."
   },
   {
-   "line": "He jingles his car keys at you. Oh, he's good. This guy's fucking good."
+   "line": "He jingles his car keys at you. Oh, he's good. This guy's fucking good.",
+   "sfx": [
+    "pencil@=jingles*0.4"
+   ]
   },
   {
-   "line": "At midnight the lights shut off, so every ten minutes you both wave your arms like you're landing a damn plane."
+   "line": "At midnight the lights shut off, so every ten minutes you both wave your arms like you're landing a damn plane.",
+   "sfx": [
+    "punch@=off*0.6"
+   ]
   },
   {
    "line": "Greg walks over, and goes, \"Hey, quick question.\" And you go, \"Nice try, Greg.\""
@@ -88,13 +95,19 @@
    "line": "Sunday, he puts his wife on speaker, and she's crying. What a dirty trick."
   },
   {
-   "line": "Monday, everybody comes back in, and you're both still there. And your boss goes, \"Last one to leave gets my job.\""
+   "line": "Monday, everybody comes back in, and you're both still there. And your boss goes, \"Last one to leave gets my job.\"",
+   "sfx": [
+    "ding@=job"
+   ]
   },
   {
    "line": "Greg puts his face in his hands, and screams. So you scream louder."
   },
   {
-   "line": "By Christmas you've both got beards, and somebody's hung ornaments on them."
+   "line": "By Christmas you've both got beards, and somebody's hung ornaments on them.",
+   "sfx": [
+    "sparkle@=them*0.5"
+   ]
   },
   {
    "line": "In March the company goes bust. Turns out nobody was typing words."
@@ -103,28 +116,52 @@
    "line": "They carry out the desks. So you type on your knees."
   },
   {
-   "line": "Then it's a bowling alley. Every time a ball comes through, you both lift your feet."
+   "line": "Then it's a bowling alley. Every time a ball comes through, you both lift your feet.",
+   "pause": 0.2,
+   "sfx": [
+    "crash@=feet+0.3*0.4"
+   ]
   },
   {
-   "line": "Then they knock the whole damn building down. It's just two chairs, in a pile of dust."
+   "line": "Then they knock the whole damn building down. It's just two chairs, in a pile of dust.",
+   "pause": 0.3,
+   "sfx": [
+    "boom@=down+0.1"
+   ]
   },
   {
-   "line": "And Greg puts his hands on his knees."
+   "line": "And Greg puts his hands on his knees.",
+   "quiet": true,
+   "pause": 0.45,
+   "sfx": [
+    "heartbeat@=hands"
+   ]
   },
   {
-   "line": "He stands up."
+   "line": "He stands up.",
+   "quiet": true,
+   "pause": 0.35
   },
   {
-   "line": "Holy shit, you did it! You rip your shirt open, and you kiss your keyboard."
+   "line": "Holy shit, you did it! You rip your shirt open, and you kiss your keyboard!",
+   "pause": 0.3,
+   "sfx": [
+    "sparkle@=it*0.6"
+   ]
   },
   {
-   "line": "Greg walks over, in his coat, with his keys in his hand."
+   "line": "Greg walks over, in his coat, with his keys in his hand.",
+   "quiet": true
   },
   {
-   "line": "And he goes, \"Can you please move your car?\""
+   "line": "And he goes, \"Can you please... move your car?\"",
+   "quiet": true,
+   "pause": 0.4
   },
   {
-   "line": "He's been trying to go home since October."
+   "line": "He's been trying to go home since October.",
+   "quiet": true,
+   "calm": true
   }
  ]
 }

@@ -27,3 +27,27 @@ None are needed to make a video: voice, pictures, music and rendering all run in
 
 ## Always needs the user
 Posting, spending money, connecting an account, changing the voice or the look.
+
+## The dashboard
+A private page in the owner's Claude account called "Video studio" (find it with `list_artifacts`; its source is `studio/dashboard/index.html`). Its database is where the user and the team meet.
+
+| Records | Written by | Meaning |
+|---|---|---|
+| `videos/<N>` | team | script, stages, cost, `video`, `cover`, `stills` (ids of uploaded files), `round` |
+| `studio/now` | team | what every agent is doing, and totals |
+| `ideas/<id>`, `studio/learnings` | team | |
+| `requests/<id>` | user | an instruction: `text`, `status: new`. The team answers with `status: working` or `done`, `reply` and `replied` |
+| `choices/<idea id>` | user | `want: make` or `no` |
+| `decisions/<N>` | user | `status: approved`, `posted` or `back` (with `note`), `script: approved`, `rejected` or `changes`. Counts only when its `round` equals the video's |
+| `metrics/<N>` | user | views, likes and so on, typed in from TikTok |
+| `studio/settings` | user | `paused`, `check` (show me every script first), `max` (stop at this many unwatched videos) |
+
+**Updating it:** `python3 studio/dashboard/sync.py` prints the changed records for `db_write_files`; after the write, `sync.py ack`. Do it at every stage change. Files are added with `upload_asset` (64 MB a call), then `db_write` merges their ids into `videos/<N>`.
+Only the project manager writes to it. View counts stay there and never go into this public repository.
+
+## One shift
+1. `git fetch`, read `PROJECT_NOTES.md`. Read `studio/settings`, `requests` (new), `choices`, `decisions` and `metrics`. Save the settings to `build/board/settings.json`.
+2. If paused, or if `max` or more finished videos have no decision: answer new requests in one line, start nothing.
+3. The user's requests, corrections and picks come first, then the best unused idea.
+4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. One video at a time through recording and rendering; the next one may be written and planned meanwhile.
+5. Send the MP4 in the chat, add it to the dashboard, add one line to `stories/used_titles.txt` and the log in `PROJECT_NOTES.md`, commit and push.
