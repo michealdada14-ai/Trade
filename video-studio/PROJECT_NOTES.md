@@ -12,7 +12,9 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 - The voice engine downloads from huggingface.co, which the user allowed for this environment on 27 Dec.
 - 27 Dec: scripts follow the user's storyteller guide (raw, funny, real swearing spoken aloud, strongest moment first, about 60 s). It is condensed in the `daily-videos` skill.
 - 27 Dec: asked for as many different videos as possible, so a 10-story batch was made in the same style and voice.
-- 27 Dec: the user stopped the 10-story batch after 4 videos because quality was dropping. Do not resume it or render the other 6 (wrong_escape, forgot_name, dad_directions, the_beep, volcano, cat_dog_show) unless asked. What exactly got worse is not confirmed yet.
+- 27 Dec: the user stopped the 10-story batch after 4 videos because quality was dropping. Do not resume it or render the other 6 (wrong_escape, forgot_name, dad_directions, the_beep, volcano, cat_dog_show) unless asked. The user confirmed the reason: the voice (slow, long silences) and the jokes.
+  27 Dec: the user sent a reference video for voice, animation and story. What it does is measured in the `daily-videos` skill under "The standard to hit". Next step: one new video to that standard, for approval.
+  The user asked for the `watch` tool (bradautomates/claude-video) to be used for studying reference videos.
   Found on review: 8 of the 10 scripts open the same way ("This man / guy / family / dad ..."), and all share one narrator, length and joke shape. The version the user liked best so far, Called her mom, speaks to "you".
 - Daily videos use the 3D comedy style (`"style": "lowpoly"`). Each one needs its JSON script and its staging `.js` file saved.
 

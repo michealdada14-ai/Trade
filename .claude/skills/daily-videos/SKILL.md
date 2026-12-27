@@ -46,6 +46,21 @@ If one video cannot be made, deliver the others and say plainly which failed and
 - 1-3 custom `sprites` per story for the object the story is about. That is what stops the videos looking alike.
 - Different narrator character colours, `seed`, `music` and `time` of day for every video.
 
+## The standard to hit (from a reference video the user sent, 27 Dec; overrides anything below that disagrees)
+
+Measured from the reference with the `watch` tool (github.com/bradautomates/claude-video, local mode, asked for by the user). Learn the method; never reuse its story, characters or voice.
+- **Told to "you", present tense**, in one continuous evening or place. Not "This man / this guy ...".
+- **One silly rule, taken completely seriously.** Every line is the next logical step of that rule, and the scale grows: a chair, then the house, then the street, then the town. No jumping between unrelated scenes.
+- **Someone else in the scene understands before "you" do** and takes advantage. That gives the story a second joke running underneath.
+- **The last line changes what the story was about.** Plant what it needs early.
+- **Something physical happens on every phrase.** If a line can only be shown as a face, rewrite it.
+- **Pace:** about 4.4 words a second, about 300 words in 70 seconds, sentences running into each other with almost no silence. The earlier videos were 2.7-3.0 words a second and a third silence: the user called that voice awful.
+- **Swearing** is steady and casual, about once every 4 seconds, said flat, never shouted.
+- **Shots:** a cut about every 1.5 seconds, on the phrase. Mostly waist and full shots, with the room visible and a chair or table in the foreground. Slow or still camera.
+- **Acting is deadpan.** Small calm faces, thick eyebrows, tiny mouth. No giant eyes, no screaming close-ups. Save one big reaction for the biggest moment.
+- **Few places, richly dressed:** one room full of ordinary things (dishes, plants, pictures, rug, curtains), one outdoor area, warm window light at night. The same 3-5 people throughout.
+- **One finished video, approved by the user, before any batch.**
+
 ## Comedy style (requested by the user 2026-12-26; replaces the inked cartoons)
 
 The user called the flat inked cartoon versions "terrible". Make low-poly 3D comedies instead: `"style": "lowpoly"`.
