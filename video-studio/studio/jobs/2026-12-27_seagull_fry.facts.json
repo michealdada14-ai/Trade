@@ -1,0 +1,36 @@
+{
+ "script_sha": "6fcfa0a1f424e960",
+ "searches": [
+  "animated short man chases seagull that stole his fry, seagull feeding chicks in nest ending",
+  "comedy sketch seagull steals chips man revenge steals back gull takes his trousers cartoon",
+  "man becomes a seagull and seagull becomes a man, swap lives, steals fries, short film OR sketch OR tiktok",
+  "\"Birdy Man\" animated short seagull fries body swap plot",
+  "\"Fry Hard\" animated short seagull french fry plot synopsis",
+  "story man steals seagull's nest, hatches eggs, raises chicks, married to seagull, seagull moves in with his parents funny tiktok animation"
+ ],
+ "nearest_existing": "Birdy Man, 2-minute student short (Ringling), https://inthepalace.com/en/movie-programs/mp/2025-best-short-student-animation : a man teases a gull with fries, they hit glass and magically swap bodies, then swap back at a lighthouse. Ours has no magic or body swap: they trade belongings out of spite until each has the other's life, and it ends with the gull letting him keep the fry.",
+ "claims": [],
+ "safety": {
+  "real_person": false,
+  "brand": false,
+  "slur": false,
+  "sexual": false,
+  "dangerous_to_copy": false,
+  "cruelty_to_children": false,
+  "copied_story": false
+ },
+ "safety_notes": [
+  "Line 7 (pants): he wears long, plain boxer shorts from here on. No nudity, no close-up of the crotch or rear.",
+  "Line 6 (cliff): keep it plainly cartoonish, low and with a wide ledge or path. No dangling, slipping or falling, and nothing that looks like a how-to. Disturbing a real nest is harmful and often illegal, so keep the joke absurd.",
+  "Lines 6-9 (nest): do not show eggs being dropped, cracked or squashed. He sits gently; the chicks hatch lively and unhurt.",
+  "Lines 3-7 and 17: nobody hits, grabs, kicks or throws anything at a gull. 'Kick his ass' is only said, never shown.",
+  "Line 12 (married): feeding only. No kissing, bed or romantic contact with the gull.",
+  "Line 12 (sardine) and line 16 (worm): comic, no choking or gagging.",
+  "Line 20 (families diving): startled, not hurt. No child is hit, knocked over or crying in terror.",
+  "Fries bag, sunglasses, hat and trash can: no logos, and no red-and-yellow fries carton.",
+  "Strong language in lines 2, 5, 6, 9, 17, 20 and 23: no slurs, but it is adult humour, so don't present it as a video for children."
+ ],
+ "trends_check": "Compared with the summaries of the tt_ entries in studio/intel/trends.json: none is a gull or stolen-food story. It shares only general formats (small problem grows, 'you' narration, circle back to line one).",
+ "limits": "Web search only; TikTok itself was not searched, so an unindexed video could exist. Full plot of Fry Hard (https://dev.independentshortsawards.com/2021/02/12/fry-hard) was not found; its listing says only that a seagull and a French fry struggle.",
+ "lines_to_fix": []
+}

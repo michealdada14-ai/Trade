@@ -1,0 +1,49 @@
+{
+ "sha": "6fcfa0a1f424e960",
+ "scores": {
+  "hook": 8,
+  "story": 7,
+  "jokes": 8,
+  "freshness": 9,
+  "can_be_shown": 8,
+  "ending": 7
+ },
+ "issues": [
+  {
+   "at": "line 19",
+   "problem": "\"You spot an easy one. Big hat, big bag of fries, not looking.\" The early guess does hurt. A big hat on somebody we are told isn't looking is a familiar disguise, and the seagull is the only rival in the story. A viewer who guesses here waits three more lines for line 23 to confirm it. The last two lines still work, but the surprise is gone.",
+   "fix": "Replace line 19 with: You spot an easy one. Some guy behind a newspaper, one fry sticking out the side. It hides his head and body, and leaves one fry to grab. The shot plan must not show the pants, sunglasses, beak or a wing before line 23.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 22",
+   "problem": "\"He turns around.\" This belongs to the hat version. With the newspaper, the reveal can happen in one move.",
+   "fix": "If line 19 changes, replace line 22 with: The newspaper comes down. Keep the 0.35 pause.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 13",
+   "problem": "\"By Sunday he's at your mom's table, screaming in her face.\" The last people mentioned are the wife and babies, so 'he' takes a moment to place, and nothing says why your mom would mistake him for you. At speed the jump from the cliff to her kitchen is easy to lose, and the next three jokes depend on it.",
+   "fix": "Replace line 13 with: By Sunday the seagull's at your mom's table, in your sunglasses, screaming in her face. It names him, brings back the sunglasses as his disguise, and saves the pants for the reveal.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 8",
+   "problem": "\"Fine. You sit on that nest all night.\" There is no reason given for sitting on it, so it sounds like the writer needs the eggs to hatch.",
+   "fix": "Replace line 8 with: Fine. You sit on his nest all night, out of spite.",
+   "stage": "script",
+   "must_fix": false
+  },
+  {
+   "at": "lines 3, 10, 17, 18, 20, 24, 25",
+   "problem": "260 words is about 65 seconds at the approved video's measured pace, over the 45 to 60 asked for.",
+   "fix": "Trim. Line 3: So you take his fish. Line 17: And you've got three kids now, and they only eat fries. Line 18: So Saturday, you're back at the beach, on a trash can. Line 20: You go! Screaming your fucking head off, families diving under towels. Line 10: It's three babies. Cut line 24 and make line 25: And he lets you keep the fry. With every fix here the script is 247 words, about 62 seconds: close enough, and nothing funny is lost. 'On one leg', the open mouths and his look at the fry can be shown instead of said.",
+   "stage": "script",
+   "must_fix": false
+  }
+ ],
+ "summary": "The idea is fresh and the jokes are good enough to make, especially the wife's sardine, your mom's 'You're opening up' and the good chair. It isn't ready yet: the jump to your mom's table is hard to follow on one hearing, and the big hat gives away the seagull before the reveal."
+}

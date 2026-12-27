@@ -9,7 +9,7 @@
  "created": "2026-12-27T11:40:11+00:00",
  "stages": {
   "script": {
-   "state": "passed",
+   "state": "working",
    "tries": 1,
    "seconds": 82,
    "tokens": 36238,
@@ -20,57 +20,93 @@
     "you": 30,
     "first_line_words": 11
    },
-   "why": []
+   "why": [
+    "hide the seagull's reveal, clear up mom's table, trim to 60 seconds"
+   ],
+   "since": "2026-12-27T11:42:40+00:00",
+   "t0": 1798371760.3049288
   },
   "facts": {
-   "state": "working",
+   "state": "waiting",
    "tries": 1,
-   "since": "2026-12-27T11:41:33+00:00",
-   "t0": 1798371693.7920985
+   "seconds": 40,
+   "tokens": 31028,
+   "measured": {
+    "claims": 0,
+    "searches": 6,
+    "nearest_existing": "Birdy Man, 2-minute student short (Ringling), https://inthepalace.com/en/movie-programs/mp/2025-best-short-student-animation : a man teases a gull with fries, they hit glass and magically swap bodies,",
+    "words_checked": 260
+   },
+   "why": []
   },
   "review_script": {
-   "state": "working",
+   "state": "waiting",
    "tries": 1,
-   "since": "2026-12-27T11:41:33+00:00",
-   "t0": 1798371693.8329778
+   "seconds": 66,
+   "tokens": 0,
+   "measured": {
+    "scores": {
+     "hook": 8,
+     "story": 7,
+     "jokes": 8,
+     "freshness": 9,
+     "can_be_shown": 8,
+     "ending": 7
+    }
+   },
+   "why": []
   },
   "approval": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "direction": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "voice": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "art": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "review_art": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "animation": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "edit": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "qc": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "release": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   }
  },
- "notes": [],
- "updated": "2026-12-27T11:41:46+00:00"
+ "notes": [
+  "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds"
+ ],
+ "updated": "2026-12-27T11:42:40+00:00",
+ "sent_back": {
+  "review_script": 1
+ }
 }
