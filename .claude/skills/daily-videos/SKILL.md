@@ -63,7 +63,8 @@ Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/s
   Check with `python3 pipeline/check_mix.py build/N build/N/voice.wav`, and again on the finished MP4: every line must be heard, and the pause table must match the punctuation.
   If the engine is missing, run `./setup.sh`. If it cannot be installed, say so plainly on delivery; do not quietly use the old voice.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
-- Sound effects land on words: `"boom@=globe+0.1"`. Put loud or long ones (sparkle, crash) just after the word, not on it, or they cover the voice. In `check_mix.py` a line that comes back blank is buried.
+- Sound effects land on words: `"boom@=globe+0.1"`. Put loud or long ones (sparkle, crash) just after the word, not on it, or they cover the voice. High sounds (pop, ding, sparkle, cash, fail) wait for their word to end by themselves. `check_mix.py` lists any `covered words` by measuring them; a line that is only blank there may just be the recogniser, so trust the measurement.
+  To change only the sound of a finished video: `python3 pipeline/audio.py stories/daily/N.json build/N && pipeline/mux.sh N` (seconds, no redrawing). `pipeline/finish.sh N` does the last look: heard text, file details, 16 frames.
 - Look and motion: soft vinyl-toy characters. Springs in `main.js` smooth every pose and face change, lips follow the voice (`o.talk`), so staging only sets target poses: change
   the pose or face ON a word (`c.after("hand")`) and the engine adds the swing. Raised arms: positive third-axis for the right arm, or the hand vanishes behind the head.
 - Before the full render, look at motion strips (8 frames, 70 ms apart, `render.js --preview`) of the 4 most physical moments as well as the contact sheet.

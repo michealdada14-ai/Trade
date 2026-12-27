@@ -61,7 +61,7 @@ def sfx_cash():
 
 def sfx_pop():
     tt = t_(0.12); f = 900 * np.exp(-tt * 18) + 250
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.001, 0.05) * 0.8
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.001, 0.05) * 0.4   # louder than this it covers the end of the word it lands on
 
 
 def sfx_boom():
@@ -257,8 +257,10 @@ def main(story_path, out_dir):
         for s in b.get('sfx', []):
             name, _, frac = s.partition('@')
             if frac.startswith('='):   # "boom@=globe+0.1": on a spoken word, plus seconds
-                word, _, off = frac[1:].partition('+'); hit = [w['s'] for w in tl['words'] if st - 0.01 <= w['s'] < en and ''.join(c for c in w['w'].lower() if c.isalpha()) == word]
-                assert hit, f'sfx word "{word}" not in beat'; put(name, hit[0] + float(off or 0)); continue
+                word, _, off = frac[1:].partition('+'); hit = [w for w in tl['words'] if st - 0.01 <= w['s'] < en and ''.join(c for c in w['w'].lower() if c.isalpha()) == word]
+                assert hit, f'sfx word "{word}" not in beat'; at = hit[0]['s'] + float(off or 0)
+                if name in ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'): at = max(at, hit[0]['e'] - 0.03)   # high sounds wait for the end of the word, or they cover it
+                put(name, at); continue
             put(name, st + (float(frac) if frac else 0.0) * d)
         if 'rain' in fx or (story.get('style') not in ('cartoon', 'lowpoly') and b.get('set') == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
