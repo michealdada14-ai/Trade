@@ -204,11 +204,18 @@ def record(models, build, passages, takes, seed0, engine='chat', calm=()):
         if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
         for g, ws in bad:
             for k in ks:
-                a, sr = sf.read(name(ws, k), dtype='float32'); a = (brisk(a, sr, len(ws), 3.2, 0.34) if g in calm else brisk(a, sr, len(ws))) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); slow = max(0, (3.2 if g in calm else 4.3) - len(ws) / (len(a) / SR)) if qwen else 0; r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m) - slow * 4, a, tm, miss, m, x)   # a take that drags loses to one at the chosen pace
+                a, sr = sf.read(name(ws, k), dtype='float32'); a = (brisk(a, sr, len(ws), 3.2, 0.34) if g in calm else brisk(a, sr, len(ws))) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); a, tm = lead(a, tm); m = melody(a); x = extra(ws, st.hear(a)); slow = max(0, (3.2 if g in calm else 4.3) - len(ws) / (len(a) / SR)) if qwen else 0; r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m) - slow * 4, a, tm, miss, m, x)   # a take that drags loses to one at the chosen pace
                 if g not in best or r[0] > best[g][0]: best[g] = r
                 never[g] = set(miss) & never.get(g, set(miss))
         bad = [(g, ws) for g, ws in bad if (done < base and best[g][0] < GOOD) or best[g][5] or (best[g][3] and not (done >= 4 and set(best[g][3]) <= never[g]))]   # a word missed in every take is one the recogniser does not know, so more takes will not help
     return best
+
+
+def lead(a, tm):
+    """the engine sometimes breathes or mumbles for a second or two before the first word: cut to the quietest spot just before it"""
+    if not tm or tm[0][0] < 0.3: return a, tm
+    e = np.convolve(a ** 2, np.ones(480), 'same'); lo, hi = int((tm[0][0] - 0.25) * SR), int((tm[0][0] + 0.02) * SR); c = lo + int(e[lo:hi].argmin())
+    return a[c:], [(max(0, u - c / SR), v - c / SR) for u, v in tm]
 
 
 def melody(a):

@@ -41,8 +41,18 @@
    "why": []
   },
   "build": {
-   "state": "waiting",
-   "tries": 0
+   "state": "passed",
+   "tries": 1,
+   "seconds": 8,
+   "tokens": 171510,
+   "measured": {
+    "scenes": 24,
+    "code_kb": 36,
+    "pictures_checked": 163,
+    "seconds_per_shot": 0.95,
+    "brightness": 96
+   },
+   "why": []
   },
   "edit": {
    "state": "waiting",
@@ -58,5 +68,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T17:29:13+00:00"
+ "updated": "2026-12-27T17:29:48+00:00"
 }
