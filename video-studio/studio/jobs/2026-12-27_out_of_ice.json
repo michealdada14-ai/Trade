@@ -10,7 +10,7 @@
  "stages": {
   "script": {
    "state": "passed",
-   "tries": 1,
+   "tries": 2,
    "seconds": 252,
    "tokens": 72084,
    "measured": {
@@ -24,43 +24,62 @@
   },
   "facts": {
    "state": "working",
-   "tries": 1,
-   "since": "2026-12-27T10:16:34+00:00",
-   "t0": 1798366594.03867
+   "tries": 2,
+   "seconds": 127,
+   "tokens": 62831,
+   "measured": {
+    "claims": 3,
+    "searches": 16,
+    "nearest_existing": "A 2012 e-card joke, https://www.someecards.com/usercards/viewcard/MjAxMi0yNWM1NGQ1YTNjYTY0NGY2/ : whatever you're doing at midnight is what you'll do all year, so \"here's to another 365 days of being ",
+    "words_checked": 335
+   },
+   "why": [],
+   "since": "2026-12-27T10:18:41+00:00",
+   "t0": 1798366721.5481412
   },
   "approval": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "direction": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "voice": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "art": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "animation": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "edit": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "qc": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "release": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   }
  },
- "notes": [],
- "updated": "2026-12-27T10:16:34+00:00"
+ "notes": [
+  "back to script: line 18: a head in a plastic bag is dangerous to copy"
+ ],
+ "updated": "2026-12-27T10:18:48+00:00"
 }

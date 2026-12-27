@@ -207,7 +207,8 @@
    },
    "source": "agent",
    "status": "picked",
-   "expires": "2027-01-01"
+   "expires": "2027-01-01",
+   "note": "Do not post right after the volcano video: similar ending."
   },
   {
    "id": "not_new_year_yet",

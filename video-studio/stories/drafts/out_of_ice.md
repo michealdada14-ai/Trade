@@ -27,7 +27,7 @@
 15. And your dad flushes. | Every head turns to the bathroom door at the same time
 16. Your mom was on the couch, feet up. So now four guys carry her ass everywhere. | Street in spring: the whole couch going past on four men's shoulders, Mom with her drink and a shopping list, perfectly relaxed
 17. In August the whole street's melting, and you're the only bastard with ice. | Same street, blazing sun, everybody melted on their front steps. They all look up at your bag
-18. So the whole town follows you around. The mayor's got his head in the bag. | Parade behind you, some of them stopping for the shade under the neighbor. A man with a gold chain, walking bent over, face in your ice
+18. So the whole town follows you around. The mayor's face is stuck to the bag. | Parade behind you, some of them stopping for the shade under the neighbor. A man with a gold chain, walking bent over sideways, his cheek frozen to the outside of the closed bag. Never his head inside it
 19. He gives you a medal. Your hands are full, so your mom takes it. She doesn't even get up. | Medal held out, you lift the bag helplessly. The couch slides in on four shoulders, Mom's arm reaches out, medal round her neck
 20. But this New Year's Eve, you're ready. You throw the whole damn bag out the window. | Living room, party again. Bag sails out of the night window and bursts on the snow, right below the neighbor
 21. You've got a beach chair, a crown, a steak, and the grape guy rubbing your feet. | Wide on the throne: beach chair in the middle of the rug, crown, steak held like a sceptre, grape guy at work in his cap
