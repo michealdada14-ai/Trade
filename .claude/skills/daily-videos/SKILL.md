@@ -67,7 +67,12 @@ Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/s
 - Look and motion: soft vinyl-toy characters. Springs in `main.js` smooth every pose and face change, lips follow the voice (`o.talk`), so staging only sets target poses: change
   the pose or face ON a word (`c.after("hand")`) and the engine adds the swing. Raised arms: positive third-axis for the right arm, or the hand vanishes behind the head.
 - Before the full render, look at motion strips (8 frames, 70 ms apart, `render.js --preview`) of the 4 most physical moments as well as the contact sheet.
-- Shared code: `renderer/lowpoly/people.js` (poses, faces), `kit.js` (rooms, signs), `main.js` (the `c` helpers: put, show, hold, push, at("word")).
+- Shared code: `renderer/lowpoly/people.js` (poses, faces), `kit.js` (rooms, signs), `main.js` (the `c` helpers: put, show, hold, push, `at("word")`; `at("word", 1)` is the second time it is said).
+  `stage.js` holds ready-made things for new stories: shots (`on`, `fit`, `tight`, `cuts`), furniture, rooms, outdoors, cars, animals, hats, tears, crowds. Import from it instead of building again.
+  Good models to copy from: `the_dan.js`, `wrong_escape.js`, `cat_dog_show.js` (animals), `dad_directions.js` (inside a car).
+- **Quick look before any voice exists:** `pipeline/look.sh N` writes `build/N/all1.jpg` and `all2.jpg` (4 frames per beat, rough timings). About 25 seconds.
+- **Several videos:** `./batch.sh DATE module module ...` in the background records voices in order and renders each story once you approve it with `touch build/ready/<module>`.
+  Results land in `build/done/<module>` and `build/N.check`. To redo one, fix it and delete its `build/done` file. Allow about 15 minutes per video.
 
 ## Storyteller script rules (the user's own guide, 2026-12-27; applies to every comedy script)
 

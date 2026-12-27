@@ -11,6 +11,7 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 - Narrator: the user's usual voice on a stronger engine (Chatterbox Turbo, asked for 27 Dec), and pauses must follow the punctuation. Rejected as robotic: silences of fixed length, sped-up voice, pauses that ignore punctuation.
 - The voice engine downloads from huggingface.co, which the user allowed for this environment on 27 Dec.
 - 27 Dec: scripts follow the user's storyteller guide (raw, funny, real swearing spoken aloud, strongest moment first, about 60 s). It is condensed in the `daily-videos` skill.
+- 27 Dec: asked for as many different videos as possible, so a 10-story batch was made in the same style and voice.
 - Daily videos use the 3D comedy style (`"style": "lowpoly"`). Each one needs its JSON script and its staging `.js` file saved.
 
 ## Video log

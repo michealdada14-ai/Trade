@@ -22,7 +22,7 @@ function renderAt(t) {
   const DT = 1 / 45, back_ = Math.min(24, Math.floor(lt / DT)), S = {}; let cp = null, dry = true; // replay the last half second so springs carry the right momentum
   const c = {
     lt, dur, t, k: clamp(lt / dur), sets: st.kit, o: st.kit.o, talking, ease, back,
-    at: (n) => { const q = words.filter(w => w.w.toLowerCase().replace(/[^a-z*']/g, '') === n)[0]; if (!q) console.error('no word', n, 'in beat', i + 1); return q ? q.s - tb.start : 0; },
+    at: (n, k = 0) => { const q = words.filter(w => w.w.toLowerCase().replace(/[^a-z*']/g, '') === n)[k]; if (!q) console.error('no word', n, k, 'in beat', i + 1); return q ? q.s - tb.start : 0; },
     after: (n, d = 0.25) => clamp((lt - c.at(n)) / d),
     set: n => { st.kit.sets[n].visible = true; },
     put: (id, [x, z, ry = 0, y = 0], pose = POSE.stand, face = 'calm', o = {}) => {
