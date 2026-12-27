@@ -149,10 +149,10 @@ def tempo(a, sr, by):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={by}', '-f', 'f32le', '-'], input=a.tobytes(), capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
 
 
-def brisk(a, sr, words, target=4.3):
+def brisk(a, sr, words, target=4.3, gap=0.11):
     """The pace the user chose: gaps cut to a quick breath, then a little faster with the pitch and tone of the voice unchanged."""
     import subprocess
-    h = sr // 100; e = np.array([np.sqrt((a[i:i + h] ** 2).mean()) for i in range(0, len(a) - h, h)]); q = e < np.percentile(e, 95) * 0.05; keep = np.ones(len(a), bool); i, B = 0, 11
+    h = sr // 100; e = np.array([np.sqrt((a[i:i + h] ** 2).mean()) for i in range(0, len(a) - h, h)]); q = e < np.percentile(e, 95) * 0.05; keep = np.ones(len(a), bool); i, B = 0, round(gap * 100)
     while i < len(q):
         j = i
         while j < len(q) and q[j]: j += 1
@@ -165,7 +165,7 @@ def brisk(a, sr, words, target=4.3):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={by}:formant=preserved', '-f', 'f32le', '-'], input=b.astype(np.float32).tobytes(), capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
 
 
-def record(models, build, passages, takes, seed0, engine='chat'):
+def record(models, build, passages, takes, seed0, engine='chat', calm=()):
     """several takes of every passage from the voice engine, best one each: {first beat: (score, audio, word times, misheard, melody, extra words)}"""
     import hashlib, json, subprocess, soundfile as sf
     qwen = engine == 'qwen'; py = os.path.join(models, 'qwenenv' if qwen else 'cbenv', 'bin', 'python')
@@ -181,7 +181,7 @@ def record(models, build, passages, takes, seed0, engine='chat'):
         if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
         for g, ws in bad:
             for k in ks:
-                a, sr = sf.read(name(ws, k), dtype='float32'); a = brisk(a, sr, len(ws)) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
+                a, sr = sf.read(name(ws, k), dtype='float32'); a = (brisk(a, sr, len(ws), 3.2, 0.34) if g in calm else brisk(a, sr, len(ws))) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
                 if g not in best or r[0] > best[g][0]: best[g] = r
                 never[g] = set(miss) & never.get(g, set(miss))
         bad = [(g, ws) for g, ws in bad if best[g][5] or (best[g][3] and not (done >= 4 and set(best[g][3]) <= never[g]))]   # a word missed in every take is one the recogniser does not know, so more takes will not help
@@ -206,7 +206,7 @@ def narrate(story, models, build='build'):
     if cur: groups.append(cur)
     text_of = lambda g: [w for i in g for w in story['beats'][i]['line'].split()]
     if chat:
-        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0), story['engine'])
+        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0), story['engine'], {g[0] for g in groups if all(story['beats'][i].get('quiet') or story['beats'][i].get('calm') for i in g)})   # quiet passages (a countdown, a whisper, the reveal) keep room to breathe
         bad = [text_of(g) for g in groups if ready[g[0]][5] > 1]
         if bad: raise SystemExit(f'narrator keeps repeating or adding words, reword these lines: {[" ".join(b) for b in bad]}')
     t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []

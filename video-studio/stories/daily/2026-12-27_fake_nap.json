@@ -116,22 +116,51 @@
   {
    "line": "And your mom leans in, real close, and whispers, \"There's one slice left.\"",
    "quiet": true,
-   "pause": 0.45
+   "pause": 0.35
   },
   {
    "line": "You open one eye.",
    "quiet": true,
-   "pause": 0.5
+   "pause": 0.35
   },
   {
    "line": "She's holding a sponge.",
-   "pause": 0.35,
+   "pause": 0.3,
    "sfx": [
     "boom@=sponge+0.1"
-   ]
+   ],
+   "calm": true
   },
   {
    "line": "Your mom just threw away a million dollars. But holy shit, you're doing those dishes."
   }
+ ],
+ "hot": [
+  "asleep",
+  "shot",
+  "professional",
+  "life",
+  "sits",
+  "forehead",
+  "permanent",
+  "pizza",
+  "know",
+  "chest",
+  "shut",
+  "yard",
+  "mouth",
+  "statue",
+  "ten",
+  "lantern",
+  "street",
+  "poke",
+  "stopwatch",
+  "million",
+  "nine",
+  "eight",
+  "slice",
+  "eye",
+  "sponge",
+  "dishes"
  ]
 }
