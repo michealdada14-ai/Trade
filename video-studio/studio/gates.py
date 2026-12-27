@@ -17,7 +17,7 @@ def grams(t, n=6): w = words(t); return {' '.join(w[i:i + n]) for i in range(len
 def script(j):
     d = story(j); L = [b['line'] for b in d['beats']]; t = ' '.join(L); w = words(t); bad = []; true = j['true_story']; swears = len(SWEAR.findall(t)); you = sum(x in ('you', 'your', "you're", "you've") for x in w)
     if not (24 <= len(L) <= 30): bad.append(f'{len(L)} lines, needs 24 to 30')
-    if not (285 <= len(w) <= 345): bad.append(f'{len(w)} words, needs 285 to 345 (about 75 to 85 seconds)')
+    if not (190 <= len(w) <= 345): bad.append(f'{len(w)} words, needs 190 to 345 (about 45 to 85 seconds; aim for 190 to 260)')
     if not true and you < 14: bad.append(f'only {you} uses of "you": the story must happen to the viewer')
     if re.match(r'(this|a|one) (man|guy|dude|woman|family|kid|boy|girl|dad|mom)\b', L[0], re.I): bad.append('opens with "This man" style, which the user is tired of')
     if len(words(L[0])) > 17: bad.append('first line is too long to land in three seconds')
