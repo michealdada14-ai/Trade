@@ -31,5 +31,27 @@
   "after": null,
   "state": "open",
   "used": []
+ },
+ {
+  "id": "t4",
+  "at": "2026-12-27T11:33:52+00:00",
+  "from": "trend-researcher",
+  "to": "idea-developer",
+  "do": "Pitch an idea where the problem is your best friend, not only family or a boss. We have no friend in the cast, so the idea must say a new character is needed.",
+  "why": "Shares per view: two friend stories 2.1% (34K of 1.6M) and 3.1% (37.5K of 1.2M); a boss story 0.08% (7.2K of 8.6M). Three videos, so a hint.",
+  "after": null,
+  "state": "open",
+  "used": []
+ },
+ {
+  "id": "t5",
+  "at": "2026-12-27T11:33:55+00:00",
+  "from": "trend-researcher",
+  "to": "script-writer",
+  "do": "Try hiding one fact: plant an ordinary object early, let someone act oddly because of it, reveal why near the end. Fake nap has no such mystery. Our own situation only. This hit ran 108 s, so 45 to 60 s is a test, not a rule.",
+  "why": "Friend-keeps-you-waiting story: a hoodie named at 13 s explains everything from 78 s on. 1.6M views, 34K shares, 12K followers. One video.",
+  "after": null,
+  "state": "open",
+  "used": []
  }
 ]

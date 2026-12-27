@@ -3,6 +3,39 @@
  "topic": null,
  "trends": [
   {
+   "id": "tt_one_missing_fact",
+   "what": "A friend's odd behaviour stays unexplained until one late fact makes every earlier moment make sense",
+   "kind": "format",
+   "source": "https://www.tiktok.com/@fedupfinn/video/7721106112459656478",
+   "seen_on": "2026-12-19",
+   "evidence": "108-second story about waiting in the car for a friend: 1.6M views and 34K shares when checked on 27 Dec 2026, from an account with about 12K followers.",
+   "how_we_could_use_it": "Open on the complaint, plant one ordinary object early, drop clues, and let that object explain everything near the end. Use our own situation, not waiting in a car or laundry.",
+   "fit": 10,
+   "expires": null
+  },
+  {
+   "id": "tt_pattern_then_break",
+   "what": "A rule is shown twice, then a third case makes viewers work out the punchline themselves",
+   "kind": "format",
+   "source": "https://www.tiktok.com/@laughstickman/video/7706759759302544658",
+   "seen_on": "2026-11-11",
+   "evidence": "21-second courtroom joke where each stolen item costs a year: 6.3M views and 33.8K shares when checked on 27 Dec 2026, from an account with about 183K followers.",
+   "how_we_could_use_it": "Use as one gag inside a story, with the man in the suit as the judge or official: set the rule, repeat it, then stop before saying the result.",
+   "fit": 7,
+   "expires": null
+  },
+  {
+   "id": "tt_boss_fires_key_person",
+   "what": "A smug boss fires the one person who keeps everything running",
+   "kind": "topic",
+   "source": "https://www.tiktok.com/@kcwdnthtybi/video/7704632487468633357",
+   "seen_on": "2026-11-05",
+   "evidence": "141-second office scene: 8.6M views but only about 7.2K shares when checked on 27 Dec 2026, from an account with about 144K followers.",
+   "how_we_could_use_it": "Viewers know something the boss doesn't, which keeps them waiting for the fall. Fits the back-to-work week, but it was watched far more than it was shared.",
+   "fit": 7,
+   "expires": null
+  },
+  {
    "id": "tt_send_to",
    "what": "Captions that tell viewers who to send it to",
    "kind": "hook",

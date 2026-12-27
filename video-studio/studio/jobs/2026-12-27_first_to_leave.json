@@ -136,14 +136,26 @@
    "why": []
   },
   "edit": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T11:16:08+00:00",
-   "t0": 1798370168.2836595
+   "seconds": 1068,
+   "tokens": 0,
+   "measured": {
+    "seconds": 85.33,
+    "cuts": 93,
+    "shot_seconds": 0.91,
+    "loudness": -14.1,
+    "brightness": 129,
+    "megabytes": 90.0,
+    "web_mb": 28.3
+   },
+   "why": []
   },
   "qc": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:34:04+00:00",
+   "t0": 1798371244.6471128
   },
   "release": {
    "state": "waiting",
@@ -161,5 +173,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T11:16:08+00:00"
+ "updated": "2026-12-27T11:34:04+00:00"
 }

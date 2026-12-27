@@ -1,26 +1,26 @@
 {
- "sha": "68804127b9cfd3e5",
+ "sha": "0606a6d334a14b36",
  "scores": {
   "richness": 8,
   "same_look": 8,
-  "characters": 7,
+  "characters": 8,
   "readable": 8,
   "light": 8
  },
  "issues": [
   {
    "at": "24_bed_ice",
-   "problem": "Your neck shows as a thin stick between chin and collar, because the rest of it is sunk in the pillow. It looks like a head on a skewer, in the middle of a still, straight-down joke. The first review called this a thin white gap and rated it too mildly.",
-   "fix": "Pull the white blanket edge up to your chin so neck and collar are covered (about 0.12 towards the pillow), or raise the body until the full neck clears the pillow. The plan asks for the blanket up to the chin.",
-   "stage": "art",
-   "must_fix": true
+   "problem": "Fixed: no shoes through the blanket, and the blanket reaches your chin. The legs are only hidden in this still, because who() switches them back on every time it is called.",
+   "fix": "In the finished bed shot, hide the legs again after every who() call, as in the still.",
+   "stage": "animation",
+   "must_fix": false
   },
   {
    "at": "21_grape_guy",
-   "problem": "The grape guy's forearm goes through the top slat of the crate and ends in a skin-coloured spike on the wood. His hands are inside the crate. It is in the centre of the picture where the two of them meet and freeze. The first review missed this.",
-   "fix": "Move the crate forward or his arms outward so the hands hold the two short ends from outside, or put both palms flat under the bottom. No skin may cross a slat.",
-   "stage": "art",
-   "must_fix": true
+   "problem": "Fixed: the forearm now runs outside the crate and the hand holds its end. Close up, the fingertips sink slightly into the lower slats.",
+   "fix": "Move the hand about 0.02 outward if the pose is touched anyway.",
+   "stage": "animation",
+   "must_fix": false
   },
   {
    "at": "06_ice_bag, 22_hand, 26_hang_night",
@@ -66,7 +66,7 @@
   },
   {
    "at": "12_neighbor_august",
-   "problem": "Fixed: two whole people with faces. The mailbox covers the woman's chin.",
+   "problem": "The mailbox covers the woman's chin.",
    "fix": "Move the camera or her 0.15 to the left so the whole face is clear.",
    "stage": "animation",
    "must_fix": false
@@ -94,7 +94,7 @@
   },
   {
    "at": "14_throne",
-   "problem": "The cap is fixed. The steak covers part of your face, and the hands rub the air above the socks.",
+   "problem": "The steak covers part of your face, and the grape guy's hands rub the air above the socks.",
    "fix": "Hold the steak beside the crown and lower his hands onto the yellow socks.",
    "stage": "animation",
    "must_fix": false
@@ -107,5 +107,5 @@
    "must_fix": false
   }
  ],
- "summary": "All four must-fix items from the first review are fixed: Mom points, the strip is gone, the cap covers the hair, and the August people have faces. Not ready yet: in the bed picture your head sits on a stick-thin neck, and the grape guy's arm goes through the crate; both are small corrections."
+ "summary": "Ready to animate: the bed picture is clean now, the grape guy holds the crate from outside, and no other picture got worse. What is left is small: a pale patch on your wrist by the ice bag, Mom pointing with a fist, and some camera angles for the animator."
 }
