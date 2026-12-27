@@ -9,10 +9,18 @@
  "created": "2026-12-27T16:58:35+00:00",
  "stages": {
   "script": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T16:58:35+00:00",
-   "t0": 1798390715.3483622
+   "seconds": 94,
+   "tokens": 0,
+   "measured": {
+    "lines": 22,
+    "words": 297,
+    "swears": 7,
+    "you": 28,
+    "first_line_words": 17
+   },
+   "why": []
   },
   "voice": {
    "state": "waiting",
@@ -36,5 +44,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T16:58:35+00:00"
+ "updated": "2026-12-27T17:00:09+00:00"
 }

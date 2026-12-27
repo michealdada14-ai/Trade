@@ -1,0 +1,126 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "not_new_year_yet",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "It isn't the new year till somebody says it to you",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to someone who said \"I'll do it in the new year\" 🎄",
+  "hashtags": "#funny #newyear #storytime #work #boss #relatable #animation"
+ },
+ "beats": [
+  {
+   "line": "You told your boss, \"I'll write that report in the new year.\" And now it's fucking January."
+  },
+  {
+   "line": "But it's not the new year till somebody says \"Happy New Year\" to you."
+  },
+  {
+   "line": "So the receptionist goes, \"Happy New...\" And you put a doughnut in her mouth.",
+   "sfx": [
+    "pop@=doughnut"
+   ]
+  },
+  {
+   "line": "Your boss tries it in the parking lot. You lean on your horn."
+  },
+  {
+   "line": "Your grandma calls. You hang up on your grandma."
+  },
+  {
+   "line": "So she sends a card. You eat the card."
+  },
+  {
+   "line": "Your boss puts a whole fucking choir on your lawn."
+  },
+  {
+   "line": "They breathe in. You start mowing. In the snow."
+  },
+  {
+   "line": "He sends a parrot. You teach it to say \"shit.\""
+  },
+  {
+   "line": "He writes it in the sky, with a plane. You look at your shoes till March.",
+   "sfx": [
+    "whoosh@=plane"
+   ]
+  },
+  {
+   "line": "In July you're on the beach, in a scarf, dragging a Christmas tree."
+  },
+  {
+   "line": "Your mom's on her two hundredth turkey. Your dad's stuck in the damn door."
+  },
+  {
+   "line": "Then it's December. For one beautiful month, you look completely fucking normal."
+  },
+  {
+   "line": "New Year's Eve. The whole town's under the clock."
+  },
+  {
+   "line": "And your boss is on stage, with a microphone, looking at you.",
+   "sfx": [
+    "boom@=microphone"
+   ]
+  },
+  {
+   "line": "One minute left. You sit down, and write the report."
+  },
+  {
+   "line": "A whole fucking year, and it's four sentences."
+  },
+  {
+   "line": "You climb over the crowd, and slam it in his hand. Five. Four.",
+   "sfx": [
+    "boom@=slam"
+   ]
+  },
+  {
+   "line": "Everybody shuts up. The parrot goes, \"Shit.\"",
+   "quiet": true,
+   "pause": 0.3
+  },
+  {
+   "line": "Your boss reads it. He puts on earmuffs."
+  },
+  {
+   "line": "And he goes, \"Great. Let's do this in the new year.\"",
+   "calm": true
+  }
+ ],
+ "hot": [
+  "report",
+  "january",
+  "doughnut",
+  "horn",
+  "grandma",
+  "card",
+  "choir",
+  "mowing",
+  "snow",
+  "parrot",
+  "shit",
+  "plane",
+  "shoes",
+  "beach",
+  "scarf",
+  "turkey",
+  "door",
+  "normal",
+  "clock",
+  "boss",
+  "sentences",
+  "slam",
+  "earmuffs",
+  "year"
+ ]
+}

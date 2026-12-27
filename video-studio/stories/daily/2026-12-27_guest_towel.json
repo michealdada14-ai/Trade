@@ -1,0 +1,139 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "guest_towel",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Your mom has a towel nobody's allowed to use",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to your mom. She knows which towel 🤍",
+  "hashtags": "#funny #mom #storytime #family #towel #relatable #animation"
+ },
+ "beats": [
+  {
+   "line": "Your hands are wet, and your mom goes, \"Not that towel. That one's for guests.\""
+  },
+  {
+   "line": "Only guests get the good towel. Fine. Then you'll be a fucking guest."
+  },
+  {
+   "line": "So you walk out, dripping, and ring the bell.",
+   "sfx": [
+    "ding@=bell"
+   ]
+  },
+  {
+   "line": "Your mom opens up, and hands you the trash."
+  },
+  {
+   "line": "Your dad dries his hands on the dog. Thirty years he's done that shit."
+  },
+  {
+   "line": "You come back in a suit, with flowers. She takes the flowers. \"Shoes off.\""
+  },
+  {
+   "line": "Then the plumber walks past, drying his fucking armpits. With the towel."
+  },
+  {
+   "line": "And she goes, \"He's a guest.\""
+  },
+  {
+   "line": "Oh, it's on."
+  },
+  {
+   "line": "So you move across the street, and drip all over that."
+  },
+  {
+   "line": "You get a mustache. You're Richard now."
+  },
+  {
+   "line": "You wave at her, and it gets her right in the eye."
+  },
+  {
+   "line": "By winter you've got an icicle on every damn finger."
+  },
+  {
+   "line": "By spring there's a duck living in your hands."
+  },
+  {
+   "line": "Then you get a gold envelope. \"Dear Richard. Dinner, Sunday.\"",
+   "sfx": [
+    "sparkle@=envelope"
+   ]
+  },
+  {
+   "line": "She calls you sir. Your dad shakes your hand, and reaches for the dog."
+  },
+  {
+   "line": "You get the good chair. There's a second kind of potatoes."
+  },
+  {
+   "line": "There's always been a second kind of fucking potatoes!"
+  },
+  {
+   "line": "You hold up your hands, and go, \"Might I dry these?\""
+  },
+  {
+   "line": "She walks you to the towel. Holy shit, it's beautiful.",
+   "quiet": true
+  },
+  {
+   "line": "You're one finger away.",
+   "quiet": true,
+   "pause": 0.3,
+   "sfx": [
+    "heartbeat@=finger"
+   ]
+  },
+  {
+   "line": "And your mustache falls off.",
+   "sfx": [
+    "pop@=falls"
+   ],
+   "pause": 0.3
+  },
+  {
+   "line": "She looks at you. She starts to cry. She hugs you."
+  },
+  {
+   "line": "And she goes, \"You're not a guest, honey. You're family.\"",
+   "calm": true
+  }
+ ],
+ "hot": [
+  "wet",
+  "towel",
+  "guests",
+  "guest",
+  "bell",
+  "trash",
+  "dog",
+  "shit",
+  "flowers",
+  "armpits",
+  "on",
+  "drip",
+  "mustache",
+  "richard",
+  "eye",
+  "icicle",
+  "duck",
+  "envelope",
+  "sir",
+  "potatoes",
+  "dry",
+  "beautiful",
+  "finger",
+  "falls",
+  "cry",
+  "family"
+ ]
+}
