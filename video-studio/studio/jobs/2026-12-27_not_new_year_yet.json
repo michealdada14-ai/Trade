@@ -1,0 +1,40 @@
+{
+ "id": "2026-12-27_not_new_year_yet",
+ "slug": "not_new_year_yet",
+ "title": "It isn't the new year till somebody says it to you",
+ "state": "making",
+ "true_story": false,
+ "idea": "not_new_year_yet",
+ "request": null,
+ "created": "2026-12-27T16:58:35+00:00",
+ "stages": {
+  "script": {
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T16:58:35+00:00",
+   "t0": 1798390715.3483622
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T16:58:35+00:00"
+}

@@ -42,7 +42,7 @@
   {
    "line": "So you send a roast chicken, and lock the door.",
    "sfx": [
-    "whoosh@=send"
+    "whoosh@=chicken"
    ]
   },
   {

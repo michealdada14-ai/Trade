@@ -61,7 +61,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new",
+   "status": "wanted",
    "draft": "stories/drafts/can_you.md"
   },
   {
@@ -82,7 +82,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new",
+   "status": "wanted",
    "draft": "stories/drafts/towel_law.md"
   },
   {
@@ -103,7 +103,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new",
+   "status": "wanted",
    "draft": "stories/drafts/the_bouquet.md"
   },
   {
@@ -144,7 +144,7 @@
     "ending": 9
    },
    "source": "agent",
-   "status": "new"
+   "status": "wanted"
   },
   {
    "id": "dads_breath",
@@ -185,7 +185,7 @@
     "ending": 9
    },
    "source": "agent",
-   "status": "new",
+   "status": "wanted",
    "expires": "2027-01-31"
   },
   {
@@ -228,7 +228,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new",
+   "status": "picked",
    "expires": "2027-01-12"
   },
   {
@@ -249,7 +249,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new"
+   "status": "wanted"
   },
   {
    "id": "mom_packed_it",
@@ -269,7 +269,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new",
+   "status": "wanted",
    "expires": "2027-01-06"
   },
   {
@@ -295,7 +295,7 @@
     "ending": 9
    },
    "source": "agent",
-   "status": "new"
+   "status": "picked"
   },
   {
    "id": "keep_a_secret",
@@ -370,7 +370,7 @@
     "ending": 9
    },
    "source": "agent",
-   "status": "new"
+   "status": "picked"
   }
  ]
 }

@@ -19,6 +19,8 @@ The user would rather post often than post perfect videos. Two agents write and 
 - Nothing runs on a timer except the shift below. Trends (Apify, free credit only) and results (Metricool, read only) are read by the main chat when new scripts are due, at most once a week: a few lines into `intel/ideas.json` and `intel/learnings.json`.
 - Goal: under 300,000 tokens a video. `studio.py costs` shows it; put an agent's count in with `studio.py tokens JOB STAGE N`.
 
+- Ideas the user picked on the dashboard have status `wanted` in `intel/ideas.json`: make those before anything else, dated ones first.
+
 **Quick check:** write `jobs/N.qc.json` with `file_sha` (`studio.py sha output/N.mp4`), `picture_matches_words` (true, or false and `wrong`) and `small_things`, then `studio.py start N qc` and `finish N qc`, which also measures the sound. If it passes, send it.
 
 **After sending:** a line in `stories/used_titles.txt` and in the log of `PROJECT_NOTES.md`, commit, push, dashboard.

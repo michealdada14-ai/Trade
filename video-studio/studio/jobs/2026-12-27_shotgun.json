@@ -1,0 +1,40 @@
+{
+ "id": "2026-12-27_shotgun",
+ "slug": "shotgun",
+ "title": "Your best friend called shotgun",
+ "state": "making",
+ "true_story": false,
+ "idea": "shotgun",
+ "request": null,
+ "created": "2026-12-27T16:58:35+00:00",
+ "stages": {
+  "script": {
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T16:58:35+00:00",
+   "t0": 1798390715.3941703
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T16:58:35+00:00"
+}
