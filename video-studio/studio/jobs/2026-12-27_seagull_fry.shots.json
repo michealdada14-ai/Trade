@@ -1,0 +1,729 @@
+{
+ "cast": {
+  "you": "bible",
+  "mom": "bible",
+  "dad": "bible",
+  "sis": "bible",
+  "nei": "bible",
+  "gull": {
+   "kind": "bird",
+   "body": "#ffffff",
+   "wings": "#8d99a8",
+   "tail": "#23222b",
+   "beak": "#ff7a1f",
+   "feet": "#ff7a1f",
+   "height": 0.85,
+   "note": "A bird, not a Person: build it as a prop, leave it out of pick(). Big round white seagull with a heavy, calm face. The only hot orange (beak and feet). Heavy lids that can half close. Never speaks"
+  },
+  "wife": {
+   "kind": "bird",
+   "body": "#ffffff",
+   "wings": "#b9b4cc",
+   "beak": "#e8b23a",
+   "feet": "#e8b23a",
+   "scarf": "#b58be0",
+   "height": 0.8,
+   "note": "A bird, not a Person: build it as a prop, leave it out of pick(). Same model as gull, slimmer, long lashes, lilac headscarf tied under the beak, shell necklace. Lines 11 and 12 only"
+  },
+  "chick1": {
+   "kind": "bird",
+   "body": "#ffe45c",
+   "beak": "#4a4550",
+   "height": 0.22,
+   "note": "A bird, not a Person: build it as a prop, leave it out of pick(). Lemon-yellow fluff ball, stubby wings, beak that opens wide, scrap of white shell as a hat. The left one"
+  },
+  "chick2": {
+   "kind": "bird",
+   "body": "#ffe45c",
+   "beak": "#4a4550",
+   "height": 0.22,
+   "note": "A bird, not a Person: build it as a prop, leave it out of pick(). Lemon-yellow fluff ball, stubby wings, beak that opens wide, scrap of white shell as a hat. The middle one, slightly bigger"
+  },
+  "chick3": {
+   "kind": "bird",
+   "body": "#ffe45c",
+   "beak": "#4a4550",
+   "height": 0.22,
+   "note": "A bird, not a Person: build it as a prop, leave it out of pick(). Lemon-yellow fluff ball, stubby wings, beak that opens wide, scrap of white shell as a hat. The right one, slightly smaller"
+  },
+  "x0-x3": {
+   "use": "extra(0..3) from cast.js",
+   "note": "Beach adults, no children. Tops in cream, sage, grey or pale blue; no mustard, orange, lilac or lemon"
+  }
+ },
+ "running_jokes": [
+  "Nei and the crab have the same feud in the background: shot 2 the crab sits by her straw hat, line 2 it takes the hat, line 18 she wears its shell and it wears her hat, line 25 they sit together in peace. Never stressed by the camera.",
+  "The fish: into your jeans pocket in line 3, back to the seagull with the jeans in line 7, tail still out of the pocket in line 23. It proves they are your pants."
+ ],
+ "geography": "BEACH: sea behind at z -9, camera looks towards -z. Trash can at [-3.4, 0.4], your spot at [0, 0], his post at [1.2, -0.2], striped table at [3.6, 0] with the chair behind it at z -0.7, nei and the crab at [-1.4, -3.2], towels on both sides of a clear lane at z 0.4 to 1.2. CLIFF: ledge 3.4 x 2.4 m, nest in the middle at [0, 0], sea and sky behind, path comes up from the left. HOME: hide the coffee table; dining table 1.7 x 0.85 m at [-0.2, 0.5], seagull at its left end, Mom at the right end, sis behind it, good chair at [-1.9, 1.2] turned to the table, window above the couch at x -0.35.",
+ "rules": [
+  "NO LEAK before the cut at line 23: no feather, beak, foot, shadow outline, sunglasses, jeans, fish tail or cushions in lines 18 to 22. Do not put the gull model in those scenes at all; the fry is fixed to the paper edge",
+  "The jeans are seen in line 7 and then not again until \"pants\" in line 23. In lines 13 to 16 the seagull has bare feathers under the napkin, and the waist shot opening line 23 is cropped by the tabletop",
+  "You: jeans in lines 1 to 7, long plain pale-blue boxer shorts from \"flies\" in line 7 to the end; no close-up below the waist. Mustard T-shirt and white shoes always. Sunglasses in your hair only until line 4",
+  "Nobody hits, grabs or throws anything at a bird. You only touch his things, he only touches yours",
+  "The nest is always level, set down gently, and no egg is ever seen. The chicks appear hatched, lively and unhurt",
+  "Cliff: low, broad railed path, no climbing with hands, no slipping, no dangling",
+  "Wife: feeding and standing beside you only. Sardine and worm rest between the lips, no gagging",
+  "Held objects are attached to the fingers, teeth or beak in every frame: fry, bag, fish, nest, worm, sardine",
+  "No logos. Fries bag plain blue. Only readable words: THE DAILY SAND",
+  "Captions sit at 0.615 of the height: keep faces, the fry, the sunglasses and the crossed jeans out of that band"
+ ],
+ "new_assets": [
+  {
+   "name": "beach",
+   "kind": "set",
+   "describe": "Sunny beach front: pale golden sand with footprints, turquoise sea with moving foam line, sky dome with clouds, white wooden pier, striped parasols, six towels, sandcastle, cooler, beach huts in pastel colours, lifeguard chair, string of flags. Fixed furniture: weathered wooden post 1.0 m; green closed trash can (bin() from places.js, 1.0 m, strong lid); table 1.1 m wide with a blue-white striped cloth to the sand on the front and left, open at the back and right; two chairs, cushions; deckchair for nei. Early version: folded newspaper on the empty table.",
+   "why": "Lines 1 to 5 and 18 to 25, including the ending"
+  },
+  {
+   "name": "cliff",
+   "kind": "set",
+   "describe": "Low white chalk cliff about 3 m high over the sea: broad path with wooden rail, ledge 3.4 x 2.4 m, grass tufts, pink sea thrift, driftwood, shells, a lighthouse far away. Light states: day, sunset, moonlit night, pink dawn.",
+   "why": "Lines 6 to 12 and 17"
+  },
+  {
+   "name": "nest",
+   "kind": "prop",
+   "describe": "One deep twig nest 0.8 m wide, straw, feathers, bits of rope and a bottle cap; tiny mailbox and porch light fixed to the rim, separate doormat. Same object on the ledge, in your arms, on your head and under you.",
+   "why": "His whole house"
+  },
+  {
+   "name": "gull",
+   "kind": "prop",
+   "describe": "Seagull model with turning and tilting head, eyelids, opening beak, folding and spreading wings, legs that stand, sit and cross. Extras: sunglasses, napkin, your jeans (bunched to the chest, long cuffs, fish tail in pocket). Wife is the same model with other colours, lashes, headscarf and necklace.",
+   "why": "The other lead; one function for both birds"
+  },
+  {
+   "name": "chicks",
+   "kind": "prop",
+   "describe": "Three lemon-yellow chicks from one function: head turn, opening beak, hop, shell hat.",
+   "why": "Lines 10 to 12 and 17"
+  },
+  {
+   "name": "dinner",
+   "kind": "prop",
+   "describe": "Dressing over home(): dining table 1.7 x 0.85 m with cream cloth to the floor, roast, peas, plates, candles; plain wooden chairs; Dads oxblood wingback armchair with gold buttons; framed photo of you on the bucket on the wall; you visible outside the window from line 16 on only.",
+   "why": "Lines 13 to 16"
+  },
+  {
+   "name": "small_things",
+   "kind": "prop",
+   "describe": "Fry 0.14 m long and thick enough to read on a phone (whole and half), plain blue paper bag, silver fish, sardine, pink worm, sunglasses, loose flying jeans with fish tail, boxer shorts and twig for you, newspaper 1.0 x 0.8 m open (folds down) and folded, small red crab with a spiral shell, straw hat. One still with all of them laid out.",
+   "why": "Everything that is taken, held or swapped"
+  }
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "at": "",
+   "set": "beach",
+   "frame": "waist",
+   "who": [
+    "you",
+    "gull"
+   ],
+   "see": "FRAME ONE: you, sunglasses pushed up in your hair, blue paper bag in your left hand, one long fry held up in your right hand at mouth height, mouth open to eat it. The seagull is already huge in the right of the picture, wings spread, beak tip clamped on the far end of the fry. On \"took\" he whips it away; your fingers stay pinched on nothing.",
+   "light": "day"
+  },
+  {
+   "line": 1,
+   "at": "right",
+   "set": "beach",
+   "frame": "wide",
+   "who": [
+    "you",
+    "gull",
+    "nei"
+   ],
+   "see": "He lands on his wooden post at your right, tosses the fry up and swallows. You have not moved: fingers still pinched, mouth still open. In plain sight at the far right: the empty table with the striped cloth, a folded newspaper on it. Background: nei asleep in her deckchair, a small crab beside her straw hat.",
+   "light": "day"
+  },
+  {
+   "line": 2,
+   "at": "",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your mouth shuts. Only your eyes slide to the right, towards him. Deadpan, one eyebrow drops.",
+   "light": "day"
+  },
+  {
+   "line": 2,
+   "at": "you",
+   "set": "beach",
+   "frame": "low",
+   "who": [
+    "gull"
+   ],
+   "see": "From below, the seagull on his post like a mob boss: slow blink, small burp, one crumb on his beak. A whole silver fish lies on the post top in front of his feet.",
+   "light": "day"
+  },
+  {
+   "line": 2,
+   "at": "law",
+   "set": "beach",
+   "frame": "waist",
+   "who": [
+    "you",
+    "nei"
+   ],
+   "see": "You raise one finger to the camera like a judge and nod once. Behind you the crab carries off the straw hat.",
+   "light": "day"
+  },
+  {
+   "line": 3,
+   "at": "",
+   "set": "beach",
+   "frame": "full",
+   "who": [
+    "you",
+    "gull"
+   ],
+   "see": "You march in and lift the fish off the post by its tail, never touching him. Eye to eye, you push it head first into the front pocket of your jeans; the tail sticks out. His head snaps down to the empty post, then up to you.",
+   "light": "day"
+  },
+  {
+   "line": 4,
+   "at": "",
+   "set": "beach",
+   "frame": "waist",
+   "who": [
+    "you",
+    "gull"
+   ],
+   "see": "He flaps past behind you and hooks the sunglasses out of your hair with his beak, quick and light. Your hand pats the empty place on your head, too late.",
+   "light": "day"
+  },
+  {
+   "line": 4,
+   "at": "puts",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "gull"
+   ],
+   "see": "Back on the post he flicks his head up and the sunglasses drop perfectly onto his beak.",
+   "light": "day"
+  },
+  {
+   "line": 5,
+   "at": "",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You stare, ready to be furious. The anger drains into a grudging, hurt look: lips pressed, tiny nod.",
+   "light": "day"
+  },
+  {
+   "line": 5,
+   "at": "looks",
+   "set": "beach",
+   "frame": "low",
+   "who": [
+    "gull"
+   ],
+   "see": "Hero shot from below: slow half turn to his better side, chest out, breeze in his feathers, sun glinting off one lens on \"great\". Two sunbathers behind him lower their magazines.",
+   "light": "day"
+  },
+  {
+   "line": 6,
+   "at": "",
+   "set": "cliff",
+   "frame": "wide",
+   "who": [
+    "you"
+   ],
+   "see": "Low chalk cliff with a broad railed path. You stomp up it on foot, fish tail bobbing in your pocket. At the top, on a wide ledge: one big nest with a doormat, a tiny mailbox and a porch light.",
+   "light": "day"
+  },
+  {
+   "line": 6,
+   "at": "whole",
+   "set": "cliff",
+   "frame": "waist",
+   "who": [
+    "you",
+    "gull"
+   ],
+   "see": "You straighten up with the entire nest in both arms, held level, mailbox and porch light still attached. The seagull in sunglasses stands on his doormat, the only thing left; his beak drops open.",
+   "light": "day"
+  },
+  {
+   "line": 7,
+   "at": "",
+   "set": "cliff",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "The nest sits level on your head like a giant hat, both your hands holding the rim. Porch light blinks on. Proud, tiny smile.",
+   "light": "day"
+  },
+  {
+   "line": 7,
+   "at": "flies",
+   "set": "cliff",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "A gust and a grey-white blur cross the frame. When it clears you still hold the nest with both hands and stand in long plain pale-blue boxer shorts. You look down, then up.",
+   "light": "day"
+  },
+  {
+   "line": 7,
+   "at": "pants",
+   "set": "cliff",
+   "frame": "wide",
+   "who": [
+    "gull"
+   ],
+   "see": "Open sky: he flaps away in your sunglasses, your jeans hanging by the belt loops from his feet, legs kicking in the wind, fish tail out of the pocket. He got the fish back too.",
+   "light": "day"
+  },
+  {
+   "line": 8,
+   "at": "",
+   "set": "cliff",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "The nest is back on its doormat. You lower yourself onto it slowly and carefully, knees up, arms folded, facing the camera. The sun drops behind the sea in one move.",
+   "light": "evening"
+  },
+  {
+   "line": 8,
+   "at": "spite",
+   "set": "cliff",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Moonlight, warm porch light on your face. Bolt awake, jaw set, eyes narrowed at the horizon. A twig sticks out of your hair and stays there for the rest of the video.",
+   "light": "night"
+  },
+  {
+   "line": 9,
+   "at": "",
+   "set": "cliff",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "Pink dawn. You have dozed off sitting up, arms still folded, chin on your chest. Your whole body lifts two centimetres and settles again. Eyes open.",
+   "light": "day"
+  },
+  {
+   "line": 9,
+   "at": "under",
+   "set": "cliff",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You freeze. Only your eyes go down, then to the camera. You rise and sink again by two centimetres.",
+   "light": "day"
+  },
+  {
+   "line": 10,
+   "at": "",
+   "set": "cliff",
+   "frame": "top",
+   "who": [
+    "you",
+    "chick1",
+    "chick2",
+    "chick3"
+   ],
+   "see": "From above: you are leaning aside, hands on the rim, and three lemon-yellow chicks pop up in the nest one, two, three, each with a scrap of shell as a hat. All alive and noisy, beaks open at you.",
+   "light": "day"
+  },
+  {
+   "line": 11,
+   "at": "",
+   "set": "cliff",
+   "frame": "wide",
+   "who": [
+    "you",
+    "wife",
+    "chick1",
+    "chick2",
+    "chick3"
+   ],
+   "see": "She lands on the ledge with a heavy thump, lilac headscarf, sardine in her beak. You sit in the nest with a chick on each knee and one on your head, caught.",
+   "light": "day"
+  },
+  {
+   "line": 11,
+   "at": "them",
+   "set": "cliff",
+   "frame": "over",
+   "who": [
+    "you",
+    "chick1",
+    "chick2",
+    "chick3"
+   ],
+   "see": "Over her shoulder: the three chicks turn to her, then press themselves against your T-shirt.",
+   "light": "day"
+  },
+  {
+   "line": 11,
+   "at": "you",
+   "set": "cliff",
+   "frame": "close",
+   "who": [
+    "wife"
+   ],
+   "see": "Her face: long lashes, one brow up. Her head tilts sharply to the left, then to the right, sizing you up.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "",
+   "set": "cliff",
+   "frame": "close",
+   "who": [
+    "you",
+    "wife"
+   ],
+   "see": "Her beak comes in from the side and plugs the sardine crossways between your lips like a rose. It rests there. You blink, no gagging.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "congratulations",
+   "set": "cliff",
+   "frame": "full",
+   "who": [
+    "you",
+    "wife",
+    "chick1",
+    "chick2",
+    "chick3"
+   ],
+   "see": "Stiff family portrait, all facing the camera: you in the nest with the sardine in your mouth, she beside you, chicks in front. A white flash on \"married\". Your eyes go to the ring-shaped shell on her necklace, then to the camera.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "mom",
+    "dad",
+    "sis",
+    "gull"
+   ],
+   "see": "Sunday dinner. The seagull sits at the left end of the dining table on a plain wooden chair, napkin round his neck, sunglasses on. Mom faces him at the right end, sis behind the table, Dad to the side in his big oxblood armchair. The tablecloth hides everything below his chest. The night window behind them is empty.",
+   "light": "night"
+  },
+  {
+   "line": 13,
+   "at": "sunglasses",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "gull"
+   ],
+   "see": "He draws a long calm breath. Mom reflected in both lenses.",
+   "light": "night"
+  },
+  {
+   "line": 13,
+   "at": "screaming",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "mom",
+    "gull"
+   ],
+   "see": "Side on: he screams across the table, beak wide open. Moms bun and napkin blow back, peas roll off her plate. She does not flinch. Sis keeps eating with one finger in her ear.",
+   "light": "night"
+  },
+  {
+   "line": 14,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "mom"
+   ],
+   "see": "Hair blown sideways. She tears up, hand on her heart, and smiles as if she has waited thirty years for this.",
+   "light": "night"
+  },
+  {
+   "line": 15,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad",
+    "gull"
+   ],
+   "see": "Dad gets up, pats the oxblood armchair, wipes the seat with his sleeve and steps back with a small bow. The seagull hops from the wooden chair to the arm and settles, napkin hanging to his feet: only napkin and feathers, no jeans.",
+   "light": "night"
+  },
+  {
+   "line": 15,
+   "at": "never",
+   "set": "home",
+   "frame": "close",
+   "who": [],
+   "see": "Framed family photo on the wall: Dad on the good chair, Mom and sis on the couch, you as a grown man on an upturned bucket, smiling bravely.",
+   "light": "night"
+  },
+  {
+   "line": 16,
+   "at": "",
+   "set": "home",
+   "frame": "over",
+   "who": [
+    "you",
+    "gull",
+    "mom",
+    "dad"
+   ],
+   "see": "From behind the good chair, past the back of his head: the whole warm table is laughing. Your face rises slowly in the dark window behind them, both hands flat on the glass. Nobody notices.",
+   "light": "night"
+  },
+  {
+   "line": 16,
+   "at": "worm",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Through the glass, lit by the room: a pink worm hangs from your lips and curls up once. Your breath fogs the pane. Sad brows.",
+   "light": "night"
+  },
+  {
+   "line": 17,
+   "at": "",
+   "set": "cliff",
+   "frame": "waist",
+   "who": [
+    "you",
+    "chick1",
+    "chick2",
+    "chick3"
+   ],
+   "see": "Back in the nest you hold the worm out by its end over three open beaks. All three beaks snap shut and all three heads turn away together.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "fries",
+   "set": "cliff",
+   "frame": "top",
+   "who": [
+    "you",
+    "chick1",
+    "chick2",
+    "chick3"
+   ],
+   "see": "From above: the middle chick turns your blue paper bag upside down and shakes it. Empty. Three faces look up at you. You close your eyes.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "",
+   "set": "beach",
+   "frame": "wide",
+   "who": [
+    "you",
+    "nei"
+   ],
+   "see": "Saturday at the beach, the camera of shot 2 moved to the left, busier. On top of the green trash can at the far left you stand in boxers like a gull. The striped table at the far right is cut off by the frame. Background: nei awake now, her hair flat, wearing the crabs shell as a hat; the crab wears her straw hat.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "trash",
+   "set": "beach",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "You on the closed lid, elbows folded back like wings, twig in your hair. Your head jerks left, right, left.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "one leg",
+   "set": "beach",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "From below: one leg folds up under you. You settle, perfectly balanced, blank face. A sunbather quietly covers his sandwich.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your head snaps towards the camera and stops dead. Pupils shrink. Swallow.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "guy",
+   "set": "beach",
+   "frame": "full",
+   "who": [],
+   "see": "What you see: behind the striped table, one huge open newspaper standing on the tabletop, wider than the chair behind it. Cloth to the sand, paper from the table up: nobody is visible at all. Printed: THE DAILY SAND and grey lines.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "fry",
+   "set": "beach",
+   "frame": "close",
+   "who": [],
+   "see": "Slow push along the edge of the newspaper: one long golden fry sticks out of the side and wiggles, held from behind the paper. No wing or hand in sight.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "",
+   "set": "beach",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "You launch off the lid towards the camera, arms out as wings, boxers flapping, screaming: the one big face of the video.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "families",
+   "set": "beach",
+   "frame": "wide",
+   "who": [
+    "you",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "nei"
+   ],
+   "see": "Sideways along the beach: you sprint flapping from left to right down an empty lane. On both sides grown-ups dive under their own towels, one parasol snaps shut over a couple, the crab pulls the straw hat over itself. Nobody is touched. The table is still outside the frame.",
+   "light": "day"
+  },
+  {
+   "line": 21,
+   "at": "",
+   "set": "beach",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "FRAME ONE mirrored: the newspaper fills the left, the fry sticks out of its edge, you come in huge from the right, arms spread, and clamp your teeth on the end of the fry.",
+   "light": "day"
+  },
+  {
+   "line": 21,
+   "at": "hand",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You lean back with the whole fry sideways between your teeth, eyes glittering, smug, breathing through your nose. In the picture: you and the plain edge of the paper only.",
+   "light": "day"
+  },
+  {
+   "line": 22,
+   "at": "",
+   "set": "beach",
+   "frame": "over",
+   "who": [
+    "you"
+   ],
+   "see": "Over your shoulder, dead still: the newspaper sinks slowly. STOP when its top edge has dropped a hand and only blue sky shows above it. Nothing of the reader is visible before the line ends.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "",
+   "set": "beach",
+   "frame": "waist",
+   "who": [
+    "gull"
+   ],
+   "see": "Straight cut, paper down flat on the table: the seagull, in your sunglasses, looks at you without moving. Hold it. On \"seagull\" one slow tilt of the head.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "pants",
+   "set": "beach",
+   "frame": "full",
+   "who": [
+    "gull",
+    "you"
+   ],
+   "see": "From the side of the table, behind the cloth: he sits on the chair with his legs crossed in your jeans, waistband up to his chest, long cuffs dangling, fish tail out of the front pocket. You beside him in boxers, fry in your teeth, looking down at them.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "gull"
+   ],
+   "see": "He pushes the sunglasses down his beak with one wing tip and looks at the fry, then at you. A tired, kind nod. The sunglasses go back up.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "keep",
+   "set": "beach",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "The fry still in your teeth. Your brows go up, soft; you bite it in half and chew, touched.",
+   "light": "day"
+  },
+  {
+   "line": 25,
+   "at": "",
+   "set": "beach",
+   "frame": "full",
+   "who": [
+    "you",
+    "gull",
+    "nei"
+   ],
+   "see": "Seen from the front, sea behind: you two side by side at the table on two chairs. He is on a pile of cushions, so he is a head taller. He slides the blue bag one centimetre towards you. Far behind, nei and the crab sit side by side in each others hats.",
+   "light": "day"
+  },
+  {
+   "line": 25,
+   "at": "bigger",
+   "set": "beach",
+   "frame": "waist",
+   "who": [
+    "you",
+    "gull"
+   ],
+   "see": "He looks nobly out to sea, chest swelling another notch. You chew. In the tail your hand creeps towards the bag; without turning his head, he puts one wing over it. You both hold still. End on this picture.",
+   "light": "day"
+  }
+ ]
+}
