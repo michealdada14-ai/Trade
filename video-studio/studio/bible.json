@@ -1,0 +1,22 @@
+{
+ "what": "What must stay the same in every video. The user approved this look and voice on 27 Dec 2026 ('perfect', 'most importantly keep the same voice and style'). Only the user can change anything here.",
+ "voice": {"engine": "qwen", "speaker": "Ryan", "settings": "pipeline/qwen_say.py", "pace_words_per_second": 4.0, "locked": true},
+ "look": {"style": "lowpoly", "size": [1206, 2622], "fps": 30, "eyes": "dot: 1 on everybody", "faces": "calm and deadpan; one big reaction for the biggest moment", "captions": "one word at a time, white, key words lime (the story's 'hot' list), at 0.615 of the height", "light": "warm windows at night; c.light fill 0.7-1.0 indoors so faces keep their colour", "seconds_per_shot": 1.3, "locked": true},
+ "music": {"style": "funny", "bpm": [112, 124], "loudness": -14},
+ "cast": {
+  "you": "the viewer: mop of brown hair, mustard T-shirt, blue jeans, white shoes. In every video",
+  "mom": "red bun, raspberry jumper, lipstick",
+  "dad": "bald with a ring of hair, moustache, green striped shirt",
+  "sis": "little sister, orange pigtails, purple top",
+  "nei": "older neighbour, grey bob, round glasses, teal dress",
+  "suit": "man in a dark suit with a red tie: any official, boss, judge or lawyer"
+ },
+ "cast_code": "renderer/lowpoly/cast.js",
+ "sets": {
+  "home": "places.js home(): living room and kitchen, teal couch, red curtains, night window",
+  "out": "places.js street(): front yards, townhouses, road, trees; night, morning, day or evening sky"
+ },
+ "sets_code": "renderer/lowpoly/places.js",
+ "rule_for_new_things": "A new place or character that works well is moved into places.js or cast.js and added here, so the next video can use it.",
+ "references": {"approved": "studio/references/approved_fake_nap.json", "sent_by_user": "studio/references/user_reference_robot.json"}
+}

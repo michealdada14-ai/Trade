@@ -1,0 +1,130 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "first_to_leave",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "takes": 2,
+ "title": "Nobody wants to be the first one to leave the office",
+ "post": {
+  "caption": "Be honest, who leaves first at your work? 🚗",
+  "hashtags": "#funny #storytime #work #office #coworkers #relatable #animation"
+ },
+ "hot": [
+  "standing",
+  "shit",
+  "animal",
+  "type",
+  "cracks",
+  "greg",
+  "coat",
+  "keys",
+  "good",
+  "midnight",
+  "plane",
+  "nice",
+  "plant",
+  "crying",
+  "boss",
+  "job",
+  "screams",
+  "louder",
+  "beards",
+  "bust",
+  "bowling",
+  "feet",
+  "dust",
+  "stands",
+  "did",
+  "keyboard",
+  "car",
+  "october"
+ ],
+ "beats": [
+  {
+   "line": "It's five o'clock on a Friday in October, and nobody in the office is standing up."
+  },
+  {
+   "line": "Because whoever leaves first is the lazy one, and everybody else gets to talk shit about them."
+  },
+  {
+   "line": "And you showed up at ten, and parked like a fucking animal, so it can't be you."
+  },
+  {
+   "line": "So you sit there and type. It's not even words."
+  },
+  {
+   "line": "Linda cracks first. Eleven people shake their heads."
+  },
+  {
+   "line": "By eight, it's just you and Greg."
+  },
+  {
+   "line": "Greg looks out the window. He looks at you. Then he puts his coat on, really slowly."
+  },
+  {
+   "line": "You crack your knuckles and keep typing. So Greg sits back down. In his coat."
+  },
+  {
+   "line": "He jingles his car keys at you. Oh, he's good. This guy's fucking good."
+  },
+  {
+   "line": "At midnight the lights shut off, so every ten minutes you both wave your arms like you're landing a damn plane."
+  },
+  {
+   "line": "Greg walks over, and goes, \"Hey, quick question.\" And you go, \"Nice try, Greg.\""
+  },
+  {
+   "line": "Saturday, you eat Linda's fucking plant."
+  },
+  {
+   "line": "Sunday, he puts his wife on speaker, and she's crying. What a dirty trick."
+  },
+  {
+   "line": "Monday, everybody comes back in, and you're both still there. And your boss goes, \"Last one to leave gets my job.\""
+  },
+  {
+   "line": "Greg puts his face in his hands, and screams. So you scream louder."
+  },
+  {
+   "line": "By Christmas you've both got beards, and somebody's hung ornaments on them."
+  },
+  {
+   "line": "In March the company goes bust. Turns out nobody was typing words."
+  },
+  {
+   "line": "They carry out the desks. So you type on your knees."
+  },
+  {
+   "line": "Then it's a bowling alley. Every time a ball comes through, you both lift your feet."
+  },
+  {
+   "line": "Then they knock the whole damn building down. It's just two chairs, in a pile of dust."
+  },
+  {
+   "line": "And Greg puts his hands on his knees."
+  },
+  {
+   "line": "He stands up."
+  },
+  {
+   "line": "Holy shit, you did it! You rip your shirt open, and you kiss your keyboard."
+  },
+  {
+   "line": "Greg walks over, in his coat, with his keys in his hand."
+  },
+  {
+   "line": "And he goes, \"Can you please move your car?\""
+  },
+  {
+   "line": "He's been trying to go home since October."
+  }
+ ]
+}

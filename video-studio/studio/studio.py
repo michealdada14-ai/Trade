@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""The studio's production line. Holds every video's stage, checks each deliverable before the next agent gets it, and logs time, tokens and failures.
+
+  studio.py new SLUG "Title" [--idea ID] [--request ID] [--true]   start a video
+  studio.py next [--json]                    what can be worked on now, by which agent, with which files
+  studio.py start JOB STAGE                  an agent picks a stage up
+  studio.py finish JOB STAGE [--tokens N]    hand in: runs that stage's checks, then passes it on or fails it
+  studio.py back JOB STAGE "reason"          send a video back to an earlier stage (quality control does this)
+  studio.py approve JOB script|release [--by user|auto]     studio.py drop JOB "reason"
+  studio.py log STAGE SECONDS [--tokens N] [--ok 0|1] [--note ..]   work that belongs to no single video (trends, ideas, analytics)
+  studio.py check trends|ideas|growth|optimise [SECONDS] [--tokens N]   the same for shared work: checks the file and logs it
+  studio.py sha FILE | status | costs | board
+"""
+import argparse, datetime, json, os, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); os.chdir(ROOT)
+JOBS, LEDGER = HERE + '/jobs', HERE + '/ledger.jsonl'
+# stage: (agent, what must be finished first, what it hands over)
+STAGES = {
+    'script': ('script-writer', [], ['stories/daily/{N}.json']),
+    'facts': ('fact-checker', ['script'], ['studio/jobs/{N}.facts.json']),
+    'approval': ('you', ['facts'], []),
+    'direction': ('creative-director', ['approval'], ['studio/jobs/{N}.shots.json']),
+    'voice': ('voice-audio', ['approval'], ['build/{N}/voice.wav', 'build/{N}/timeline.json', 'build/{N}/music.wav', 'build/{N}/sfx.wav']),
+    'art': ('scene-artist', ['direction'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/stills.jpg']),
+    'animation': ('animator', ['art', 'voice'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/shots1.jpg']),
+    'edit': ('video-editor', ['animation'], ['output/{N}.mp4', 'output/web/{N}.mp4', 'output/web/{N}.jpg']),
+    'qc': ('quality-control', ['edit'], ['studio/jobs/{N}.qc.json']),
+    'release': ('you', ['qc'], []),
+}
+LIMIT = 3   # tries at one stage before the video is parked for a decision
+now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+path = lambda n: f'{JOBS}/{n}.json'
+
+
+def load(n):
+    hits = [f[:-5] for f in sorted(os.listdir(JOBS)) if f.endswith('.json') and f.count('.') == 1 and (f[:-5] == n or f[11:-5] == n)]
+    if not hits: sys.exit(f'no video called {n}')
+    return json.load(open(path(hits[-1])))
+
+
+def save(j): j['updated'] = now(); json.dump(j, open(path(j['id']), 'w'), indent=1, ensure_ascii=False)
+def jobs(): return [json.load(open(f'{JOBS}/{f}')) for f in sorted(os.listdir(JOBS)) if f.endswith('.json') and f.count('.') == 1]
+def ledger(**k): open(LEDGER, 'a').write(json.dumps({'at': now(), **k}, ensure_ascii=False) + '\n')
+def read_ledger(): return [json.loads(x) for x in open(LEDGER)] if os.path.exists(LEDGER) else []
+def files(j, s): return [f.format(N=j['id'], M=j['slug']) for f in STAGES[s][2]]
+
+
+def downstream(s):
+    out, grew = {s}, True
+    while grew:
+        more = {k for k, v in STAGES.items() if set(v[1]) & out} | out; grew = more != out; out = more
+    return [k for k in STAGES if k in out]
+
+
+def ready(j):
+    if j['state'] != 'making': return []
+    return [s for s, v in STAGES.items() if j['stages'][s]['state'] in ('waiting', 'failed') and all(j['stages'][d]['state'] == 'passed' for d in v[1])]
+
+
+def cmd_new(a):
+    n = f'{datetime.date.today()}_{a.slug}'
+    if os.path.exists(path(n)): sys.exit(f'{n} exists')
+    j = {'id': n, 'slug': a.slug, 'title': a.title, 'state': 'making', 'true_story': a.true, 'idea': a.idea, 'request': a.request, 'created': now(), 'stages': {s: {'state': 'waiting', 'tries': 0} for s in STAGES}, 'notes': []}
+    save(j); print(n)
+
+
+def cmd_next(a):
+    out = []
+    for j in jobs():
+        for s in ready(j):
+            who = STAGES[s][0]; need = [f for d in STAGES[s][1] for f in files(j, d)]
+            out.append({'job': j['id'], 'stage': s, 'agent': who, 'reads': need, 'hands_over': files(j, s), 'try': j['stages'][s]['tries'] + 1, 'fix': j['stages'][s].get('why', [])})
+        for s, x in j['stages'].items():
+            if x['state'] == 'working': out.append({'job': j['id'], 'stage': s, 'agent': STAGES[s][0], 'already': 'working since ' + x['since']})
+    print(json.dumps(out, indent=1, ensure_ascii=False) if a.json else '\n'.join(f"{o['job']}  {o['stage']:<10} {o['agent']:<18} {o.get('already') or 'try ' + str(o['try'])}" + ''.join(f'\n     fix: {f}' for f in o.get('fix', [])) for o in out) or 'nothing to do')
+
+
+def cmd_start(a):
+    j = load(a.job); x = j['stages'][a.stage]
+    if a.stage not in ready(j): sys.exit(f'{a.stage} cannot start: it is {x["state"]}, and needs {STAGES[a.stage][1]}')
+    x.update(state='working', since=now(), t0=time.time(), tries=x['tries'] + 1); save(j); print(f'{j["id"]} {a.stage}: working, try {x["tries"]}')
+
+
+def cmd_finish(a):
+    import gates
+    j = load(a.job); x = j['stages'][a.stage]
+    if x['state'] != 'working': sys.exit(f'{a.stage} was not started')
+    miss = [f for f in files(j, a.stage) if not os.path.exists(f)]
+    bad, facts = (['missing ' + f for f in miss], {}) if miss else getattr(gates, a.stage)(j)
+    secs = round(time.time() - x.pop('t0')); x.pop('since', None); x['seconds'] = x.get('seconds', 0) + secs; x['tokens'] = x.get('tokens', 0) + a.tokens; x['measured'] = facts
+    if a.note: x['note'] = a.note
+    x['state'] = 'failed' if bad else 'passed'; x['why'] = bad
+    ledger(job=j['id'], stage=a.stage, agent=STAGES[a.stage][0], attempt=x['tries'], seconds=secs, tokens=a.tokens, ok=not bad, why=bad)
+    if bad and x['tries'] >= LIMIT: j['state'] = 'stuck'; j['notes'].append(f'{a.stage} failed {x["tries"]} times: {bad[0]}')
+    save(j); print(json.dumps({'passed': not bad, 'problems': bad, 'measured': facts}, indent=1, ensure_ascii=False)); sys.exit(1 if bad else 0)
+
+
+def cmd_back(a):
+    j = load(a.job); j['notes'].append(f'back to {a.stage}: {a.reason}'); ledger(job=j['id'], stage=a.stage, agent='quality-control', sent_back=True, ok=False, seconds=0, tokens=0, why=[a.reason])
+    for s in downstream(a.stage): j['stages'][s].update(state='waiting', why=[a.reason] if s == a.stage else [])
+    # voice and pictures do not depend on each other, so keep the finished one
+    if j['stages'][a.stage]['tries'] >= LIMIT: j['state'] = 'stuck'
+    save(j); print('will be redone:', ', '.join(downstream(a.stage)))
+
+
+def cmd_approve(a):
+    j = load(a.job); s = {'script': 'approval', 'release': 'release'}[a.what]
+    if s not in ready(j): sys.exit(f'not ready for that: {j["stages"][s]["state"]}')
+    j['stages'][s].update(state='passed', by=a.by)
+    if s == 'release': j['state'] = 'ready'
+    save(j); print(j['id'], a.what, 'approved by', a.by)
+
+
+def cmd_drop(a): j = load(a.job); j['state'] = 'dropped'; j['notes'].append(a.reason); save(j); print('dropped', j['id'])
+def cmd_log(a): ledger(job=None, stage=a.stage, agent=a.stage, attempt=1, seconds=a.seconds, tokens=a.tokens, ok=bool(a.ok), why=[a.note] if a.note else [])
+
+
+def cmd_check(a):
+    import gates
+    bad, facts = getattr(gates, a.what)()
+    if a.seconds: ledger(job=None, stage=a.what, agent={'trends': 'trend-researcher', 'ideas': 'idea-developer', 'growth': 'growth-analyst', 'optimise': 'production-optimiser'}[a.what], attempt=1, seconds=a.seconds, tokens=a.tokens, ok=not bad, why=bad)
+    print(json.dumps({'passed': not bad, 'problems': bad, 'measured': facts}, indent=1, ensure_ascii=False)); sys.exit(1 if bad else 0)
+
+
+def cmd_sha(a):
+    import gates; print(gates.sha(a.file))
+
+
+def totals(rows): return {'minutes': round(sum(r.get('seconds', 0) for r in rows) / 60, 1), 'tokens': sum(r.get('tokens', 0) for r in rows), 'failures': sum(not r['ok'] for r in rows), 'paid_apis': 0}
+
+
+def cmd_costs(a):
+    L = read_ledger(); by = {}
+    for r in L: by.setdefault(r['stage'], []).append(r)
+    for s, rows in by.items(): t = totals(rows); print(f"{s:<11} runs {len(rows):>3}  avg {t['minutes'] / len(rows):5.1f} min  tokens {t['tokens']:>9,}  failures {t['failures']}")
+    print('all', totals(L))
+
+
+def cmd_status(a):
+    for j in jobs(): print(f"{j['id']:<34} {j['state']:<8} " + ' '.join({'passed': '+', 'working': '>', 'failed': 'x', 'waiting': '.'}[v['state']] + k for k, v in j['stages'].items()))
+
+
+def cmd_board(a):
+    """one small record per video for the dashboard (script, stage, checks, time and cost)"""
+    out, L = {}, read_ledger()
+    for j in jobs():
+        n = j['id']; f = f'stories/daily/{n}.json'; d = json.load(open(f)) if os.path.exists(f) else {}; q = f'{JOBS}/{n}.qc.json'; q = json.load(open(q)) if os.path.exists(q) else {}
+        out[n] = {'title': d.get('title') or j['title'], 'state': j['state'], 'created': j['created'], 'updated': j['updated'], 'true_story': j['true_story'], 'script': [b['line'] for b in d.get('beats', [])], 'caption': d.get('post', {}).get('caption', ''), 'hashtags': d.get('post', {}).get('hashtags', ''),
+                  'stages': {s: {'state': v['state'], 'tries': v['tries'], 'minutes': round(v.get('seconds', 0) / 60, 1), **({'why': v['why'][:3]} if v.get('why') else {})} for s, v in j['stages'].items()}, 'cost': totals([r for r in L if r.get('job') == n]), 'notes': j['notes'][-3:], 'qc': {k: q[k] for k in ('verdict', 'scores', 'summary') if k in q}}
+    print(json.dumps(out, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q = p.add_subparsers(dest='cmd', required=True)
+    x = q.add_parser('new'); x.add_argument('slug'); x.add_argument('title'); x.add_argument('--idea'); x.add_argument('--request'); x.add_argument('--true', action='store_true')
+    x = q.add_parser('next'); x.add_argument('--json', action='store_true')
+    x = q.add_parser('start'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES))
+    x = q.add_parser('finish'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('--tokens', type=int, default=0); x.add_argument('--note')
+    x = q.add_parser('back'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('reason')
+    x = q.add_parser('approve'); x.add_argument('job'); x.add_argument('what', choices=['script', 'release']); x.add_argument('--by', default='auto')
+    x = q.add_parser('drop'); x.add_argument('job'); x.add_argument('reason')
+    x = q.add_parser('log'); x.add_argument('stage'); x.add_argument('seconds', type=float); x.add_argument('--tokens', type=int, default=0); x.add_argument('--ok', type=int, default=1); x.add_argument('--note')
+    x = q.add_parser('check'); x.add_argument('what', choices=['trends', 'ideas', 'growth', 'optimise']); x.add_argument('seconds', type=float, nargs='?', default=0); x.add_argument('--tokens', type=int, default=0)
+    x = q.add_parser('sha'); x.add_argument('file')
+    for c in ('status', 'costs', 'board'): q.add_parser(c)
+    a = p.parse_args(); globals()['cmd_' + a.cmd](a)

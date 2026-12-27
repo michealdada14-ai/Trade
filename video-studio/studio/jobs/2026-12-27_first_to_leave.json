@@ -1,0 +1,65 @@
+{
+ "id": "2026-12-27_first_to_leave",
+ "slug": "first_to_leave",
+ "title": "Nobody wants to be the first one to leave the office",
+ "state": "making",
+ "true_story": false,
+ "idea": null,
+ "request": null,
+ "created": "2026-12-27T10:03:04+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 0,
+   "tokens": 30681,
+   "measured": {
+    "lines": 26,
+    "words": 333,
+    "swears": 7,
+    "you": 28,
+    "first_line_words": 16
+   },
+   "note": "written by the script agent as one of five drafts",
+   "why": []
+  },
+  "facts": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "approval": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "direction": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "art": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "animation": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T10:03:28+00:00"
+}

@@ -1,16 +1,8 @@
 // You pretend to be asleep to get out of the dishes. A shot about every 1.5 seconds, calm faces, two places.
 import { P, F, PI, S, C, clamp, walk, tweak, box, group, sign, at, mesh, THREE, on, close, tight, waist, full, cuts, SIT, sit, KSIT, wear, cyl, ball, glow, animal } from '../stage.js';
+import { pick } from '../cast.js';
 import { home, dishes, street, skyDome, bin, gnome, folks, PANE, rnd, setClock, plane } from '../places.js';
-const extra = (i, o) => ({ dot: 1, skin: ['#f3cfae', '#8a5636', '#e2ad80', '#5f3a26'][i % 4], hair: ['#3b2414', '#120d0b', '#c9964a', '#8a4b22', '#9a9aa2'][i % 5], style: ['short', 'curly', 'bob', 'mop', 'pony'][i % 5], top: ['#4c9ed9', '#7d4fc4', '#3fa07a', '#e6a03c', '#d9658f', '#f4ead8'][i % 6], long: i % 2, pants: '#3b3f55', ...(i % 5 === 2 || i % 5 === 4 ? { lips: '#b0484a' } : {}), ...o });
-export const cast = {
-  you: { dot: 1, skin: '#f0c49c', hair: '#4a2c1a', style: 'mop', top: '#f2b134', pants: '#46618f', shoe: '#f4f1ea' },
-  mom: { dot: 1, skin: '#eebb94', hair: '#8f3f22', style: 'bun', lips: '#b8404a', top: '#b83a5c', long: 1, pants: '#3a3550', shoe: '#f2dcb0' },
-  dad: { dot: 1, skin: '#eab68c', hair: '#5a3a26', brow: '#4a2e1e', style: 'ring', stache: 1, top: '#3c8a5a', stripe: '#f4ead8', pants: '#8a7454', shoe: '#6a4630' },
-  sis: { dot: 1, kid: 1, skin: '#f3c6a0', hair: '#d9903a', brow: '#a8641e', style: 'pigs', top: '#8a5fc9', pants: '#e27a9a', shoe: '#ffffff' },
-  nei: { dot: 1, skin: '#d9a07a', hair: '#c4c0c8', brow: '#8a8690', style: 'bob', lips: '#a83a4a', glasses: 1, top: '#6fc0b8', long: 1, skirt: '#6fc0b8', shoe: '#f29ab0' },
-  suit: { dot: 1, skin: '#8a5636', hair: '#17110f', style: 'short', top: '#23263a', long: 1, open: '#f7f3ea', tie: '#c9253a', pants: '#23263a', shoe: '#17131a' },
-  ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['x' + i, extra(i)])),
-};
+export const cast = pick('you', 'mom', 'dad', 'sis', 'nei', 'suit', 8);
 const NAP = tweak(P.stand, { aL: [-0.42, 0.28, -0.35, -1.55], aR: [1.05, -0.62, -0.15], lL: [0.02, 0.05], lR: [-0.22, 0.42], head: [0.02, -0.2, 0.04], hL: 0.4, hR: 0.25 }), STAT = tweak(P.stand, { aL: [-0.2, 0.12, -0.35], aR: [-1.25, -0.2, -0.3], hR: 0.9, head: [-0.04, 0, 0.1] });
 const Z0 = { nb: 1, squint: 0, mouth: [0.03, 0], curve: 0.05 }, ZO = { ...Z0, mouth: [0.034, 0.05] }, ZSMUG = { ...Z0, curve: 0.75, skew: 0.3, mouth: [0.042, 0] }, ZTIGHT = { ...Z0, mouth: [0.05, 0], curve: -0.5, tilt: -0.3, brow: 0.02 }, ZSWEAT = { ...ZTIGHT, sweat: 1 };
 const CALM = { ...F.calm, nb: 1 }, FLAT = { nb: 1, mouth: [0.034, 0], curve: -0.12 }, SQ = { nb: 1, mouth: [0.034, 0], curve: -0.15, squint: 0.55, tilt: 0.12 }, SMILE = { mouth: [0.045, 0], curve: 0.75 };

@@ -42,11 +42,11 @@ function renderAt(t) {
     light: (hemi, sun, key = '#fff4e2', sky = '#dfeaff', ground = '#b08a6a', rim = 1.5, fill = 0) => { st.fill.intensity = fill; st.hemi.intensity = hemi; st.sun.intensity = sun; st.sun.color.set(key); st.hemi.color.set(sky); st.hemi.groundColor.set(ground); st.rim.intensity = rim; },
   };
   const talkAt = T => words.some(w => T >= w.s && T < w.e + 0.03); let cp_ = null;
-  for (let n = back_; n > 0; n--) { c.lt = lt - n * DT; c.t = t - n * DT; c.k = clamp(c.lt / dur); c.talking = talkAt(c.t); cp_ = null; st.story_.beats[i](c); if (cp && cp_ && Math.hypot(cp[0] - cp_[0], cp[1] - cp_[1], cp[2] - cp_[2]) > 0.5) for (const k in S) delete S[k]; cp = cp_; } // a cut restarts the motion
+  for (let n = back_; n > 0; n--) { c.lt = lt - n * DT; c.t = t - n * DT; c.k = clamp(c.lt / dur); c.talking = talkAt(c.t); cp_ = null; st.scenes[i](c); if (cp && cp_ && Math.hypot(cp[0] - cp_[0], cp[1] - cp_[1], cp[2] - cp_[2]) > 0.5) for (const k in S) delete S[k]; cp = cp_; } // a cut restarts the motion
   for (const id in st.people) st.people[id].root.visible = false; for (const o of st.kit.dyn) o.visible = false; for (const n in st.kit.sets) st.kit.sets[n].visible = false;
   c.lt = lt; c.t = t; c.k = clamp(lt / dur); c.talking = talking; shake = flash = 0;
-  dry = 'probe'; cp_ = null; const Sv = structuredClone(S); st.story_.beats[i](c); if (cp && cp_ && Math.hypot(cp[0] - cp_[0], cp[1] - cp_[1], cp[2] - cp_[2]) > 0.5) for (const k in S) delete S[k]; else { for (const k in S) delete S[k]; Object.assign(S, Sv); }
-  for (const o of st.kit.dyn) o.visible = false; dry = false; shake = flash = 0; c.light(1.25, 2.5); st.story_.beats[i](c);
+  dry = 'probe'; cp_ = null; const Sv = structuredClone(S); st.scenes[i](c); if (cp && cp_ && Math.hypot(cp[0] - cp_[0], cp[1] - cp_[1], cp[2] - cp_[2]) > 0.5) for (const k in S) delete S[k]; else { for (const k in S) delete S[k]; Object.assign(S, Sv); }
+  for (const o of st.kit.dyn) o.visible = false; dry = false; shake = flash = 0; c.light(1.25, 2.5); st.scenes[i](c);
   st.cam.position.x += Math.sin(t * 0.83) * 0.006 + Math.sin(t * 2.1) * 0.003; st.cam.position.y += Math.sin(t * 1.07 + 1) * 0.006; st.cam.rotation.z += Math.sin(t * 0.7) * 0.0035;
   if (shake) { st.cam.position.x += Math.sin(t * 73) * shake; st.cam.position.y += Math.sin(t * 91) * shake; }
   const f = st.cam.getWorldDirection(new THREE.Vector3()); st.sun.target.position.copy(st.cam.position).addScaledVector(f, 4).setY(0); const fl = f.clone().setY(0).normalize(); st.sun.position.copy(st.sun.target.position).addScaledVector(fl, -5.5).add(V([-fl.z * 2.2, 6.2, fl.x * 2.2])); st.sun.target.updateMatrixWorld(); st.rim.position.copy(st.sun.target.position).addScaledVector(fl, 5).add(V([fl.z * 3.5, 4.5, -fl.x * 3.5])); st.rim.target.position.copy(st.sun.target.position); st.rim.target.updateMatrixWorld();
@@ -61,7 +61,7 @@ function overlay(t, flash) {
 window.API = {
   async load(story, tl, quality) {
     let [W, H] = story.format === 'tiktok' ? [1080, 1920] : [1206, 2622]; if (quality === 'draft') { W = Math.round(W / 4) * 2; H = Math.round(H / 4) * 2; } Object.assign(st, { story, tl, W, H });
-    st.story_ = await import(`./stories/${story.module}.js`); await document.fonts.load('64px "Lilita One"');
+    st.story_ = await import(`./stories/${story.module}.js`); st.scenes = story.stills ? st.story_.stills.map(x => x[1]) : st.story_.beats;   /* stills: one test picture of every place and new thing */ await document.fonts.load('64px "Lilita One"');
     const r = st.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); const q = quality === 'draft' ? 1 : 0.8; r.setSize(Math.round(W * q), Math.round(H * q), false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const s = st.scene = new THREE.Scene(); s.background = new THREE.Color('#2b2a30'); st.cam = new THREE.PerspectiveCamera(42, W / H, 0.05, 80); st.hemi = new THREE.HemisphereLight('#dfeaff', '#b08a6a', 1.25); s.add(st.hemi); st.fill = new THREE.DirectionalLight('#fff0dc', 0); s.add(st.fill, st.fill.target);   /* soft light from the camera, so faces keep their colour in shadow */ const d = st.sun = new THREE.DirectionalLight('#fff4e2', 1.9); d.castShadow = true; d.shadow.mapSize.set(1536, 1536); Object.assign(d.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.5, far: 20 }); d.shadow.bias = -0.0008; d.shadow.normalBias = 0.02; s.add(d, d.target); const rm = st.rim = new THREE.DirectionalLight('#bfe0ff', 1.5); s.add(rm, rm.target); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.06;
     st.people = {}; for (const id in st.story_.cast) { const p = new Person(st.story_.cast[id]); st.people[id] = p; s.add(p.root); }

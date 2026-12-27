@@ -217,14 +217,14 @@ def narrate(story, models, build='build'):
         ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0), story['engine'], {g[0] for g in groups if all(story['beats'][i].get('quiet') or story['beats'][i].get('calm') for i in g)})   # quiet passages (a countdown, a whisper, the reveal) keep room to breathe
         bad = [text_of(g) for g in groups if ready[g[0]][5] > 1]
         if bad: raise SystemExit(f'narrator keeps repeating or adding words, reword these lines: {[" ".join(b) for b in bad]}')
-    t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []
+    report = []; t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []
     for g in groups:
         ws = [w for i in g for w in story['beats'][i]['line'].split()]; text = ' '.join(re.sub(r'\{[^}]+\}', 'freaking', w) for w in ws); say = text.split(); best = None
         for take in range(0 if chat else story.get('takes', 6)):
             a = tighten(st.say(text, sid, speed * story['beats'][g[0]].get('rate', 1))); tm, miss = st.align(a, say); m = melody(a); score = -len(miss) * 3 - abs(m - 3.8)
             if best is None or score > best[0]: best = (score, a, tm, miss, m)
         if chat: best = ready[g[0]]; say = text.split()
-        _, a, tm, miss, m = best[:5]; print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = (a, tm) if qwen else settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.08 if qwen else 0.3 if chat else 0.4
+        _, a, tm, miss, m = best[:5]; report.append({'text': text, 'seconds': round(len(a) / SR, 2), 'misheard': miss, 'extra': best[5] if chat else 0, 'melody': round(m, 1)}); print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = (a, tm) if qwen else settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.08 if qwen else 0.3 if chat else 0.4
         q = 0; s0 = 0.0
         for x, i in enumerate(g):
             n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0) + (gap if x == len(g) - 1 and i < len(story['beats']) - 1 else 0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR
@@ -237,4 +237,5 @@ def narrate(story, models, build='build'):
                     c0, c1 = max(0, int((u - 0.03) * SR)), min(len(seg), int((v - 0.005) * SR)); k = np.arange(c1 - c0); seg[c0:c1] = 0.16 * np.sin(2 * np.pi * 1000 * k / SR) * np.minimum(1, np.minimum(k, k[::-1]) / 144)
                 W.append({'w': caption(w), 's': round(t + u, 3), 'e': round(t + v, 3)})
             out += [seg, quiet(int(pause * SR))]; d = (len(seg) + int(pause * SR)) / SR; B[i] = {'start': round(t if i else 0.0, 3), 'end': round(t + d, 3), 'voice': 'natural'}; t += d; q += n; s0 = s1
+    import json; json.dump({'lines': [b['line'] for b in story['beats']], 'passages': report}, open(os.path.join(build, 'voice.json'), 'w'), indent=1, ensure_ascii=False)   # read by the studio's voice check
     return np.concatenate(out), W, B
