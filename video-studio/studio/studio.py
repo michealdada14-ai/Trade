@@ -29,15 +29,15 @@ STAGES = {
     'direction': ('creative-director', ['approval'], ['studio/jobs/{N}.shots.json']),
     'voice': ('voice-audio', ['approval'], ['build/{N}/voice.wav', 'build/{N}/timeline.json', 'build/{N}/music.wav', 'build/{N}/sfx.wav']),
     'art': ('scene-artist', ['direction'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/stills.jpg']),
-    'review_art': ('quality-control', ['art'], ['studio/jobs/{N}.review_art.json']),
+    'review_art': ('quality-control', ['art'], []),
     'animation': ('animator', ['review_art', 'voice'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/shots1.jpg']),
     'edit': ('video-editor', ['animation'], ['output/{N}.mp4', 'output/web/{N}.mp4', 'output/web/{N}.jpg']),
     'qc': ('quality-control', ['edit'], ['studio/jobs/{N}.qc.json']),
     'release': ('you', ['qc'], []),
 }
 LIMIT = 3   # failed checks in a row at one stage before the video is parked
-MAX_BACK = 2   # how often each review may send work back
-IN_PROGRESS = 3   # videos in production at the same time
+MAX_BACK = 1   # how often each review may send work back
+IN_PROGRESS = 2   # videos in production at the same time
 now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 path = lambda n: f'{JOBS}/{n}.json'
 

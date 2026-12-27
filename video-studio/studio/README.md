@@ -74,4 +74,5 @@ A video cost 1.1 to 1.9 million tokens, two thirds of it building and animating 
 6. **Small repairs go to a new agent** with the fault, the line numbers and the file. Don't wake one that carries a whole video in its memory.
 7. **TikTok round once a day**, 2 hashtags x 6 results. Results once a day. Speed notes after every third video.
 8. **Shifts every 4 hours.** An agent finishing wakes the project manager anyway. Update the dashboard when a video changes hands or is finished, not at every step.
-9. **Measure it.** `studio.py costs` after each video. Goal: under 500,000 tokens. Quality marks stay at 8.
+9. **Measure it.** `studio.py costs` after each video. Goal: under 500,000 tokens. 
+10. **Good enough goes out (the user's decision, wins over every older rule about scores).** The user would rather post often than post perfect videos. A finished video passes if the audio sounds good (measured) and the picture matches the words (one look at `studio/quick.sh N`). Small flaws in the picture are written in `small_things` and never sent back. No review agent for scenes or the final video. The script is still reviewed once, because the jokes carry the video; one rewrite at most.

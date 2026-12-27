@@ -77,9 +77,8 @@ def review_script(j):
 
 
 def review_art(j):
-    q = J(f"studio/jobs/{j['id']}.review_art.json"); bad = scored(j, q, ('richness', 'same_look', 'characters', 'readable', 'light'), 'review_art')
-    if q.get('sha') != sha(f"renderer/lowpoly/stories/{j['slug']}.js"): bad.append('the review is of older scenes')
-    return bad, {'scores': q.get('scores')}
+    """the user's rule of 27 December: no separate review of the scenes. The animator sees them, and the finished video gets one quick check"""
+    return [], {'review': 'not needed'}
 
 
 def direction(j):
@@ -175,17 +174,15 @@ def edit(j):
 
 
 def qc(j):
-    """checks the finished file again by itself, then holds the reviewer to it: the review must be of this exact file"""
+    """the user's rule of 27 December: a video goes out if the audio sounds good and the picture matches the words. Small flaws in the picture are written down, not sent back.
+    The audio is measured here from the finished file; one look at studio/quick.sh's sheet answers the rest."""
     import measure
     N = j['id']; f = f'output/{N}.mp4'; q = J(f'studio/jobs/{N}.qc.json'); bad = []; m = measure.profile(f); want = words(' '.join(b['line'] for b in story(j)['beats'])); got = words(m['said']); same = sum(b.size for b in difflib.SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks()) / len(want)
-    if q.get('file_sha') != sha(f): bad.append('the review is of a different file: watch the current one')
-    if len(q.get('times_looked_at', [])) < 30: bad.append('looked at fewer than 30 moments of the video')
-    if not q.get('story_as_understood'): bad.append('did not write down the story as a first-time viewer understood it')
-    S = q.get('scores', {}); bad += scored(j, q, ('hook', 'clarity', 'jokes', 'pace', 'pictures', 'same_look', 'sound', 'ending'), 'qc')
-    must = [i for i in q.get('issues', []) if i.get('must_fix')]
+    if q.get('file_sha') != sha(f): bad.append('the check is of a different file: look at the current one')
     if same < 0.93: bad.append(f'only {same:.0%} of the script can be heard in the finished file -> voice')
-    if q.get('verdict') != 'pass' and not bad: bad.append('the reviewer did not pass it')
-    return bad, {'heard': round(same, 3), 'scores': S, 'cuts': m['cuts'], 'words_per_second': m['words_per_second'], 'loudness': m['loudness'], 'must_fix': len(must), 'small_things': len(q.get('issues', [])) - len(must)}
+    if not -17 <= m['loudness'] <= -12: bad.append(f'loudness {m["loudness"]}, needs -17 to -12 -> edit')
+    if q.get('picture_matches_words') is not True: bad.append(f'the picture does not match the words: {q.get("wrong", "not checked")} -> animation')
+    return bad, {'heard': round(same, 3), 'picture_matches_words': q.get('picture_matches_words'), 'cuts': m['cuts'], 'words_per_second': m['words_per_second'], 'loudness': m['loudness'], 'small_things': q.get('small_things', [])}
 
 
 # ---- work that belongs to no single video ----

@@ -29,6 +29,7 @@ Working branch: `claude/intelligent-noether-kmfaa0`
   Found on review: 8 of the 10 scripts open the same way ("This man / guy / family / dad ..."), and all share one narrator, length and joke shape. The version the user liked best so far, Called her mom, speaks to "you".
 - Daily videos use the 3D comedy style (`"style": "lowpoly"`). Each one needs its JSON script and its staging `.js` file saved.
 - 27 Dec: the user wants token use very low. The rules are in `studio/README.md`, "Low token use", and win over the earlier "keep every agent busy" rule.
+- 27 Dec: videos don't need to be perfect. If the audio sounds good and the picture matches the words, send it. Posting often matters more than small flaws.
 
 ## Video log
 | Date | Video | Script |
@@ -51,5 +52,7 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 | 27 Dec | He got stuck at the gym and was too embarrassed to say help | saved |
 | 27 Dec | He hated his haircut, but he said "I love it" (The Dan) | saved |
 | 27 Dec | He pretended to be asleep to get out of the dishes (voice 1, new style, approved) | saved |
+| 27 Dec | Nobody wants to be the first one to leave the office | sent |
+| 27 Dec | Whatever you're doing at midnight, you do all year (post by 31 Dec) | sent |
 
 The 20+ earlier blocky 3D videos are in `stories/ep*.json`.
