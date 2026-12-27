@@ -1,6 +1,7 @@
 """Natural narration: whole passages in single takes with the voice's own melody (nothing forced). Used when a story has "narration": "natural".
 
 Voice: Supertonic stock voice. Several takes per passage; speech recognition throws out any take with a wrong word, then supplies word times.
+With "engine": "chat" the passages are spoken by Chatterbox Turbo instead (record), and every punctuation mark is given its rest (settle).
 A {F***ING} token is spoken as "freaking" so the sentence flows, then covered by a bleep. Beat field "pause" (0.3+) starts a new passage;
 "rate" on the first beat of a passage speeds it up or slows it down. Swear words written plainly are spoken; "cue" is a note, never read aloud.
 """
@@ -24,16 +25,6 @@ class Studio:
         self.tts = s.OfflineTts(s.OfflineTtsConfig(model=m))
         self.asr = s.OfflineRecognizer.from_transducer(encoder=z + 'encoder.onnx', decoder=z + 'decoder.onnx', joiner=z + 'joiner.onnx', tokens=z + 'tokens.txt', num_threads=threads, decoding_method='greedy_search')
 
-        d = os.path.join(models, 'pocket', ''); self.talk = None
-        if os.path.exists(d + 'vocab.json'):
-            import soundfile as sf
-            m = s.OfflineTtsModelConfig(num_threads=threads); m.pocket = s.OfflineTtsPocketModelConfig(lm_flow=d + 'lm_flow.onnx', lm_main=d + 'lm_main.onnx', encoder=d + 'encoder.onnx', decoder=d + 'decoder.onnx', text_conditioner=d + 'text_conditioner.onnx', vocab_json=d + 'vocab.json', token_scores_json=d + 'token_scores.json')
-            self.talk = s.OfflineTts(s.OfflineTtsConfig(model=m)); self.ref, self.refsr = sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'narrator.wav'), dtype='float32')
-
-    def chat(self, text, seed):
-        """conversational engine: its own rhythm and breaths, left alone"""
-        g = self.s.GenerationConfig(); g.reference_audio = self.ref; g.reference_sample_rate = self.refsr; g.num_steps = 5; g.extra = {'temperature': '0.7', 'max_reference_audio_len': '14', 'seed': str(seed)}
-        r = self.talk.generate(text, g); return trim(rs(np.array(r.samples, np.float32), r.sample_rate, SR))
 
     def say(self, text, sid, speed):
         g = self.s.GenerationConfig(); g.sid = sid; g.speed = speed; g.num_steps = 12; g.extra = {'lang': 'en'}
@@ -64,7 +55,7 @@ class Studio:
             i += 1
         qt = e < np.percentile(e, 95) * 0.05   # a new sentence starts where the sound starts, right after the breath
         for i in range(1, len(words)):
-            if re.search(r'[.!?,]$', words[i - 1]):
+            if re.search(r'[.!?,]["\')]*$', words[i - 1]):
                 lo, hi = int(max(st[i - 1] + 0.08, st[i] - 0.3) * SR), int(min(st[i + 1] - 0.09, st[i] + 0.03) * SR); r = np.where(qt[lo:hi])[0]
                 if len(r): st[i] = (lo + r[-1]) / SR
         st = np.maximum.accumulate(np.array(st, float)); return [(st[i], max(st[i] + 0.05, st[i + 1])) for i in range(len(words))], miss
@@ -74,7 +65,7 @@ SWEAR = {'fuck': 'F*CK', 'fucking': 'F*CKING', 'shit': 'SH*T', 'bullshit': 'BULL
 
 
 def caption(w):
-    k = norm(w); return re.sub(re.escape(k), SWEAR[k], w, flags=re.I) if k in SWEAR else w.replace('{', '').replace('}', '')
+    w = w.replace('"', ''); k = norm(w); return re.sub(re.escape(k), SWEAR[k], w, flags=re.I) if k in SWEAR else w.replace('{', '').replace('}', '')
 
 
 SPLIT = {'dumbass', 'fucking', 'bullshit', 'asshole', "o'clock"}   # heard as two words
@@ -122,21 +113,23 @@ def tone(a, n):
     k = 1200; e = np.convolve(a ** 2, np.ones(k), 'valid')[::120]; i = int(e.argmin()) * 120; q = a[i:i + k]; q = np.concatenate([q, q[::-1]]); return np.tile(q, n // len(q) + 1)[:n].astype(np.float32)
 
 
-JOIN = {'and', 'but', 'so', 'then', 'until', 'because', 'which', 'like', 'meanwhile'}
+MARK = {'.': (0.34, 0.48), '!': (0.32, 0.46), '?': (0.38, 0.54), ',': (0.13, 0.2), ':': (0.22, 0.3), ';': (0.22, 0.3), '-': (0.16, 0.26)}   # least rest after each mark, seconds
+mark = lambda w: (re.sub(r"[\"')]+$", '', w) or ' ')[-1]
 
 
 def settle(a, words, tm):
-    """Leave the speaker's timing alone. Only a full stop that was run over gets room, and how much depends on the thought: it flows on, or it lands."""
+    """Every punctuation mark is honoured. The speaker's own pause stays when it is long enough; a mark that was run over gets the rest it is owed."""
     e = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, 'same')); q = e < np.percentile(e, 95) * 0.06; r = np.random.default_rng(len(a)); out, new, prev, shift = [], [], 0, 0.0
     for i, w in enumerate(words):
         new.append((tm[i][0] + shift, tm[i][1] + shift))
-        if i == len(words) - 1 or w[-1] not in '.!?': continue
-        lo, hi = int(max(tm[i][0] + 0.08, tm[i + 1][0] - 0.45) * SR), int((tm[i + 1][0] + 0.06) * SR); best = (0, lo + int(np.argmin(e[lo:hi]))); c = 0
+        if i == len(words) - 1 or mark(w) not in MARK: continue
+        lo, hi = int(max(tm[i][0] + 0.08, tm[i + 1][0] - 0.8) * SR), int((tm[i + 1][0] + 0.06) * SR); best = (0, lo + int(np.argmin(e[lo:hi]))); c = 0
         for k in range(lo, hi):
             c = c + 1 if q[k] else 0
             if c > best[0]: best = (c, k - c // 2)
-        want = (r.uniform(0.16, 0.3) if norm(words[i + 1]) in JOIN else r.uniform(0.28, 0.48)); add = int(max(0, want * SR - best[0]))
-        if add > 480: out += [a[prev:best[1]], tone(a, add)]; prev = best[1]; shift += add / SR
+        add = int(max(0, r.uniform(*MARK[mark(w)]) * SR - best[0]))
+        if add > 480:
+            x = a[prev:best[1]].copy(); f = min(96, len(x)); x[-f:] *= np.linspace(1, 0.05, f); out += [x, tone(a, add)]; prev = best[1]; shift += add / SR
     return np.concatenate(out + [a[prev:]]), new
 
 
@@ -147,11 +140,30 @@ def extra(want, heard):
     return sum(max(0, (j2 - j1) - (i2 - i1) - sum(want[q] in SPLIT for q in range(i1, i2))) for i1, i2, j1, j2 in ops)
 
 
-def _one(job):
-    """one take in a worker process: (score, audio, word times, misheard, melody, extra words)"""
-    models, text, say, seed = job; global _ST
-    if '_ST' not in globals(): _ST = Studio(models, 1)
-    a = _ST.chat(text, seed); tm, miss = _ST.align(a, say); m = melody(a); x = extra(say, _ST.hear(a)); return -len(miss) * 3 - x * 4 - abs(m - 3.8), a, tm, miss, m, x
+PACE = 1.08   # the engine is a touch slow for shorts; pitch is untouched
+
+
+def tempo(a, sr, by):
+    import subprocess
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={by}', '-f', 'f32le', '-'], input=a.tobytes(), capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def record(models, build, passages, takes, seed0):
+    """several takes of every passage from the voice engine, best one each: {first beat: (score, audio, word times, misheard, melody, extra words)}"""
+    import hashlib, json, subprocess, soundfile as sf
+    py = os.path.join(models, 'cbenv', 'bin', 'python')
+    if not os.path.exists(os.path.join(models, 'chatterbox', 'ready')): raise SystemExit('voice engine missing: run ./setup.sh (needs huggingface.co allowed)')
+    d = os.path.join(build, 'takes'); os.makedirs(d, exist_ok=True); name = lambda ws, k: f'{d}/{hashlib.md5(" ".join(ws).encode()).hexdigest()[:10]}_{k + seed0}.wav'   # unchanged lines keep their takes
+    jobs = [[' '.join(ws), 1000 + k + seed0, name(ws, k)] for k in range(takes) for g, ws in passages if not os.path.exists(name(ws, k))]
+    json.dump(jobs, open(d + '/jobs.json', 'w')); here = os.path.dirname(os.path.abspath(__file__))
+    ps = [] if not jobs else [subprocess.Popen([py, '-W', 'ignore', here + '/chatterbox_say.py', d + '/jobs.json', str(k), '2'], stdout=subprocess.DEVNULL, stderr=open(f'{d}/err{k}.txt', 'w')) for k in range(2)]
+    if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
+    st, best = Studio(models), {}
+    for g, ws in passages:
+        for k in range(takes):
+            a, sr = sf.read(name(ws, k), dtype='float32'); a = tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
+            if g not in best or r[0] > best[g][0]: best[g] = r
+    return best
 
 
 def melody(a):
@@ -164,7 +176,7 @@ def melody(a):
     return float(np.std(12 * np.log2(np.array(v) / np.median(v)))) if len(v) > 10 else 0
 
 
-def narrate(story, models):
+def narrate(story, models, build='build'):
     st = Studio(models); chat = story.get('engine') == 'chat'; sid, speed = story.get('sid', 5), story.get('speed', 1.35); groups, cur = [], []
     for i, b in enumerate(story['beats']):
         cur.append(i)
@@ -172,10 +184,7 @@ def narrate(story, models):
     if cur: groups.append(cur)
     text_of = lambda g: [w for i in g for w in story['beats'][i]['line'].split()]
     if chat:
-        from multiprocessing import get_context
-        takes = story.get('takes', 8); jobs = [(models, ' '.join(re.sub(r'\{[^}]+\}', 'freaking', w) for w in text_of(g)), [re.sub(r'\{[^}]+\}', 'freaking', w) for w in text_of(g)], 100 * g[0] + k + story.get('take_seed', 0)) for g in groups for k in range(takes)]
-        with get_context('spawn').Pool(min(4, os.cpu_count() or 1)) as pool: got = pool.map(_one, jobs, chunksize=1)
-        ready = {g[0]: max(got[n * takes:(n + 1) * takes], key=lambda r: r[0]) for n, g in enumerate(groups)}
+        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0))
         bad = [text_of(g) for g in groups if ready[g[0]][5] > 1]
         if bad: raise SystemExit(f'narrator keeps repeating or adding words, reword these lines: {[" ".join(b) for b in bad]}')
     t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []
@@ -185,7 +194,7 @@ def narrate(story, models):
             a = tighten(st.say(text, sid, speed * story['beats'][g[0]].get('rate', 1))); tm, miss = st.align(a, say); m = melody(a); score = -len(miss) * 3 - abs(m - 3.8)
             if best is None or score > best[0]: best = (score, a, tm, miss, m)
         if chat: best = ready[g[0]]; say = text.split()
-        _, a, tm, miss, m = best[:5]; print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.12 if chat else 0.4
+        _, a, tm, miss, m = best[:5]; print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.3 if chat else 0.4
         q = 0; s0 = 0.0
         for x, i in enumerate(g):
             n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0) + (gap if x == len(g) - 1 and i < len(story['beats']) - 1 else 0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR

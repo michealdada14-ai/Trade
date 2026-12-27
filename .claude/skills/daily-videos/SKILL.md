@@ -55,14 +55,15 @@ Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/s
 - 20-25 beats, 60-70 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
 - People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
 - `"quiet": true` cuts the music for awkward silences. Swearing is spoken aloud; captions soften it automatically.
-- Voice: always `"narration": "natural", "engine": "chat"` (`pipeline/natural.py`): a conversational engine that keeps its own rhythm and breaths. The user called the older
-  version robotic because every pause was cut and replaced by silences of fixed length with the voice sped up. Never go back to that: no `speed`, `rest` or `rate`, no pause at every comma.
-  Write for the ear: flowing sentences joined with and / but / so / like, the way someone tells a friend. Strings of clipped fragments ("Grandma died. Eating soup.") sound robotic in any voice;
-  keep one or two tiny lines for real comic beats. `pause` 0.3+ only for a real silence before or after a big moment. Never force pitch or stretch words.
-  Read the log: "misheard" should be near empty and "extra" 0-1. The run stops if the narrator repeats itself; echoing phrases ("a few words, and it is not a few words") cause that, so reword.
-  Recording takes about 3 minutes, so run it in the background.
+- Voice: always `"narration": "natural", "engine": "chat"`: Chatterbox Turbo in the user's usual narrator voice (`pipeline/narrator.wav`). **Pauses follow the punctuation** (user, 27 Dec):
+  about 0.2 s at a comma, 0.4 s at a full stop, 0.5 s at a question mark. So punctuate exactly how it should be said: put speech in "quotes" with a comma before it, end thoughts with a full stop,
+  use ! and ? where the voice should lift. Don't chain a sentence with and / and / and. `pause` 0.3+ is only for a real silence around a big moment. No `speed`, `rest` or `rate`.
+  195-215 words is about 75 s. Never force pitch or stretch words.
+  Recording takes 6-9 minutes for a new script, so run `voice.py` in the background; takes are saved, so changing one line only redoes its passage.
+  Check with `python3 pipeline/check_mix.py build/N build/N/voice.wav`, and again on the finished MP4: every line must be heard, and the pause table must match the punctuation.
+  If the engine is missing, run `./setup.sh`. If it cannot be installed, say so plainly on delivery; do not quietly use the old voice.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
-- Sound effects land on words: `"boom@=globe+0.1"`. Put loud or long ones (sparkle, crash) just after the word, not on it, or they cover the voice. Before delivery run speech recognition on the final mix, line by line; a line that comes back blank is buried.
+- Sound effects land on words: `"boom@=globe+0.1"`. Put loud or long ones (sparkle, crash) just after the word, not on it, or they cover the voice. In `check_mix.py` a line that comes back blank is buried.
 - Look and motion: soft vinyl-toy characters. Springs in `main.js` smooth every pose and face change, lips follow the voice (`o.talk`), so staging only sets target poses: change
   the pose or face ON a word (`c.after("hand")`) and the engine adds the swing. Raised arms: positive third-axis for the right arm, or the hand vanishes behind the head.
 - Before the full render, look at motion strips (8 frames, 70 ms apart, `render.js --preview`) of the 4 most physical moments as well as the contact sheet.

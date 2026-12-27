@@ -1,0 +1,16 @@
+"""Listens back: check_mix.py build/N audio-or-video   prints what speech recognition hears per line, and the pause after every punctuation mark."""
+import json, os, re, subprocess, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import natural
+B, F = sys.argv[1], sys.argv[2]; SR = 24000
+load = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+t = json.load(open(B + '/timeline.json')); x, v = load(F), load(B + '/voice.wav'); st = natural.Studio(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models'))
+for i, b in enumerate(t['beats']):
+    h = ' '.join(w for w, _ in st.hear(x[max(0, int((b['start'] - 0.1) * SR)):int(b['end'] * SR)])); print(f"{i + 1:2} {b['start']:5.1f}s {h or '*** NOTHING HEARD: buried? ***'}")
+e = np.sqrt(np.convolve(v ** 2, np.ones(480) / 480, 'same')); q = e < np.percentile(e, 95) * 0.06; W = t['words']; G = {}
+for a, b in zip(W, W[1:]):
+    m = natural.mark(a['w']); lo, hi = int((a['s'] + 0.08) * SR), int((b['s'] + 0.08) * SR); c = best = 0
+    for z in q[lo:hi]: c = c + 1 if z else 0; best = max(best, c)
+    G.setdefault(m if m in natural.MARK else 'none', []).append(best / SR)
+for m, g in G.items(): print(f'after {m!r:6} n {len(g):3} least {min(g):.2f} middle {np.median(g):.2f} most {max(g):.2f}')

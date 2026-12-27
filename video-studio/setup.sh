@@ -11,11 +11,14 @@ BASE=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v
 # natural narrator (Supertonic) + speech recognition used to check takes and time the captions
 SH=https://github.com/k2-fsa/sherpa-onnx/releases/download
 if [ ! -s models/supertonic/voice.bin ]; then mkdir -p models/supertonic; curl -sL $SH/tts-models/sherpa-onnx-supertonic-tts-int8-2026-03-06.tar.bz2 | tar xj -C models/supertonic --strip-components=1; fi
-# conversational narrator (Pocket TTS, weights CC-BY-4.0 by Kyutai); it speaks in the synthetic voice of pipeline/narrator.wav
-if [ ! -s models/pocket/vocab.json ]; then mkdir -p models/pocket; curl -sL $SH/tts-models/sherpa-onnx-pocket-tts-2026-01-26.tar.bz2 | tar xj -C models/pocket --strip-components=1; rm -rf models/pocket/test_wavs; fi
 if [ ! -s models/aligner/tokens.txt ]; then
   mkdir -p models/aligner; curl -sL $SH/asr-models/sherpa-onnx-zipformer-small-en-2023-06-26.tar.bz2 | tar xj -C models/aligner --strip-components=1
   for x in encoder decoder joiner; do mv models/aligner/$x-epoch-99-avg-1.onnx models/aligner/$x.onnx; done; rm -rf models/aligner/test_wavs models/aligner/*int8*
 fi
+# the narrator's voice engine (Chatterbox Turbo, MIT licence, about 9 GB with its own Python). Needs huggingface.co allowed. Never stops the rest of the setup.
+if [ ! -s models/chatterbox/ready ]; then (
+  python3 -m venv models/cbenv && models/cbenv/bin/pip install -q chatterbox-tts==0.1.7 "setuptools<81" &&
+  models/cbenv/bin/python -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox-turbo', revision='749d1c1a46eb10492095d68fbcf55691ccf137cd', local_dir='models/chatterbox', token=False, allow_patterns=['t3_turbo_v1.safetensors', 's3gen_meanflow.safetensors', 've.safetensors', '*.json', '*.txt', 'conds.pt'])" &&
+  echo ok > models/chatterbox/ready ) || echo "WARNING: voice engine not installed"; fi
 command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq ffmpeg)
 echo "studio ready"

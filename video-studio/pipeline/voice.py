@@ -115,7 +115,7 @@ def main(story_path, out_dir):
     if story.get('narration') == 'natural':   # whole passages, natural melody, see natural.py
         import subprocess
         from natural import narrate
-        full, words, beats = narrate(story, MODELS)
+        full, words, beats = narrate(story, MODELS, out_dir)
         tail = story.get('tail', 1.2); full = np.concatenate([full, np.zeros(int(tail * SR), np.float32)]); beats[-1]['end'] = round(len(full) / SR, 3)
         raw = os.path.join(out_dir, 'voice_raw.wav'); sf.write(raw, full / max(1e-6, np.abs(full).max()) * 0.92, SR)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'highpass=f=75,equalizer=f=3500:t=q:w=1.2:g=1.5,acompressor=threshold=0.25:ratio=1.6:attack=10:release=150', '-ar', str(SR), os.path.join(out_dir, 'voice.wav')], check=True)
