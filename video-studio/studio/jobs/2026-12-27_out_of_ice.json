@@ -114,16 +114,24 @@
    }
   },
   "animation": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 15448,
+   "tokens": 312983,
+   "measured": {
+    "scenes": 28,
+    "pictures_checked": 180,
+    "seconds_per_shot": 0.71,
+    "brightness": 132
+   }
+  },
+  "edit": {
    "state": "working",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T11:39:17+00:00",
-   "t0": 1798371557.4086177
-  },
-  "edit": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "since": "2026-12-27T15:56:45+00:00",
+   "t0": 1798387005.577392
   },
   "qc": {
    "state": "waiting",
@@ -162,7 +170,7 @@
   "back to art: arms, ice bag shine, cap hair, August faces",
   "back to art: thin neck in 24, forearm through crate in 21"
  ],
- "updated": "2026-12-27T11:39:56+00:00",
+ "updated": "2026-12-27T15:56:54+00:00",
  "sent_back": {
   "review_art": 2
  }

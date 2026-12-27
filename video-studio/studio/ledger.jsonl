@@ -71,3 +71,4 @@
 {"at": "2026-12-27T12:02:48+00:00", "job": "2026-12-27_first_to_leave", "stage": "edit", "agent": "video-editor", "attempt": 2, "seconds": 875, "tokens": 0, "ok": true, "why": []}
 {"at": "2026-12-27T15:52:07+00:00", "job": "2026-12-27_hot_plate", "stage": "voice", "agent": "voice-audio", "attempt": 1, "seconds": 15271, "tokens": 0, "ok": true, "why": []}
 {"at": "2026-12-27T15:52:35+00:00", "job": "2026-12-27_dads_breath", "stage": "direction", "agent": "creative-director", "attempt": 1, "seconds": 14747, "tokens": 66983, "ok": true, "why": []}
+{"at": "2026-12-27T15:56:45+00:00", "job": "2026-12-27_out_of_ice", "stage": "animation", "agent": "animator", "attempt": 1, "seconds": 15448, "tokens": 312983, "ok": true, "why": []}
