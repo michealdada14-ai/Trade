@@ -1,0 +1,56 @@
+{
+ "id": "2026-12-27_out_of_ice",
+ "slug": "out_of_ice",
+ "title": "Whatever you're doing at midnight, you do all year",
+ "state": "making",
+ "true_story": false,
+ "idea": "out_of_ice",
+ "request": null,
+ "created": "2026-12-27T10:12:12+00:00",
+ "stages": {
+  "script": {
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T10:12:12+00:00",
+   "t0": 1798366332.1968553
+  },
+  "facts": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "approval": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "direction": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "art": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "animation": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T10:12:12+00:00"
+}

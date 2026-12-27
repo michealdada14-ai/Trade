@@ -42,10 +42,18 @@
    "by": "auto"
   },
   "direction": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T10:06:44+00:00",
-   "t0": 1798366004.4279823
+   "seconds": 357,
+   "tokens": 0,
+   "measured": {
+    "shots": 67,
+    "places": 4,
+    "cast": 10,
+    "new_things": 14,
+    "reused_from_bible": 2
+   },
+   "why": []
   },
   "voice": {
    "state": "working",
@@ -54,8 +62,10 @@
    "t0": 1798366004.4571574
   },
   "art": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T10:12:41+00:00",
+   "t0": 1798366361.8137193
   },
   "animation": {
    "state": "waiting",
@@ -75,5 +85,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T10:06:44+00:00"
+ "updated": "2026-12-27T10:12:41+00:00"
 }
