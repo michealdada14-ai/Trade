@@ -124,3 +124,4 @@
 {"at": "2026-12-27T18:06:22+00:00", "job": "2026-12-27_dont_look_now", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}
 {"at": "2026-12-27T18:19:50+00:00", "job": "2026-12-27_not_new_year_yet", "stage": "voice", "agent": "program", "attempt": 1, "seconds": 1412, "tokens": 0, "ok": false, "why": ["sound effects sit on top of words: ['plane. at 26.5s (67% of it)']"]}
 {"at": "2026-12-27T18:20:02+00:00", "job": "2026-12-27_not_new_year_yet", "stage": "voice", "agent": "program", "attempt": 2, "seconds": 4, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:25:45+00:00", "job": "2026-12-27_not_new_year_yet", "stage": "build", "agent": "video-maker", "attempt": 1, "seconds": 18, "tokens": 0, "ok": true, "why": []}

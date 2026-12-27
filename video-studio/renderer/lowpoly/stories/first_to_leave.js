@@ -209,7 +209,7 @@ const coatStand = () => { const g = group(cyl(0.2, 0.03, '#7a5233', 0, 0.015, 0)
 const paperBin = () => { const g = group(cyl(0.12, 0.32, '#4a5a78', 0, 0.16, 0, 0.16)); for (let i = 0; i < 14; i++) { const m = mesh(new THREE.DodecahedronGeometry(0.05), i % 3 ? '#fffdf5' : '#eaf1f8', i < 10 ? C(i * 2.4) * 0.08 : 0.22 + rnd(i) * 0.2, i < 10 ? 0.32 + (i % 4) * 0.025 : 0.04, i < 10 ? S(i * 2.4) * 0.08 : (rnd(i + 4) - 0.3) * 0.4); g.add(m); } return g; };
 const paintLand = [['#8fd0ea', '#f4efc8', '#5f8fae', '#6fae6a'], ['#f7b89a', '#ffe2b0', '#a86a8a', '#7a8f4a'], ['#b8d4f0', '#f2f7fa', '#8fa8c4', '#e8d49a'], ['#6fb0c9', '#cdeee0', '#3f7f8f', '#8fc46a']];
 
-function office(k) {
+export function office(k) {
   const g = group(); O.g = g; O.w = {}; O.d = {}; O.x = {};
   O.views = Object.fromEntries(Object.entries(VIEWS).map(([n, v]) => [n, viewTex(v)])); O.sky = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 14.7, 48, 1, true), O.views.day); O.sky.position.set(0, 2.7, ZC); O.sky.rotation.y = 0.55; g.add(O.sky);
   // carpet tiles
