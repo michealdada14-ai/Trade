@@ -1,0 +1,69 @@
+{
+ "sha": "b4040bc33f9b4c6b",
+ "scores": {
+  "richness": 8,
+  "same_look": 8,
+  "characters": 7,
+  "readable": 7,
+  "light": 8
+ },
+ "issues": [
+  {
+   "at": "25_cliff_sunset, 26_cliff_night, 30_family_portrait",
+   "problem": "Seated and seen from the front, the boxers do not read as shorts: two hollow blue rings stand around the knees with a gap, and the legs look bare up to the shirt. This pose carries lines 8 to 12.",
+   "fix": "In dress(), when bent: narrow the cloth legs until the hem sits about 1 cm off the thigh, and end them mid-thigh with 8 to 10 cm of pale-blue cloth visible from the front in front of the T-shirt. Move the dark inner disc (CircleGeometry 0.115) in from the hem or remove it. Check in stills 25, 26, 30 and 32.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "37_dinner_photo",
+   "problem": "The joke is that you sit on a bucket, but the bucket is a grey strip hidden behind your legs. You look seated in line with the others.",
+   "fix": "In the family photo: make the upturned bucket light blue with a white handle and wider than your legs, move you and it clear of the couch with a gap, and seat you about a head lower than Mom, so bucket shows on both sides of the legs.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "17_jeans_crossed",
+   "problem": "The table leg stands exactly in front of his crossed legs, so the cross and the dangling cuffs cannot be seen.",
+   "fix": "Note for the animator: move the camera right and past the table leg, closer on him, until the crossed knee and both cuffs are clear and above the caption band (0.615). Still 18 shows that the cross itself is well modelled.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "03_frame_one",
+   "problem": "The beak only touches the end of the fry, and the fry covers the lower part of your open mouth.",
+   "fix": "Note for the animator: clamp the beak over the last 2 cm of the fry, hold the fry just in front of the mouth, and show more of the spread wing.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "05_gull_shades",
+   "problem": "From this low the sunglasses sit above the eyes, an eye shows under the lens, and there is a lot of empty sky.",
+   "fix": "Note for the animator: raise the camera or tip his head down until the lenses cover the eyes; move in so he fills the frame.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "01_beach, 20_cliff, 33_home, 34_dinner",
+   "problem": "Empty sand, floor, sky or ceiling fills about half of these wides; in 33 Dad is cut by the left edge.",
+   "fix": "Note for the animator: move in or tilt so people fill at least half the height, and keep Dad whole or fully out. The sets themselves are rich enough.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "01_beach, 02_beach_saturday",
+   "problem": "The neighbor is cut by the left edge in 01, and her hat swap with the crab is tiny in 02.",
+   "fix": "Note for the animator: keep her whole in the wide, and give the swap a readable moment (framing of stills 09 and 10).",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "36_dinner_good_chair",
+   "problem": "Dad stands half hidden behind the good chair.",
+   "fix": "Note for the animator: put him beside the chair with his hand on the back, so the bow is seen.",
+   "stage": "animation",
+   "must_fix": false
+  }
+ ],
+ "summary": "The beach, cliff and dinner are rich, bright and match the approved video, and the seagull, his wife and the chicks are strong. Two things go back to the artist: the boxers look like hollow rings when he sits, and the bucket in the family photo cannot be seen; the rest is camera work for the animator."
+}
