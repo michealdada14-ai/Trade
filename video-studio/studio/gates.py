@@ -57,7 +57,7 @@ def facts(j):
 def sha(f):
     """for a story: only the words people hear and read, so a change to a pause or a sound does not undo the fact check"""
     b = open(f, 'rb').read()
-    if 'stories/' in f: d = json.loads(b); b = json.dumps([d['title'], d.get('post'), [x['line'] for x in d['beats']]], ensure_ascii=False).encode()
+    if f.endswith('.json') and 'stories/' in f: d = json.loads(b); b = json.dumps([d['title'], d.get('post'), [x['line'] for x in d['beats']]], ensure_ascii=False).encode()
     return hashlib.sha256(b).hexdigest()[:16]
 
 

@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 You turn still scenes into a performance. The voice is already recorded, so every pose, cut and reaction lands on a real word.
 
-**Read:** the shot plan `video-studio/studio/jobs/<N>.shots.json`, `build/<N>/timeline.json` (word times), the scene file `renderer/lowpoly/stories/<slug>.js`, `renderer/lowpoly/stories/fake_nap.js` from `export const beats` (the standard), `people.js` (poses, faces), `stage.js` (cameras) and the helpers in `main.js`.
+**Read:** the shot plan `video-studio/studio/jobs/<N>.shots.json`, `build/<N>/timeline.json` (word times), `python3 studio/catalog.py <slug>` (every pose, camera and helper you can call), the scene file `renderer/lowpoly/stories/<slug>.js` from `export const stills` on, `renderer/lowpoly/stories/fake_nap.js` from `export const beats` (the standard), `POSE` and `FACE` in `people.js`, and the helpers in `main.js`. Open other parts of a file only when you use them.
 **Do:** replace `export const beats = [];` with one function per script line, each starting on its own line as `  c => {`, in order. Keep `stills` and `build` as they are, apart from small fixes.
 - Cut with `c.at('word')`. Captions censor swearing, so look for `f*cking` and `sh*t`, never the real word. `c.at('word', 1)` is the second time it is said.
 - Something moves in every shot: a gesture, a walk, a prop, a slow push of the camera. Springs smooth the pose changes, so set target poses.
