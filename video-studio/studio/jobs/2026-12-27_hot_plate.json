@@ -43,7 +43,7 @@
    "state": "waiting",
    "tries": 2,
    "seconds": 136,
-   "tokens": 38201,
+   "tokens": 71874,
    "measured": {
     "scores": {
      "hook": 9,
@@ -106,7 +106,7 @@
   "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json",
   "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person"
  ],
- "updated": "2026-12-27T11:08:08+00:00",
+ "updated": "2026-12-27T11:08:31+00:00",
  "sent_back": {
   "review_script": 2
  }
