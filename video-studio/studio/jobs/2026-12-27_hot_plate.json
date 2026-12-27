@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-27_hot_plate",
+ "slug": "hot_plate",
+ "title": "The waiter said the plate was hot, so you touched it",
+ "state": "making",
+ "true_story": false,
+ "idea": "hot_plate",
+ "request": null,
+ "created": "2026-12-27T11:02:35+00:00",
+ "stages": {
+  "script": {
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:02:35+00:00",
+   "t0": 1798369355.976231
+  },
+  "facts": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "review_script": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "approval": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "direction": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "art": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "review_art": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "animation": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T11:02:35+00:00"
+}

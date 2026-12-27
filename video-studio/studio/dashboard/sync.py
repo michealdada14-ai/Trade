@@ -26,7 +26,7 @@ def records():
     now = []
     for j in jobs:
         for s, v in j['stages'].items():
-            if v['state'] == 'working': a = st.STAGES[s][0]; team.setdefault(a, {}).update(state='working', doing=f'{VERB[a]} "{j["title"]}"'); now.append(f'{VERB[a].lower()} "{j["title"]}"')
+            if v['state'] == 'working': a = st.STAGES[s][0]; team.setdefault(a, {}).update(state='working', doing=f'{VERB[a] if s[:6] != 'review' else 'Reviewing the ' + ('script' if s == 'review_script' else 'scenes') + ' of'} "{j["title"]}"'); now.append(f'{VERB[a].lower()} "{j["title"]}"')
         if j['state'] == 'stuck': team.setdefault('project-manager', {}).update(state='problem', last=f'"{j["title"]}" is stopped')
     for a, x in busy.items(): team.setdefault(a, {}).update(state='working', doing=x); now.append(x[0].lower() + x[1:])
     done = [j for j in jobs if j['state'] == 'done']; per = [st.totals([r for r in L if r.get('job') == j['id']]) for j in done]; back = {r['job'] for r in L if r.get('sent_back')}; making = sum(j['state'] == 'making' for j in jobs)

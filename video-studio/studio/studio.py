@@ -6,7 +6,8 @@
   studio.py start JOB STAGE                  an agent picks a stage up
   studio.py finish JOB STAGE [--tokens N]    hand in: runs that stage's checks, then passes it on or fails it
   studio.py tokens JOB|- STAGE N             adds the token count when it arrives after the work
-  studio.py back JOB STAGE "reason"          send a video back to an earlier stage (quality control does this)
+  studio.py stop JOB STAGE                   its agent is not running any more, so stop showing it as working
+  studio.py back JOB STAGE "reason" [--review review_script|review_art|qc]          send a video back to an earlier stage (quality control does this)
   studio.py approve JOB script|release [--by user|auto]     studio.py drop JOB "reason"
   studio.py log STAGE SECONDS [--tokens N] [--ok 0|1] [--note ..]   work that belongs to no single video (trends, ideas, analytics)
   studio.py check trends|ideas|growth|optimise [SECONDS] [--tokens N]   the same for shared work: checks the file and logs it
@@ -20,16 +21,20 @@ JOBS, LEDGER = HERE + '/jobs', HERE + '/ledger.jsonl'
 STAGES = {
     'script': ('script-writer', [], ['stories/daily/{N}.json']),
     'facts': ('fact-checker', ['script'], ['studio/jobs/{N}.facts.json']),
-    'approval': ('you', ['facts'], []),
+    'review_script': ('quality-control', ['script'], ['studio/jobs/{N}.review_script.json']),
+    'approval': ('you', ['facts', 'review_script'], []),
     'direction': ('creative-director', ['approval'], ['studio/jobs/{N}.shots.json']),
     'voice': ('voice-audio', ['approval'], ['build/{N}/voice.wav', 'build/{N}/timeline.json', 'build/{N}/music.wav', 'build/{N}/sfx.wav']),
     'art': ('scene-artist', ['direction'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/stills.jpg']),
-    'animation': ('animator', ['art', 'voice'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/shots1.jpg']),
+    'review_art': ('quality-control', ['art'], ['studio/jobs/{N}.review_art.json']),
+    'animation': ('animator', ['review_art', 'voice'], ['renderer/lowpoly/stories/{M}.js', 'build/{N}/shots1.jpg']),
     'edit': ('video-editor', ['animation'], ['output/{N}.mp4', 'output/web/{N}.mp4', 'output/web/{N}.jpg']),
     'qc': ('quality-control', ['edit'], ['studio/jobs/{N}.qc.json']),
     'release': ('you', ['qc'], []),
 }
-LIMIT = 3   # tries at one stage before the video is parked for a decision
+LIMIT = 3   # failed checks in a row at one stage before the video is parked
+MAX_BACK = 2   # how often each review may send work back
+IN_PROGRESS = 3   # videos in production at the same time
 now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
 path = lambda n: f'{JOBS}/{n}.json'
 
@@ -80,6 +85,8 @@ def cmd_next(a):
 def cmd_start(a):
     j = load(a.job); x = j['stages'][a.stage]
     if a.stage not in ready(j): sys.exit(f'{a.stage} cannot start: it is {x["state"]}, and needs {STAGES[a.stage][1]}')
+    mine = set(files(j, a.stage)); clash = [f'{o["id"]} {s}' for o in jobs() for s, v in o['stages'].items() if v['state'] == 'working' and mine & set(files(o, s))]
+    if clash: sys.exit(f'{clash[0]} is writing the same file: wait for it')
     x.update(state='working', since=now(), t0=time.time(), tries=x['tries'] + 1); save(j); print(f'{j["id"]} {a.stage}: working, try {x["tries"]}')
 
 
@@ -98,6 +105,13 @@ def cmd_finish(a):
     save(j); print(json.dumps({'passed': not bad, 'problems': bad, 'measured': facts}, indent=1, ensure_ascii=False)); sys.exit(1 if bad else 0)
 
 
+def cmd_stop(a):
+    """the agent is no longer running (usage limit, crash): the dashboard must not say Working. Its files stay"""
+    j = load(a.job); x = j['stages'][a.stage]
+    if x['state'] != 'working': sys.exit('not working')
+    x['seconds'] = x.get('seconds', 0) + round(time.time() - x.pop('t0')); x.pop('since', None); x.update(state='waiting', tries=x['tries'] - 1); save(j); print('stopped')
+
+
 def cmd_tokens(a):
     """an agent's token count often arrives after its work was handed in: puts it on that stage's last entry"""
     L = read_ledger(); r = [x for x in L if x['stage'] == a.stage and (x.get('job') or '-') == a.job][-1]; add = a.n - r['tokens']; r['tokens'] = a.n; open(LEDGER, 'w').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in L))
@@ -109,8 +123,10 @@ def cmd_back(a):
     if a.by == 'user': j['round'] = j.get('round', 1) + 1; j['stages'][a.stage]['tries'] = 0   # a new version of a finished video: the user judges it again
     ledger(job=j['id'], stage=a.stage, agent='quality-control' if a.by == 'qc' else 'user', sent_back=True, ok=False, seconds=0, tokens=0, why=[a.reason])
     for s in downstream(a.stage): j['stages'][s].update(state='waiting', why=[a.reason] if s == a.stage else [])
-    # voice and pictures do not depend on each other, so keep the finished one
-    if j['stages'][a.stage]['tries'] >= LIMIT: j['state'] = 'stuck'
+    j['stages'][a.stage]['tries'] = 0
+    if a.by == 'qc':
+        c = j.setdefault('sent_back', {}); c[a.review] = c.get(a.review, 0) + 1
+        if c[a.review] > MAX_BACK: j['state'] = 'stuck'; j['notes'].append(f'{a.review} sent it back more than {MAX_BACK} times')
     save(j); print('will be redone:', ', '.join(downstream(a.stage)))
 
 
@@ -165,7 +181,8 @@ if __name__ == '__main__':
     x = q.add_parser('start'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES))
     x = q.add_parser('finish'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('--tokens', type=int, default=0); x.add_argument('--note')
     x = q.add_parser('tokens'); x.add_argument('job'); x.add_argument('stage'); x.add_argument('n', type=int)
-    x = q.add_parser('back'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('reason'); x.add_argument('--by', default='qc', choices=['qc', 'user'])
+    x = q.add_parser('back'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('reason'); x.add_argument('--by', default='qc', choices=['qc', 'user']); x.add_argument('--review', default='qc', choices=['review_script', 'review_art', 'qc'])
+    x = q.add_parser('stop'); x.add_argument('job'); x.add_argument('stage')
     x = q.add_parser('approve'); x.add_argument('job'); x.add_argument('what', choices=['script', 'release']); x.add_argument('--by', default='auto')
     x = q.add_parser('drop'); x.add_argument('job'); x.add_argument('reason')
     x = q.add_parser('log'); x.add_argument('stage'); x.add_argument('seconds', type=float); x.add_argument('--tokens', type=int, default=0); x.add_argument('--ok', type=int, default=1); x.add_argument('--note')

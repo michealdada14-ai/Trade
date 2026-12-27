@@ -88,6 +88,15 @@
    "state": "waiting",
    "tries": 0,
    "why": []
+  },
+  "review_script": {
+   "state": "passed",
+   "tries": 0,
+   "note": "made before this review existed"
+  },
+  "review_art": {
+   "state": "waiting",
+   "tries": 0
   }
  },
  "notes": [

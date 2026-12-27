@@ -49,5 +49,5 @@ Only the project manager writes to it. View counts stay there and never go into 
 1. `git fetch`, read `PROJECT_NOTES.md`. Read `studio/settings`, `requests` (new), `choices`, `decisions` and `metrics`. Save the settings to `build/board/settings.json`.
 2. If paused, or if `max` or more finished videos have no decision: answer new requests in one line, start nothing.
 3. The user's requests, corrections and picks come first, then the best unused idea.
-4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. One video at a time through recording and rendering; the next one may be written and planned meanwhile.
-5. Send the MP4 in the chat, add it to the dashboard, add one line to `stories/used_titles.txt` and the log in `PROJECT_NOTES.md`, commit and push.
+4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. Three videos in progress at different stages, with one recording and one final render at a time.
+5. Send the MP4 in the chat with its scores, have `production-optimiser` update `studio/intel/lessons.md`, add it to the dashboard, add one line to `stories/used_titles.txt` and the log in `PROJECT_NOTES.md`, commit and push.

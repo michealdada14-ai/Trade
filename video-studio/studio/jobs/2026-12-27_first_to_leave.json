@@ -139,6 +139,16 @@
   "release": {
    "state": "waiting",
    "tries": 0
+  },
+  "review_script": {
+   "state": "passed",
+   "tries": 0,
+   "note": "made before this review existed"
+  },
+  "review_art": {
+   "state": "passed",
+   "tries": 0,
+   "note": "made before this review existed"
   }
  },
  "notes": [],

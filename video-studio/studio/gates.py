@@ -61,6 +61,27 @@ def sha(f):
     return hashlib.sha256(b).hexdigest()[:16]
 
 
+PASS = 8   # out of 10, set by the user on 27 Dec
+def scored(j, q, need, review):
+    """under 8 goes back, at most twice. After two rounds, 7 is enough if nothing a viewer would notice is left"""
+    done = j.get('sent_back', {}).get(review, 0) >= 2; mark = 7 if done else PASS; S = q.get('scores', {}); bad = [f'{k} {S.get(k, 0)}/10, needs {mark}' for k in need if S.get(k, 0) < mark]
+    bad += [f'{i.get("at")}: {i.get("problem") or i.get("what")} -> {i.get("fix", "")} [{i.get("stage")}]' for i in q.get('issues', []) if i.get('must_fix')]
+    if any(S.get(k, 0) < PASS for k in need) and not all(i.get('fix') for i in q.get('issues', [])): bad.append('every problem needs a specific fix')
+    return bad
+
+
+def review_script(j):
+    q = J(f"studio/jobs/{j['id']}.review_script.json"); bad = scored(j, q, ('hook', 'story', 'jokes', 'freshness', 'can_be_shown', 'ending'), 'review_script')
+    if q.get('sha') != sha(f"stories/daily/{j['id']}.json"): bad.append('the review is of an older script')
+    return bad, {'scores': q.get('scores')}
+
+
+def review_art(j):
+    q = J(f"studio/jobs/{j['id']}.review_art.json"); bad = scored(j, q, ('richness', 'same_look', 'characters', 'readable', 'light'), 'review_art')
+    if q.get('sha') != sha(f"renderer/lowpoly/stories/{j['slug']}.js"): bad.append('the review is of older scenes')
+    return bad, {'scores': q.get('scores')}
+
+
 def direction(j):
     d = J(f"studio/jobs/{j['id']}.shots.json"); b = J('studio/bible.json'); st = story(j); n = len(st['beats']); S = d['shots']; bad = []; new = {a['name'] for a in d.get('new_assets', [])}
     gaps = [i for i in range(1, n + 1) if not any(s['line'] == i for s in S)]
@@ -160,10 +181,8 @@ def qc(j):
     if q.get('file_sha') != sha(f): bad.append('the review is of a different file: watch the current one')
     if len(q.get('times_looked_at', [])) < 30: bad.append('looked at fewer than 30 moments of the video')
     if not q.get('story_as_understood'): bad.append('did not write down the story as a first-time viewer understood it')
-    S = q.get('scores', {}); low = {k: S.get(k, 0) for k in ('hook', 'clarity', 'jokes', 'pace', 'pictures', 'same_look', 'sound', 'ending') if S.get(k, 0) < 7}
-    if low: bad.append(f'scores under 7: {low}')
+    S = q.get('scores', {}); bad += scored(j, q, ('hook', 'clarity', 'jokes', 'pace', 'pictures', 'same_look', 'sound', 'ending'), 'qc')
     must = [i for i in q.get('issues', []) if i.get('must_fix')]
-    if must: bad += [f'{i["at"]}: {i["what"]} -> {i["stage"]}' for i in must]
     if same < 0.93: bad.append(f'only {same:.0%} of the script can be heard in the finished file -> voice')
     if q.get('verdict') != 'pass' and not bad: bad.append('the reviewer did not pass it')
     return bad, {'heard': round(same, 3), 'scores': S, 'cuts': m['cuts'], 'words_per_second': m['words_per_second'], 'loudness': m['loudness'], 'must_fix': len(must), 'small_things': len(q.get('issues', [])) - len(must)}
