@@ -53,9 +53,6 @@
    "quiet": true
   },
   {
-   "line": "A guy in the corner's proposing. He goes, \"Hold that thought,\" and comes over."
-  },
-  {
    "line": "The waiter puts up a sign. Do not touch.",
    "sfx": [
     "punch@=sign*0.5"
@@ -67,6 +64,9 @@
    "pause": 0.3
   },
   {
+   "line": "A guy in the corner's proposing. He sees the sign, goes, \"Hold that thought,\" and comes over."
+  },
+  {
    "line": "A bus pulls over. Sixty people touch it, and leave one star. \"Not hot.\"",
    "sfx": [
     "whoosh@=bus*0.5"
@@ -76,7 +76,7 @@
    "line": "By Sunday the damn thing's glowing. Your grandma's sunbathing next to it. You still haven't had a bite."
   },
   {
-   "line": "The newspaper calls the waiter a liar, next to your stupid face. So he takes your ass to court.",
+   "line": "Your stupid face is in the newspaper, calling the waiter a liar. So he takes your ass to court.",
    "sfx": [
     "boom@=court"
    ]
@@ -132,7 +132,7 @@
    ]
   },
   {
-   "line": "The waiter hangs up his glove, and walks out the door, a free man.",
+   "line": "Thirty years. The waiter hangs up his glove, and walks out the door.",
    "pause": 0.3
   },
   {
@@ -162,9 +162,9 @@
   "heating",
   "glove",
   "right",
+  "sign",
   "proposing",
   "thought",
-  "sign",
   "bus",
   "sixty",
   "star",
@@ -183,7 +183,7 @@
   "hot",
   "nuts",
   "yes",
-  "free",
+  "door",
   "bite",
   "cold"
  ]

@@ -14,12 +14,12 @@
 6. His mustache curls up like a party blower. "That's nothing." | Mustache rolls up on both sides, face doesn't move
 7. Your grandma puts her whole hand on it, and asks if the heating's on. | Tiny grandma in a big cardigan, palm flat on the rim, shivering
 8. The waiter stands there, with his little oven glove. Thirty years, and not one asshole's ever said he was right. | Waiter alone by the kitchen door, glove held to his chest, a thirty-year badge on his vest
-9. A guy in the corner's proposing. He goes, "Hold that thought," and comes over. | Down on one knee, ring box open; he walks off, leaves her with her hand out, and puts a finger on the plate
-10. The waiter puts up a sign. Do not touch. | He props a hand-painted sign against the plate, dusts his hands, pleased
-11. Oh, you poor bastard. | He turns round: the whole street is pressed against the window, staring at the sign
-12. A bus pulls over. Sixty people touch it, and leave one star. "Not hot." | Bus at the window; adults only, filing past the plate with steaming ears; the last one sticks a single gold star on the waiter's vest
+9. The waiter puts up a sign. Do not touch. | He props a hand-painted sign against the plate, dusts his hands, pleased
+10. Oh, you poor bastard. | The waiter turns round: in the corner, a guy on one knee with a ring box is already staring at the sign
+11. A guy in the corner's proposing. He sees the sign, goes, "Hold that thought," and comes over. | Ring box open; he gets up, leaves her with her hand out, walks past the sign, and puts a finger on the plate
+12. A bus pulls over. Sixty people touch it, and leave one star. "Not hot." | The street pressed against the window, staring at the sign, then the bus behind them; adults only, filing past the plate with steaming ears; the last one sticks a single gold star on the waiter's vest
 13. By Sunday the damn thing's glowing. Your grandma's sunbathing next to it. You still haven't had a bite. | Plate glows orange and nobody touches it. Grandma beside it on a sun lounger, sunglasses and cardigan, finally warm. You behind her, clean fork in hand, lasagna whole
-14. The newspaper calls the waiter a liar, next to your stupid face. So he takes your ass to court. | Newspaper: your calm face, steam from both ears, thumb up. It lowers, and the waiter is behind it, slapping down an envelope with his oven glove
+14. Your stupid face is in the newspaper, calling the waiter a liar. So he takes your ass to court. | Newspaper: your calm face, steam from both ears, thumb up. It lowers, and the waiter is behind it, slapping down an envelope with his oven glove
 15. The judge wants to see the plate. The waiter tells you, "It's not hot? You carry it." | Waiter holds the door open for you, and points at the plate with the glove. The glow has faded
 16. Nobody fucking moves. | You, dad, grandma and the bus passengers, all studying the ceiling
 17. So the court comes to the restaurant. The judge bangs a breadstick. | Same room, tables turned into a court; the judge in a robe, breadstick snaps
@@ -30,7 +30,7 @@
 22. Your turn. One hand on the menu. The judge goes, "Is it hot?" | You sworn in on the menu, judge leaning over with half a breadstick
 23. You look at the waiter, and his little glove, and you go, "Yeah. It's hot." | Him, the glove, back to you; one last wisp of steam leaves your ear
 24. The place goes fucking nuts! The judge is crying. The guy in the corner gets a yes. | Jury hugging, wig in the air, the judge wiping his eyes with a napkin, the girlfriend's arm comes down with the ring on it
-25. The waiter hangs up his glove, and walks out the door, a free man. | Glove on a hook, coat on, evening light, one foot over the step
+25. Thirty years. The waiter hangs up his glove, and walks out the door. | Glove on a hook, coat on, evening light, one foot over the step
 26. You finally take a bite. | Fork, lasagna, slow chew. Behind you he is still in the doorway
 27. And you go, "Excuse me? This is cold." | Your finger up. In the doorway his back stops dead. Hold
 

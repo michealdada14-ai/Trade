@@ -9,26 +9,22 @@
  "created": "2026-12-27T11:02:35+00:00",
  "stages": {
   "script": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "seconds": 196,
-   "tokens": 112211,
+   "seconds": 227,
+   "tokens": 181610,
    "measured": {
     "lines": 27,
-    "words": 335,
+    "words": 337,
     "swears": 8,
     "you": 20,
     "first_line_words": 15
    },
-   "why": [
-    "story 7: lines 5 to 9 still queue; line 14 blames the wrong person"
-   ],
-   "since": "2026-12-27T11:08:08+00:00",
-   "t0": 1798369688.5922601
+   "why": []
   },
   "facts": {
-   "state": "waiting",
-   "tries": 2,
+   "state": "working",
+   "tries": 3,
    "seconds": 72,
    "tokens": 82261,
    "measured": {
@@ -37,11 +33,13 @@
     "nearest_existing": "Imgflip meme, https://imgflip.com/i/2bk0de : \"Why do I feel the need to touch the plate after my waiter tells me it's hot?\" Same starting observation as our lines 1-2, which is a common joke and not o",
     "words_checked": 335
    },
-   "why": []
+   "why": [],
+   "since": "2026-12-27T11:08:39+00:00",
+   "t0": 1798369719.178758
   },
   "review_script": {
-   "state": "waiting",
-   "tries": 2,
+   "state": "working",
+   "tries": 3,
    "seconds": 136,
    "tokens": 71874,
    "measured": {
@@ -54,7 +52,9 @@
      "ending": 9
     }
    },
-   "why": []
+   "why": [],
+   "since": "2026-12-27T11:08:39+00:00",
+   "t0": 1798369719.2227182
   },
   "approval": {
    "state": "waiting",
@@ -106,7 +106,7 @@
   "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json",
   "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person"
  ],
- "updated": "2026-12-27T11:08:31+00:00",
+ "updated": "2026-12-27T11:08:39+00:00",
  "sent_back": {
   "review_script": 2
  }
