@@ -28,7 +28,7 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 - 27 Dec: videos don't need to be perfect. If the audio sounds good and the picture matches the words, send it. Posting often matters more than small flaws.
 
 - **27 Dec, the newest decision, wins over everything above about agents and reviews:** the user asked for a full audit and a cheap, fast line. Two agents (`script-writer`, `video-maker`), programs for the rest, one quick look, then send. As many good videos as possible per token, no perfecting. `studio/README.md` is the whole workflow. The earlier 13 agents, tips, reviews and research rounds are gone (in git history before this commit).
-- 27 Dec: the user wants to drag finished videos out of the dashboard to upload them. Cards can be dragged on a computer and have a Download button everywhere.
+- 27 Dec: the user wants to drag finished videos out of the dashboard to upload them. Dragging from the page to TikTok cannot work (browsers pass the cover picture, not the video), so every card has a Download button instead.
 
 ## Video log
 | Date | Video | Script |

@@ -26,7 +26,7 @@ button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:
 textarea,input{font:16px/1.45 "Nunito Sans",system-ui,sans-serif;width:100%;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px}
 textarea{resize:vertical;min-height:92px}label{font-weight:700;display:grid;gap:6px}
 .dim{color:var(--dim)}.sm{font-size:14px}.box{background:var(--soft);border-radius:18px;padding:18px;display:grid;gap:12px}
-@media(hover:hover) and (pointer:fine){#draghint:not([hidden]){display:block}.card,#body video{cursor:grab}}.cell{display:grid;gap:8px;align-content:start}.get{width:100%}.get.ok{border-color:var(--sun)}
+@media(hover:hover) and (pointer:fine){#draghint:not([hidden]){display:block}}.cell{display:grid;gap:8px;align-content:start}.get{width:100%}.get.ok{border-color:var(--sun)}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 14px}
 .card{border:0;padding:0;background:none;text-align:start;display:grid;gap:7px;align-content:start;font-weight:600;border-radius:16px}
 .pic{display:block;position:relative;aspect-ratio:3/4.6;border-radius:16px;overflow:hidden;background:var(--soft)}
@@ -56,7 +56,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <header><div class="in"><h1>Video studio</h1><p id="line" role="status">Opening the studio</p>
 <nav aria-label="Sections"><a href="#videos">Videos</a><a href="#make">Make</a><a href="#team-now">Team</a><a href="#results">Results</a></nav></div></header>
 <main class="in">
-<section id="s-videos"><div class="row" id="filters" role="group" aria-label="Show"></div><p class="sm dim" id="draghint" hidden>On a computer, drag a video onto your desktop or into a folder, then drop that file on TikTok's upload page.</p><p id="none" class="dim" hidden></p><div id="grid"></div></section>
+<section id="s-videos"><div class="row" id="filters" role="group" aria-label="Show"></div><p class="sm dim" id="draghint" hidden>To post from a computer: press Download, then drag the saved file from your browser's downloads list onto TikTok's upload page.</p><p id="none" class="dim" hidden></p><div id="grid"></div></section>
 <section id="s-make" hidden>
 <form class="box" id="askf"><label for="ask"><h2>What should the studio make?</h2></label><textarea id="ask" maxlength="1500" placeholder="Create three viral TikTok videos about gym life"></textarea>
 <div class="row"><button class="go" type="submit">Send to the studio</button><button type="button" id="more">Get new ideas</button></div><p class="sm dim">With no instruction, the studio keeps picking its own best ideas.</p></form>
@@ -101,7 +101,7 @@ let shown;
 function videos(){const all=vids(),n=k=>all.filter(v=>status(v)===k).length,F=[['all','All'],['new','To watch'],['ready','Ready to post'],['posted','Posted'],['older','Earlier style']];
  $('filters').innerHTML=F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===filter}">${t} ${k==='all'?all.length:n(k)}</button>`).join('');
  const L=all.filter(v=>filter==='all'||status(v)===filter);
- const G=L.map(v=>{const s=status(v);return `<div class="cell"><button class="card" data-v="${E(v.id)}" draggable="true"><span class="pic">${ok(v.cover)?`<img src="${ok(v.cover)}" alt="" loading="lazy">`:''}<span class="tag">${clock(v.seconds)}</span></span><span>${E(v.title)}</span><span class="st ${s}">${NAME[s]||''}</span></button><button class="get" data-get="${E(v.id)}" aria-label="Download ${E(v.title)}">Download</button></div>`}).join('');if(G!==shown){shown=G;$('grid').innerHTML=G}
+ const G=L.map(v=>{const s=status(v);return `<div class="cell"><button class="card" data-v="${E(v.id)}"><span class="pic">${ok(v.cover)?`<img src="${ok(v.cover)}" alt="" loading="lazy" draggable="false">`:''}<span class="tag">${clock(v.seconds)}</span></span><span>${E(v.title)}</span><span class="st ${s}">${NAME[s]||''}</span></button><button class="get" data-get="${E(v.id)}" aria-label="Download ${E(v.title)}">Download</button></div>`}).join('');if(G!==shown){shown=G;$('grid').innerHTML=G}
  const e={new:'Nothing new to watch. The next finished video lands here.',ready:'Nothing approved yet. Open a video and tap Approve.',posted:'Nothing marked as posted yet.',older:'No earlier videos.',all:'No videos yet.'};$('none').hidden=!!L.length||!got.has('videos');$('none').textContent=e[filter]}
 
 function make(){const I=Object.values(D.ideas).filter(i=>i.status==='new'&&!D.choices[i.id]).sort((a,b)=>(b.score||0)-(a.score||0));
@@ -152,7 +152,7 @@ function head(){const n=D.studio.now,s=D.studio.settings||{};$('line').textConte
 function draw(){head();videos();make();team();results();if(open_)actions()}
 
 function show(id){const v=D.videos[id];if(!v)return;open_=id;const s=v.script||[],q=v.qc||{},post=[v.caption,v.hashtags].filter(Boolean).join('\n');$('dt').textContent=v.title;
- $('body').innerHTML=`<div class="db ${ok(v.video)?'two':''}">${ok(v.video)?`<video src="${ok(v.video)}" ${ok(v.cover)?`poster="${ok(v.cover)}"`:''} controls playsinline draggable="true" preload="metadata"></video>`:''}<div style="display:grid;gap:22px"><div id="act" style="display:grid;gap:12px"></div>
+ $('body').innerHTML=`<div class="db ${ok(v.video)?'two':''}">${ok(v.video)?`<video src="${ok(v.video)}" ${ok(v.cover)?`poster="${ok(v.cover)}"`:''} controls playsinline preload="metadata"></video>`:''}<div style="display:grid;gap:22px"><div id="act" style="display:grid;gap:12px"></div>
  ${ok(v.video)?`<div class="box"><h3>Caption</h3><p style="white-space:pre-line">${E(post)}</p><div class="row"><button id="copy">Copy caption</button></div></div><div class="box" id="mbox"><h3>Results from TikTok</h3><div class="m">${[['views','Views'],['likes','Likes'],['comments','Comments'],['shares','Shares'],['saves','Saves'],['watch','Average seconds watched']].map(([k,t])=>`<label for="m-${k}">${t}<input id="m-${k}" inputmode="decimal" value="${E(D.metrics[id]?.[k]??'')}"></label>`).join('')}</div><div class="row"><button id="msave">Save results</button></div></div>`:''}
  ${q.summary?`<div><h3>What quality control said</h3><p style="margin-top:6px">${E(q.summary)}</p><p class="sm dim" style="margin-top:6px">${Object.entries(q.scores||{}).map(([k,n])=>E(k.replace('_',' '))+' '+E(n)).join(', ')}</p></div>`:''}
  ${(v.stills||[]).length?`<div><h3>Scenes</h3><div class="stills" style="margin-top:8px">${v.stills.map(i=>ok(i)?`<img src="${ok(i)}" alt="Preview scene">`:'').join('')}</div></div>`:''}
@@ -179,14 +179,10 @@ async function act(b){const v=D.videos[open_],k=b.dataset.a,p='decisions/'+v.id,
 const files={},name=v=>v.id.slice(11)+'.mp4';
 function file(v,step){const f=files[v.video]||(files[v.video]={step:new Set});if(step)f.step.add(step);return f.go||(f.go=(async()=>{const r=await fetch(ok(v.video));if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0,rd=r.body.getReader(),c=[];let g=0;
  for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);g+=value.length;const t=n?`Getting it ${Math.round(100*g/n)}%`:`Getting it ${(g/1e6).toFixed(0)} MB`;f.step.forEach(s=>s(t))}
- f.file=new File(c,name(v),{type:'video/mp4'});f.url=URL.createObjectURL(f.file);const old=Object.entries(files).filter(([k,x])=>x.url&&x!==f);if(old.length>2){URL.revokeObjectURL(old[0][1].url);delete files[old[0][0]]}return f})().catch(e=>{delete files[v.video];throw e}))}
+ f.file=new File(c,name(v),{type:'video/mp4'});f.url=1;const old=Object.entries(files).filter(([k,x])=>x.url&&x!==f);if(old.length>2){delete files[old[0][0]]}return f})().catch(e=>{delete files[v.video];throw e}))}
 async function download(b,v){if(!dl)return say('Downloads are not available here. Press and hold the video, or open the file in the chat.');const w='Download'+(b.dataset.a?' video':'');b.disabled=true;
  try{const f=await file(v,t=>b.textContent=t);b.textContent='Saving';await dl.save({filename:name(v),data:f.file});say('Saved.')}catch(e){if(e?.code!=='declined')say(e?.code==='host_unavailable'?'This app cannot save files. Open the page in a browser to download.':'The download did not finish. Try again.')}b.textContent=w;b.disabled=false}
-const mouse=matchMedia('(hover:hover) and (pointer:fine)');$('draghint').hidden=!mouse.matches;
-const dragged=e=>{const c=e.target.closest?.('.card,#body video');return c&&D.videos[c.dataset.v||open_]};
-let wait;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const v=dragged(e);clearTimeout(wait);if(v)wait=setTimeout(()=>file(v).catch(()=>{}),250)});
-document.addEventListener('dragstart',e=>{const v=dragged(e);if(!v)return;const f=files[v.video];if(!f?.file){e.preventDefault();file(v).then(()=>say('Ready. Drag it now.'),()=>say('The video did not load. Try again.'));return say('Getting the video ready. Drag it again in a moment.')}
- e.dataTransfer.effectAllowed='copy';try{e.dataTransfer.items.add(f.file)}catch{}e.dataTransfer.setData('DownloadURL',`video/mp4:${name(v)}:${f.url}`)});
+$('draghint').hidden=!matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 const route=()=>{const t=['videos','make','team-now','results'],h=location.hash.slice(1),c=t.includes(h)?h:'videos';t.forEach(x=>$('s-'+x).hidden=x!==c);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',route);route();
