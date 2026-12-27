@@ -16,5 +16,7 @@ You build and animate one video, alone, in one file: `video-studio/renderer/lowp
 
 **Done when** `python3 studio/studio.py finish <N> build` passes. Never touch git, shared files (except adding `export`) or other videos. Report one line.
 
+**Lead:** the story's `"lead"` recolours `you`, `mom`, `dad` and `sis` by itself. Keep those ids for them and don't draw their skin or hair by hand (extra hands or faces: take the colour from `LEADS` in `cast.js`).
+
 ## Stories with `"look": "dusk"` (style A; everything above is style B)
 Read `renderer/lowpoly/stories/geeked_supermarket.js` lines 1 to 75 instead of fake_nap. People have `big: 1` (huge head, heavy lids; head height `BIG`), you = green hoodie and puffs hair. One place per video, `dusk(c)` in every scene, the background blurs by itself behind what the camera looks at. Your resting face is `HIGH`. Calm shots of about 2 seconds with a slow push, long deadpan stares, eye contact. Captions sit at 66% of the height: keep faces above that.

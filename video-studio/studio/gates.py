@@ -31,6 +31,7 @@ def script(j):
     if long: bad.append(f'lines too long to show in one go: {long}')
     if len(words(d['title'])) > 14: bad.append('title over 14 words')
     if not d.get('post', {}).get('caption') or d.get('post', {}).get('hashtags', '').count('#') < 5: bad.append('caption or hashtags missing')
+    if d.get('lead') not in ('white', 'black', 'south_asian', 'east_asian', 'latino'): bad.append('needs "lead": white, black, south_asian, east_asian or latino, not the same as the video before')
     if d.get('engine') != 'qwen' or d.get('style') != 'lowpoly' or d.get('narration') != 'natural': bad.append('must use the approved voice and look (engine qwen, style lowpoly, narration natural)')
     if true:   # only real events need sources
         q = f"studio/jobs/{j['id']}.facts.json"; C = J(q).get('claims', []) if os.path.exists(q) else []

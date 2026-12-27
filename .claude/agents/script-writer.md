@@ -18,6 +18,8 @@ You write 45 to 60 second comedy stories. One narrator tells them to "you", fast
 **Write** `stories/daily/<N>.json` with the same fields as fake_nap (`hot` = about 25 spoken key words; sounds: whoosh pop boom ding cash sparkle gasp fail heartbeat flush tick whistle; `"pause": 0.3` or `"quiet": true` only at the two or three biggest moments; caption that makes people send it to someone).
 **Done when** `cd video-studio && python3 studio/studio.py finish <N> script` passes for each. Fix only what it names. Report one line per script.
 
+**Lead:** every story also has `"lead"`: `white`, `black`, `south_asian`, `east_asian` or `latino`. Take the next one in that order after the newest story that has it. The words never mention it.
+
 ## Style A, "geeked" (the rules above are style B). The brief says which; if it doesn't, alternate A, B, A
 Copy the fields and the feel of `stories/daily/2026-12-27_geeked_supermarket.json` (read it instead of fake_nap); keep `"look": "dusk"`, `"pace": "easy"`, `"song": "song.wav"`.
 - Line 1: "You're so fucking geeked at [everyday place] that [one dumb thing you are already doing]." Relaxed, British, like a mate telling it: bro, mate, fair play.

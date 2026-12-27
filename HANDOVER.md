@@ -38,6 +38,9 @@ Measured agent tokens, main chat not included: `empty_plate` 453,000 in the old 
 - Start a fresh chat every few videos: a long chat makes every step cost more.
 - Short messages: only when a video is ready or something needs the user.
 
+## The lead's race: switch every video
+The user asked for this on 27 Dec. Every story has `"lead"`: `white`, `black`, `south_asian`, `east_asian` or `latino`, in that order, round and round, whatever the style. It recolours "you" and the family (`LEADS` in `renderer/lowpoly/cast.js`); everyone else stays mixed. Scripts never mention it. Add it to every log line.
+
 ## Art styles: switch every other video
 The user wants a mix, not one style. Look at the last line of the log in `PROJECT_NOTES.md` and use the other style next. If the user asks for one, use that.
 

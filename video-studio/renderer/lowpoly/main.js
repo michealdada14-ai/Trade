@@ -1,6 +1,7 @@
 // Low-poly 3D comedy renderer. Each story has a staging module: stories/<module>.js exporting { cast, build(kit), beats:[fn(c)] }.
 import * as THREE from 'three';
 import { Person, POSE, FACE, FACE0, REST } from './people.js';
+import { recast } from './cast.js';
 const st = { }, V = (a) => new THREE.Vector3(...a);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); export const ease = k => { k = clamp(k); return k * k * (3 - 2 * k); }; export const back = k => { k = clamp(k) - 1; return 1 + 2.7 * k * k * k + 1.7 * k * k; };
 // ---- springs: every joint and face value chases its target with a little overshoot, so nothing snaps or stops dead
@@ -78,7 +79,7 @@ window.API = {
     st.story_ = await import(`./stories/${story.module}.js`); st.scenes = story.stills ? st.story_.stills.map(x => x[1]) : st.story_.beats;   /* stills: one test picture of every place and new thing */ await document.fonts.load('64px "Lilita One"'); await document.fonts.load('64px "Poppins"'); st.soft = document.createElement('canvas'); st.ph = null;
     const r = st.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: story.look === 'dusk' }); const q = quality === 'draft' ? 1 : 0.8; r.setSize(Math.round(W * q), Math.round(H * q), false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const s = st.scene = new THREE.Scene(); s.background = new THREE.Color('#2b2a30'); st.cam = new THREE.PerspectiveCamera(42, W / H, 0.05, 80); st.hemi = new THREE.HemisphereLight('#dfeaff', '#b08a6a', 1.25); s.add(st.hemi); st.fill = new THREE.DirectionalLight('#fff0dc', 0); s.add(st.fill, st.fill.target);   /* soft light from the camera, so faces keep their colour in shadow */ const d = st.sun = new THREE.DirectionalLight('#fff4e2', 1.9); d.castShadow = true; d.shadow.mapSize.set(1536, 1536); Object.assign(d.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.5, far: 20 }); d.shadow.bias = -0.0008; d.shadow.normalBias = 0.02; s.add(d, d.target); const rm = st.rim = new THREE.DirectionalLight('#bfe0ff', 1.5); s.add(rm, rm.target); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.06;
-    st.people = {}; for (const id in st.story_.cast) { const p = new Person(st.story_.cast[id]); st.people[id] = p; s.add(p.root); }
+    st.people = {}; for (const id in st.story_.cast) { const p = new Person(recast(id, st.story_.cast[id], story.lead)); st.people[id] = p; s.add(p.root); }
     st.kit = { sets: {}, o: {}, dyn: [] }; st.story_.build({ addSet: (n, g) => { st.kit.sets[n] = g; s.add(g); }, addProp: (n, o) => { st.kit.o[n] = o; st.kit.dyn.push(o); s.add(o); } });
     const c = st.comp = document.createElement('canvas'); c.width = W; c.height = H; st.g = c.getContext('2d', { willReadFrequently: true });
     const v = st.vig = document.createElement('canvas'); v.width = 200; v.height = Math.round(200 * H / W); const x = v.getContext('2d'), gr = x.createRadialGradient(100, v.height * 0.46, 70, 100, v.height * 0.48, v.height * 0.6); gr.addColorStop(0, 'rgba(10,8,20,0)'); gr.addColorStop(1, 'rgba(24,10,40,.36)'); x.fillStyle = gr; x.fillRect(0, 0, 200, v.height); return true;

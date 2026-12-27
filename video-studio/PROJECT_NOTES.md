@@ -6,6 +6,7 @@ Read `HANDOVER.md` in the main folder: it holds everything needed to make videos
 
 ## Decisions in force
 - Voice 1 (Qwen, "Ryan") only.
+- The lead's race changes every video (`"lead"` in the story, see `HANDOVER.md`).
 - Art styles alternate, every other video: A "Evening" (`geeked_supermarket`, with Voyage Voyage, never too loud) and B "Bright" (`fake_nap`). See `HANDOVER.md`. More styles may be added.
 - As many videos as possible for the fewest tokens; small flaws are fine; each video is sent as soon as it is done; short messages.
 - 1206x2622 at 30 fps. Laughs are real recordings only. Our own characters and jokes. The user posts, never us.

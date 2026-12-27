@@ -60,7 +60,7 @@ async function parts(page, F0, F1, dir) {
   const beats = await page.evaluate(async m => (await import(`/renderer/lowpoly/stories/${m}.js`)).beats.map(String), story.module);
   let shared = String(read(file)); for (const b of beats) shared = shared.replace(b, () => '');   // sets, props and helpers: a change there redraws everything
   const engine = [__filename, path.join(ROOT, 'renderer/lowpoly.html'), ...fs.readdirSync(base).filter(f => f.endsWith('.js')).sort().map(f => path.join(base, f))].map(f => String(read(f)));
-  const all = JSON.stringify([engine, shared, tl, story.style, story.format, story.module, story.hot, FPS, quality]);
+  const all = JSON.stringify([engine, shared, tl, story.style, story.format, story.module, story.hot, story.lead, FPS, quality]);
   const lineAt = f => { const i = tl.beats.findIndex(b => f / FPS >= b.start && f / FPS < b.end); return i < 0 ? tl.beats.length - 1 : i; };   // same rule as renderAt()
   const out = [];
   for (let a = F0, f = F0 + 1; f <= F1; f++) if (f === F1 || lineAt(f) !== lineAt(a)) {
