@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-27_dads_breath",
+ "slug": "dads_breath",
+ "title": "Dad won't turn the heating on",
+ "state": "making",
+ "true_story": false,
+ "idea": "dads_breath",
+ "request": null,
+ "created": "2026-12-27T11:40:11+00:00",
+ "stages": {
+  "script": {
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:40:11+00:00",
+   "t0": 1798371611.770362
+  },
+  "facts": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "review_script": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "approval": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "direction": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "art": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "review_art": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "animation": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T11:40:11+00:00"
+}

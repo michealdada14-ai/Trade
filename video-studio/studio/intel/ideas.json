@@ -40,7 +40,7 @@
     "ending": 8
    },
    "source": "agent",
-   "status": "new",
+   "status": "picked",
    "draft": "stories/drafts/seagull_fry.md"
   },
   {
@@ -164,7 +164,7 @@
     "ending": 9
    },
    "source": "agent",
-   "status": "new",
+   "status": "picked",
    "expires": "2027-02-28"
   },
   {

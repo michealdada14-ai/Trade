@@ -54,5 +54,8 @@ Only the project manager writes to it. View counts stay there and never go into 
 4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. Three videos in progress at different stages, with one recording and one final render at a time.
 5. Send the MP4 in the chat with its scores, have `production-optimiser` update `studio/intel/lessons.md`, add it to the dashboard, add one line to `stories/used_titles.txt` and the log in `PROJECT_NOTES.md`, commit and push.
 
+## Nobody waits (the user's rule)
+Recording and final renders go one at a time, so while they run, the free agents prepare the next videos: up to 3 more, each as far as a finished shot plan (script, fact check, script review, plan). A video moves up as soon as one is finished. Idea developer: whenever a new tip arrives or fewer than 8 ideas are unused. Growth analyst: whenever new numbers arrive. Don't invent work: every task must end in a file that a video or an agent uses.
+
 ## Research and tips, all the time
 `trend-researcher` does one TikTok round every 6 hours (its brief holds the budget rule) and sends tips to the agents that can act on them. They use the tips in their next job and pass on what they learned to the next agent. When quality control scores the final video, its scores are added to every tip used in it, so agents can see which tips paid off. `intel/tips.json` holds them (`studio.py tip`, `tips`, `used`, `tip-drop`), at most four open per agent. Tips never change the voice or the look.

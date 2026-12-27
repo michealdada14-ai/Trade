@@ -60,7 +60,7 @@
    "tries": 1,
    "why": [],
    "seconds": 3503,
-   "tokens": 0,
+   "tokens": 58818,
    "measured": {
     "seconds": 89.769,
     "words_per_second": 3.79,
@@ -162,7 +162,7 @@
   "back to art: arms, ice bag shine, cap hair, August faces",
   "back to art: thin neck in 24, forearm through crate in 21"
  ],
- "updated": "2026-12-27T11:39:17+00:00",
+ "updated": "2026-12-27T11:39:56+00:00",
  "sent_back": {
   "review_art": 2
  }
