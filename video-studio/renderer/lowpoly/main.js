@@ -5,7 +5,7 @@ const st = { }, V = (a) => new THREE.Vector3(...a);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); export const ease = k => { k = clamp(k); return k * k * (3 - 2 * k); }; export const back = k => { k = clamp(k) - 1; return 1 + 2.7 * k * k * k + 1.7 * k * k; };
 // ---- springs: every joint and face value chases its target with a little overshoot, so nothing snaps or stops dead
 const SPR = { lean: [3.6, 0.55], twist: [3.4, 0.55], side: [3.4, 0.5], head: [3.8, 0.5], aL: [4.2, 0.48], aR: [4.2, 0.48], lL: [6, 0.75], lR: [6, 0.75], hip: [5.5, 0.6], hL: [6, 0.8], hR: [6, 0.8], pt: [7, 0.9] };
-const FSP = { mouth: [7, 0.6], curve: [6, 0.6], eye: [6, 0.42], squint: [7, 0.7], pupil: [6, 0.6], brow: [6, 0.42], tilt: [6, 0.5], low: [6, 0.8], skew: [5, 0.7], look: [9, 0.8], sweat: [30, 1], wob: [30, 1], nb: [30, 1] };
+const FSP = { mouth: [7, 0.6], curve: [6, 0.6], eye: [6, 0.42], squint: [7, 0.7], pupil: [6, 0.6], brow: [6, 0.42], tilt: [6, 0.5], low: [6, 0.8], skew: [5, 0.7], look: [9, 0.8], sweat: [30, 1], wob: [30, 1], nb: [30, 1], one: [5, 0.45] };
 const flat = o => { const v = []; for (const k in o) Array.isArray(o[k]) ? v.push(...o[k]) : v.push(o[k]); return v; };
 const chase = (S, key, target, T, dt, init) => { let s = S[key]; if (!s) { s = S[key] = {}; for (const k in T) { const a = [].concat(init && init[k] !== undefined ? init[k] : target[k]); s[k] = { x: a.slice(), v: a.map(() => 0), arr: Array.isArray(target[k]) }; } } const out = {}; for (const k in T) { const q = s[k], tg = [].concat(target[k]), [f, z] = T[k], w = 6.2832 * f; for (let i = 0; i < tg.length; i++) { if (q.x[i] === undefined) { q.x[i] = tg[i]; q.v[i] = 0; } if (dt) for (let n = 0; n < 2; n++) { const h = dt / 2; q.v[i] += (w * w * (tg[i] - q.x[i]) - 2 * z * w * q.v[i]) * h; q.x[i] += q.v[i] * h; } } out[k] = q.arr ? q.x.slice(0, tg.length) : q.x[0]; } return out; };
 const VOW = { a: [1, 0.55], e: [0.7, 0.9], i: [0.6, 0.95], o: [0.95, 0.15], u: [0.6, 0.0], y: [0.6, 0.8] };
@@ -39,7 +39,7 @@ function renderAt(t) {
     cam: (p, l, fov = 42, roll = 0) => { if (dry) { cp_ = p; return; } st.cam.position.set(...p); st.cam.fov = fov; st.cam.up.set(Math.sin(roll), Math.cos(roll), 0); st.cam.lookAt(...l); st.cam.updateProjectionMatrix(); },
     push: (p0, p1, l0, l1 = l0, fov = 42, k = ease(lt / dur), roll = 0) => c.cam(p0.map((v, j) => v + (p1[j] - v) * k), l0.map((v, j) => v + (l1[j] - v) * k), fov, roll),
     shake: a => { shake = Math.max(shake, a); }, flash: a => { flash = Math.max(flash, a); },
-    light: (hemi, sun, key = '#fff4e2') => { st.hemi.intensity = hemi; st.sun.intensity = sun; st.sun.color.set(key); },
+    light: (hemi, sun, key = '#fff4e2', sky = '#dfeaff', ground = '#b08a6a', rim = 1.5) => { st.hemi.intensity = hemi; st.sun.intensity = sun; st.sun.color.set(key); st.hemi.color.set(sky); st.hemi.groundColor.set(ground); st.rim.intensity = rim; },
   };
   const talkAt = T => words.some(w => T >= w.s && T < w.e + 0.03); let cp_ = null;
   for (let n = back_; n > 0; n--) { c.lt = lt - n * DT; c.t = t - n * DT; c.k = clamp(c.lt / dur); c.talking = talkAt(c.t); cp_ = null; st.story_.beats[i](c); if (cp && cp_ && Math.hypot(cp[0] - cp_[0], cp[1] - cp_[1], cp[2] - cp_[2]) > 0.5) for (const k in S) delete S[k]; cp = cp_; } // a cut restarts the motion
@@ -55,7 +55,7 @@ function renderAt(t) {
 function overlay(t, flash) {
   const g = st.g, { W, H } = st; g.drawImage(st.r.domElement, 0, 0, W, H); g.drawImage(st.vig, 0, 0, W, H); { g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,120,.10)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; } if (flash > 0) { g.fillStyle = `rgba(255,255,255,${flash})`; g.fillRect(0, 0, W, H); }
   const W2 = st.tl.words, i = W2.findIndex((w, j) => t >= w.s && t < Math.min(w.e + 0.35, W2[j + 1] ? W2[j + 1].s : 1e9)); if (i < 0) return;
-  const w = W2[i], txt = w.w.replace(/["“”]/g, '').toUpperCase(), k = clamp((t - w.s) / 0.08), s = W / 1080 * (0.8 + 0.2 * back(k)); g.save(); g.translate(W / 2, H * 0.665); g.rotate(((i % 3) - 1) * 0.022); g.scale(s, s); let z = 122; g.font = `${z}px "Lilita One"`; const m = g.measureText(txt).width; if (m > 900) z *= 900 / m; g.font = `${z}px "Lilita One"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#0c0a10'; g.lineWidth = z * 0.3; g.strokeText(txt, 0, 6); g.fillStyle = '#fff'; g.fillText(txt, 0, 0); g.restore();
+  const w = W2[i], txt = w.w.replace(/["“”]/g, '').toUpperCase(), k = clamp((t - w.s) / 0.08), s = W / 1080 * (0.8 + 0.2 * back(k)); const hot = st.story.hot && st.story.hot.includes(w.w.toLowerCase().replace(/[^a-z*']/g, '')); g.save(); g.translate(W / 2, H * (st.story.hot ? 0.615 : 0.665)); if (!st.story.hot) g.rotate(((i % 3) - 1) * 0.022); g.scale(s, s); let z = 122; g.font = `${z}px "Lilita One"`; const m = g.measureText(txt).width; if (m > 900) z *= 900 / m; g.font = `${z}px "Lilita One"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#0c0a10'; g.lineWidth = z * 0.3; g.strokeText(txt, 0, 6); g.fillStyle = hot ? '#d8ff3e' : '#fff'; g.fillText(txt, 0, 0); g.restore();
 }
 window.API = {
   async load(story, tl, quality) {
