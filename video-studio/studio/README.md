@@ -54,7 +54,11 @@ Only the project manager writes to it. View counts stay there and never go into 
 4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. Three videos in progress at different stages, with one recording and one final render at a time.
 5. Send the MP4 in the chat with its scores, have `production-optimiser` update `studio/intel/lessons.md`, add it to the dashboard, add one line to `stories/used_titles.txt` and the log in `PROJECT_NOTES.md`, commit and push.
 
-## Nobody waits (the user's rule)
+## Nobody waits, but finishing comes first (the user's rule: fast videos and busy agents, in balance)
+1. The video closest to finished always goes first. One recording or one final render at a time, at full speed.
+2. Beside it, 2 to 4 agents do light work: scripts, checks, reviews, shot plans. At most 2 agents that draw previews (scene artist, animator), with `nice -n 10`.
+3. If the recording or render slows to under half its usual speed, start nothing new that draws until it is done.
+
 Recording and final renders go one at a time, so while they run, the free agents prepare the next videos: up to 3 more, each as far as a finished shot plan (script, fact check, script review, plan). A video moves up as soon as one is finished. Idea developer: whenever a new tip arrives or fewer than 8 ideas are unused. Growth analyst: whenever new numbers arrive. Don't invent work: every task must end in a file that a video or an agent uses.
 
 ## Research and tips, all the time

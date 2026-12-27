@@ -23,7 +23,7 @@ Working branch: `claude/intelligent-noether-kmfaa0`
   27 Dec: the user wants videos made faster and fewer tokens used. No step-by-step messages: a short gist only when a video is finished or something needs the user. No extra work beyond producing videos. `production-optimiser` owns speed.
   27 Dec: the user connected Metricool (TikTok linked) for reading results. It had no videos yet minutes after connecting.
   27 Dec: the user connected Apify and wants the trend agent to research TikTok constantly and pass findings to the other agents, which pass theirs on in turn (`studio/README.md`, "Research and tips"). Only within Apify's free 5 dollars a month. New stories aim for 45 to 60 seconds
-  27 Dec: the user doesn't want agents standing idle. Free agents prepare the next videos (`studio/README.md`, "Nobody waits")
+  27 Dec: the user doesn't want agents standing idle. Free agents prepare the next videos (`studio/README.md`, "Nobody waits"). The user wants a balance: finished videos fastest, and as many agents busy as that allows
   TikTok's rules do not accept a private tool that posts to your own accounts, so the user posts from the dashboard, or through an approved service (Buffer or Metricool connector) if they choose to connect one.
   The user asked for the `watch` tool (bradautomates/claude-video) to be used for studying reference videos.
   Found on review: 8 of the 10 scripts open the same way ("This man / guy / family / dad ..."), and all share one narrator, length and joke shape. The version the user liked best so far, Called her mom, speaks to "you".

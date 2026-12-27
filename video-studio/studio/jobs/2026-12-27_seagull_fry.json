@@ -39,7 +39,7 @@
    "state": "passed",
    "tries": 2,
    "seconds": 89,
-   "tokens": 37488,
+   "tokens": 78448,
    "measured": {
     "scores": {
      "hook": 8,
@@ -104,7 +104,7 @@
  "notes": [
   "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds"
  ],
- "updated": "2026-12-27T11:43:27+00:00",
+ "updated": "2026-12-27T11:43:35+00:00",
  "sent_back": {
   "review_script": 1
  }
