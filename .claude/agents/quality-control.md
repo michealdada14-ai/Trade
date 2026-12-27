@@ -21,3 +21,7 @@ Read it aloud in your head as a stranger, before the notes. Compare with `storie
 
 ## Reviewing the scenes (`review_art`)
 Read every picture in `build/<N>/stills/` against the shot plan, and against `build/2026-12-27_fake_nap/shots*.jpg`. Scores: richness, same_look, characters, readable (is each joke clear in one second?), light. Hand over `studio/jobs/<N>.review_art.json`, in the same shape, with `"sha": "<studio.py sha renderer/lowpoly/stories/SLUG.js>"`, `"at": "still name"` and `"stage": "art"` or `"direction"`.
+
+## Tips between agents
+**Before you start:** `python3 studio/studio.py tips quality-control` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.
+**Before you report:** for each tip you used, `studio.py used ID JOB "what you did with it"`. If one doesn't work, `studio.py tip-drop ID "why"`. If this job taught you something another agent can act on, pass on one tip, two at most: `studio.py tip quality-control TO "what to do" "what shows it" [--after ID]`. Usually to: the agent whose work decided the lowest score, and trend-researcher (what we are weak at, so it looks for videos that do it well). Nothing new means no tip.

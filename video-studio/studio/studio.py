@@ -12,6 +12,9 @@
   studio.py log STAGE SECONDS [--tokens N] [--ok 0|1] [--note ..]   work that belongs to no single video (trends, ideas, analytics)
   studio.py check trends|ideas|growth|optimise [SECONDS] [--tokens N]   the same for shared work: checks the file and logs it
   studio.py busy AGENT ["what it is doing"]    shown on the dashboard until called again without a text
+  studio.py tip FROM TO "what to do" "evidence" [--after ID]   one agent passes a finding on to another (--after: what it learned from tip ID)
+  studio.py tips AGENT                       the open tips for an agent, newest first
+  studio.py used ID JOB "what I did with it"   |   tip-drop ID "why"     closes the loop: final scores are added to used tips by themselves
   studio.py sha FILE | status | costs            (the dashboard itself: studio/dashboard/sync.py)
 """
 import argparse, datetime, json, os, sys, time
@@ -100,6 +103,7 @@ def cmd_finish(a):
     if a.note: x['note'] = a.note
     x['state'] = 'failed' if bad else 'passed'; x['why'] = bad
     ledger(job=j['id'], stage=a.stage, agent=STAGES[a.stage][0], attempt=x['tries'], seconds=secs, tokens=a.tokens, ok=not bad, why=bad)
+    if a.stage == 'qc': tip_scores(j)
     if a.stage == 'qc' and not bad: j['state'], j['finished'] = 'done', now()   # it goes to the user; releasing it is their decision
     if bad and x['tries'] >= LIMIT: j['state'] = 'stuck'; j['notes'].append(f'{a.stage} failed {x["tries"]} times: {bad[0]}')
     save(j); print(json.dumps({'passed': not bad, 'problems': bad, 'measured': facts}, indent=1, ensure_ascii=False)); sys.exit(1 if bad else 0)
@@ -166,6 +170,66 @@ def cmd_status(a):
     for j in jobs(): print(f"{j['id']:<34} {j['state']:<8} " + ' '.join({'passed': '+', 'working': '>', 'failed': 'x', 'waiting': '.'}[v['state']] + k for k, v in j['stages'].items()))
 
 
+class Tips:
+    """what agents tell each other. Locked, because several agents write at the same time"""
+    F = HERE + '/intel/tips.json'
+    def __enter__(s):
+        import fcntl
+        s.k = open('/tmp/studio_tips.lock', 'w'); fcntl.flock(s.k, fcntl.LOCK_EX); s.d = json.load(open(s.F)) if os.path.exists(s.F) else []; return s.d
+    def __exit__(s, kind, *_):
+        if kind is None: json.dump(s.d, open(s.F, 'w'), indent=1, ensure_ascii=False)
+        s.k.close()
+
+
+AGENTS = {v[0] for v in STAGES.values()} - {'you'} | {'trend-researcher', 'idea-developer', 'growth-analyst', 'production-optimiser', 'project-manager'}
+OPEN_TIPS = 4   # per agent: more would cost tokens and nobody can follow ten rules at once
+
+
+def cmd_tip(a):
+    for w in (a.sender, a.to):
+        if w not in AGENTS: sys.exit(f'no agent called {w}. Agents: {", ".join(sorted(AGENTS))}')
+    if a.sender == a.to: sys.exit('a tip goes to another agent')
+    if len(a.do) > 240 or len(a.why) > 240: sys.exit('240 characters at most for each part')
+    with Tips() as T:
+        if a.after and not any(t['id'] == a.after for t in T): sys.exit(f'no tip {a.after}')
+        n = max([int(t['id'][1:]) for t in T] or [0]) + 1
+        T.append({'id': f't{n}', 'at': now(), 'from': a.sender, 'to': a.to, 'do': a.do, 'why': a.why, 'after': a.after, 'state': 'open', 'used': []})
+        mine = [t for t in T if t['to'] == a.to and t['state'] == 'open']
+        for t in mine[:-OPEN_TIPS]: t['state'] = 'replaced'
+    print(f't{n}')
+
+
+def cmd_tips(a):
+    if a.agent not in AGENTS: sys.exit(f'no agent called {a.agent}')
+    with Tips() as T: out = [t for t in T if t['to'] == a.agent and t['state'] == 'open'][::-1]
+    for t in out: print(f"{t['id']} from {t['from']}: {t['do']}\n   why: {t['why']}" + ''.join(f"\n   {u['job']}: {u['did']}" + (f", final scores {u['scores']}" if u.get('scores') else '') for u in t['used'][-2:]))
+    if not out: print('no open tips')
+
+
+def cmd_used(a):
+    j = load(a.job)
+    with Tips() as T:
+        t = next((t for t in T if t['id'] == a.id), None) or sys.exit(f'no tip {a.id}')
+        t['used'] = [u for u in t['used'] if u['job'] != j['id']] + [{'job': j['id'], 'did': a.did}]
+    print('noted')
+
+
+def cmd_tip_drop(a):
+    with Tips() as T:
+        t = next((t for t in T if t['id'] == a.id), None) or sys.exit(f'no tip {a.id}')
+        t.update(state='dropped', dropped=a.why)
+    print('dropped')
+
+
+def tip_scores(j):
+    f = f'{JOBS}/{j["id"]}.qc.json'; sc = json.load(open(f)).get('scores') if os.path.exists(f) else None
+    if sc and os.path.exists(Tips.F):
+        with Tips() as T:
+            for t in T:
+                for u in t['used']:
+                    if u['job'] == j['id']: u['scores'] = sc
+
+
 def cmd_busy(a):
     """shared work has no video, so it says here what it is doing (shown on the dashboard)"""
     f = 'build/board/busy.json'; os.makedirs('build/board', exist_ok=True); b = json.load(open(f)) if os.path.exists(f) else {}
@@ -188,6 +252,10 @@ if __name__ == '__main__':
     x = q.add_parser('log'); x.add_argument('stage'); x.add_argument('seconds', type=float); x.add_argument('--tokens', type=int, default=0); x.add_argument('--ok', type=int, default=1); x.add_argument('--note')
     x = q.add_parser('check'); x.add_argument('what', choices=['trends', 'ideas', 'growth', 'optimise']); x.add_argument('seconds', type=float, nargs='?', default=0); x.add_argument('--tokens', type=int, default=0)
     x = q.add_parser('sha'); x.add_argument('file')
+    x = q.add_parser('tip'); x.add_argument('sender'); x.add_argument('to'); x.add_argument('do'); x.add_argument('why'); x.add_argument('--after')
+    x = q.add_parser('tips'); x.add_argument('agent')
+    x = q.add_parser('used'); x.add_argument('id'); x.add_argument('job'); x.add_argument('did')
+    x = q.add_parser('tip-drop'); x.add_argument('id'); x.add_argument('why')
     x = q.add_parser('busy'); x.add_argument('agent'); x.add_argument('doing', nargs='?')
     for c in ('status', 'costs'): q.add_parser(c)
-    a = p.parse_args(); globals()['cmd_' + a.cmd](a)
+    a = p.parse_args(); globals()['cmd_' + a.cmd.replace('-', '_')](a)

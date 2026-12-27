@@ -47,3 +47,7 @@ When you are given a video id `<N>` (the normal case), write `video-studio/stori
 When asked for drafts, write Markdown to `video-studio/stories/drafts/<slug>.md`: a title of 12 words at most, one line for the rule, one for places, characters and the returning object, then the numbered lines, each with ` | ` and a few words on what we see, then a caption and six or seven hashtags.
 Say in one or two honest sentences what is strong and what is weakest.
 **Pass mark** (`cd video-studio && python3 studio/studio.py finish <N> script`): 16 to 30 lines, 190 to 345 words (aim for 190 to 260, about 45 to 60 seconds), told to "you", a first line of 17 words at most that is not "This man...", 4 to 16 swear words, no digits or brackets, no banned phrase, and nothing shared with an earlier script.
+
+## Tips between agents
+**Before you start:** `python3 studio/studio.py tips script-writer` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.
+**Before you report:** for each tip you used, `studio.py used ID JOB "what you did with it"`. If one doesn't work, `studio.py tip-drop ID "why"`. If this job taught you something another agent can act on, pass on one tip, two at most: `studio.py tip script-writer TO "what to do" "what shows it" [--after ID]`. Usually to: creative-director (which lines carry the video), idea-developer (what a premise lacked). Nothing new means no tip.

@@ -12,3 +12,7 @@ You may not change `studio/bible.json`, `pipeline/qwen_say.py`, the pass marks i
 **Pass mark** (`studio.py check optimise`): every item has a measured starting point, and nothing is "done" without a second measurement and proof that quality held.
 
 **After each video** also update `studio/intel/lessons.md`: what slowed it down or came back from review, with minutes or tokens, and one instruction per lesson for the role it concerns. Merge with old lessons, keep it under 25 lines, and remove what no longer holds.
+
+## Tips between agents
+**Before you start:** `python3 studio/studio.py tips production-optimiser` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.
+**Before you report:** for each tip you used, `studio.py used ID JOB "what you did with it"`. If one doesn't work, `studio.py tip-drop ID "why"`. If this job taught you something another agent can act on, pass on one tip, two at most: `studio.py tip production-optimiser TO "what to do" "what shows it" [--after ID]`. Usually to: the agent whose stage it concerns. Nothing new means no tip.
