@@ -1,0 +1,28 @@
+{
+ "sha": "0a6fd9a994948772",
+ "scores": {
+  "hook": 8,
+  "story": 8,
+  "jokes": 8,
+  "freshness": 8,
+  "can_be_shown": 8,
+  "ending": 8
+ },
+ "issues": [
+  {
+   "at": "line 14",
+   "problem": "\"She sends one with a real bride and groom, asking where the fuck to sit.\" Guests ask where to sit; a bride and groom don't. Merging the two old lines blurred the joke a little.",
+   "fix": "Replace line 14 with: She sends one with a real bride and groom, asking who the fuck you are. In the hot list, take out sit.",
+   "stage": "script",
+   "must_fix": false
+  },
+  {
+   "at": "lines 3 to 22",
+   "problem": "The twist is your name on the bottom of the plate. If a shot shows the underside earlier, it is given away.",
+   "fix": "In the shot plan, never show the bottom of the plate before line 22, then give the name a close-up big enough to read in one second.",
+   "stage": "direction",
+   "must_fix": false
+  }
+ ],
+ "summary": "Good enough to make: the name on the bottom of the plate can be seen, and her answer uses the rule from line 2, so the twist should be clear on one hearing. The middle is still a back-and-forth of bigger and bigger gifts, but each one has its own joke; at 244 words it runs about 61 seconds, just over the target."
+}

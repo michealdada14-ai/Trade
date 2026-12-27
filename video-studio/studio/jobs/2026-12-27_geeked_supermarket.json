@@ -1,0 +1,96 @@
+{
+ "id": "2026-12-27_geeked_supermarket",
+ "slug": "geeked_supermarket",
+ "title": "You're so geeked at the supermarket",
+ "state": "done",
+ "true_story": false,
+ "idea": null,
+ "request": "New style",
+ "created": "2026-12-27T17:13:23+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 2,
+   "seconds": 0,
+   "tokens": 0,
+   "measured": {
+    "lines": 24,
+    "words": 256,
+    "swears": 7,
+    "you": 35,
+    "first_line_words": 16
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "passed",
+   "tries": 2,
+   "seconds": 794,
+   "tokens": 0,
+   "measured": {
+    "seconds": 81.7,
+    "words_per_second": 3.19,
+    "silence": 0.214,
+    "melody": 4.0,
+    "misheard": [
+     "self",
+     "checkout"
+    ],
+    "extra_words": 0
+   },
+   "why": []
+  },
+  "build": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 8,
+   "tokens": 186186,
+   "measured": {
+    "scenes": 24,
+    "code_kb": 36,
+    "pictures_checked": 163,
+    "seconds_per_shot": 0.95,
+    "brightness": 96
+   },
+   "why": []
+  },
+  "edit": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 408,
+   "tokens": 0,
+   "measured": {
+    "seconds": 76.9,
+    "cuts": 67,
+    "shot_seconds": 1.13,
+    "loudness": -14.3,
+    "brightness": 95,
+    "megabytes": 55.7,
+    "web_mb": 28.4
+   },
+   "why": []
+  },
+  "qc": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 16,
+   "tokens": 0,
+   "measured": {
+    "heard": 0.977,
+    "picture_matches_words": true,
+    "cuts": 67,
+    "words_per_second": 3.33,
+    "loudness": -14.3,
+    "small_things": []
+   },
+   "why": []
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T17:44:47+00:00",
+ "finished": "2026-12-27T17:38:07+00:00"
+}

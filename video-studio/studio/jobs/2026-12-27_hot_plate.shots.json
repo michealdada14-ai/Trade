@@ -1,0 +1,916 @@
+{
+ "cast": {
+  "you": "bible",
+  "dad": "bible",
+  "gran": {
+   "dot": 1,
+   "skin": "#f0c8a4",
+   "hair": "#e4e4ea",
+   "style": "bun",
+   "glasses": 1,
+   "lips": "#c23b4e",
+   "top": "#b45fa6",
+   "long": 1,
+   "open": "#f7efe0",
+   "skirt": "#6a4f8a",
+   "shoe": "#f28aa8",
+   "note": "The grandma from stories/grandmas_funeral.js, same look plus dot eyes, scaled small. Her mauve top is the cardigan. The only mauve"
+  },
+  "waiter": {
+   "dot": 1,
+   "skin": "#e2ad80",
+   "hair": "#77757e",
+   "brow": "#5c5a62",
+   "style": "short",
+   "top": "#ffffff",
+   "long": 1,
+   "pants": "#23222b",
+   "shoe": "#17131a",
+   "note": "About 55, thin, tired, kind. Black vest and bow tie over the white shirt, brass 30 badge. Huge red oven glove on his right hand in every shot until line 25: the only red in the whole video. Plain gold star on the vest from line 12 on"
+  },
+  "judge": {
+   "same_person_as": "suit",
+   "spread": "REGULARS.suit",
+   "skirt": "#23263a",
+   "tie": null,
+   "note": "The bible's man in the dark suit, a skirt in the same colour as a robe, white collar bib over the tie so no second red, short white curled wig as a wear() piece that can lift"
+  },
+  "guy": {
+   "dot": 1,
+   "skin": "#8a5636",
+   "hair": "#17110f",
+   "style": "curly",
+   "top": "#2f6fe0",
+   "long": 1,
+   "pants": "#2f6fe0",
+   "shoe": "#17131a",
+   "note": "Cobalt blue suit, the only cobalt"
+  },
+  "fiancee": {
+   "dot": 1,
+   "skin": "#f3cfae",
+   "hair": "#d1542a",
+   "style": "long",
+   "lips": "#b8404a",
+   "top": "#ff8fb8",
+   "skirt": "#ff8fb8",
+   "shoe": "#ffffff",
+   "note": "Pink dress, the only pink. One arm out from line 11 to 24"
+  },
+  "girl": {
+   "dot": 1,
+   "kid": 1,
+   "skin": "#c08858",
+   "hair": "#1d1612",
+   "style": "bob",
+   "top": "#2fc4c0",
+   "pants": "#2fc4c0",
+   "shoe": "#ffffff",
+   "note": "Not the regular sister: she belongs to nobody here. Turquoise, the only turquoise. Always at her corner table"
+  },
+  "x0-x4": {
+   "use": "extra(0..4) from cast.js",
+   "note": "Adults only: photos, bus passengers and jury are the same five people. Tops cream, sage, grey, pale blue. Seats and rows behind them are folks() from places.js"
+  }
+ },
+ "running_jokes": [
+  "The girlfriend's arm stays out from line 11 until line 24. Whenever the corner is in the picture it carries one more thing: nothing, a hat, then hat, coat and umbrella. Nobody mentions it",
+  "The plate and the lasagna never move from their place on your table, not even for the court, and your fork stays clean until line 26",
+  "Everybody who touches ends the same way: ear steam, calm face, thumb up. The old photos prove it was always so"
+ ],
+ "geography": "Room x -3.2 to 3.2, back wall z -3. Your table [0, 0], plate in its middle; you at [0, -0.75] facing +z, dad [-1.05, 0] and grandma [1.05, 0] facing in. Back wall: street door at x -1.1, so it is seen over your shoulder, glove hook at x -0.4, big window centred at x 1.2. Couple in the right corner [2.45, -1.3], girl in the far left corner [-2.45, -2.0]. Left wall: kitchen swing door at z 0.3 with the photos beyond it. Right wall: bar at [2.6, 1.4]. Court: judge behind the bar, dad's chair at [1.6, 1.0], jury on chairs at x -2.3. Seen from the front, z over 2.5 is open.",
+ "rules": [
+  "Touching gives steam from the ears only: no red skin, blisters, smoke from skin, sizzle or pain. Dad's hand is never shown once it is in the bucket, also not in line 24",
+  "The plate glows in line 13 only, and nobody touches it there. No glow from line 14 on",
+  "Adults only on the bus, at the window and among the ten fingers. The girl never leaves the far corner",
+  "Every touch has its own camera: side, top, table height, behind the board, ring of fingers, through the jury. Never a line of people",
+  "Red belongs to the oven glove alone. The sauce is orange-brown under melted cheese",
+  "The lasagna is whole with its basil leaf until line 26",
+  "No leaks: the couple simply eats and the girl simply draws until their lines. The judge is not seen before line 17",
+  "Words that may be read: DO NOT TOUCH, 30, WAITER IS A LIAR, THE DAILY FORK. The star is plain, no review site",
+  "The board is gone from line 25",
+  "Captions sit at 0.615 of the height: keep faces, plate and hands above 0.56",
+  "Build once, use again: lines 1 and 27 share a wide camera direction, lines 5, 12 and 26 one top camera, lines 1 and 13 one table-height camera",
+  "End on the picture, not on black"
+ ],
+ "new_assets": [
+  {
+   "name": "restaurant",
+   "kind": "set",
+   "describe": "6.4 x 6 m, 2.8 m high, cream walls over a deep teal wood dado, honey floorboards. Dressing: four tables with white cloths and chairs (table() and chair() from stage.js), candles, two hanging brass lamps, plants, wine shelf behind a small wooden bar with a glass of breadsticks and an ice bucket, kitchen swing door with a round window, wooden street door that opens, brass hook beside it, big window with navy curtains. Outside the window townhouse() fronts and a lamp post, evening or day sky. Four photo frames and one empty one. Court is only a rearrangement: 8 chairs in two rows, bar cleared.",
+   "why": "The only place. All 27 lines"
+  },
+  {
+   "name": "plate_kit",
+   "kind": "prop",
+   "describe": "Oval cream iron plate, 0.42 m wide so it reads, thick rim, square lasagna slab with cheese top and a basil leaf. States: whole, one corner gone, rim glowing orange with a small point light. Fork. Painted board 0.4 x 0.28 m, DO NOT TOUCH.",
+   "why": "The object of the whole story"
+  },
+  {
+   "name": "glove",
+   "kind": "prop",
+   "describe": "Bright red quilted oven glove, about twice the size of a hand, white cuff with a loop. Worn on the hand, and free for the hook.",
+   "why": "In sight from the first shot to the last"
+  },
+  {
+   "name": "ear_steam",
+   "kind": "prop",
+   "describe": "One reusable helper on any head: two jets of 5 white puffs each, strength 0 to 1. With it a fist with a thumb up in the right skin colour.",
+   "why": "Every toucher in lines 3 to 23"
+  },
+  {
+   "name": "costume_bits",
+   "kind": "prop",
+   "describe": "Waiter's vest, bow tie, badge and gold star; judge's white wig and bib; dad's curled moustache as a swap; grandma's sunglasses; hat, coat and umbrella for the arm; ring box and ring. Simple shapes.",
+   "why": "Each one carries a single joke"
+  },
+  {
+   "name": "small_things",
+   "kind": "prop",
+   "describe": "Newspaper 0.6 x 0.8 m and photo frames both use one trick: a cut-out window with the real character posed behind it on a plain card, sepia light. Envelope with gold seal, breadstick whole and in half, menu, coloring book and crayon, sun lounger, cream bus as one flat side with windows that slides past the pane.",
+   "why": "One quick build each; only the bus side is needed, never a whole bus"
+  }
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "at": "",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "you",
+    "waiter",
+    "dad",
+    "gran"
+   ],
+   "see": "You sit behind your table, fork ready, dad on the left, grandma on the right. The waiter sets the plate down in front of you with his huge red oven glove. Deep in the room, small: a couple at dinner by the window, a little girl drawing in the far corner.",
+   "light": "evening"
+  },
+  {
+   "line": 1,
+   "at": "careful",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "waiter"
+   ],
+   "see": "Waiter bends in, glove raised beside his face like a stop sign. Kind, very serious.",
+   "light": "evening"
+  },
+  {
+   "line": 1,
+   "at": "touch",
+   "set": "restaurant",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "At table height, from the side: whole lasagna, basil leaf on top. The red glove slides out of the picture on one side, your finger slides in from the other and lands on the rim.",
+   "light": "evening"
+  },
+  {
+   "line": 2,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Finger still down on the rim. You hold eye contact with the waiter, just off camera, and do not blink.",
+   "light": "evening"
+  },
+  {
+   "line": 2,
+   "at": "checked",
+   "set": "restaurant",
+   "frame": "over",
+   "who": [
+    "you",
+    "waiter"
+   ],
+   "see": "Over your shoulder: the waiter looks at the finger, at you, at the finger.",
+   "light": "evening"
+  },
+  {
+   "line": 3,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Two neat white jets shoot sideways out of your ears. Hair lifts at the sides. The face stays perfectly calm.",
+   "light": "evening"
+  },
+  {
+   "line": 3,
+   "at": "fine",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "you",
+    "dad"
+   ],
+   "see": "You give a small thumb up. The jet on one side blows straight across dad, who notices the plate for the first time.",
+   "light": "evening"
+  },
+  {
+   "line": 4,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "x0",
+    "x1"
+   ],
+   "see": "Slide along framed old photos on the wall: a man in a top hat, then a woman in a neat bob. Same calm face, same ear steam, same thumb up. Sepia.",
+   "light": "evening"
+  },
+  {
+   "line": 4,
+   "at": "ever",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "x2",
+    "x3"
+   ],
+   "see": "Faster along two newer photos, cap and beanie, same pose. Stop on an empty frame waiting for the next one.",
+   "light": "evening"
+  },
+  {
+   "line": 5,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad pushes his chair back, stands, and rolls up a sleeve that is already short.",
+   "light": "evening"
+  },
+  {
+   "line": 5,
+   "at": "two",
+   "set": "restaurant",
+   "frame": "top",
+   "who": [
+    "dad",
+    "you"
+   ],
+   "see": "Straight down on the table: dad brings two fingers down on the rim like a doctor taking a pulse. Your clean fork waits at the edge.",
+   "light": "evening"
+  },
+  {
+   "line": 6,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad, dead still. On \"curls\" both ends of the moustache roll up tight with a snap. Ear steam a moment later. Nothing else moves.",
+   "light": "evening"
+  },
+  {
+   "line": 6,
+   "at": "that's",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "dad",
+    "gran"
+   ],
+   "see": "Dad shrugs with the curled moustache. Behind his elbow grandma is already leaning towards the plate.",
+   "light": "evening"
+  },
+  {
+   "line": 7,
+   "at": "",
+   "set": "restaurant",
+   "frame": "low",
+   "who": [
+    "gran"
+   ],
+   "see": "From the far side of the table, plate in front: a tiny hand in a wool sleeve pats down flat on the rim. Grandma, chin barely above the table, thinks about it.",
+   "light": "evening"
+  },
+  {
+   "line": 7,
+   "at": "heating's",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "gran"
+   ],
+   "see": "Hand still there, she pulls her cardigan tighter with the other and shivers. Two tiny polite puffs from her ears.",
+   "light": "evening"
+  },
+  {
+   "line": 8,
+   "at": "",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "waiter"
+   ],
+   "see": "The waiter alone in front of the kitchen door, glove held against his chest with both hands. Lots of empty wall round him.",
+   "light": "evening"
+  },
+  {
+   "line": 8,
+   "at": "thirty",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "waiter"
+   ],
+   "see": "Slow push from the small brass badge, 30, up to his tired face.",
+   "light": "evening"
+  },
+  {
+   "line": 8,
+   "at": "right",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "waiter",
+    "you"
+   ],
+   "see": "He looks past us, hopeful. You, back to camera at the edge, give him the thumb up. He lowers his eyes to the glove.",
+   "light": "evening"
+  },
+  {
+   "line": 9,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "waiter"
+   ],
+   "see": "He thumps the back of a board down against the plate, sees that it stands, and dusts glove on hand. Proud. We cannot read the board yet.",
+   "light": "evening"
+  },
+  {
+   "line": 9,
+   "at": "not",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [],
+   "see": "The front of the board, propped by the plate: DO NOT TOUCH, hand painted, last letters squeezed in. The lasagna behind it is whole.",
+   "light": "evening"
+  },
+  {
+   "line": 10,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "waiter"
+   ],
+   "see": "His proud smile. The eyes slide to one side. The smile stays on a second too long, then goes.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "guy",
+    "fiancee"
+   ],
+   "see": "In the corner by the window: he is on one knee with an open ring box, she has just held out her hand.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "sign",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "guy"
+   ],
+   "see": "His head is already turned away from her. He reads. His eyes grow.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "hold",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "guy",
+    "fiancee"
+   ],
+   "see": "One finger up to her, and he leaves the picture still on his knees for the first step. She stays, arm straight out.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "comes",
+   "set": "restaurant",
+   "frame": "over",
+   "who": [
+    "guy",
+    "waiter"
+   ],
+   "see": "From behind the board: he comes right up to us, looks from the board to the waiter, and his finger comes down over the top of the board on to the rim, out of our sight. Ear steam.",
+   "light": "evening"
+  },
+  {
+   "line": 12,
+   "at": "",
+   "set": "restaurant",
+   "frame": "wide",
+   "who": [
+    "waiter",
+    "fiancee",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "The street window. The side of a cream bus slides in and stops behind the glass; adult faces and palms press against the pane. The waiter, back to us, lets his shoulders sink. She is still in the corner, arm out, now with a passenger hat on it.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "sixty",
+   "set": "restaurant",
+   "frame": "top",
+   "who": [],
+   "see": "Straight down on the plate: ten adult index fingers come in from every side at once and land round the rim like petals. All leave together. The lasagna is untouched.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "star",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "waiter"
+   ],
+   "see": "A hand sticks one plain gold star on his vest, beside the 30 badge. He looks down at it.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "hot",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "see": "Bus passengers packed shoulder to shoulder, all steaming from the ears, all with one thumb up. Steam fills the top of the picture.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "",
+   "set": "restaurant",
+   "frame": "low",
+   "who": [],
+   "see": "The plate alone, rim glowing deep orange, air wobbling above it. The board beside it leans away. Nobody near.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "grandma's",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "gran"
+   ],
+   "see": "Grandma stretched on a sun lounger an arm away from the table, sunglasses, cardigan still buttoned, orange light on her face. Finally warm.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "still",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "you",
+    "gran"
+   ],
+   "see": "You behind the glowing plate, napkin tucked in, clean fork in your fist, both hands well back. The whole lasagna. You look at it with love.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Newspaper photo, filling the picture: your calm face, ear steam, thumb up.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "calling",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [],
+   "see": "Pull down the page to the headline: WAITER IS A LIAR, under the name THE DAILY FORK.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "so",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "waiter"
+   ],
+   "see": "The paper is lowered. He was holding it. One eyelid twitches, star still on the vest.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "court",
+   "set": "restaurant",
+   "frame": "low",
+   "who": [
+    "waiter",
+    "you"
+   ],
+   "see": "At table height, away from the plate: the oven glove slaps a big envelope with a gold seal down in front of you. You jump, fork up.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "waiter"
+   ],
+   "see": "He stands by the street door and reads the letter out, held at arm length. He looks up from it at the plate, which no longer glows.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "not",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "you",
+    "waiter"
+   ],
+   "see": "You mid thumb up. The big red glove enters and points from you to the plate.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "carry",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "waiter",
+    "you"
+   ],
+   "see": "He pulls the street door wide open and bows you towards it. Daylight on the floor. The thumb goes down very slowly.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "",
+   "set": "restaurant",
+   "frame": "wide",
+   "who": [
+    "you",
+    "dad",
+    "gran",
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "see": "Everybody in the room round the table, frozen, studying the ceiling. The plate alone in the middle, not glowing. Hold.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "moves",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad whistles without a sound. His eyes go down to the plate, and straight back to the ceiling.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "",
+   "set": "restaurant",
+   "frame": "wide",
+   "who": [
+    "judge",
+    "waiter",
+    "you",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "fiancee"
+   ],
+   "see": "Same room as a court: judge in robe and white wig behind the bar, jury on two rows of dining chairs on the left. The table and plate have not moved an inch. In the corner she still holds her arm out, now carrying a hat, a coat and an umbrella, with him back on his knee.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "bangs",
+   "set": "restaurant",
+   "frame": "low",
+   "who": [
+    "judge"
+   ],
+   "see": "Judge from below, very grand. He bangs a breadstick on the bar. It snaps and half flies past us. He keeps the half.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad bolt upright in a dining chair, one palm raised to swear, curled moustache. Looks like a man with nothing to hide.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "hand",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "dad",
+    "judge"
+   ],
+   "see": "Wider: the other arm is in the wine bucket to the elbow, ice rattling. The hand is never seen. The judge leans over to look, dad moves the bucket behind his knee.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "judge"
+   ],
+   "see": "Judge points the broken breadstick at the whole room, one after the other. Stern.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "then",
+   "set": "restaurant",
+   "frame": "over",
+   "who": [
+    "judge",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "From between the heads of the jury: the judge strolls to the table as if on his way somewhere else, looks both ways, one finger on the rim.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "evidence",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "judge"
+   ],
+   "see": "Steam jets lift the wig a hand above his head and hold it there. Straight face. It settles back crooked.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "girl"
+   ],
+   "see": "The far corner table: the little girl from line 1, crayon in her raised hand, coloring book. She says it as if it were nothing. No plate anywhere near.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "didn't",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "waiter"
+   ],
+   "see": "The waiter was looking at the floor. His head comes up. His mouth opens a little.",
+   "light": "day"
+  },
+  {
+   "line": 21,
+   "at": "",
+   "set": "restaurant",
+   "frame": "wide",
+   "who": [
+    "judge",
+    "dad",
+    "gran",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "see": "From her side of the room: judge, dad, grandma with sunglasses up, jury and passengers, all turned to us with the same blank stare. Leftover steam from every ear.",
+   "light": "day"
+  },
+  {
+   "line": 21,
+   "at": "planet",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "girl"
+   ],
+   "see": "She looks behind her to see who they are looking at. Nobody. She goes back to her drawing.",
+   "light": "day"
+  },
+  {
+   "line": 22,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You stand by the bar, one hand flat on the menu, the clean fork still in the other. You swallow.",
+   "light": "day"
+  },
+  {
+   "line": 22,
+   "at": "judge",
+   "set": "restaurant",
+   "frame": "low",
+   "who": [
+    "judge",
+    "you"
+   ],
+   "see": "From below your shoulder: the judge leans over the bar with half a breadstick like a microphone, wig crooked, much too close.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "",
+   "set": "restaurant",
+   "frame": "over",
+   "who": [
+    "you",
+    "waiter"
+   ],
+   "see": "Past your ear, across the silent room: the waiter alone, small, glove in both hands against the star.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "glove",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "waiter"
+   ],
+   "see": "The red glove, his fingers squeezing it. Tilt up to his eyes. He expects nothing.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "yeah",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You. Long breath in. One last thin wisp of steam leaves your ear, and your shoulders drop as you say it.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "",
+   "set": "restaurant",
+   "frame": "wide",
+   "who": [
+    "you",
+    "waiter",
+    "dad",
+    "gran",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "see": "The room explodes: jury jump off their chairs and hug, napkins and breadsticks in the air, dad hugs the ice bucket and jumps, hand still out of sight inside it, passengers lift the waiter up. The plate stands calmly in the middle.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "judge",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "judge"
+   ],
+   "see": "The judge sobs, wipes his eyes with the wig and puts it back on.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "guy",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "guy",
+    "fiancee"
+   ],
+   "see": "In the corner the arm finally comes down: hat, coat and umbrella slide off it, the ring is on, they fall round each other.",
+   "light": "day"
+  },
+  {
+   "line": 25,
+   "at": "",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "waiter"
+   ],
+   "see": "Quiet evening. The bare hand draws off the glove and hangs it on the hook beside the street door.",
+   "light": "evening"
+  },
+  {
+   "line": 25,
+   "at": "walks",
+   "set": "restaurant",
+   "frame": "full",
+   "who": [
+    "waiter"
+   ],
+   "see": "From behind: coat on, he opens the door and puts one foot over the step. Warm light round him. He stops to breathe in.",
+   "light": "evening"
+  },
+  {
+   "line": 26,
+   "at": "",
+   "set": "restaurant",
+   "frame": "top",
+   "who": [
+    "you"
+   ],
+   "see": "Straight down, framed like line 5: no board, no fingers, just the whole lasagna with its basil leaf. Your clean fork finally goes in and lifts off one corner.",
+   "light": "evening"
+  },
+  {
+   "line": 26,
+   "at": "bite",
+   "set": "restaurant",
+   "frame": "waist",
+   "who": [
+    "you",
+    "waiter"
+   ],
+   "see": "You chew slowly, eyes shut, hopeful. Behind you, small and soft in the open doorway, his happy back.",
+   "light": "evening"
+  },
+  {
+   "line": 27,
+   "at": "",
+   "set": "restaurant",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Chewing stops. One eye opens. The finger that started it all goes up, polite.",
+   "light": "evening"
+  },
+  {
+   "line": 27,
+   "at": "cold",
+   "set": "restaurant",
+   "frame": "wide",
+   "who": [
+    "you",
+    "waiter"
+   ],
+   "see": "The frame of line 1 again: you in front, finger up, corner gone from the lasagna. In the doorway his back stops dead, one foot in the air, the red glove swinging on its hook beside him. He does not turn round. Hold to the end.",
+   "light": "evening"
+  }
+ ]
+}

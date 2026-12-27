@@ -1,0 +1,160 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "seagull_fry",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "A seagull took one fry, and you couldn't let it go",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to someone who can't let anything go 🍟",
+  "hashtags": "#funny #storytime #seagull #beach #petty #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "A seagull just took a fry right out of your hand.",
+   "sfx": [
+    "whoosh@=right"
+   ]
+  },
+  {
+   "line": "And if somebody takes your shit, you take theirs. That's the law."
+  },
+  {
+   "line": "So you take his fish.",
+   "sfx": [
+    "pop@=fish"
+   ]
+  },
+  {
+   "line": "He takes your sunglasses, and puts them on."
+  },
+  {
+   "line": "And the son of a bitch looks great.",
+   "sfx": [
+    "ding@=great"
+   ]
+  },
+  {
+   "line": "So you climb his cliff, and take his whole fucking house."
+  },
+  {
+   "line": "You've got a nest on your head, and he flies off with your pants.",
+   "sfx": [
+    "whoosh@=flies"
+   ]
+  },
+  {
+   "line": "Fine. You sit on his nest all night, out of spite."
+  },
+  {
+   "line": "In the morning, something moves under your ass.",
+   "quiet": true
+  },
+  {
+   "line": "It's three babies.",
+   "sfx": [
+    "pop@=babies"
+   ]
+  },
+  {
+   "line": "Then his wife lands. She looks at them. She looks at you."
+  },
+  {
+   "line": "And she shoves a sardine in your mouth. Congratulations, you're married.",
+   "sfx": [
+    "ding@=married"
+   ]
+  },
+  {
+   "line": "By Sunday the seagull's at your mom's table, in your sunglasses, screaming in her face."
+  },
+  {
+   "line": "And she goes, \"Finally. You're opening up.\""
+  },
+  {
+   "line": "Your dad gives him the good chair. You never got the good chair."
+  },
+  {
+   "line": "You're at the window, with a worm in your mouth."
+  },
+  {
+   "line": "And you've got three kids now, and they only eat fries."
+  },
+  {
+   "line": "So Saturday, you're back at the beach, on a trash can, on one leg."
+  },
+  {
+   "line": "You spot an easy one. Some guy behind a newspaper, one fry sticking out the side.",
+   "quiet": true
+  },
+  {
+   "line": "You go! Screaming your fucking head off, families diving under towels.",
+   "sfx": [
+    "whoosh@=go"
+   ]
+  },
+  {
+   "line": "And you take a fry right out of his hand.",
+   "sfx": [
+    "pop@=fry"
+   ]
+  },
+  {
+   "line": "The newspaper comes down.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "It's the fucking seagull. In your pants.",
+   "calm": true,
+   "pause": 0.3,
+   "sfx": [
+    "boom@=seagull+0.1"
+   ]
+  },
+  {
+   "line": "And he lets you keep the fry.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "Because one of you has to be the bigger man."
+  }
+ ],
+ "hot": [
+  "fry",
+  "law",
+  "fish",
+  "sunglasses",
+  "great",
+  "house",
+  "nest",
+  "pants",
+  "spite",
+  "ass",
+  "babies",
+  "wife",
+  "sardine",
+  "married",
+  "screaming",
+  "opening",
+  "chair",
+  "worm",
+  "kids",
+  "trash",
+  "easy",
+  "towels",
+  "seagull",
+  "keep",
+  "bigger",
+  "newspaper"
+ ]
+}

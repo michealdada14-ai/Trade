@@ -1,0 +1,38 @@
+{
+  "title": "I returned a wallet with $3,000 inside… the owner was a billionaire",
+  "hook": "I found a wallet with $3,000 inside. I could have kept it",
+  "music": "upbeat",
+  "bpm": 110,
+  "school": { "letter": "P", "color": "#1a5a7a", "name": "PINECREST HIGH", "trim": "#f2f2f2" },
+  "cast": {
+    "me":    { "hair": "ponytail", "hairColor": "#2a1a10", "eyeColor": "#5a3b1c", "skin": "#9a6440", "outfit": "tshirt", "color": "#e07a2a" },
+    "friend":{ "hair": "spiky", "hairColor": "#d9b25f", "skin": "#f3d2b3", "outfit": "hoodie", "color": "#2a2a2a", "voice": "am_liam" },
+    "rich":  { "hair": "slick", "hairColor": "#cfcfcf", "skin": "#e8b98f", "outfit": "suit", "color": "#0f1424", "tie": "#c9a23c", "watchChain": true, "voice": "bm_george" },
+    "mom":   { "hair": "bun", "hairColor": "#141414", "skin": "#9a6440", "outfit": "dress", "color": "#6a8ab8", "voice": "af_heart" }
+  },
+  "beats": [
+    { "line": "I was walking home from my shift when I saw it. A black leather wallet. In the gutter.", "set": "street", "actors": ["me:worried:kneel"], "props": [{"type": "wallet", "at": "table"}], "cam": ["med:me", "prop:0"], "fx": ["dark"] },
+    { "line": "Inside was three thousand dollars. In cash.", "set": "street", "actors": ["me:shock:counting"], "props": [{"type": "cash", "at": "hand:me", "n": 8}], "cam": "close:me", "money": 3000, "fx": ["coins", "flash"] },
+    { "line": "That's more than my mom makes in a month.", "set": "street", "actors": ["me:worried:think"], "cam": "face:me", "pause": 0.35 },
+    { "line": "My friend Dylan said keep it. Finders keepers.", "set": "street", "actors": ["friend:smirk:point"], "cam": "face:friend" },
+    { "line": "Nobody carries that much cash unless they're rich. They won't even notice.", "set": "street", "speaker": "friend", "actors": ["friend:smirk:shrug"], "cam": "close:friend" },
+    { "line": "But there was a card inside. With an address.", "set": "street", "actors": [], "props": [{"type": "card", "at": "table", "text": "1 SUMMIT DRIVE"}], "cam": "prop:0", "push": true },
+    { "line": "I took the bus to the other side of town. To the biggest house I'd ever seen.", "set": "street", "rain": false, "actors": [], "props": [{"type": "bus"}], "cam": "wide", "label": "NEXT MORNING" },
+    { "line": "A man in a suit opened the door. He looked at the wallet. Then at me.", "set": "gala", "actors": ["rich:shock:idle", "me:worried:present"], "props": [{"type": "wallet", "at": "hand:me"}], "cam": ["ots:me>rich", "face:rich"] },
+    { "line": "Did you take anything?", "set": "gala", "speaker": "rich", "actors": ["rich:neutral:crossed"], "cam": "face:rich" },
+    { "line": "No sir. Count it.", "set": "gala", "speaker": "me", "actors": ["me:determined:present"], "cam": "face:me" },
+    { "line": "He counted it. Every bill was there.", "set": "gala", "actors": ["rich:neutral:counting"], "props": [{"type": "cash", "at": "hand:rich", "n": 8}], "cam": "close:rich", "money": 0 },
+    { "line": "He didn't say thank you. He just closed the door.", "set": "gala", "actors": ["me:sad:sad"], "cam": "face:me", "sfx": ["fail@0.5"] },
+    { "line": "I rode the bus home feeling like an idiot.", "set": "street", "rain": true, "actors": ["me:sad:idle"], "cam": "close:me", "fx": ["dark"] },
+    { "line": "Dylan laughed at me for a week.", "set": "hallway", "actors": ["friend:laugh:laugh"], "crowd": {"n": 8, "mood": "laugh"}, "cam": "face:friend" },
+    { "line": "Then, on Friday, a black car pulled up outside our apartment.", "set": "street", "rain": false, "actors": [], "props": [{"type": "car", "color": "#141414"}], "cam": "wide", "label": "FRIDAY", "sfx": ["whoosh@0.3"] },
+    { "line": "It was him. And he wanted to talk to my mom.", "set": "street", "rain": false, "actors": ["rich:smile:idle", "mom:shock:shocked"], "cam": "two" },
+    { "line": "He said he drops wallets on purpose. All over the city. Every year.", "set": "office", "speaker": "rich", "actors": [{"id": "rich", "face": "smile", "pose": "present", "pos": "desk"}], "cam": "close:rich" },
+    { "line": "It's a test. In twenty years, only nine people have ever returned one.", "set": "office", "speaker": "rich", "actors": [{"id": "rich", "face": "smirk", "pose": "point", "pos": "desk"}], "cam": "face:rich", "popups": [{"text": "ONLY 9 PEOPLE", "target": "rich", "color": "gold", "at": 0.5}] },
+    { "line": "Every one of them gets a full scholarship. To any college in the country.", "set": "office", "actors": [{"id": "rich", "face": "happy", "pose": "hold", "pos": "desk"}], "props": [{"type": "envelope", "at": "hand:rich"}], "cam": "close:rich", "fx": ["flash"], "sfx": ["sparkle@0.4"] },
+    { "line": "Two hundred and forty thousand dollars.", "set": "office", "actors": ["me:shock:shocked"], "cam": "face:me", "money": 240000, "moneySfx": "cash", "fx": ["confetti", "coins"] },
+    { "line": "My mom started crying. Then I started crying. Then he started crying.", "set": "office", "actors": ["mom:cry:present", "me:cry:cheer"], "cam": "two" },
+    { "line": "He also gave my mom a job. Managing his foundation.", "set": "office", "actors": ["mom:happy:celebrate"], "cam": "close:mom", "popups": [{"text": "NEW JOB", "target": "mom", "color": "green", "at": 0.5}] },
+    { "line": "And Dylan? He's been checking every gutter in the city.", "set": "street", "rain": false, "actors": ["friend:worried:kneel"], "cam": "med:friend", "label": "THE END" }
+  ]
+}

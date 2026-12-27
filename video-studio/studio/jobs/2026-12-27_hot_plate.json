@@ -1,0 +1,104 @@
+{
+ "id": "2026-12-27_hot_plate",
+ "slug": "hot_plate",
+ "title": "The waiter said the plate was hot, so you touched it",
+ "state": "done",
+ "true_story": false,
+ "idea": "hot_plate",
+ "request": null,
+ "created": "2026-12-27T11:02:35+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 227,
+   "tokens": 181610,
+   "measured": {
+    "lines": 27,
+    "words": 337,
+    "swears": 8,
+    "you": 20,
+    "first_line_words": 15
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 15271,
+   "tokens": 0,
+   "measured": {
+    "seconds": 84.866,
+    "words_per_second": 4.04,
+    "silence": 0.15,
+    "melody": 3.9,
+    "misheard": [
+     "to",
+     "hold"
+    ],
+    "extra_words": 0
+   }
+  },
+  "build": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 2417,
+   "tokens": 888149,
+   "measured": {
+    "scenes": 27,
+    "pictures_checked": 170,
+    "seconds_per_shot": 0.73,
+    "brightness": 122
+   }
+  },
+  "edit": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 1062,
+   "tokens": 0,
+   "measured": {
+    "seconds": 84.87,
+    "cuts": 78,
+    "shot_seconds": 1.07,
+    "loudness": -14.2,
+    "brightness": 120,
+    "megabytes": 66.4,
+    "web_mb": 28.3
+   }
+  },
+  "qc": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 36,
+   "tokens": 0,
+   "measured": {
+    "heard": 0.991,
+    "picture_matches_words": true,
+    "cuts": 78,
+    "words_per_second": 4.0,
+    "loudness": -14.2,
+    "small_things": []
+   }
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  }
+ },
+ "notes": [
+  "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json",
+  "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person",
+  "back to art: photos, coat, window hands, grandma's skirt"
+ ],
+ "updated": "2026-12-27T16:31:37+00:00",
+ "sent_back": {
+  "review_script": 2,
+  "review_art": 1
+ },
+ "finished": "2026-12-27T16:31:37+00:00"
+}

@@ -1,0 +1,145 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "lead": "south_asian",
+ "module": "shotgun",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Your best friend called shotgun",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to the friend who always calls shotgun 🚗",
+  "hashtags": "#funny #shotgun #bestfriend #storytime #friends #relatable #animation"
+ },
+ "beats": [
+  {
+   "line": "You and your best friend walk up to the car, and he yells, \"Shotgun!\""
+  },
+  {
+   "line": "And whoever yells shotgun first gets the front seat. That shit's the law."
+  },
+  {
+   "line": "But you weren't ready. So you both walk back to the door, and start again."
+  },
+  {
+   "line": "He yells it first. Again. The bastard."
+  },
+  {
+   "line": "The guy at the wheel looks at his watch. Something's ticking.",
+   "sfx": [
+    "tick@0*0.8"
+   ]
+  },
+  {
+   "line": "Fine. You yell shotgun for tomorrow. He yells it for Christmas."
+  },
+  {
+   "line": "You yell it for life. He yells it for your funeral. He's riding up front in your fucking hearse."
+  },
+  {
+   "line": "So you sleep on the hood, to be first."
+  },
+  {
+   "line": "You open the glove box, and he's in there, brushing his teeth.",
+   "sfx": [
+    "pop@=open"
+   ]
+  },
+  {
+   "line": "Your neighbor brings a whistle. He's waited his whole life for this shit."
+  },
+  {
+   "line": "By day three, the whole damn street's brought chairs."
+  },
+  {
+   "line": "Your own mom's got his face on her T-shirt."
+  },
+  {
+   "line": "It goes dead quiet. Just the ticking.",
+   "quiet": true,
+   "sfx": [
+    "tick@0*0.8"
+   ]
+  },
+  {
+   "line": "The whistle blows! He grabs your pants. You leave the fucking pants.",
+   "sfx": [
+    "whistle@=blows"
+   ]
+  },
+  {
+   "line": "You both dive through the window, and get stuck. Two asses, one seat.",
+   "sfx": [
+    "boom@=stuck"
+   ]
+  },
+  {
+   "line": "Your neighbor gets down there with a ruler."
+  },
+  {
+   "line": "And it's you. By half a cheek.",
+   "sfx": [
+    "ding@=you"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "You kiss the dashboard! You put your feet up! Best damn seat of your life!"
+  },
+  {
+   "line": "And the guy at the wheel finally turns his head.",
+   "sfx": [
+    "tick@0*0.8"
+   ]
+  },
+  {
+   "line": "He taps the meter. It stops ticking.",
+   "quiet": true,
+   "pause": 0.3
+  },
+  {
+   "line": "\"Nine thousand dollars. Whoever's in the front pays.\"",
+   "sfx": [
+    "cash@=dollars"
+   ],
+   "calm": true,
+   "pause": 0.3
+  },
+  {
+   "line": "And your best friend yells, \"Back seat!\""
+  }
+ ],
+ "hot": [
+  "shotgun",
+  "front",
+  "law",
+  "ready",
+  "bastard",
+  "ticking",
+  "christmas",
+  "funeral",
+  "hearse",
+  "hood",
+  "teeth",
+  "whistle",
+  "chairs",
+  "face",
+  "pants",
+  "stuck",
+  "seat",
+  "ruler",
+  "cheek",
+  "dashboard",
+  "meter",
+  "thousand",
+  "pays",
+  "back"
+ ]
+}

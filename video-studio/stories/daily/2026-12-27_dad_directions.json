@@ -1,0 +1,142 @@
+{
+ "style": "lowpoly",
+ "module": "dad_directions",
+ "title": "Dad refused to ask for directions",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "upbeat",
+ "bpm": 114,
+ "tail": 1.4,
+ "post": {
+  "caption": "Tag a dad who knows a shortcut 🚗",
+  "hashtags": "#funny #storytime #dad #dadsoftiktok #roadtrip #animation #family"
+ },
+ "beats": [
+  {
+   "line": "This family left for the beach seventeen years ago. They're still in the car.",
+   "sfx": [
+    "boom@=car+0.3"
+   ]
+  },
+  {
+   "line": "It's a two hour drive. Mom says, \"Should we use the map?\" And Dad goes, \"I know a shortcut.\"",
+   "sfx": [
+    "ding@=shortcut+0.3"
+   ]
+  },
+  {
+   "line": "Those are the most dangerous words a dad can say."
+  },
+  {
+   "line": "Three hours in, there's a cow in the road. And Mom goes, \"We've seen that cow.\"",
+   "sfx": [
+    "pop@=cow+0.2"
+   ]
+  },
+  {
+   "line": "Dad says, \"Different cow.\"",
+   "pause": 0.3
+  },
+  {
+   "line": "It's the same fucking cow! It's wearing a hat.",
+   "sfx": [
+    "fail@=hat+0.2"
+   ]
+  },
+  {
+   "line": "Mom goes, \"Just ask somebody!\" And there's a man, right there, with a sign that says, \"Directions.\"",
+   "sfx": [
+    "pop@=directions+0.4"
+   ]
+  },
+  {
+   "line": "Dad rolls the window up.",
+   "pause": 0.35,
+   "sfx": [
+    "whoosh@=rolls"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "It gets dark. It starts snowing. It's July.",
+   "sfx": [
+    "whoosh@=snowing"
+   ]
+  },
+  {
+   "line": "The kid goes, \"Are we there yet?\" And Dad says, \"Ten minutes.\""
+  },
+  {
+   "line": "That was the first winter.",
+   "pause": 0.3,
+   "sfx": [
+    "boom@=winter+0.2"
+   ]
+  },
+  {
+   "line": "The kid learns to read from road signs. He graduates in the back seat.",
+   "sfx": [
+    "sparkle@=graduates+0.4"
+   ]
+  },
+  {
+   "line": "They drive past a penguin. Nobody says a damn word.",
+   "pause": 0.3,
+   "sfx": [
+    "pop@=penguin+0.2"
+   ]
+  },
+  {
+   "line": "And Dad goes, \"We're making good time.\""
+  },
+  {
+   "line": "Now the kid's got a beard. He leans in, and says, \"Dad. I'm thirty. Please.\"",
+   "sfx": [
+    "pop@=beard+0.3"
+   ]
+  },
+  {
+   "line": "And finally, Dad's hands start shaking. He pulls over. He opens the window.",
+   "sfx": [
+    "heartbeat@=shaking"
+   ]
+  },
+  {
+   "line": "And he asks.",
+   "pause": 0.35,
+   "quiet": true
+  },
+  {
+   "line": "The old man points, and goes, \"It's right there, dumbass.\"",
+   "sfx": [
+    "ding@=there+0.6"
+   ]
+  },
+  {
+   "line": "And there it is! The beach. The sun's out. It's perfect.",
+   "sfx": [
+    "sparkle@=beach+0.2"
+   ]
+  },
+  {
+   "line": "Everybody's crying. They made it.",
+   "pause": 0.3
+  },
+  {
+   "line": "Then Mom sits up, and goes, \"Did you lock the front door?\"",
+   "pause": 0.4,
+   "sfx": [
+    "boom@=door+0.2"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Dad gets the keys.",
+   "sfx": [
+    "fail@=keys+0.3"
+   ]
+  }
+ ]
+}

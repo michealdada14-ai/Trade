@@ -1,0 +1,151 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "geeked_supermarket",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "easy",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "You're so geeked at the supermarket",
+ "takes": 2,
+ "post": {
+  "caption": "Tag the mate who would do this 🥖",
+  "hashtags": "#funny #storytime #supermarket #relatable #ukhumour #animation #comedy"
+ },
+ "beats": [
+  {
+   "line": "You're so fucking geeked at the supermarket that you're holding the automatic doors open for people."
+  },
+  {
+   "line": "Bro. They're automatic."
+  },
+  {
+   "line": "All you want is one garlic bread.",
+   "sfx": [
+    "sparkle@=garlic"
+   ]
+  },
+  {
+   "line": "You grab a trolley. One wheel's broken. So you carry it."
+  },
+  {
+   "line": "You pass the fish counter. A fish looks at you. You look at the fish."
+  },
+  {
+   "line": "You blink first. Fair play, mate."
+  },
+  {
+   "line": "You find the garlic bread. You hug it like it's back from the war."
+  },
+  {
+   "line": "A voice comes out of the ceiling. Clean up, aisle four.",
+   "sfx": [
+    "ding@0*0.7"
+   ]
+  },
+  {
+   "line": "You look up. God?"
+  },
+  {
+   "line": "You look down. Your milk's been leaking since the front door."
+  },
+  {
+   "line": "Oh shit. You park the trolley on it. Nobody saw that."
+  },
+  {
+   "line": "You get to the self checkout. Unexpected item in the bagging area.",
+   "sfx": [
+    "ding@1.42*0.5"
+   ]
+  },
+  {
+   "line": "You're sitting in the bagging area. Bit fucking rude, but okay."
+  },
+  {
+   "line": "The light goes red. Please wait for assistance. So you wait.",
+   "sfx": [
+    "fail@=red*0.6"
+   ]
+  },
+  {
+   "line": "Ten minutes. The queue goes all the way back to the frozen peas.",
+   "sfx": [
+    "tick@0*0.6"
+   ]
+  },
+  {
+   "line": "You shake your head at them. Honestly, the staff in here are a fucking joke."
+  },
+  {
+   "line": "A man in a tie comes running over. Where the hell have you been?",
+   "sfx": [
+    "whoosh@0"
+   ]
+  },
+  {
+   "line": "You look behind you. Nobody there."
+  },
+  {
+   "line": "He moves the garlic bread off your chest. There's a badge. With your name on it.",
+   "sfx": [
+    "sparkle@=badge"
+   ]
+  },
+  {
+   "line": "Bro. You fucking work here.",
+   "sfx": [
+    "boom@=work*0.7"
+   ]
+  },
+  {
+   "line": "You're the assistance. You've been waiting for yourself."
+  },
+  {
+   "line": "You tap your badge. The light goes green. The whole queue starts clapping.",
+   "sfx": [
+    "ding@=green"
+   ]
+  },
+  {
+   "line": "You turn to your boss. Any chance of a garlic bread?"
+  },
+  {
+   "line": "He looks at you. Mate. You're on bakery. You fucking made it.",
+   "sfx": [
+    "pop@=made"
+   ]
+  }
+ ],
+ "hot": [
+  "automatic",
+  "garlic",
+  "bread",
+  "trolley",
+  "carry",
+  "blink",
+  "war",
+  "god",
+  "leaking",
+  "rude",
+  "red",
+  "assistance",
+  "yourself",
+  "badge",
+  "green",
+  "clapping",
+  "everyone",
+  "staring",
+  "sweating",
+  "work",
+  "guy",
+  "made",
+  "peas"
+ ],
+ "look": "dusk",
+ "song": "song.wav"
+}

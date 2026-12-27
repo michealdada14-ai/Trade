@@ -1,0 +1,69 @@
+{
+ "sha": "40be827d5f2ce9c7",
+ "scores": {
+  "richness": 8,
+  "same_look": 8,
+  "characters": 8,
+  "readable": 8,
+  "light": 8
+ },
+ "issues": [
+  {
+   "at": "17_jeans_crossed",
+   "problem": "The table leg stands exactly in front of his crossed legs, so the cross and the dangling cuffs cannot be seen.",
+   "fix": "Note for the animator: move the camera right and past the table leg, closer on him, until the crossed knee and both cuffs are clear and above the caption band (0.615). Still 18 shows that the cross itself is well modelled.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "03_frame_one",
+   "problem": "The beak only touches the end of the fry, and the fry covers the lower part of your open mouth.",
+   "fix": "Note for the animator: clamp the beak over the last 2 cm of the fry, hold the fry just in front of the mouth, and show more of the spread wing.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "05_gull_shades",
+   "problem": "From this low the sunglasses sit above the eyes, an eye shows under the lens, and there is a lot of empty sky.",
+   "fix": "Note for the animator: raise the camera or tip his head down until the lenses cover the eyes; move in so he fills the frame.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "01_beach, 20_cliff, 33_home, 34_dinner",
+   "problem": "Empty sand, floor, sky or ceiling fills about half of these wides; in 33 Dad is cut by the left edge.",
+   "fix": "Note for the animator: move in or tilt so people fill at least half the height, and keep Dad whole or fully out. The sets themselves are rich enough.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "01_beach, 02_beach_saturday",
+   "problem": "The neighbor is cut by the left edge in 01, and her hat swap with the crab is tiny in 02.",
+   "fix": "Note for the animator: keep her whole in the wide, and give the swap a readable moment (framing of stills 09 and 10).",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "36_dinner_good_chair",
+   "problem": "Dad stands half hidden behind the good chair.",
+   "fix": "Note for the animator: put him beside the chair with his hand on the back, so the bow is seen.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "11_trash_one_leg",
+   "problem": "The hem on the raised leg is slightly open.",
+   "fix": "Note for the animator: turn the raised knee a little to the side or keep the shot short; no close-up of the leg.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "37_dinner_photo",
+   "problem": "The bucket can now be seen on both sides of your legs, but it is small in the frame.",
+   "fix": "Note for the animator: push in towards you and the bucket on \"never\", until the photo fills the width and you are near the middle.",
+   "stage": "animation",
+   "must_fix": false
+  }
+ ],
+ "summary": "Second look at stills 11, 23, 25, 26, 30 and 37 only: the boxers now read as shorts sitting and standing, and the bucket in the family photo can be seen. The scenes are good enough to animate; what is left is camera work, most of all the table leg hiding the crossed jeans in still 17."
+}

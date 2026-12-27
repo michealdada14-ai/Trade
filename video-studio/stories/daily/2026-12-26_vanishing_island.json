@@ -1,0 +1,825 @@
+{
+ "style": "cartoon",
+ "true_story": true,
+ "title": "The island four countries fought over, until it vanished",
+ "hook": "Four countries wanted this island. Then it vanished.",
+ "music": "epic",
+ "bpm": 108,
+ "seed": 58,
+ "sources": [
+  "https://en.wikipedia.org/wiki/Graham_Island_(Mediterranean_Sea)",
+  "https://www.amusingplanet.com/2017/01/the-lost-island-of-ferdinandea.html",
+  "https://www.ingv.it/en/Ferdinand-Island",
+  "https://www.geolsoc.org.uk/Geoscientist/Media-Monitor/From-out-the-azure-main",
+  "https://time.com/archive/6954637/fire-from-the-sea",
+  "https://www.jw.org/en/library/magazines/g20040408/The-Island-That-Appeared-and-Disappeared/"
+ ],
+ "post": {
+  "caption": "They planted four flags on it. The sea had other plans 🌋🌊 Who should own it if it comes back?",
+  "hashtags": "#truestory #volcano #history #geography #ocean #cartoon"
+ },
+ "cast": {
+  "brit": {
+   "outfit": "uniform",
+   "color": "#24407a",
+   "hat": "bicorne",
+   "hatColor": "#1c2340",
+   "hair": "short",
+   "hairColor": "#c9803a",
+   "skin": "#f6d3b8",
+   "medals": true
+  },
+  "king": {
+   "outfit": "robe",
+   "color": "#8a2f6a",
+   "hat": "crown",
+   "hair": "curly",
+   "hairColor": "#2a1a12",
+   "beard": "short",
+   "beardColor": "#2a1a12",
+   "skin": "#e3b286",
+   "width": 1.15,
+   "cape": "#c9a23c"
+  },
+  "french": {
+   "outfit": "coat",
+   "color": "#3f6fb0",
+   "hat": "tophat",
+   "hatColor": "#2c2c38",
+   "moustache": "pencil",
+   "hair": "slick",
+   "hairColor": "#1c1614",
+   "skin": "#f3d0ac"
+  },
+  "spain": {
+   "outfit": "vest",
+   "color": "#b8322a",
+   "hat": "fedora",
+   "hatColor": "#3a2416",
+   "moustache": "handlebar",
+   "hairColor": "#1c1614",
+   "skin": "#d9a273"
+  },
+  "pilot": {
+   "outfit": "uniform",
+   "color": "#5a6a4a",
+   "hat": "pilot",
+   "hair": "short",
+   "hairColor": "#5a3a1e",
+   "skin": "#e8bf94"
+  },
+  "fisher": {
+   "outfit": "sweater",
+   "color": "#d98a2c",
+   "hat": "cap",
+   "hatColor": "#33415c",
+   "beard": "short",
+   "beardColor": "#b9b2a6",
+   "hairColor": "#b9b2a6",
+   "skin": "#d9a273"
+  }
+ },
+ "sprites": {
+  "isle": {
+   "h": 2.4,
+   "w": 4.4,
+   "shapes": [
+    {
+     "d": "M-2.2 0.1 C-1.5 -0.4 -1.0 -1.5 -0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 C0.9 -1.3 1.5 -0.4 2.2 0.1 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.5 -1.95 L-0.2 -1.8 L0.15 -1.85 L0.5 -2.0 L0.3 -1.45 L0.1 -1.62 L-0.12 -1.3 L-0.3 -1.6 Z",
+     "fill": "#e8622a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-1.2 -0.5 l0.25 0.2 M0.7 -0.8 l0.2 0.3 M-0.3 -0.7 l0.2 0.25 M1.2 -0.3 l0.2 0.15",
+     "stroke": "#7d7476",
+     "lw": 0.05
+    }
+   ]
+  },
+  "ashtop": {
+   "h": 1.0,
+   "w": 6,
+   "shapes": [
+    {
+     "d": "M-3.4 0.6 C-2.8 -0.5 -1.9 -0.78 -0.9 -0.8 L1.0 -0.82 C2.0 -0.76 2.8 -0.4 3.4 0.6 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-1.9 -0.45 l0.3 0.12 M-0.6 -0.5 l0.35 0.1 M0.7 -0.4 l0.3 -0.1 M1.7 -0.35 l0.3 0.14 M-0.1 -0.15 l0.3 0.08",
+     "stroke": "#7d7476",
+     "lw": 0.05
+    }
+   ]
+  },
+  "stub": {
+   "h": 0.7,
+   "w": 2.4,
+   "shapes": [
+    {
+     "d": "M-1.2 0.15 C-0.8 -0.2 -0.5 -0.5 -0.1 -0.55 C0.3 -0.5 0.8 -0.2 1.2 0.15 Z",
+     "fill": "#5d5558"
+    },
+    {
+     "d": "M-0.4 -0.25 l0.2 0.1 M0.2 -0.3 l0.2 0.12",
+     "stroke": "#7d7476",
+     "lw": 0.04
+    }
+   ]
+  },
+  "flaguk": {
+   "h": 2.2,
+   "w": 1.4,
+   "shapes": [
+    {
+     "d": "M-0.05 0 h0.1 v-2.2 h-0.1 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M0.05 -2.15 h1.2 v0.8 h-1.2 Z",
+     "fill": "#24407a"
+    },
+    {
+     "d": "M0.08 -2.12 L1.22 -1.38 M1.22 -2.12 L0.08 -1.38",
+     "stroke": "#ffffff",
+     "lw": 0.13
+    },
+    {
+     "d": "M0.65 -2.15 v0.8 M0.05 -1.75 h1.2",
+     "stroke": "#ffffff",
+     "lw": 0.24
+    },
+    {
+     "d": "M0.65 -2.14 v0.78 M0.06 -1.75 h1.18",
+     "stroke": "#c9253a",
+     "lw": 0.13
+    }
+   ]
+  },
+  "flagfr": {
+   "h": 2.2,
+   "w": 1.4,
+   "shapes": [
+    {
+     "d": "M-0.05 0 h0.1 v-2.2 h-0.1 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M0.05 -2.15 h0.4 v0.8 h-0.4 Z",
+     "fill": "#2f4aa0",
+     "lw": 0.02
+    },
+    {
+     "d": "M0.45 -2.15 h0.4 v0.8 h-0.4 Z",
+     "fill": "#ffffff",
+     "lw": 0.02
+    },
+    {
+     "d": "M0.85 -2.15 h0.4 v0.8 h-0.4 Z",
+     "fill": "#c9253a",
+     "lw": 0.02
+    }
+   ]
+  },
+  "flagsi": {
+   "h": 2.2,
+   "w": 1.4,
+   "shapes": [
+    {
+     "d": "M-0.05 0 h0.1 v-2.2 h-0.1 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M0.05 -2.15 h1.2 v0.8 h-1.2 Z",
+     "fill": "#ffffff"
+    },
+    {
+     "d": "M0.45 -2.0 h0.4 v0.25 q0 0.2 -0.2 0.28 q-0.2 -0.08 -0.2 -0.28 Z",
+     "fill": "#c9253a",
+     "lw": 0.03
+    },
+    {
+     "d": "M0.47 -2.02 l0.03 -0.1 l0.08 0.06 l0.07 -0.08 l0.07 0.08 l0.08 -0.06 l0.03 0.1 Z",
+     "fill": "#f4c430",
+     "lw": 0.015
+    }
+   ]
+  },
+  "plaque": {
+   "h": 1.2,
+   "w": 1.9,
+   "shapes": [
+    {
+     "d": "M-0.9 0 h1.8 v-1.15 h-1.8 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M-0.8 -0.1 h1.6 v-0.95 h-1.6 Z",
+     "lw": 0.02
+    },
+    {
+     "text": "THIS BELONGS",
+     "x": 0,
+     "y": -0.75,
+     "size": 0.2,
+     "color": "#3a3440"
+    },
+    {
+     "text": "TO SICILY. FOREVER.",
+     "x": 0,
+     "y": -0.42,
+     "size": 0.155,
+     "color": "#3a3440"
+    }
+   ]
+  },
+  "broken": {
+   "h": 1.2,
+   "w": 2.3,
+   "shapes": [
+    {
+     "d": "M-1.0 0 L-1.05 -0.6 L-0.55 -0.75 L-0.4 -0.1 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M-0.45 -0.85 L-0.95 -1.1 L-0.2 -1.25 L-0.1 -0.8 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M-0.25 -0.05 L-0.3 -0.65 L0.25 -0.7 L0.3 -0.1 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M0.1 -0.85 L0.05 -1.2 L0.75 -1.25 L0.65 -0.8 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "d": "M0.45 -0.05 L0.45 -0.65 L1.05 -0.7 L1.0 0 Z",
+     "fill": "#ece7dc"
+    },
+    {
+     "text": "BEL",
+     "x": -0.7,
+     "y": -0.4,
+     "size": 0.2,
+     "color": "#3a3440"
+    },
+    {
+     "text": "ONG",
+     "x": 0,
+     "y": -0.38,
+     "size": 0.2,
+     "color": "#3a3440"
+    },
+    {
+     "text": "S?",
+     "x": 0.74,
+     "y": -0.38,
+     "size": 0.22,
+     "color": "#3a3440"
+    }
+   ]
+  },
+  "warplane": {
+   "h": 1.5,
+   "w": 3.4,
+   "shapes": [
+    {
+     "d": "M-1.4 -0.6 L-1.65 -1.4 L-1.2 -1.4 L-0.65 -0.75 Z",
+     "fill": "#76828f"
+    },
+    {
+     "d": "M-1.5 -0.35 C-1.4 -0.75 -0.6 -0.8 0.4 -0.78 C1.0 -0.75 1.4 -0.6 1.75 -0.4 C1.3 -0.25 0.2 -0.2 -1.5 -0.3 Z",
+     "fill": "#94a1af"
+    },
+    {
+     "d": "M0.45 -0.78 C0.6 -1.05 1.0 -1.02 1.2 -0.66 Z",
+     "fill": "#cfeaf5"
+    },
+    {
+     "d": "M0.4 -0.42 L-0.75 0.05 L-1.0 0.02 L-0.45 -0.42 Z",
+     "fill": "#76828f"
+    },
+    {
+     "d": "M-0.88 -0.52 a0.13 0.13 0 1 0 0.26 0 a0.13 0.13 0 1 0 -0.26 0 Z",
+     "fill": "#24407a",
+     "lw": 0.02
+    },
+    {
+     "text": "★",
+     "x": -0.75,
+     "y": -0.515,
+     "size": 0.2,
+     "color": "#ffffff"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": "Four countries fought over this island. Then it vanished.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>crash",
+   "props": [
+    {
+     "type": "isle",
+     "x": 0,
+     "z": 2,
+     "anim": "shake"
+    },
+    {
+     "type": "smoke",
+     "at": [
+      0,
+      2.0,
+      2.1
+     ]
+    }
+   ],
+   "sfx": [
+    "boom@0.5"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Eighteen thirty one. The sea near Sicily starts to boil.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>down",
+   "time": "dawn",
+   "props": [
+    {
+     "type": "smoke",
+     "at": [
+      -0.7,
+      0,
+      2
+     ]
+    },
+    {
+     "type": "smoke",
+     "at": [
+      0.6,
+      0,
+      3
+     ]
+    },
+    {
+     "type": "boat",
+     "x": 1.4,
+     "z": 6
+    }
+   ],
+   "label": "SICILY, 1831",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "line": "A volcano rises out of the waves, and becomes an island.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>push2",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "isle",
+     "x": 0,
+     "z": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "smoke",
+     "at": [
+      0,
+      2.0,
+      2.1
+     ],
+     "delay": 0.9
+    }
+   ],
+   "sfx": [
+    "boom@0.3"
+   ],
+   "popups": [
+    {
+     "text": "60 METRES TALL",
+     "color": "white",
+     "at": 0.6
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "A British captain plants a flag, and names it Graham.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "brit",
+     "face": "smirk",
+     "pose": "salute",
+     "pos": [
+      -0.5,
+      0.1
+     ],
+     "y": 0.7
+    }
+   ],
+   "cam": "wide>push",
+   "props": [
+    {
+     "type": "ashtop",
+     "x": 0,
+     "z": 0.15
+    },
+    {
+     "type": "flaguk",
+     "at": [
+      0.45,
+      0.72,
+      0.3
+     ],
+     "anim": "drop"
+    }
+   ],
+   "popups": [
+    {
+     "text": "GRAHAM ISLAND",
+     "color": "white",
+     "at": 0.7
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "The king across the water says, that's mine.",
+   "set": "palace",
+   "actors": [
+    {
+     "id": "king",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "med:king>crash",
+   "sfx": [
+    "gasp@0.4"
+   ]
+  },
+  {
+   "line": "His name is Ferdinand. So he calls it, Ferdinandea.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "king",
+     "face": "smirk",
+     "pose": "hips",
+     "pos": [
+      -0.5,
+      0.1
+     ],
+     "y": 0.7
+    }
+   ],
+   "cam": "wide>left",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "ashtop",
+     "x": 0,
+     "z": 0.15
+    },
+    {
+     "type": "flagsi",
+     "at": [
+      0.45,
+      0.72,
+      0.3
+     ],
+     "anim": "drop"
+    }
+   ],
+   "popups": [
+    {
+     "text": "FERDINANDEA",
+     "color": "gold",
+     "at": 0.6
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Then the French bring their own flag. They name it Julia.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "french",
+     "face": "happy",
+     "pose": "present",
+     "pos": [
+      -0.5,
+      0.1
+     ],
+     "y": 0.7
+    }
+   ],
+   "cam": [
+    "med:french",
+    "wide>right"
+   ],
+   "setSeed": 4,
+   "props": [
+    {
+     "type": "ashtop",
+     "x": 0,
+     "z": 0.15
+    },
+    {
+     "type": "flagfr",
+     "at": [
+      0.6,
+      0.72,
+      0.3
+     ],
+     "anim": "drop"
+    }
+   ],
+   "popups": [
+    {
+     "text": "JULIA",
+     "color": "white",
+     "at": 0.75
+    }
+   ]
+  },
+  {
+   "line": "And Spain wants it too.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "spain",
+     "face": "greedy",
+     "pose": "point",
+     "pos": [
+      0,
+      0
+     ],
+     "y": 0.7
+    }
+   ],
+   "cam": "close:spain>push2",
+   "setSeed": 7,
+   "time": "sunset",
+   "props": [
+    {
+     "type": "ashtop",
+     "x": 0,
+     "z": 0.15
+    }
+   ]
+  },
+  {
+   "line": "But they'd all missed one thing.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "brit",
+     "face": "angry",
+     "pose": "angry",
+     "pos": [
+      -1.35,
+      0.1
+     ],
+     "y": 0.7
+    },
+    {
+     "id": "king",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      -0.45,
+      0.4
+     ],
+     "y": 0.7
+    },
+    {
+     "id": "french",
+     "face": "angry",
+     "pose": "angry",
+     "pos": [
+      0.5,
+      0.1
+     ],
+     "y": 0.7
+    },
+    {
+     "id": "spain",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      1.35,
+      0.4
+     ],
+     "y": 0.7,
+     "dir": -1
+    }
+   ],
+   "cam": "wide>push",
+   "time": "storm",
+   "props": [
+    {
+     "type": "ashtop",
+     "x": 0,
+     "z": 0.6
+    }
+   ],
+   "autoCut": false,
+   "sfx": [
+    "boom@0.5"
+   ],
+   "pause": 0.35
+  },
+  {
+   "line": "The island was only loose ash. And every wave took a bite.",
+   "set": "sea",
+   "actors": [],
+   "cam": [
+    "wide>push2"
+   ],
+   "time": "storm",
+   "props": [
+    {
+     "type": "stub",
+     "x": 0,
+     "z": 1.5,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "sfx": [
+    "whoosh@0.6"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "By Christmas, it was gone.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>pull",
+   "time": "dawn",
+   "props": [
+    {
+     "type": "flag",
+     "at": [
+      0.2,
+      -1.0,
+      2
+     ],
+     "color": "#f2f2ee",
+     "anim": "sink"
+    }
+   ],
+   "label": "5 MONTHS LATER",
+   "sfx": [
+    "fail@0.6"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Today, it's hiding just a few metres underwater.",
+   "set": "sea",
+   "actors": [
+    {
+     "id": "fisher",
+     "face": "smile",
+     "pose": "shrug",
+     "pos": [
+      -0.5,
+      0.3
+     ],
+     "y": 0.35
+    }
+   ],
+   "cam": "wide>push",
+   "props": [
+    {
+     "type": "boat",
+     "x": 0,
+     "z": 0.1,
+     "color": "#a8322f"
+    }
+   ],
+   "setSeed": 9,
+   "autoCut": false
+  },
+  {
+   "line": "In nineteen eighty six, an American warplane reportedly mistook it for a submarine. Boom.",
+   "set": "sky",
+   "actors": [],
+   "cam": "wide",
+   "props": [
+    {
+     "type": "warplane",
+     "at": [
+      0,
+      1.7,
+      0.5
+     ],
+     "anim": "float",
+     "scale": 0.9
+    },
+    {
+     "type": "bomb",
+     "at": [
+      0.1,
+      0.3,
+      0.4
+     ],
+     "anim": "float",
+     "scale": 0.8
+    }
+   ],
+   "label": "1986",
+   "sfx": [
+    "boom@0.85"
+   ],
+   "fx": [
+    "shake"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Later, Sicilians lowered a stone plaque onto it. This belongs to Sicily.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>push",
+   "props": [
+    {
+     "type": "plaque",
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "anim": "drop",
+     "scale": 1.2
+    }
+   ],
+   "setSeed": 3,
+   "autoCut": false
+  },
+  {
+   "line": "Within months, it was in pieces.",
+   "set": "sea",
+   "actors": [],
+   "cam": "wide>push",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "broken",
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "anim": "shake",
+     "scale": 1.05
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "sfx": [
+    "boom@0.4"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "Maybe the island just wants to be left alone.",
+   "set": "beach",
+   "actors": [
+    {
+     "id": "fisher",
+     "face": "smirk",
+     "pose": "crossed",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "med:fisher>pull",
+   "time": "sunset"
+  }
+ ]
+}

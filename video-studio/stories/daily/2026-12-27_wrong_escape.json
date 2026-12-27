@@ -1,0 +1,136 @@
+{
+ "style": "lowpoly",
+ "module": "wrong_escape",
+ "title": "They walked into the wrong escape room",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "mystery",
+ "bpm": 112,
+ "tail": 1.4,
+ "post": {
+  "caption": "Three stars. Would you go? 🔐",
+  "hashtags": "#funny #storytime #escaperoom #couple #fail #animation #comedy"
+ },
+ "beats": [
+  {
+   "line": "This couple just broke into an accountant's office, and they think they're winning.",
+   "sfx": [
+    "crash@=office+0.3"
+   ]
+  },
+  {
+   "line": "They booked an escape room. It's next door.",
+   "sfx": [
+    "ding@=door+0.3"
+   ]
+  },
+  {
+   "line": "But they walk in here. There's a desk, a safe, and a man called Colin.",
+   "sfx": [
+    "pop@=colin+0.2"
+   ]
+  },
+  {
+   "line": "And Colin goes, \"Who the hell are you?\""
+  },
+  {
+   "line": "And she whispers, \"Oh, he's good.\"",
+   "pause": 0.3
+  },
+  {
+   "line": "So they get to work. They empty the drawers. They rip the pictures off the walls!",
+   "sfx": [
+    "punch@=drawers+0.2",
+    "crash@=walls+0.2"
+   ]
+  },
+  {
+   "line": "Colin's screaming, \"I'm calling the police!\" And the boyfriend goes, \"Love the energy, man.\""
+  },
+  {
+   "line": "Then she finds a number under the keyboard, and she tries it on the safe.",
+   "sfx": [
+    "pop@=number+0.2"
+   ]
+  },
+  {
+   "line": "Colin goes very, very quiet.",
+   "pause": 0.4,
+   "sfx": [
+    "heartbeat@0.2"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Click.",
+   "pause": 0.35,
+   "sfx": [
+    "ding@=click+0.2"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "It's full of cash. And two little black books.",
+   "sfx": [
+    "cash@=cash+0.3"
+   ]
+  },
+  {
+   "line": "She opens them, and goes, \"Wait. These numbers don't match.\""
+  },
+  {
+   "line": "And the boyfriend says, \"That's the puzzle! He's been stealing from the company!\"",
+   "sfx": [
+    "boom@=company+0.3"
+   ]
+  },
+  {
+   "line": "Colin is sweating like a bastard."
+  },
+  {
+   "line": "He goes, \"How much do you want?\" And she claps! \"There's a bribe ending!\"",
+   "sfx": [
+    "sparkle@=ending+0.3"
+   ]
+  },
+  {
+   "line": "Then the door flies open. It's the cops.",
+   "sfx": [
+    "crash@=open+0.1"
+   ]
+  },
+  {
+   "line": "And these two idiots put their hands up, and scream, \"We solved it!\"",
+   "pause": 0.3
+  },
+  {
+   "line": "The cop looks at the safe. He looks at the books. He looks at Colin."
+  },
+  {
+   "line": "Four million dollars, he stole. They've been hunting him for nine fucking years.",
+   "sfx": [
+    "boom@=years+0.2"
+   ]
+  },
+  {
+   "line": "Colin's in handcuffs, and they ask him for a selfie.",
+   "sfx": [
+    "pop@=selfie+0.2"
+   ]
+  },
+  {
+   "line": "They gave it three stars.",
+   "sfx": [
+    "ding@=stars+0.2"
+   ]
+  },
+  {
+   "line": "Not enough puzzles.",
+   "sfx": [
+    "fail@=puzzles+0.3"
+   ]
+  }
+ ]
+}

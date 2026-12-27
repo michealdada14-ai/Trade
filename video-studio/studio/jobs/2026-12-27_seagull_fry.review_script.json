@@ -1,0 +1,28 @@
+{
+ "sha": "ef2eb5d9bc16d669",
+ "scores": {
+  "hook": 8,
+  "story": 8,
+  "jokes": 8,
+  "freshness": 9,
+  "can_be_shown": 8,
+  "ending": 8
+ },
+ "issues": [
+  {
+   "at": "line 21",
+   "problem": "\"And you take a fry right out of his hand.\" Line 19 now shows exactly one fry, so 'a fry' sounds like a different one.",
+   "fix": "And you take that fry right out of his hand.",
+   "stage": "script",
+   "must_fix": false
+  },
+  {
+   "at": "lines 19 to 22",
+   "problem": "A newspaper is a known disguise too, so some viewers will still guess. The wait is short, about five seconds, and the last two lines work even for them, but one visible clue would spoil it.",
+   "fix": "In the shot plan, show only the newspaper and the fry until line 23: no wing, beak, feet, sunglasses or pants. Show the pants for the first time since line 7 on the words 'In your pants', so not at mom's table in line 13 either.",
+   "stage": "direction",
+   "must_fix": false
+  }
+ ],
+ "summary": "Good enough to make: the swap with the seagull is now easy to follow on one hearing, and the ending has a surprise and then a better last line. Some viewers will still guess who is behind the newspaper, so the pictures must not give him away; at 249 words it should run about 62 seconds."
+}

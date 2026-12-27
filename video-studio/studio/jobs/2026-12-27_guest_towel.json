@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-27_guest_towel",
+ "slug": "guest_towel",
+ "title": "Your mom has a towel nobody's allowed to use",
+ "state": "making",
+ "true_story": false,
+ "idea": "guest_towel",
+ "request": null,
+ "created": "2026-12-27T16:58:35+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 94,
+   "tokens": 0,
+   "measured": {
+    "lines": 24,
+    "words": 295,
+    "swears": 6,
+    "you": 37,
+    "first_line_words": 15
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T17:00:09+00:00"
+}

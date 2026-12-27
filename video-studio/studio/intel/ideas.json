@@ -1,0 +1,376 @@
+{
+ "updated": "2026-12-27",
+ "ideas": [
+  {
+   "id": "first_to_leave",
+   "title": "Nobody wants to be the first one to leave the office",
+   "first_line": "It's five o'clock on a Friday in October, and nobody in the office is standing up.",
+   "rule": "Whoever leaves the office first is the lazy one, so you don't stand up before Greg does.",
+   "last_line": "He's been trying to go home since October.",
+   "place": "office",
+   "engine": "a standoff: whoever stands up first loses",
+   "returning_object": "Greg's coat and car keys",
+   "trend": null,
+   "how_it_grows": "One evening, one weekend, Christmas, the company goes bust, the building comes down, and two men are still sitting there.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "picked",
+   "draft": "stories/drafts/first_to_leave.md"
+  },
+  {
+   "id": "seagull_fry",
+   "title": "A seagull took one fry, and you couldn't let it go",
+   "first_line": "A seagull just took a fry right out of your hand.",
+   "rule": "When somebody takes something from you, you take something from them.",
+   "last_line": "Because one of you has to be the bigger man.",
+   "place": "beach and a cliff",
+   "engine": "an eye for an eye, until you have swapped lives",
+   "returning_object": "the fry",
+   "trend": null,
+   "how_it_grows": "Fry, fish, sunglasses, nest, pants, wife, job, your mom's Sunday dinner. Then you take his fry.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 9,
+    "can_be_shown": 9,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "picked",
+   "draft": "stories/drafts/seagull_fry.md"
+  },
+  {
+   "id": "can_you",
+   "title": "\"Can I go to the bathroom?\" \"I don't know. Can you?\"",
+   "first_line": "You put your hand up in English class, and you go, \"Can I go to the bathroom?\"",
+   "rule": "He wants proof that you can, so nobody pees until he gets it.",
+   "last_line": "And for the first time in his life, that bastard gives somebody an A.",
+   "place": "school and a courtroom",
+   "engine": "proving something nobody doubted",
+   "returning_object": "the X-ray",
+   "trend": "family_and_school_skits",
+   "how_it_grows": "The nurse's note, a plumber's X-ray, a field trip to a waterfall, a lawsuit, a thousand people with their legs crossed.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 7,
+    "can_be_shown": 8,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "wanted",
+   "draft": "stories/drafts/can_you.md"
+  },
+  {
+   "id": "towel_law",
+   "title": "If your towel's on it, it's yours",
+   "first_line": "If your towel's on it, it's yours. That's the law at every hotel pool on earth.",
+   "rule": "If your towel's on it, it's yours. No exceptions.",
+   "last_line": "So she lies down on that chair, and goes, \"Checkout's at eleven.\"",
+   "place": "hotel pool",
+   "engine": "a land grab against one old man",
+   "returning_object": "the white hotel towels",
+   "trend": null,
+   "how_it_grows": "A chair, the pool, your bed, your wife, the bank, the army, the whole country. Then it's laundry day.",
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "wanted",
+   "draft": "stories/drafts/towel_law.md"
+  },
+  {
+   "id": "the_bouquet",
+   "title": "Whatever you do, don't catch the bouquet",
+   "first_line": "There's a bunch of flowers flying straight at your face, and if you catch it, you're getting married.",
+   "rule": "Whoever catches the bouquet gets married next, so it must never touch you.",
+   "last_line": "It's just you. And here come the flowers.",
+   "place": "wedding hall and church roof",
+   "engine": "a chase you have to keep losing",
+   "returning_object": "the bouquet, with fewer flowers every time",
+   "trend": null,
+   "how_it_grows": "Everybody it hits gets married, until the whole town is, and the only person left is you.",
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 7,
+    "can_be_shown": 9,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "wanted",
+   "draft": "stories/drafts/the_bouquet.md"
+  },
+  {
+   "id": "hot_plate",
+   "title": "The waiter said the plate was hot, so you touched it",
+   "first_line": "The waiter puts down your plate, and goes, \"Careful, that's hot.\" So you touch it.",
+   "rule": "It isn't hot till you say it's hot, and you're never going to say it.",
+   "last_line": "You take one bite, and you go, \"Excuse me. This is cold.\"",
+   "place": "restaurant",
+   "engine": "a dare between you and a proud waiter",
+   "returning_object": "the plate",
+   "trend": null,
+   "how_it_grows": "You touch it and shrug. The waiter takes that personally and carries the plate back. Hotter oven, a blacksmith, a volcano, then a rocket to the sun, and each time you put one finger on it and shrug. The last time it comes in on tongs, the snow outside melts, and your finger is smoking. You still don't say it. Then you taste the food, which has been waiting since the start. Keep the burn to a smoking fingertip.",
+   "scores": {
+    "everyone_knows_it": 10,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "picked"
+  },
+  {
+   "id": "one_penny_over",
+   "title": "You tried to stop the gas at exactly twenty dollars",
+   "first_line": "You're filling up your car, and you stop at twenty dollars and one cent.",
+   "rule": "It has to be a round number, and you don't stop pumping till it is.",
+   "last_line": "And the kid at the register goes, \"I would've let you off the penny.\"",
+   "place": "gas station",
+   "engine": "perfectionism",
+   "returning_object": "the number on the pump",
+   "trend": null,
+   "how_it_grows": "You go for thirty and get a penny over again. Your tank's full, so you fill the car behind you, then the whole line, a school bus, the fire truck, a cruise ship somebody towed in. The town thinks you're a saint. A man in a suit flies in to say you've emptied the country. You owe nine million dollars and one cent, and you go in to pay.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 8,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "wanted"
+  },
+  {
+   "id": "dads_breath",
+   "title": "Dad won't turn the heating on",
+   "first_line": "It's January, you're freezing, and your dad goes, \"If you can't see your breath, it's not cold.\"",
+   "rule": "The heating stays off till somebody sees Dad's breath, so Dad only breathes out when nobody's looking.",
+   "last_line": "It's May. He breathes out, right in your face, and he goes, \"See? Not cold.\"",
+   "place": "home, frozen solid",
+   "engine": "catching somebody out",
+   "returning_object": "the thermostat",
+   "trend": "family_and_school_skits",
+   "how_it_grows": "Yours doesn't count, he says that's your tea. He pops into the garage every few minutes, and the garage is full of fog. The dog skates across the kitchen, there's a penguin in the bath, an explorer plants a flag by the fridge. You try a birthday cake, a harmonica, a balloon. He walks past all of it. Then the ice starts dripping, a bird sings, and he finally leans in. He sneaks off to breathe, so never show him holding his breath or turning blue.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 7,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "picked",
+   "expires": "2027-02-28"
+  },
+  {
+   "id": "steps_dog",
+   "title": "You put your step counter on the dog",
+   "first_line": "You promised yourself ten thousand steps a day, so you put your watch on the dog.",
+   "rule": "If the watch says you walked, you walked.",
+   "last_line": "A million steps, and not one of them counts, because the dog's still wearing your fucking watch.",
+   "place": "the couch, then four countries on foot",
+   "engine": "cheating that you have to keep up with",
+   "returning_object": "the watch",
+   "trend": "january_fitness_promises",
+   "how_it_grows": "The dog gets out. By lunch you've done forty thousand steps, on the couch, with a sandwich. A running club wants your autograph. By Friday the watch has crossed a border, and you're the fastest walker alive. A man in a suit is waiting at the finish with a medal, live on TV, and you have to be wherever that watch is. So you run after the dog, over a mountain, in your socks, for weeks, and you catch him one step from the line.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 7,
+    "can_be_shown": 8,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "wanted",
+   "expires": "2027-01-31"
+  },
+  {
+   "id": "out_of_ice",
+   "title": "Whatever you're doing at midnight, you do all year",
+   "first_line": "It's ten seconds to midnight, and your mom sends you out for ice.",
+   "rule": "Whatever you're doing at midnight, you'll be doing all year.",
+   "last_line": "And your mom goes, \"Honey? We're out of ice.\"",
+   "place": "New Year's Eve party, then a whole year around town",
+   "engine": "stuck in one moment for a year",
+   "returning_object": "the bag of ice",
+   "trend": "grapes_under_the_table",
+   "how_it_grows": "The clock strikes while you're holding the ice, so you're holding it at work, at the beach and in bed. Everybody else is stuck too: your sister's blowing her party horn at a funeral, your neighbor was hugging a man in a suit and he has to take her to work, a girl under the table is still on grapes in July. Next New Year's Eve you've planned it to the second: beach chair, crown, steak in your hand. Three. Two. Don't make choking the joke with the grapes.",
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "picked",
+   "expires": "2027-01-01",
+   "note": "Do not post right after the volcano video: similar ending."
+  },
+  {
+   "id": "not_new_year_yet",
+   "title": "It isn't the new year till somebody says it to you",
+   "first_line": "You told your boss, \"I'll do it in the new year.\" And now it's the new year.",
+   "rule": "It isn't the new year till somebody says \"Happy New Year\" to you, so nobody gets to finish that sentence.",
+   "last_line": "And your boss looks at the report, and goes, \"Let's do this in the new year.\"",
+   "place": "around the city, through all four seasons",
+   "engine": "dodging two words for a year",
+   "returning_object": "the unwritten report",
+   "trend": "back_to_work_dread",
+   "how_it_grows": "First morning back, you put a doughnut in the receptionist's mouth. You dive out of the elevator. You outrun a children's choir, a parrot and a plane writing it in the sky. In July you're on the beach in a scarf, dragging a Christmas tree, because for you it's still December. Then it's New Year's Eve again, and a whole square full of people is about to shout it. You're beaten. You write the report in one minute and slam it on your boss's desk. Keep the office to the first and last scene, because first_to_leave lives there.",
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 8,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "picked",
+   "expires": "2027-01-12"
+  },
+  {
+   "id": "quiet_car",
+   "title": "You put a chip in your mouth in the quiet car",
+   "first_line": "You're in the quiet car, and you've just put a chip in your mouth.",
+   "rule": "Nobody makes a sound in the quiet car, so you can't bite down till you get off.",
+   "last_line": "And the conductor leans down, and whispers, \"The quiet car's the next one.\"",
+   "place": "train",
+   "engine": "total silence",
+   "returning_object": "the chip",
+   "trend": null,
+   "how_it_grows": "A sneeze gets passed down the car by hand and let out of a window. A robber holds up a cardboard sign, and everybody pays him in notes, never coins. A brass band gets on and plays nothing. A baby's born, and it looks around and thinks better of it. Snow stops the train for three days, and the chip's still in there. Then you can't hold it. Crunch. The conductor walks all the way down to you. It's obedience, not embarrassment, and the music can drop out for the crunch.",
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 8,
+    "can_be_shown": 8,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "wanted"
+  },
+  {
+   "id": "mom_packed_it",
+   "title": "Airport security asked if you packed your own bag",
+   "first_line": "The lady at the airport asks, \"Did you pack this bag yourself?\" Your mom did.",
+   "rule": "Whoever packed the bag has to answer for the bag, so they send for your mom.",
+   "last_line": "And your mom looks at the one sock, and goes, \"Yeah. I can tell.\"",
+   "place": "airport",
+   "engine": "the wrong person takes charge",
+   "returning_object": "the bag",
+   "trend": "back_in_your_old_bedroom",
+   "how_it_grows": "You're a grown man, and she's folded your underwear in little squares. She answers one question and then has a few of her own. She repacks the whole line, zips up the guards' jackets, gets a smuggler to say sorry, and no plane leaves till everybody's peed. They give her a badge. Next January you're back at the desk, and it's her, and this time you say yes. She opens it. One sock and a phone charger.",
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 7,
+    "can_be_shown": 8,
+    "ending": 8
+   },
+   "source": "agent",
+   "status": "wanted",
+   "expires": "2027-01-06"
+  },
+  {
+   "id": "shotgun",
+   "title": "Your best friend called shotgun",
+   "first_line": "You and your best friend walk up to the car, and he yells, \"Shotgun!\"",
+   "rule": "Whoever yells shotgun first gets the front seat, and nobody can argue with shotgun.",
+   "last_line": "And your best friend yells, \"Back seat!\"",
+   "place": "front yard and the street",
+   "engine": "a race to claim the same seat",
+   "returning_object": "the front seat, and a ticking noise nobody asks about",
+   "trend": "tt_one_missing_fact",
+   "how_it_grows": "You make him walk back to the door and start again. He yells it first. So you yell it for tomorrow, he yells it for Christmas, you yell it for the rest of your life. You sleep on the hood to be first. He sleeps in the glove box. The neighbor brings a whistle and referees. On day three you both dive through the window and get stuck in the front seat, cheek to cheek. All this time a man in a suit has sat at the wheel, saying nothing, and something keeps ticking. Hidden fact, second to last line: he's the cab driver, the meter says nine thousand dollars, and he goes, \"Whoever's in the front pays.\" Show him and the ticking from the first shot, never explain them.",
+   "needs": "Best friend: a new character, not in the cast yet. Make him easy to tell apart from 'you'. An ordinary car with no taxi sign, so the reveal holds.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "picked"
+  },
+  {
+   "id": "keep_a_secret",
+   "title": "Your best friend asked if you can keep a secret",
+   "first_line": "Your best friend's over for dinner, and he leans in, and goes, \"Can you keep a secret?\"",
+   "rule": "If you say you can keep a secret, nobody gets it out of you, ever.",
+   "last_line": "And your mom leans in, and goes, \"Can you keep a secret? I bought it.\"",
+   "place": "kitchen and living room",
+   "engine": "an interrogation you refuse to lose",
+   "returning_object": "the lasagna, and the plant next to your best friend",
+   "trend": "tt_one_missing_fact",
+   "how_it_grows": "He whispers it, and we don't hear it. Your mom goes, \"What did he say?\" You say nothing. She gives your friend more lasagna, because he's a guest. Dad points the lamp at your face. Your sister goes through your pockets. A man in a suit wires you to the toaster as a lie detector. Every time we look back, your friend has a fresh plate, and the plant next to him looks worse. Your mom goes, \"Nobody leaves till this lasagna's gone.\" The plant falls over dead, and lasagna slides out of the pot. Hidden fact: the secret was that he hates your mom's lasagna. The whole room goes quiet, then the last line. Tell viewers early that they didn't hear the secret, and don't let anyone call the lasagna bad before the plant falls.",
+   "needs": "Best friend: a new character, not in the cast yet. Make him easy to tell apart from 'you'. A pot plant that wilts in three steps.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 9,
+    "can_be_shown": 8,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "new"
+  },
+  {
+   "id": "not_an_empty_plate",
+   "title": "You can't give your neighbor back an empty plate",
+   "first_line": "Your neighbor brought you four cookies, and now you've got her plate.",
+   "rule": "You never give a plate back empty, and neither does she.",
+   "last_line": "And she turns the plate over, and goes, \"This isn't my plate.\"",
+   "place": "kitchen and front yard",
+   "engine": "a politeness war",
+   "returning_object": "the plate",
+   "trend": "tt_send_to",
+   "how_it_grows": "You put six cookies on it and take it back. Ten minutes later it's on your step with a pie. You send a roast chicken. She sends a turkey, still walking. You haven't slept, there's flour on the ceiling, and Dad's asleep in the dough. You send a wedding cake, she sends one with a bride and groom, already married. It takes a forklift to get the plate across the yard. On day nine you've got nothing left to cook, so you put your own front door keys on it and hand her the house. You're both standing in the yard, covered in gravy. She looks at the plate for the first time.",
+   "needs": "Nothing new in the cast. One plate with a clear blue rim, so everybody recognises it each time.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "picked"
+  },
+  {
+   "id": "guest_towel",
+   "title": "Your mom has a towel nobody's allowed to use",
+   "first_line": "Your hands are wet, and your mom goes, \"Not that towel. That one's for guests.\"",
+   "rule": "Only guests can touch the good towel, so you're going to be a guest.",
+   "last_line": "And your mom hugs you, and goes, \"You're not a guest, honey. You're family.\"",
+   "place": "kitchen and front door",
+   "engine": "a loophole: becoming a stranger in your own house",
+   "returning_object": "the good towel, and your dripping hands",
+   "trend": "tt_small_problem",
+   "how_it_grows": "Your hands never get dry: they drip in every scene. Dad's been drying his on the dog for thirty years. You go out, ring the bell, and she tells you to take the trash out while you're there. You come back in a suit, with flowers. She goes, \"Shoes off.\" So you move out. You get your own place across the street, a new name and a moustache. You wait a whole year for an invitation, and it comes. She takes your coat. She calls you sir. She gives you the good chair and walks you to the towel. You reach out, one finger away, and she looks at your face, and starts to cry.",
+   "needs": "Nothing new in the cast. A white towel with a gold edge on the kitchen wall.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 8,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "picked"
+  }
+ ]
+}

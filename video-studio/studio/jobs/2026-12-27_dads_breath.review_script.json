@@ -1,0 +1,35 @@
+{
+ "sha": "03020a5b107b8139",
+ "scores": {
+  "hook": 8,
+  "story": 8,
+  "jokes": 8,
+  "freshness": 8,
+  "can_be_shown": 8,
+  "ending": 8
+ },
+ "issues": [
+  {
+   "at": "line 6",
+   "problem": "\"The garage door shuts, a little cloud puffs out, and he yells, \"That's just your tea!\"\" Three things in one line, and no tea has been mentioned, so the excuse can go by too fast. It matters because line 11 (\"That's just my tea!\") depends on it.",
+   "fix": "Put a steaming mug in your hand from the first shot, and give this line three pictures: door, puff, then you looking down at your mug.",
+   "stage": "direction",
+   "must_fix": false
+  },
+  {
+   "at": "line 24",
+   "problem": "\"A drop rolls down his nose. So he goes to check on the car.\" The exit only lands if we see him hiding the sweat, the way line 5 shows him hiding his breath.",
+   "fix": "Hold a close shot of the drop, then have him cover his forehead with a hand and walk out, framed exactly like line 5.",
+   "stage": "direction",
+   "must_fix": false
+  },
+  {
+   "at": "line 15",
+   "problem": "A penguin nobody explains was also a joke in dad_directions. Here it has a job, so it is not a repeat, but it should not look like a passing gag.",
+   "fix": "Keep the penguin beside dad from line 14 to line 18, and show the fish being handed over on \"fish\".",
+   "stage": "direction",
+   "must_fix": false
+  }
+ ],
+ "summary": "Good enough to make: it is now clear that dad leaves to hide his breath, the tea excuse comes back as a proper joke in the fog, and the May ending lands. At 239 words it should run about 60 seconds plus short pauses; the tea line is the busiest, so the pictures must help it."
+}

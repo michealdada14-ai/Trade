@@ -1,0 +1,517 @@
+{
+ "title": "Everyone at work got a $5,000 Christmas bonus… my envelope was empty",
+ "true_story": false,
+ "hook": "Everyone got a $5,000 bonus. My envelope was empty.",
+ "music": "tense",
+ "bpm": 92,
+ "seed": 1227,
+ "school": {
+  "letter": "W",
+  "color": "#6a1f3a",
+  "name": "THE WHITLOCK HOTEL",
+  "trim": "#e7c063"
+ },
+ "post": {
+  "caption": "He said ONE word too many 😳✉️ Did you catch it before she did? (fictional story)",
+  "hashtags": "#storytime #plottwist #karma #workstories #drama"
+ },
+ "cast": {
+  "me": {
+   "hair": "buzz",
+   "hairColor": "#2a1a10",
+   "eyeColor": "#4a7a3a",
+   "skin": "#c98f63",
+   "outfit": "vest",
+   "color": "#a3243b",
+   "hat": "cap"
+  },
+  "derek": {
+   "hair": "slick",
+   "hairColor": "#141414",
+   "eyeColor": "#3a6ab8",
+   "skin": "#f1cfae",
+   "outfit": "suit",
+   "color": "#2b3a5a",
+   "voice": "am_onyx",
+   "height": 1.06
+  },
+  "owner": {
+   "hair": "bun",
+   "hairColor": "#e6e6e6",
+   "eyeColor": "#4a6a8a",
+   "skin": "#f3d3bb",
+   "outfit": "dress",
+   "color": "#2f6b57",
+   "glasses": true,
+   "voice": "af_heart"
+  }
+ },
+ "beats": [
+  {
+   "line": "Everyone at my hotel got a five thousand dollar Christmas bonus. My envelope was empty.",
+   "set": "gala",
+   "actors": [
+    "me:shock:hold"
+   ],
+   "cam": [
+    "wide",
+    "close:me"
+   ],
+   "crowd": {
+    "n": 10,
+    "mood": "happy"
+   },
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:me"
+    }
+   ],
+   "popups": [
+    {
+     "text": "$0",
+     "target": "prop0",
+     "color": "red",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "line": "I'm the night bellboy. I've carried bags here for six years.",
+   "set": "gala",
+   "actors": [
+    "me:smile:hold"
+   ],
+   "cam": "med:me",
+   "props": [
+    {
+     "type": "box",
+     "size": 0.7,
+     "at": "hand:me"
+    }
+   ]
+  },
+  {
+   "line": "Derek, the manager, thought it was hilarious.",
+   "set": "gala",
+   "actors": [
+    "derek:laugh:laugh"
+   ],
+   "cam": "close:derek",
+   "crowd": {
+    "n": 8,
+    "mood": "laugh"
+   }
+  },
+  {
+   "line": "Maybe next year, bag boy.",
+   "set": "gala",
+   "actors": [
+    "derek:smirk:point"
+   ],
+   "cam": "face:derek",
+   "speaker": "derek"
+  },
+  {
+   "line": "The owner, Mrs. Whitlock, had signed every envelope herself.",
+   "set": "office",
+   "actors": [
+    "owner:neutral:hold"
+   ],
+   "cam": "med:owner",
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:owner"
+    }
+   ]
+  },
+  {
+   "line": "So I thought, what did I do wrong?",
+   "set": "bedroom",
+   "actors": [
+    "me:sad:sad"
+   ],
+   "cam": "close:me",
+   "night": true,
+   "pause": 0.3
+  },
+  {
+   "line": "I didn't complain. I put on my uniform, and went back to work.",
+   "set": "street",
+   "actors": [
+    "me:determined:walk"
+   ],
+   "cam": "med:me",
+   "night": true,
+   "props": [
+    {
+     "type": "box",
+     "size": 0.7,
+     "at": "hand:me"
+    }
+   ]
+  },
+  {
+   "line": "Then, on December twenty seventh, she called the whole staff together.",
+   "set": "auditorium",
+   "actors": [
+    "owner:neutral:idle"
+   ],
+   "cam": [
+    "wide",
+    "close:owner"
+   ],
+   "crowd": {
+    "n": 14,
+    "mood": "neutral"
+   },
+   "screen": {
+    "title": "THE WHITLOCK HOTEL",
+    "lines": [],
+    "headline": "EMERGENCY STAFF MEETING"
+   }
+  },
+  {
+   "line": "Eli. I gave you something. And you never answered me.",
+   "set": "auditorium",
+   "actors": [
+    "owner:sad:point"
+   ],
+   "cam": "face:owner",
+   "speaker": "owner",
+   "screen": {
+    "title": "THE WHITLOCK HOTEL",
+    "lines": [],
+    "headline": "EMERGENCY STAFF MEETING"
+   }
+  },
+  {
+   "line": "My envelope was empty, ma'am.",
+   "set": "auditorium",
+   "actors": [
+    "me:worried:shrug"
+   ],
+   "cam": "close:me",
+   "speaker": "me",
+   "crowd": {
+    "n": 8,
+    "mood": "shock"
+   }
+  },
+  {
+   "line": "The whole room went silent.",
+   "set": "auditorium",
+   "actors": [],
+   "cam": "wide",
+   "crowd": {
+    "n": 14,
+    "mood": "shock"
+   },
+   "sfx": [
+    "heartbeat@0.3"
+   ],
+   "screen": {
+    "title": "THE WHITLOCK HOTEL",
+    "lines": [],
+    "headline": "EMERGENCY STAFF MEETING"
+   }
+  },
+  {
+   "line": "He's lying! He obviously lost the letter.",
+   "set": "auditorium",
+   "actors": [
+    {
+     "id": "derek",
+     "face": "angry",
+     "pose": "point",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "me",
+     "face": "shock",
+     "pose": "idle",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "two",
+    "face:derek"
+   ],
+   "speaker": "derek"
+  },
+  {
+   "line": "Mrs. Whitlock turned around. Very slowly.",
+   "set": "auditorium",
+   "actors": [
+    "owner:determined:idle"
+   ],
+   "cam": "close:owner",
+   "push": true,
+   "fx": [
+    "dark"
+   ],
+   "sfx": [
+    "heartbeat@0.3"
+   ],
+   "pause": 0.4
+  },
+  {
+   "line": "I never said it was a letter.",
+   "set": "auditorium",
+   "actors": [
+    "owner:angry:crossed"
+   ],
+   "cam": "face:owner",
+   "speaker": "owner",
+   "fx": [
+    "shake"
+   ],
+   "sfx": [
+    "boom@0.7"
+   ],
+   "pause": 0.5
+  },
+  {
+   "line": "Derek went completely white.",
+   "set": "auditorium",
+   "actors": [
+    "derek:shock:shocked"
+   ],
+   "cam": "face:derek",
+   "crowd": {
+    "n": 8,
+    "mood": "shock"
+   },
+   "sfx": [
+    "gasp@0.3"
+   ]
+  },
+  {
+   "line": "He had opened my envelope, hoping to steal the cash. He found one page, and threw it away.",
+   "set": "office",
+   "actors": [
+    "derek:smirk:hold"
+   ],
+   "cam": [
+    "med:derek",
+    "close:derek"
+   ],
+   "night": true,
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:derek"
+    }
+   ],
+   "label": "2 DAYS EARLIER"
+  },
+  {
+   "line": "So she told me what it said.",
+   "set": "office",
+   "actors": [
+    {
+     "id": "owner",
+     "face": "smile",
+     "pose": "hold",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "me",
+     "face": "worried",
+     "pose": "idle",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": "two",
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:owner"
+    }
+   ]
+  },
+  {
+   "line": "Six years ago, a boy gave me his coat in the rain.",
+   "set": "street",
+   "actors": [
+    "owner:sad:sad"
+   ],
+   "cam": "close:owner",
+   "speaker": "owner",
+   "night": true,
+   "fx": [
+    "rain"
+   ],
+   "label": "6 YEARS AGO"
+  },
+  {
+   "line": "I remembered her. I thought she was lost.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "me",
+     "face": "smile",
+     "pose": "present",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "owner",
+     "face": "shy",
+     "pose": "idle",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": "two",
+   "night": true,
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "line": "She wasn't lost. She had just bought the hotel.",
+   "set": "gala",
+   "actors": [
+    "owner:smirk:present"
+   ],
+   "cam": "low:owner",
+   "fx": [
+    "flash"
+   ],
+   "sfx": [
+    "sparkle@0.4"
+   ]
+  },
+  {
+   "line": "I'm retiring, Eli. I have no children. The hotel is yours.",
+   "set": "office",
+   "actors": [
+    "owner:happy:present"
+   ],
+   "cam": [
+    "close:owner",
+    "face:owner"
+   ],
+   "speaker": "owner",
+   "props": [
+    {
+     "type": "key",
+     "at": "hand:owner"
+    }
+   ]
+  },
+  {
+   "line": "Twelve million dollars.",
+   "set": "office",
+   "actors": [
+    "me:shock:shocked"
+   ],
+   "cam": "face:me",
+   "money": 12000000,
+   "fx": [
+    "coins"
+   ],
+   "pause": 0.4
+  },
+  {
+   "line": "Derek ran after me in the lobby.",
+   "set": "gala",
+   "actors": [
+    {
+     "id": "derek",
+     "face": "worried",
+     "pose": "run",
+     "pos": [
+      -2,
+      -2
+     ],
+     "move": [
+      -0.5,
+      -0.5
+     ]
+    }
+   ],
+   "cam": "wide"
+  },
+  {
+   "line": "Eli! Buddy! We were always friends, right?",
+   "set": "gala",
+   "actors": [
+    {
+     "id": "derek",
+     "face": "worried",
+     "pose": "present",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "me",
+     "face": "neutral",
+     "pose": "idle",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "two",
+    "face:derek"
+   ],
+   "speaker": "derek"
+  },
+  {
+   "line": "I smiled, and handed him an envelope.",
+   "set": "gala",
+   "actors": [
+    "me:smirk:hold"
+   ],
+   "cam": "close:me",
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:me"
+    }
+   ]
+  },
+  {
+   "line": "It was empty.",
+   "set": "gala",
+   "actors": [
+    "derek:cry:hold"
+   ],
+   "cam": "med:derek",
+   "props": [
+    {
+     "type": "envelope",
+     "at": "hand:derek"
+    }
+   ],
+   "label": "THE END",
+   "sfx": [
+    "fail@0.4"
+   ],
+   "pause": 0.5
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "sha": "d7c00ae3095f9600",
+ "scores": {
+  "richness": 8,
+  "same_look": 8,
+  "characters": 8,
+  "readable": 8,
+  "light": 8
+ },
+ "issues": [
+  {
+   "at": "01_restaurant",
+   "problem": "The pink-dress woman's standing skirt goes through her dinner chair (reported by the artist; not visible in any still, because she is outside the right edge here). She only sits in the background before line 11, so a viewer would hardly notice, but a wider or turned camera in line 1 would show it.",
+   "fix": "Give her the same seated lap and shins that grandma now has: in who(), extend the gran branch to fiancee, in #ff8fb8. Until then keep her chair and legs out of frame or behind the table.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "01_restaurant",
+   "problem": "The lower 40% is empty floor and the woman of the couple is outside the frame, although the plan wants the couple seen small in line 1.",
+   "fix": "Move closer and aim lower so the table group fills about 0.15 to 0.56 of the height. If the camera turns right to include her, fix her skirt first.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "01_restaurant",
+   "problem": "There are two forks: one in your hand and one on the cloth beside the plate.",
+   "fix": "Call rest() with fork: 0 in every shot where you hold the fork.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "05_restaurant_court",
+   "problem": "The lower half is empty floor, the people are small, you are cut by the left edge and the jury is not in the picture. Dad's other hand is in plain view with no bucket, which the plan forbids in court.",
+   "fix": "Move closer with the jury's shoulders along the bottom edge and you fully in or out. Show the ice bucket with dad's hand in it, or keep that arm out of frame until line 18's wide shot.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "28_bus_window",
+   "problem": "The hands are now clear and separate, but nothing in the still says bus: only a dark strip and faces.",
+   "fix": "Let the cream side with its row of windows slide in and brake for at least 0.5 s before the faces come to the glass, from a little further back.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "10_plate_glow",
+   "problem": "The board is cut off at the right edge and reads DO NO / TOUC.",
+   "fix": "Move the camera about 0.15 m to the right or pull back so the whole board is in the frame.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "07_plate_kit",
+   "problem": "Your eyes are cut off at the top and the finger on the rim is hard to see. This is the touch in the first line.",
+   "fix": "Film lower and more from the side so the finger landing on the rim is clear, and frame below the chin or with the whole face.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "20_costume_proposal",
+   "problem": "The coat now reads as a coat, but its hem covers most of the ring box.",
+   "fix": "Move the camera or his hands about 0.15 m so the open ring box is clear of the coat.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "26_small_girl",
+   "problem": "Her head is bent so far that her mouth is hidden, and her brows look angry.",
+   "fix": "For her line lift the head until the mouth shows, level the brows and raise the crayon.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "23_small_photos",
+   "problem": "The shirt now reads clearly as clothing, but its bottom edge ends just above the frame, so the body floats slightly.",
+   "fix": "Lower the figure or crop the camera slightly so the shirt runs behind the bottom of the frame.",
+   "stage": "animation",
+   "must_fix": false
+  }
+ ],
+ "summary": "All four must-fix faults are gone: the people in the photos and newspaper are clearly dressed, the coat looks like cloth, the hands at the window are separate, and grandma sits properly on her chair. The scenes are ready to animate at the level of the approved video, but several cameras need tightening, and the pink skirt through the chair is not visible in any still."
+}

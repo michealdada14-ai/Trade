@@ -1,0 +1,37 @@
+{
+  "title": "I ran for class president with a $5 budget… against a kid who spent $3,000",
+  "hook": "He spent $3,000 on his campaign. I had $5",
+  "music": "upbeat",
+  "bpm": 120,
+  "school": { "letter": "M", "color": "#2a4a8a", "name": "MAPLEWOOD HIGH", "trim": "#d84a4a" },
+  "cast": {
+    "me":     { "hair": "afro", "hairColor": "#141414", "eyeColor": "#5a3b1c", "skin": "#6e4428", "outfit": "tshirt", "color": "#d84a4a" },
+    "trent":  { "hair": "slick", "hairColor": "#d9b25f", "eyeColor": "#3b6aa8", "skin": "#f3d2b3", "outfit": "suit", "color": "#1d2a4a", "tie": "#d84a4a", "voice": "am_liam" },
+    "maya":   { "hair": "curly", "hairColor": "#5a3518", "skin": "#c68a5f", "skirt": true, "glasses": true, "voice": "af_jessica" },
+    "teach":  { "hair": "bob", "hairColor": "#8a8a8a", "skin": "#f1cfae", "outfit": "suit", "color": "#3a5a3a", "glasses": true, "voice": "af_sarah" }
+  },
+  "beats": [
+    { "line": "Trent Whitmore has been class president three years in a row.", "set": "auditorium", "actors": ["trent:smirk:cheer"], "crowd": {"n": 12, "mood": "happy"}, "cam": ["wide", "close:trent"] },
+    { "line": "This year, he hired a professional photographer for his posters.", "set": "hallway", "actors": ["trent:smirk:present"], "props": [{"type": "sign", "text": "VOTE TRENT"}], "cam": ["prop:0", "close:trent"], "popups": [{"text": "$3,000 CAMPAIGN", "target": "trent", "color": "gold", "size": 80, "at": 0.5}] },
+    { "line": "Free pizza every Friday. Custom hoodies. A drone with his face on it.", "set": "courtyard", "actors": ["trent:excited:point"], "props": [{"type": "pizza", "at": "table"}], "crowd": {"n": 12, "mood": "happy"}, "cam": ["prop:0", "wide"], "fx": ["confetti"] },
+    { "line": "I signed up the day before the deadline. With five dollars.", "set": "office", "actors": ["me:determined:hold"], "props": [{"type": "bill", "at": "hand:me"}], "cam": "close:me", "money": 5 },
+    { "line": "Five bucks? You can't even afford a poster.", "set": "hallway", "speaker": "trent", "actors": ["trent:laugh:point"], "crowd": {"n": 10, "mood": "laugh"}, "cam": "face:trent", "sfx": ["fail@0.6"] },
+    { "line": "He was right. So I didn't make posters.", "set": "hallway", "actors": ["me:smirk:crossed"], "cam": "face:me", "pause": 0.3 },
+    { "line": "I bought a notebook. And I asked every student one question.", "set": "hallway", "actors": ["me:happy:hold"], "props": [{"type": "card", "at": "hand:me", "text": "WHAT WOULD YOU FIX?"}], "cam": ["prop:0", "close:me"], "money": 2 },
+    { "line": "What's one thing you'd fix about this school?", "set": "courtyard", "speaker": "me", "actors": ["me:smile:present"], "crowd": {"n": 8, "mood": "neutral"}, "cam": "face:me" },
+    { "line": "Broken water fountains. Cold lunches. No hot water in the gym showers.", "set": "courtyard", "actors": ["maya:angry:counting"], "crowd": {"n": 10, "mood": "angry"}, "cam": ["close:maya", "wide"] },
+    { "line": "I talked to four hundred and twelve students. In two weeks.", "set": "hallway", "actors": ["me:sleepy:walk"], "crowd": {"n": 14, "mood": "happy"}, "cam": "wide", "popups": [{"text": "412 STUDENTS", "color": "green", "size": 100, "at": 0.5}], "label": "2 WEEKS" },
+    { "line": "Then I spent my last three dollars on tape. And fixed what I could.", "set": "hallway", "actors": ["me:determined:kneel"], "cam": "med:me", "money": 0, "moneySfx": "fail" },
+    { "line": "Debate day. Trent went first.", "set": "auditorium", "actors": ["trent:smirk:present"], "crowd": {"n": 14, "mood": "neutral"}, "cam": ["wide", "close:trent"], "label": "DEBATE DAY" },
+    { "line": "If you vote for me, there's a pool party. At my house.", "set": "auditorium", "speaker": "trent", "actors": ["trent:excited:cheer"], "crowd": {"n": 14, "mood": "happy"}, "cam": "face:trent", "fx": ["confetti"] },
+    { "line": "The crowd went wild. Then it was my turn.", "set": "auditorium", "actors": ["me:worried:hold"], "props": [{"type": "card", "at": "hand:me", "text": "412 ANSWERS"}], "cam": "face:me", "sfx": ["heartbeat@0.3"] },
+    { "line": "I didn't promise a party. I just read your answers. Out loud. One by one.", "set": "auditorium", "actors": ["me:determined:present"], "crowd": {"n": 14, "mood": "shock"}, "cam": ["close:me", "wide"] },
+    { "line": "Then I asked Trent, what's the number one problem at this school?", "set": "auditorium", "speaker": "me", "actors": ["me:smirk:point"], "cam": "face:me", "push": true },
+    { "line": "He didn't know.", "set": "auditorium", "actors": ["trent:worried:shrug"], "cam": "face:trent", "fx": ["redflash"], "sfx": ["fail@0.4"], "pause": 0.5 },
+    { "line": "The vote was the next day.", "set": "office", "actors": ["teach:neutral:hold"], "props": [{"type": "envelope", "at": "hand:teach"}], "cam": "close:teach", "label": "ELECTION DAY" },
+    { "line": "With seventy-one percent of the vote. The new class president is.", "set": "auditorium", "speaker": "teach", "actors": ["teach:smile:hold"], "cam": "face:teach", "sfx": ["heartbeat@0.4"] },
+    { "line": "Me.", "set": "auditorium", "actors": ["me:excited:celebrate"], "crowd": {"n": 14, "mood": "happy"}, "cam": "low:me", "fx": ["confetti", "flash"], "popups": [{"text": "71%", "target": "me", "color": "green", "size": 130, "at": 0.3}] },
+    { "line": "Week one, I fixed the water fountains. Week two, the gym showers.", "set": "hallway", "actors": ["me:happy:present"], "crowd": {"n": 10, "mood": "happy"}, "cam": "close:me" },
+    { "line": "And Trent? He joined my team. Turns out, he's really good at fundraising.", "set": "courtyard", "actors": ["trent:happy:cheer", "me:smirk:crossed"], "cam": "two", "money": 3000, "moneySfx": "cash", "label": "THE END" }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+ "sha": "0606a6d334a14b36",
+ "scores": {
+  "richness": 8,
+  "same_look": 8,
+  "characters": 8,
+  "readable": 8,
+  "light": 8
+ },
+ "issues": [
+  {
+   "at": "24_bed_ice",
+   "problem": "Fixed: no shoes through the blanket, and the blanket reaches your chin. The legs are only hidden in this still, because who() switches them back on every time it is called.",
+   "fix": "In the finished bed shot, hide the legs again after every who() call, as in the still.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "21_grape_guy",
+   "problem": "Fixed: the forearm now runs outside the crate and the hand holds its end. Close up, the fingertips sink slightly into the lower slats.",
+   "fix": "Move the hand about 0.02 outward if the pose is touched anyway.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "06_ice_bag, 22_hand, 26_hang_night",
+   "problem": "The white strip is gone. What is left is a pale jagged patch on your wrist where the clear bag film cuts through the forearm. Small, but clear in 22 and 26 at full size.",
+   "fix": "Move the HUG forearms about 0.03 outward, or make the film narrower at arm height, so it stays behind the arm.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "01_home, 28_frame_end",
+   "problem": "Mom now clearly points, the same way in both. The hand is a fist, with no finger out.",
+   "fix": "If the hand allows it, stretch the index finger. Otherwise give the arm a small jab on her line.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "24_bed_ice",
+   "problem": "The bag lies on top of the blanket instead of being tucked in.",
+   "fix": "Pull the blanket over the lower third of the bag.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "19_wedding",
+   "problem": "The priest's and the groom's dark legs still overlap in a tangle.",
+   "fix": "Pull the priest's feet in under him, or move him 0.15 towards the bride.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "19_wedding",
+   "problem": "The heads stop just short of the table top.",
+   "fix": "Raise the three until hair and cap touch the wood, above all in the priest's close-up.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "20_guests",
+   "problem": "The folded arms work. The guests on both sides are cut by the frame, and the right one covers part of Mom.",
+   "fix": "Pull the camera back, or move the right guest 0.2 outward.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "12_neighbor_august",
+   "problem": "The mailbox covers the woman's chin.",
+   "fix": "Move the camera or her 0.15 to the left so the whole face is clear.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "26_hang_night",
+   "problem": "The neighbor's head is still hidden behind your party hat in the first picture of him in the air.",
+   "fix": "Move the camera or him to the right until his whole face is clear. This has to be right in the finished shot, because it is his reveal.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "09_mom_couch",
+   "problem": "The neighbor's hand covers half of Mom's face.",
+   "fix": "Shift the camera sideways, or let the couch pass 0.4 further along.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "11_neighbor_sip",
+   "problem": "The mug is in front of his eye, not at his mustache.",
+   "fix": "End the sip with the rim at the mustache and both eyes clear.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "14_throne",
+   "problem": "The steak covers part of your face, and the grape guy's hands rub the air above the socks.",
+   "fix": "Hold the steak beside the crown and lower his hands onto the yellow socks.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "18_medal",
+   "problem": "A little crowded at the right edge.",
+   "fix": "Move the camera so the mailbox is out of the frame.",
+   "stage": "animation",
+   "must_fix": false
+  }
+ ],
+ "summary": "Ready to animate: the bed picture is clean now, the grape guy holds the crate from outside, and no other picture got worse. What is left is small: a pale patch on your wrist by the ice bag, Mom pointing with a fist, and some camera angles for the animator."
+}

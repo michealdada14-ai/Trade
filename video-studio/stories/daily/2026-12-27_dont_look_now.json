@@ -1,0 +1,152 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "lead": "black",
+ "module": "dont_look_now",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Your friend said don't look now, so you looked",
+ "takes": 2,
+ "post": {
+  "caption": "Be honest, you look straight away \ud83d\udc40",
+  "hashtags": "#funny #storytime #restaurant #friends #relatable #animation #dontlook"
+ },
+ "beats": [
+  {
+   "line": "Your friend leans over your fries, and goes, \"Don't look now.\" So you look."
+  },
+  {
+   "line": "Because the second somebody says don't, your neck belongs to them."
+  },
+  {
+   "line": "You whip round so fast your chair squeals.",
+   "sfx": [
+    "whoosh@=whip*0.4"
+   ]
+  },
+  {
+   "line": "It's a bald guy. Eating soup. That's fucking it."
+  },
+  {
+   "line": "So the waiter stares, and walks into a wall with six plates.",
+   "sfx": [
+    "boom@=wall"
+   ]
+  },
+  {
+   "line": "Your friend goes, \"I said don't look!\" So the whole damn restaurant looks."
+  },
+  {
+   "line": "Grandma drags her chair over, and points."
+  },
+  {
+   "line": "The bald guy turns round. Everybody studies the fucking ceiling."
+  },
+  {
+   "line": "A woman outside sees that, and squashes her face on the window.",
+   "sfx": [
+    "pop@=presses"
+   ]
+  },
+  {
+   "line": "By three o'clock there's a line round the block. Some asshole's selling binoculars.",
+   "sfx": [
+    "cash@=binoculars"
+   ]
+  },
+  {
+   "line": "A news helicopter hovers over his soup.",
+   "sfx": [
+    "whoosh@=helicopter*0.5"
+   ]
+  },
+  {
+   "line": "The reporter can't say who he is, because nobody fucking knows."
+  },
+  {
+   "line": "So they guess. By Friday he's a prince."
+  },
+  {
+   "line": "By Sunday there's a gold statue of him, spoon and all.",
+   "sfx": [
+    "sparkle@=statue*0.6"
+   ]
+  },
+  {
+   "line": "They carry him through the street on your table. Your fries go with him, and you chase them."
+  },
+  {
+   "line": "The president bows, and hands him the keys to the country.",
+   "sfx": [
+    "ding@=keys"
+   ]
+  },
+  {
+   "line": "The poor bastard's crying. He only came in for soup."
+  },
+  {
+   "line": "And you're standing there, holding your empty plate.",
+   "quiet": true
+  },
+  {
+   "line": "You never found out why you were looking.",
+   "quiet": true
+  },
+  {
+   "line": "So you turn to your friend, and go, \"Dude. What was it?\"",
+   "quiet": true,
+   "pause": 0.35,
+   "sfx": [
+    "heartbeat@=turn"
+   ]
+  },
+  {
+   "line": "And he's got your last fry in his mouth.",
+   "quiet": true,
+   "pause": 0.35,
+   "sfx": [
+    "boom@=fry+0.1"
+   ]
+  },
+  {
+   "line": "He goes, \"Nothing. I wanted a fry.\"",
+   "quiet": true,
+   "calm": true
+  }
+ ],
+ "hot": [
+  "look",
+  "whip",
+  "neck",
+  "screams",
+  "bald",
+  "soup",
+  "staring",
+  "wall",
+  "restaurant",
+  "grandma",
+  "glasses",
+  "ceiling",
+  "window",
+  "binoculars",
+  "helicopter",
+  "nobody",
+  "prince",
+  "statue",
+  "table",
+  "president",
+  "keys",
+  "crying",
+  "why",
+  "friend",
+  "fry",
+  "nothing"
+ ]
+}

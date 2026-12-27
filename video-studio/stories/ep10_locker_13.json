@@ -1,0 +1,38 @@
+{
+  "title": "Nobody at my school is allowed to open Locker 13… I opened it",
+  "hook": "Nobody at my school is allowed to open Locker 13… I did",
+  "music": "mystery",
+  "bpm": 88,
+  "school": { "letter": "G", "color": "#24323a", "name": "GREYMOOR HIGH", "trim": "#b8c4cc" },
+  "cast": {
+    "me":     { "hair": "slick", "hairColor": "#141414", "eyeColor": "#7fb0e0", "skin": "#f1cfae", "outfit": "hoodie", "color": "#5a1f2a" },
+    "ellie":  { "hair": "ponytail", "hairColor": "#d9b25f", "eyeColor": "#3f8a5a", "skin": "#f7dcc6", "skirt": true, "voice": "af_sky" },
+    "walt":   { "hair": "buzz", "hairColor": "#cfcfcf", "eyeColor": "#5a3b1c", "skin": "#c68a5f", "outfit": "coverall", "color": "#3a4a5a", "patch": "WALT", "voice": "am_onyx" }
+  },
+  "beats": [
+    { "line": "At Greymoor High, there's one rule every student knows.", "set": "hallway", "night": true, "actors": [], "crowd": {"n": 8, "mood": "neutral"}, "cam": "wide", "fx": ["dark"] },
+    { "line": "Never open Locker thirteen.", "set": "hallway", "night": true, "actors": [], "props": [{"type": "locker", "number": "13", "x": 0, "z": 0}], "cam": "prop:0", "push": true, "sfx": ["heartbeat@0.3"] },
+    { "line": "It's been chained shut for twenty years. Nobody knows why.", "set": "hallway", "night": true, "actors": ["ellie:worried"], "props": [{"type": "locker", "number": "13", "x": 2.4, "z": -1.5}], "cam": ["med:ellie", "prop:0"] },
+    { "line": "So obviously, my friend Ellie dared me to open it.", "set": "hallway", "actors": ["ellie:smirk:point", "me:worried"], "crowd": {"n": 6, "mood": "laugh"}, "cam": ["two", "face:ellie"] },
+    { "line": "Fifty bucks says you won't.", "set": "hallway", "speaker": "ellie", "actors": ["ellie:smirk:crossed"], "cam": "face:ellie", "popups": [{"text": "$50 BET", "target": "ellie", "at": 0.5}] },
+    { "line": "After school, when the halls were empty, I brought bolt cutters.", "set": "hallway", "night": true, "actors": [{"id": "me", "face": "determined", "pose": "hold", "pos": [1.6, 1.3], "rot": 200}], "props": [{"type": "locker", "number": "13", "x": 0, "z": -0.6}], "cam": "prop:0", "label": "6:00 PM", "fx": ["dark"] },
+    { "line": "The chain snapped. The door creaked open.", "set": "hallway", "night": true, "actors": [], "props": [{"type": "locker", "number": "13", "x": 0, "z": 0}], "cam": "prop:0", "fx": ["shake", "flash"], "sfx": ["boom@0.2", "gasp@0.7"] },
+    { "line": "Inside was an old backpack. And a stack of letters.", "set": "hallway", "night": true, "actors": ["me:shock:shocked"], "props": [{"type": "chest", "at": "table", "scale": 0.6}, {"type": "envelope", "at": "table", "x": 0.8}], "cam": ["prop:0", "face:me"] },
+    { "line": "Every letter was addressed to the same person. Walter.", "set": "hallway", "night": true, "actors": ["me:worried:hold"], "props": [{"type": "envelope", "at": "hand:me"}], "cam": "close:me", "pause": 0.35 },
+    { "line": "The only Walter I knew, was our night janitor.", "set": "hallway", "night": true, "actors": ["walt:neutral:idle"], "cam": "med:walt", "fx": ["dark"] },
+    { "line": "And he was standing right behind me.", "set": "hallway", "night": true, "actors": [{"id": "walt", "face": "angry", "pos": [0, -0.5]}, {"id": "me", "face": "shock", "pose": "shocked", "pos": [0, 2.4], "rot": 180}], "cam": "ots:me>walt", "fx": ["shake", "redflash"], "sfx": ["boom@0.1"] },
+    { "line": "Where did you get those?", "set": "hallway", "night": true, "speaker": "walt", "actors": ["walt:angry:point"], "cam": "face:walt", "push": true },
+    { "line": "I thought I was in huge trouble. But then, his eyes filled with tears.", "set": "hallway", "night": true, "actors": ["walt:cry:sad"], "cam": "face:walt" },
+    { "line": "Twenty years ago, Walter was a student here. Locker thirteen was his.", "set": "hallway", "actors": ["walt:sad:idle"], "cam": "close:walt", "label": "20 YEARS AGO" },
+    { "line": "The letters were from his best friend, Danny. Danny moved away, and they lost touch.", "set": "hallway", "actors": ["walt:sad:hold"], "props": [{"type": "envelope", "at": "hand:walt"}], "cam": "close:walt" },
+    { "line": "Walter was too heartbroken to read them. So he chained the locker. And never left the school.", "set": "hallway", "night": true, "actors": ["walt:cry:sad"], "cam": "face:walt", "pause": 0.4 },
+    { "line": "So we read the last letter together.", "set": "office", "actors": ["walt:worried:hold", "me:worried"], "props": [{"type": "envelope", "at": "hand:walt"}], "cam": ["two", "face:walt"] },
+    { "line": "It had a phone number in it.", "set": "office", "actors": [], "props": [{"type": "envelope", "at": "table"}], "cam": "prop:0", "push": true, "sfx": ["sparkle@0.4"] },
+    { "line": "I dialed it on my phone. It rang. Once. Twice.", "set": "office", "actors": ["me:worried:phone"], "props": [{"type": "phone", "at": "hand:me"}], "cam": "close:me", "sfx": ["ding@0.4", "ding@0.8"] },
+    { "line": "Then a man answered. Hello? This is Danny.", "set": "office", "actors": ["walt:shock:shocked"], "cam": "face:walt", "fx": ["flash"], "bubble": {"text": "Hello? This is Danny.", "from": "Call connected"} },
+    { "line": "Walter dropped to his knees and cried.", "set": "office", "actors": ["walt:cry:kneel"], "cam": "med:walt" },
+    { "line": "One week later, Danny flew across the country to see him.", "set": "street", "rain": false, "actors": ["walt:happy:cheer"], "cam": "close:walt", "label": "1 WEEK LATER", "fx": ["confetti"] },
+    { "line": "Locker thirteen isn't chained anymore. Now it's full of new letters.", "set": "hallway", "actors": ["me:smile"], "props": [{"type": "locker", "number": "13", "rusty": false, "x": 2.4, "z": -1.5}], "cam": ["prop:0", "close:me"] },
+    { "line": "And Ellie still owes me fifty bucks.", "set": "hallway", "actors": ["me:smirk:point", "ellie:laugh:laugh"], "cam": "two", "label": "THE END" }
+  ]
+}

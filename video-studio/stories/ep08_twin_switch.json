@@ -1,0 +1,38 @@
+{
+  "title": "My twin and I switched lives for one day… and I found out his secret",
+  "hook": "My twin and I switched lives for one day… and I found his secret",
+  "music": "mystery",
+  "school": { "letter": "E", "color": "#3a2a5a", "name": "EASTGATE ACADEMY", "trim": "#d8c27a" },
+  "cast": {
+    "me":    { "hair": "spiky", "hairColor": "#2b1b12", "eyeColor": "#3b6aa8", "skin": "#f1cfae", "outfit": "hoodie", "color": "#4a6a3a" },
+    "max":   { "hair": "slick", "hairColor": "#2b1b12", "eyeColor": "#3b6aa8", "skin": "#f1cfae", "voice": "am_liam" },
+    "coach": { "hair": "buzz", "hairColor": "#3a2a1e", "skin": "#c68a5f", "outfit": "tshirt", "color": "#c0392b", "hat": "cap", "hatColor": "#1a1a1a", "voice": "am_onyx" },
+    "lily":  { "hair": "long", "hairColor": "#d9b25f", "eyeColor": "#3f8a5a", "skin": "#f7dcc6", "skirt": true }
+  },
+  "beats": [
+    { "line": "My twin brother Max goes to the rich academy across town. I go to the public school.", "set": "street", "rain": false, "actors": ["max:smirk:crossed", "me:neutral"], "cam": ["two", "close:max"] },
+    { "line": "Same face. Completely different lives.", "set": "street", "rain": false, "actors": ["max:smirk", "me:sad"], "cam": "two", "push": true },
+    { "line": "So when he asked to switch places for one day, I said yes.", "set": "bedroom", "actors": ["max:excited:present", "me:smile:idle"], "props": [{"type": "card", "at": "hand:max"}], "cam": ["two", "close:max"] },
+    { "line": "He gave me his uniform, his phone, and his black card.", "set": "bedroom", "actors": ["me:shock:hold"], "props": [{"type": "card", "at": "hand:me"}], "cam": ["close:me", "face:me"], "sfx": ["sparkle@0.4"] },
+    { "line": "At Eastgate Academy, people actually waved at me.", "set": "hallway", "actors": [{"id": "lily", "face": "happy", "pose": "wave", "pos": [2, 0]}, {"id": "me", "face": "shy", "pos": [-1.5, 0]}], "crowd": {"n": 10, "mood": "happy"}, "cam": ["wide", "close:lily"], "label": "EASTGATE ACADEMY" },
+    { "line": "Lunch was sushi. The library had a coffee bar.", "set": "gala", "actors": ["me:excited:cheer"], "crowd": {"n": 10, "mood": "happy"}, "cam": ["wide", "close:me"] },
+    { "line": "I thought my brother had the perfect life.", "set": "courtyard", "actors": ["me:happy:idle"], "cam": "close:me" },
+    { "line": "Until the coach pulled me aside.", "set": "office", "actors": [{"id": "coach", "face": "angry", "pose": "crossed", "pos": "desk"}, {"id": "me", "face": "worried", "pos": [-1, 0], "facing": "coach"}], "cam": ["wide", "close:coach"], "fx": ["dark"] },
+    { "line": "Last warning, Max. One more missed practice and your scholarship is gone.", "set": "office", "speaker": "coach", "actors": [{"id": "coach", "face": "angry", "pose": "point", "pos": "desk"}], "cam": "face:coach" },
+    { "line": "Scholarship? Max told everyone we got rich.", "set": "office", "actors": ["me:shock:shocked"], "cam": "face:me", "push": true, "sfx": ["boom@0.3"] },
+    { "line": "I opened his phone. Forty unread messages, from the school office.", "set": "hallway", "actors": ["me:worried:phone"], "props": [{"type": "phone", "at": "hand:me", "screen": "#ff3b3b"}], "cam": "close:me", "bubble": {"text": "Tuition payment overdue. Final notice.", "from": "Eastgate Office"} },
+    { "line": "The black card had a balance of zero.", "set": "hallway", "actors": [], "props": [{"type": "card", "at": "table", "scale": 2}], "cam": "prop:0", "money": 0, "popups": [{"text": "$0", "target": "prop0", "color": "red", "at": 0.5}] },
+    { "line": "Max wasn't rich. He was drowning.", "set": "hallway", "actors": ["me:sad:sad"], "cam": "face:me", "pause": 0.4 },
+    { "line": "He worked three jobs at night, to pay for the uniform and the lie.", "set": "street", "actors": ["max:sleepy:hold"], "props": [{"type": "box", "at": "hand:max"}], "cam": ["med:max", "face:max"], "label": "11:00 PM" },
+    { "line": "That night, I found him asleep at a bus stop, in a delivery jacket.", "set": "street", "actors": ["max:sleepy:sad"], "cam": "close:max" },
+    { "line": "I said, why didn't you tell me?", "set": "street", "actors": ["me:cry"], "cam": "face:me" },
+    { "line": "Because you always looked up to me. I couldn't let you see me fail.", "set": "street", "speaker": "max", "actors": ["max:cry:sad"], "cam": "face:max", "push": true },
+    { "line": "So the next day, we made a plan. Together.", "set": "bedroom", "actors": ["me:determined:point", "max:determined:crossed"], "props": [{"type": "laptop", "at": "table"}], "cam": ["two", "prop:0"], "label": "NEXT DAY" },
+    { "line": "We'd switch every other day. He'd sleep. I'd go to practice.", "set": "courtyard", "actors": ["me:determined:run"], "cam": "med:me" },
+    { "line": "Nobody noticed. Not even the coach.", "set": "courtyard", "actors": ["coach:smile:present"], "cam": "close:coach" },
+    { "line": "Three weeks later, Max scored the winning goal in the championship.", "set": "auditorium", "actors": ["max:excited:cheer"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["wide", "close:max"], "label": "CHAMPIONSHIP", "fx": ["confetti"] },
+    { "line": "A college scout was watching. Full scholarship. Tuition paid.", "set": "auditorium", "actors": ["max:shock:hold"], "props": [{"type": "envelope", "at": "hand:max"}], "cam": "face:max", "money": 240000, "fx": ["coins"], "popups": [{"text": "FULL SCHOLARSHIP", "target": "max", "color": "green", "size": 76, "at": 0.4}] },
+    { "line": "But here's the part nobody knows.", "set": "auditorium", "actors": ["me:smirk"], "cam": "face:me", "pause": 0.35 },
+    { "line": "That goal? That was me.", "set": "auditorium", "actors": ["me:smirk:point"], "cam": "face:me", "push": true, "fx": ["flash"], "label": "PART 2?" }
+  ]
+}

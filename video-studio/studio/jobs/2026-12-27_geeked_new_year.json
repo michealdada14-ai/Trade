@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-27_geeked_new_year",
+ "slug": "geeked_new_year",
+ "title": "You're so geeked at the supermarket on New Year's Eve",
+ "state": "making",
+ "true_story": false,
+ "idea": null,
+ "request": null,
+ "created": "2026-12-27T17:50:50+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 3,
+   "seconds": 0,
+   "tokens": 0,
+   "measured": {
+    "lines": 23,
+    "words": 261,
+    "swears": 6,
+    "you": 25,
+    "first_line_words": 15
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0,
+   "seconds": 1837
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T18:27:18+00:00"
+}

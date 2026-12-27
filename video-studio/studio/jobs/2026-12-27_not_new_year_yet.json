@@ -1,0 +1,73 @@
+{
+ "id": "2026-12-27_not_new_year_yet",
+ "slug": "not_new_year_yet",
+ "title": "It isn't the new year till somebody says it to you",
+ "state": "making",
+ "true_story": false,
+ "idea": "not_new_year_yet",
+ "request": null,
+ "created": "2026-12-27T16:58:35+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 94,
+   "tokens": 49604,
+   "measured": {
+    "lines": 22,
+    "words": 297,
+    "swears": 7,
+    "you": 28,
+    "first_line_words": 17
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "passed",
+   "tries": 2,
+   "seconds": 3999,
+   "tokens": 0,
+   "measured": {
+    "seconds": 58.715,
+    "words_per_second": 4.15,
+    "silence": 0.127,
+    "melody": 3.6,
+    "misheard": [
+     "in"
+    ],
+    "extra_words": 0
+   },
+   "why": []
+  },
+  "build": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 18,
+   "tokens": 0,
+   "measured": {
+    "scenes": 21,
+    "code_kb": 27,
+    "pictures_checked": 117,
+    "seconds_per_shot": 0.85,
+    "brightness": 120
+   },
+   "why": []
+  },
+  "edit": {
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T18:25:57+00:00",
+   "t0": 1798395957.685037
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T18:25:57+00:00"
+}

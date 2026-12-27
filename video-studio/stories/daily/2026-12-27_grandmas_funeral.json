@@ -1,0 +1,192 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "grandmas_funeral",
+ "title": "He killed off his grandma to get a Friday off",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "post": {
+  "caption": "Never lie to a boss who cares 😭 Who's paying Grandma?",
+  "hashtags": "#funny #storytime #work #boss #grandma #animation #relatable"
+ },
+ "cast": {},
+ "beats": [
+  {
+   "line": "This dumbass killed off his own grandma, just to get a Friday off.",
+   "cue": "energetic, in disbelief",
+   "sfx": [
+    "boom@=grandma"
+   ]
+  },
+  {
+   "line": "He calls his boss, and goes, \"I can't come in. My grandma died.\"",
+   "cue": "quick; fake sad on the quote",
+   "sfx": [
+    "chime@0"
+   ]
+  },
+  {
+   "line": "Meanwhile, Grandma's right there. Eating soup!",
+   "cue": "dry, flat",
+   "quiet": true,
+   "sfx": [
+    "ding@=soup"
+   ]
+  },
+  {
+   "line": "And it actually works! Until his boss says, \"I'm so sorry. What time's the funeral?\"",
+   "cue": "fast, then warm and sincere",
+   "pause": 0.35,
+   "sfx": [
+    "pop@=works"
+   ]
+  },
+  {
+   "line": "Josh goes, \"The what?\"",
+   "cue": "tiny, horrified",
+   "quiet": true,
+   "pause": 0.05,
+   "sfx": [
+    "heartbeat@0.1"
+   ]
+  },
+  {
+   "line": "So this idiot buys a coffin.",
+   "cue": "reasonable, then deadpan",
+   "sfx": [
+    "boom@=coffin"
+   ]
+  },
+  {
+   "line": "He offers Grandma forty bucks to lie in it. She says, \"Make it fifty. And I'm out by four, I've got bingo.\"",
+   "cue": "quick; Grandma is all business",
+   "sfx": [
+    "cash@=fifty",
+    "ding@=bingo"
+   ]
+  },
+  {
+   "line": "Friday comes. He's expecting one guy.",
+   "cue": "calm before it goes wrong",
+   "rate": 0.96
+  },
+  {
+   "line": "And his boss brings the whole fucking office!",
+   "cue": "hit 'whole'",
+   "sfx": [
+    "crash@=whole",
+    "boom@=whole"
+   ]
+  },
+  {
+   "line": "There's flowers, there's a choir. Janet from accounting is on the floor, bawling. She never even met her!",
+   "cue": "building, then outraged",
+   "rate": 1.06,
+   "sfx": [
+    "punch@=floor",
+    "punch@=bawling+0.25"
+   ]
+  },
+  {
+   "line": "But Grandma? Not a twitch.",
+   "cue": "proud"
+  },
+  {
+   "line": "Then the boss gets up to say a few words. And oh my god, he does not stop.",
+   "cue": "ominous",
+   "sfx": [
+    "whoosh@=not"
+   ]
+  },
+  {
+   "line": "By three thirty, he's crying. By three forty five, he's singing!",
+   "cue": "clipped, each one worse",
+   "sfx": [
+    "ding@0",
+    "ding@=forty"
+   ]
+  },
+  {
+   "line": "And Josh is staring at the damn clock.",
+   "cue": "tense",
+   "pause": 0.3,
+   "sfx": [
+    "heartbeat@=staring"
+   ]
+  },
+  {
+   "line": "Four o'clock.",
+   "cue": "quiet, slow",
+   "rate": 0.9,
+   "quiet": true,
+   "pause": 0.35,
+   "sfx": [
+    "chime@0.35"
+   ]
+  },
+  {
+   "line": "Grandma sits up.",
+   "cue": "quieter",
+   "rate": 0.9,
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "And she goes, \"Lovely speech, sweetheart. But I've got bingo.\"",
+   "cue": "sweet as anything",
+   "quiet": true,
+   "pause": 0.3
+  },
+  {
+   "line": "Everybody loses their shit! The priest goes straight out the window.",
+   "cue": "explosive, fast",
+   "rate": 1.06,
+   "sfx": [
+    "boom@0",
+    "whoosh@=straight",
+    "crash@=window"
+   ]
+  },
+  {
+   "line": "And Josh, this absolute genius, yells, \"It's a miracle!\"",
+   "cue": "sarcastic",
+   "sfx": [
+    "sparkle@=miracle"
+   ]
+  },
+  {
+   "line": "Grandma goes, \"Miracle, my ass! You owe me fifty bucks.\"",
+   "cue": "flat, deadly",
+   "pause": 0.3,
+   "sfx": [
+    "boom@=ass",
+    "cash@=fifty"
+   ]
+  },
+  {
+   "line": "So yeah, Josh got his Friday off. All of them, actually.",
+   "cue": "dry",
+   "sfx": [
+    "fail@=all"
+   ]
+  },
+  {
+   "line": "His boss needed somebody who shows up, shuts up, and leaves at four.",
+   "cue": "set up the last line"
+  },
+  {
+   "line": "Grandma starts Monday.",
+   "cue": "land it, no rush",
+   "sfx": [
+    "boom@=monday"
+   ]
+  }
+ ],
+ "rest": 0.85,
+ "engine": "chat",
+ "takes": 4
+}

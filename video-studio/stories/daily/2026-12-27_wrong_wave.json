@@ -1,0 +1,136 @@
+{
+ "style": "lowpoly",
+ "module": "wrong_wave",
+ "title": "He waved at the wrong person. Now he lives in Norway.",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "upbeat",
+ "bpm": 116,
+ "tail": 1.4,
+ "post": {
+  "caption": "Have you ever waved at the wrong person? 😭",
+  "hashtags": "#funny #storytime #awkward #embarrassing #norway #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "This man lives in Norway, because he waved at the wrong person.",
+   "sfx": [
+    "whoosh@=waved"
+   ]
+  },
+  {
+   "line": "So Tom's walking down the street, and a woman gives him this huge wave.",
+   "sfx": [
+    "pop@=wave+0.2"
+   ]
+  },
+  {
+   "line": "He's got no idea who she is. But he's polite, so he waves back. Big one. Both arms!"
+  },
+  {
+   "line": "She was waving at the guy behind him.",
+   "pause": 0.4,
+   "sfx": [
+    "fail@=behind+0.5"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Now, a normal person dies inside for ten seconds, and moves on."
+  },
+  {
+   "line": "Not Tom. Tom panics, and pretends he's calling a taxi."
+  },
+  {
+   "line": "And a fucking taxi stops.",
+   "pause": 0.3,
+   "sfx": [
+    "crash@=stops+0.2"
+   ]
+  },
+  {
+   "line": "So now he has to get in. She's still watching!",
+   "sfx": [
+    "punch@=in+0.2"
+   ]
+  },
+  {
+   "line": "The driver goes, \"Where to?\" And Tom sees a sign, so he just reads it. \"Airport.\"",
+   "sfx": [
+    "ding@=airport+0.4"
+   ]
+  },
+  {
+   "line": "And this driver's so nice, he walks him all the way to the desk."
+  },
+  {
+   "line": "The lady goes, \"Where are you flying today?\" There's a line behind him. Everybody's staring.",
+   "sfx": [
+    "heartbeat@=staring+0.2"
+   ]
+  },
+  {
+   "line": "So he says the first place on the board."
+  },
+  {
+   "line": "Oslo. One way. Eight hundred bucks!",
+   "sfx": [
+    "cash@=bucks+0.2"
+   ]
+  },
+  {
+   "line": "He could've stopped this at any point. Any point!",
+   "pause": 0.3
+  },
+  {
+   "line": "Nine hours later, he's standing in the snow, in shorts.",
+   "sfx": [
+    "whoosh@=snow"
+   ]
+  },
+  {
+   "line": "A fisherman goes, \"Are you the new guy?\" And Tom, this absolute dumbass, nods.",
+   "pause": 0.3,
+   "sfx": [
+    "boom@=nods+0.2"
+   ]
+  },
+  {
+   "line": "That was six years ago. He's got a boat now. He's got a wife. He's got a beard.",
+   "sfx": [
+    "pop@=boat+0.2",
+    "pop@=wife+0.2",
+    "pop@=beard+0.2"
+   ]
+  },
+  {
+   "line": "Honestly? He's really happy.",
+   "sfx": [
+    "sparkle@=happy+0.3"
+   ]
+  },
+  {
+   "line": "Then last week, he's out on the boat, and he sees a woman giving him this huge wave."
+  },
+  {
+   "line": "And Tom's not falling for that shit again. He looks straight ahead.",
+   "pause": 0.3
+  },
+  {
+   "line": "It was his wife.",
+   "sfx": [
+    "ding@=wife+0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "The boat was sinking.",
+   "sfx": [
+    "fail@=sinking+0.4"
+   ],
+   "quiet": true
+  }
+ ]
+}

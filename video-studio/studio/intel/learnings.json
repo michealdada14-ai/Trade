@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-27",
+ "videos_counted": 5,
+ "findings": [
+  {
+   "claim": "Hardly anyone shared or commented on the first five videos. We don't know why yet: tiny audience, first hours, no followers.",
+   "evidence": "Only 1 of 5 was shared at all, and 0 of 5 got a comment, though all 5 captions ask a question. Shares per view are about 1/40 of the middle of the 6 TikTok hits with known shares. Those were picked because they were hits and are days or weeks old, so the gap is overstated.",
+   "videos": [
+    "grandmas_funeral",
+    "lied_spanish",
+    "wrong_wave",
+    "stuck_gym",
+    "fake_nap"
+   ],
+   "confidence": "low",
+   "do_next": "video-editor: on the next video about a person viewers know, replace the question in the caption with a line saying who to send it to. growth-analyst: compare shares per view at the same age, over at least 3 such videos."
+  }
+ ],
+ "waiting_for": "No winner can be named yet. Likes per view run from 0.8 to 1.3 times the usual, a spread chance alone easily explains. Views run from 0.6 to 1.04 times the usual, read about 2 to 4 hours after posting; the lowest had the most time, but one early reading doesn't show why. The new voice and look has only 1 video (fake_nap): 0.9 times the usual views and exactly the usual likes per view, with the least time online, so it is neither proven nor disproven. Length can't be judged: all five run 78 to 89 seconds. Still missing: watch time and where viewers leave; readings of every video at the same age (24 hours, 72 hours, 7 days); at least 3 videos in the new style; at least 3 of 45 to 60 seconds; videos posted at clearly different times of day (these went out within 2 hours)."
+}

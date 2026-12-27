@@ -1,0 +1,156 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "lead": "east_asian",
+ "module": "smell_the_milk",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Your mom said the milk was off, so you smelled it",
+ "takes": 2,
+ "post": {
+  "caption": "Be honest, you still smell it \ud83e\udd5b",
+  "hashtags": "#funny #storytime #mom #milk #relatable #animation #family"
+ },
+ "beats": [
+  {
+   "line": "Your mom gags, and goes, \"This milk's off. Smell it.\" So you do."
+  },
+  {
+   "line": "Because when something stinks that bad, you need to know exactly how bad."
+  },
+  {
+   "line": "Your eyes cross, your hair stands up. You go, \"Oh, that's fucking disgusting.\"",
+   "sfx": [
+    "pop@=hair"
+   ]
+  },
+  {
+   "line": "Then you smell it again."
+  },
+  {
+   "line": "Your dad walks in. You go, \"Don't.\" So he shoves his whole nose in it."
+  },
+  {
+   "line": "He falls over backwards, gets up, and calls your grandma.",
+   "sfx": [
+    "boom@=falls+0.2"
+   ]
+  },
+  {
+   "line": "Grandma takes two buses for this shit. One sniff, and her teeth fly out.",
+   "sfx": [
+    "whoosh@=teeth*0.6"
+   ]
+  },
+  {
+   "line": "The mailman wants a go. The neighbor brings her whole damn family."
+  },
+  {
+   "line": "By Friday there's a line down the street, and your mom's charging two bucks a sniff.",
+   "sfx": [
+    "cash@=bucks"
+   ]
+  },
+  {
+   "line": "The carton's so fat it's got its own fucking chair. It growls at the dog."
+  },
+  {
+   "line": "A priest sniffs it, and says a word priests don't say."
+  },
+  {
+   "line": "Then some asshole with a gold clipboard shows up."
+  },
+  {
+   "line": "The worst smell on earth gets a million dollars, and this fucker might do it.",
+   "sfx": [
+    "ding@=dollars"
+   ]
+  },
+  {
+   "line": "Not one person breathes.",
+   "quiet": true
+  },
+  {
+   "line": "He puts on a little napkin, shuts his eyes, and leans in.",
+   "quiet": true,
+   "sfx": [
+    "heartbeat@=leans"
+   ]
+  },
+  {
+   "line": "Sniffs.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "Nothing.",
+   "quiet": true
+  },
+  {
+   "line": "The carton's empty.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "Your dad's rinsing the sink, real proud. \"Poured it out. You're welcome.\"",
+   "sfx": [
+    "flush@=poured*0.6"
+   ]
+  },
+  {
+   "line": "A million fucking dollars, down the drain. Your mom's on the floor, screaming."
+  },
+  {
+   "line": "And the man with the clipboard goes, \"Ma'am, it's gone.\"",
+   "quiet": true
+  },
+  {
+   "line": "Your dad goes, \"Not all of it. Smell the sink.\"",
+   "quiet": true,
+   "calm": true,
+   "pause": 0.35
+  },
+  {
+   "line": "And God help you, you smell the sink.",
+   "quiet": true,
+   "calm": true,
+   "sfx": [
+    "boom@=sink+0.2"
+   ]
+  }
+ ],
+ "hot": [
+  "milk",
+  "gags",
+  "smell",
+  "stinks",
+  "eyes",
+  "hair",
+  "disgusting",
+  "nose",
+  "grandma",
+  "teeth",
+  "mailman",
+  "school",
+  "sniff",
+  "chair",
+  "growls",
+  "priest",
+  "clipboard",
+  "million",
+  "napkin",
+  "nothing",
+  "empty",
+  "sink",
+  "drain",
+  "screaming",
+  "gone"
+ ]
+}

@@ -1,0 +1,1093 @@
+{
+ "style": "cartoon",
+ "captions": "word",
+ "pace": "fast",
+ "speed": 1.3,
+ "true_story": false,
+ "title": "Never deliver pizza to House 42",
+ "hook": "POV: first night delivering pizza",
+ "music": "funny",
+ "bpm": 126,
+ "seed": 71,
+ "sources": [],
+ "post": {
+  "caption": "Kevin better not be in my chair 😤🍕 Tag someone whose grandma does this",
+  "hashtags": "#funny #pov #pizza #grandma #storytime #relatable #cartoon"
+ },
+ "cast": {
+  "you": {
+   "outfit": "tshirt",
+   "color": "#c9253a",
+   "hat": "cap",
+   "hatColor": "#c9253a",
+   "hair": "short",
+   "hairColor": "#5a3518",
+   "skin": "#f1cfae",
+   "pants": "#33415c"
+  },
+  "gran": {
+   "outfit": "dress",
+   "color": "#7a6ab0",
+   "hair": "bun",
+   "hairColor": "#dcdce2",
+   "glasses": true,
+   "skin": "#f6dcc6",
+   "height": 0.78,
+   "scarf": "#e8a0b8"
+  },
+  "boss": {
+   "outfit": "apron",
+   "color": "#4a5672",
+   "hat": "chef",
+   "moustache": "handlebar",
+   "hairColor": "#2a1c14",
+   "skin": "#e8b98f",
+   "width": 1.2
+  },
+  "kevin": {
+   "outfit": "sweater",
+   "color": "#3f8f5a",
+   "hat": "cap",
+   "hatColor": "#c9253a",
+   "beard": "short",
+   "beardColor": "#8a5a2c",
+   "hairColor": "#8a5a2c",
+   "skin": "#e8bf94",
+   "width": 1.25
+  },
+  "fat": {
+   "outfit": "tshirt",
+   "color": "#c9253a",
+   "hat": "cap",
+   "hatColor": "#c9253a",
+   "hair": "short",
+   "hairColor": "#5a3518",
+   "skin": "#f1cfae",
+   "pants": "#33415c",
+   "width": 1.45,
+   "scarf": "#3f8f5a"
+  }
+ },
+ "sprites": {
+  "pbox": {
+   "h": 0.32,
+   "w": 1.2,
+   "shapes": [
+    {
+     "d": "M-0.6 0 h1.2 v-0.26 h-1.2 Z",
+     "fill": "#f3ecd8"
+    },
+    {
+     "d": "M-0.62 -0.26 h1.24 v-0.08 h-1.24 Z",
+     "fill": "#c9253a"
+    },
+    {
+     "text": "PIZZA",
+     "x": 0,
+     "y": -0.12,
+     "size": 0.2,
+     "color": "#c9253a"
+    }
+   ]
+  },
+  "trash": {
+   "h": 1.2,
+   "w": 0.9,
+   "shapes": [
+    {
+     "d": "M-0.5 -1.15 L0.1 -1.75 L0.55 -1.35 L0.1 -0.95 Z",
+     "fill": "#f3ecd8"
+    },
+    {
+     "d": "M-0.36 0 L-0.44 -1.05 H0.44 L0.36 0 Z",
+     "fill": "#7d8894"
+    },
+    {
+     "d": "M-0.48 -1.15 h0.96 v0.14 h-0.96 Z",
+     "fill": "#a9b4c2"
+    },
+    {
+     "d": "M-0.2 -0.85 l0.03 0.65 M0 -0.85 v0.65 M0.2 -0.85 l-0.03 0.65",
+     "lw": 0.035
+    }
+   ]
+  },
+  "chickn": {
+   "h": 0.75,
+   "w": 1.5,
+   "shapes": [
+    {
+     "d": "M-0.75 0 h1.5 l-0.12 -0.12 h-1.26 Z",
+     "fill": "#dfe3ea"
+    },
+    {
+     "d": "M-0.45 -0.12 C-0.62 -0.5 -0.25 -0.75 0.05 -0.68 C0.42 -0.62 0.55 -0.35 0.42 -0.12 Z",
+     "fill": "#c9772f"
+    },
+    {
+     "d": "M0.3 -0.35 C0.45 -0.5 0.6 -0.55 0.68 -0.6 L0.76 -0.5 C0.66 -0.42 0.55 -0.3 0.42 -0.2 Z",
+     "fill": "#d98a3f"
+    },
+    {
+     "d": "M0.69 -0.6 a0.07 0.07 0 1 0 0.14 0 a0.07 0.07 0 1 0 -0.14 0 Z",
+     "fill": "#fff8e6",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.25 -0.5 q0.1 -0.08 0.22 -0.06",
+     "stroke": "#f0b070",
+     "lw": 0.05
+    }
+   ]
+  },
+  "lasagne": {
+   "h": 0.45,
+   "w": 1.3,
+   "shapes": [
+    {
+     "d": "M-0.6 0 h1.2 v-0.12 h-1.2 Z",
+     "fill": "#8a8f99"
+    },
+    {
+     "d": "M-0.5 -0.12 h1.0 v-0.1 h-1.0 Z",
+     "fill": "#c9402a"
+    },
+    {
+     "d": "M-0.5 -0.22 h1.0 v-0.08 h-1.0 Z",
+     "fill": "#f3d98a"
+    },
+    {
+     "d": "M-0.5 -0.3 q0.12 -0.12 0.25 -0.06 t0.25 0 t0.25 0 t0.25 0.06 Z",
+     "fill": "#f0b84a"
+    }
+   ]
+  },
+  "namescarf": {
+   "h": 1.3,
+   "w": 0.8,
+   "shapes": [
+    {
+     "d": "M-0.3 -1.3 h0.6 v1.1 h-0.6 Z",
+     "fill": "#3f8f5a"
+    },
+    {
+     "d": "M-0.3 -1.05 h0.6 M-0.3 -0.8 h0.6 M-0.3 -0.42 h0.6",
+     "stroke": "#f4e6a6",
+     "lw": 0.07
+    },
+    {
+     "d": "M-0.25 -0.2 v0.18 M-0.1 -0.2 v0.18 M0.08 -0.2 v0.18 M0.24 -0.2 v0.18",
+     "lw": 0.04
+    },
+    {
+     "text": "YOU",
+     "x": 0,
+     "y": -0.6,
+     "size": 0.3,
+     "color": "#ffffff"
+    }
+   ]
+  },
+  "door42": {
+   "h": 2.7,
+   "w": 1.7,
+   "shapes": [
+    {
+     "d": "M-0.8 0 h1.6 v-2.7 h-1.6 Z",
+     "fill": "#f3ecd8"
+    },
+    {
+     "d": "M-0.62 0 h1.24 v-2.45 h-1.24 Z",
+     "fill": "#5a2f4a"
+    },
+    {
+     "d": "M-0.45 -0.25 h0.9 v-0.75 h-0.9 Z M-0.45 -1.2 h0.9 v-0.45 h-0.9 Z",
+     "lw": 0.03
+    },
+    {
+     "d": "M0.39 -1.1 a0.06 0.06 0 1 0 0.12 0 a0.06 0.06 0 1 0 -0.12 0 Z",
+     "fill": "#f4c430",
+     "lw": 0.025
+    },
+    {
+     "text": "42",
+     "x": 0,
+     "y": -2.03,
+     "size": 0.42,
+     "color": "#f4c430"
+    }
+   ]
+  },
+  "ph1": {
+   "h": 1.15,
+   "w": 0.95,
+   "shapes": [
+    {
+     "d": "M-0.45 0 h0.9 v-1.15 h-0.9 Z",
+     "fill": "#b98045"
+    },
+    {
+     "d": "M-0.36 -0.09 h0.72 v-0.97 h-0.72 Z",
+     "fill": "#cfe6ee",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.25 -0.27 C-0.25 -0.45 0.25 -0.45 0.25 -0.27 Z",
+     "fill": "#c9253a",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.2 -0.6 a0.2 0.2 0 1 0 0.4 0 a0.2 0.2 0 1 0 -0.4 0 Z",
+     "fill": "#e8bf94",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.22 -0.66 C-0.2 -0.92 0.2 -0.92 0.22 -0.66 L0.34 -0.62 L0.2 -0.6 Z",
+     "fill": "#c9253a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.095 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M0.055 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M-0.07 -0.5 q0.07 0.07 0.15 0",
+     "lw": 0.025
+    },
+    {
+     "text": "KEVIN",
+     "x": 0,
+     "y": -0.17,
+     "size": 0.15,
+     "color": "#26222c"
+    }
+   ]
+  },
+  "ph2": {
+   "h": 1.15,
+   "w": 0.95,
+   "shapes": [
+    {
+     "d": "M-0.45 0 h0.9 v-1.15 h-0.9 Z",
+     "fill": "#b98045"
+    },
+    {
+     "d": "M-0.36 -0.09 h0.72 v-0.97 h-0.72 Z",
+     "fill": "#cfe6ee",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.25 -0.27 C-0.25 -0.45 0.25 -0.45 0.25 -0.27 Z",
+     "fill": "#c9253a",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.2 -0.6 a0.2 0.2 0 1 0 0.4 0 a0.2 0.2 0 1 0 -0.4 0 Z",
+     "fill": "#8a5a38",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.22 -0.66 C-0.2 -0.92 0.2 -0.92 0.22 -0.66 L0.34 -0.62 L0.2 -0.6 Z",
+     "fill": "#3a62b5",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.095 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M0.055 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M-0.07 -0.5 q0.07 0.07 0.15 0",
+     "lw": 0.025
+    },
+    {
+     "text": "MARCUS",
+     "x": 0,
+     "y": -0.17,
+     "size": 0.15,
+     "color": "#26222c"
+    }
+   ]
+  },
+  "ph3": {
+   "h": 1.15,
+   "w": 0.95,
+   "shapes": [
+    {
+     "d": "M-0.45 0 h0.9 v-1.15 h-0.9 Z",
+     "fill": "#b98045"
+    },
+    {
+     "d": "M-0.36 -0.09 h0.72 v-0.97 h-0.72 Z",
+     "fill": "#cfe6ee",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.25 -0.27 C-0.25 -0.45 0.25 -0.45 0.25 -0.27 Z",
+     "fill": "#c9253a",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.2 -0.6 a0.2 0.2 0 1 0 0.4 0 a0.2 0.2 0 1 0 -0.4 0 Z",
+     "fill": "#f3d6b0",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.22 -0.66 C-0.2 -0.92 0.2 -0.92 0.22 -0.66 L0.34 -0.62 L0.2 -0.6 Z",
+     "fill": "#e0902c",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.095 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M0.055 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M-0.07 -0.5 q0.07 0.07 0.15 0",
+     "lw": 0.025
+    },
+    {
+     "text": "DAVE",
+     "x": 0,
+     "y": -0.17,
+     "size": 0.15,
+     "color": "#26222c"
+    }
+   ]
+  },
+  "ph4": {
+   "h": 1.15,
+   "w": 0.95,
+   "shapes": [
+    {
+     "d": "M-0.45 0 h0.9 v-1.15 h-0.9 Z",
+     "fill": "#b98045"
+    },
+    {
+     "d": "M-0.36 -0.09 h0.72 v-0.97 h-0.72 Z",
+     "fill": "#cfe6ee",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.25 -0.27 C-0.25 -0.45 0.25 -0.45 0.25 -0.27 Z",
+     "fill": "#c9253a",
+     "lw": 0.025
+    },
+    {
+     "d": "M-0.2 -0.6 a0.2 0.2 0 1 0 0.4 0 a0.2 0.2 0 1 0 -0.4 0 Z",
+     "fill": "#f1cfae",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.22 -0.66 C-0.2 -0.92 0.2 -0.92 0.22 -0.66 L0.34 -0.62 L0.2 -0.6 Z",
+     "fill": "#c9253a",
+     "lw": 0.03
+    },
+    {
+     "d": "M-0.095 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M0.055 -0.58 a0.025 0.025 0 1 0 0.05 0 a0.025 0.025 0 1 0 -0.05 0 Z",
+     "lw": 0,
+     "fill": "#26222c"
+    },
+    {
+     "d": "M-0.07 -0.48 h0.15",
+     "lw": 0.025
+    },
+    {
+     "text": "YOU",
+     "x": 0,
+     "y": -0.17,
+     "size": 0.15,
+     "color": "#26222c"
+    }
+   ]
+  },
+  "dooropen": {
+   "h": 2.7,
+   "w": 1.7,
+   "shapes": [
+    {
+     "d": "M-0.8 0 h1.6 v-2.7 h-1.6 Z",
+     "fill": "#f3ecd8"
+    },
+    {
+     "d": "M-0.62 0 h1.24 v-2.45 h-1.24 Z",
+     "fill": "#ffdf8a"
+    },
+    {
+     "d": "M-0.62 0 L-0.95 0.18 L-0.95 -2.6 L-0.62 -2.45 Z",
+     "fill": "#5a2f4a"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": "You're seventeen, it's your first night delivering pizza, and your boss says, good luck at house forty two.",
+   "set": "kitchen",
+   "actors": [
+    {
+     "id": "you",
+     "face": "happy",
+     "pose": "hold",
+     "pos": [
+      -0.75,
+      0
+     ]
+    },
+    {
+     "id": "boss",
+     "face": "worried",
+     "pose": "point",
+     "pos": [
+      0.85,
+      0.1
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "two",
+    "close:boss"
+   ],
+   "props": [
+    {
+     "type": "pbox",
+     "at": "hand:you"
+    }
+   ],
+   "speaker": "boss"
+  },
+  {
+   "line": "You ask what happened to the last guy. He says, we don't talk about Kevin.",
+   "set": "kitchen",
+   "actors": [
+    {
+     "id": "boss",
+     "face": "sad",
+     "pose": "crossed",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:boss>push2",
+   "speaker": "boss",
+   "pause": 0.35,
+   "sfx": [
+    "heartbeat@0.6"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "You knock. The door opens by itself.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "you",
+     "face": "worried",
+     "pose": "hold",
+     "pos": [
+      -0.85,
+      0
+     ],
+     "dir": 1
+    }
+   ],
+   "cam": "wide>crash",
+   "props": [
+    {
+     "type": "door42",
+     "x": 0.75,
+     "z": 0.6
+    },
+    {
+     "type": "pbox",
+     "at": "hand:you"
+    },
+    {
+     "type": "dooropen",
+     "x": 0.75,
+     "z": 0.55,
+     "delay": 0.5
+    }
+   ],
+   "time": "night",
+   "autoCut": false,
+   "sfx": [
+    "heartbeat@0.4"
+   ]
+  },
+  {
+   "line": "It's a tiny old lady. She looks you up and down, and says, you're thin.",
+   "set": "room",
+   "actors": [
+    {
+     "id": "gran",
+     "face": "neutral",
+     "pose": "hips",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:gran",
+    "face:gran"
+   ],
+   "speaker": "gran",
+   "pause": 0.3
+  },
+  {
+   "line": "You say, that's twelve dollars. She says, sit.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "you",
+     "face": "worried",
+     "pose": "hold",
+     "pos": [
+      -0.75,
+      0
+     ]
+    },
+    {
+     "id": "gran",
+     "face": "neutral",
+     "pose": "point",
+     "pos": [
+      0.8,
+      0
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "two>push",
+    "close:gran"
+   ],
+   "props": [
+    {
+     "type": "pbox",
+     "at": "hand:you"
+    }
+   ],
+   "speaker": "gran"
+  },
+  {
+   "line": "And your legs just {F***ING} listen to her.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "you",
+     "face": "shock",
+     "pose": "sit",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "med:you>crash",
+   "sfx": [
+    "boom@0.8"
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "She takes your pizza, and puts it in the bin.",
+   "set": "kitchen",
+   "actors": [
+    {
+     "id": "gran",
+     "face": "smile",
+     "pose": "present",
+     "pos": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "wide>push",
+    "prop:0"
+   ],
+   "props": [
+    {
+     "type": "trash",
+     "x": 0.75,
+     "z": 0.0,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "line": "In the {F***ING} bin.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "you",
+     "face": "shock",
+     "pose": "sit",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:you>push2",
+   "pause": 0.3
+  },
+  {
+   "line": "Then she brings out soup. Then a lasagne. Then a chicken. The whole chicken.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "you",
+     "face": "worried",
+     "pose": "idle",
+     "pos": [
+      0,
+      0.3
+     ]
+    }
+   ],
+   "cam": "wide>push2",
+   "props": [
+    {
+     "type": "soup",
+     "at": "table",
+     "x": -0.75,
+     "anim": "drop",
+     "scale": 0.7
+    },
+    {
+     "type": "lasagne",
+     "at": "table",
+     "x": 0,
+     "anim": "drop",
+     "delay": 0.35,
+     "scale": 0.6
+    },
+    {
+     "type": "chickn",
+     "at": "table",
+     "x": 0.72,
+     "anim": "drop",
+     "delay": 0.62,
+     "scale": 0.65
+    }
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "You say, I'm full. The whole room goes silent. A clock stops.",
+   "set": "dining",
+   "actors": [],
+   "cam": [
+    "prop:0>push2"
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "at": [
+      0,
+      1.5,
+      1
+     ],
+     "scale": 1.3
+    }
+   ],
+   "fx": [
+    "dark"
+   ],
+   "sfx": [
+    "heartbeat@0.5"
+   ],
+   "pause": 0.4,
+   "autoCut": false
+  },
+  {
+   "line": "She goes, so you don't like my cooking.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "gran",
+     "face": "cry",
+     "pose": "idle",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:gran>push2",
+   "speaker": "gran",
+   "pause": 0.35
+  },
+  {
+   "line": "You eat the {F***ING} chicken.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "you",
+     "face": "cry",
+     "pose": "idle",
+     "pos": [
+      0,
+      0.3
+     ]
+    }
+   ],
+   "cam": "med:you",
+   "props": [
+    {
+     "type": "chickn",
+     "at": "table",
+     "x": 0,
+     "scale": 0.5
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "line": "Then you see photos of her grandkids. And they're all wearing pizza hats.",
+   "set": "room",
+   "actors": [],
+   "cam": [
+    "wide>push2"
+   ],
+   "props": [
+    {
+     "type": "ph1",
+     "at": [
+      -0.75,
+      1.9,
+      0.5
+     ]
+    },
+    {
+     "type": "ph2",
+     "at": [
+      0.75,
+      1.95,
+      0.5
+     ]
+    },
+    {
+     "type": "ph3",
+     "at": [
+      0,
+      0.75,
+      0.5
+     ]
+    }
+   ],
+   "autoCut": false,
+   "sfx": [
+    "gasp@0.7"
+   ]
+  },
+  {
+   "line": "The last one is you. You've been here for nine minutes.",
+   "set": "room",
+   "actors": [],
+   "cam": "prop:0>push2",
+   "props": [
+    {
+     "type": "ph4",
+     "at": [
+      0,
+      1.2,
+      0.5
+     ],
+     "scale": 1.4
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "pause": 0.3,
+   "autoCut": false
+  },
+  {
+   "line": "Then a guy walks out in slippers, and goes, you're in my chair.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "kevin",
+     "face": "angry",
+     "pose": "hips",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:kevin",
+    "face:kevin"
+   ],
+   "speaker": "kevin"
+  },
+  {
+   "line": "It's {F***ING} Kevin.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "kevin",
+     "face": "neutral",
+     "pose": "crossed",
+     "pos": [
+      0.75,
+      0
+     ],
+     "dir": -1
+    },
+    {
+     "id": "you",
+     "face": "shock",
+     "pose": "shocked",
+     "pos": [
+      -0.8,
+      0
+     ]
+    }
+   ],
+   "cam": "wide>push2",
+   "label": "KEVIN",
+   "fx": [
+    "shake"
+   ],
+   "pause": 0.3,
+   "autoCut": false
+  },
+  {
+   "line": "You run for the front door. She's already there. She's eighty four.",
+   "set": "room",
+   "actors": [
+    {
+     "id": "you",
+     "face": "shock",
+     "pose": "run",
+     "pos": [
+      -1.6,
+      0.2
+     ],
+     "move": [
+      -0.5,
+      0.2
+     ]
+    },
+    {
+     "id": "gran",
+     "face": "smile",
+     "pose": "hips",
+     "pos": [
+      0.85,
+      0
+     ],
+     "dir": -1
+    }
+   ],
+   "cam": [
+    "wide>right",
+    "close:gran"
+   ],
+   "fx": [
+    "speed"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "line": "She's holding a scarf. It already has your name on it.",
+   "set": "room",
+   "actors": [
+    {
+     "id": "gran",
+     "face": "love",
+     "pose": "hold",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:gran",
+    "prop:0"
+   ],
+   "props": [
+    {
+     "type": "namescarf",
+     "at": "hand:gran"
+    }
+   ]
+  },
+  {
+   "line": "You say, I have to go back to work. So she calls your boss, and says, he lives here now.",
+   "set": "room",
+   "actors": [
+    {
+     "id": "gran",
+     "face": "neutral",
+     "pose": "phone",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:gran",
+    "face:gran"
+   ],
+   "speaker": "gran",
+   "props": [
+    {
+     "type": "oldphone",
+     "at": "hand:gran",
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "line": "And your boss goes, yes, grandma.",
+   "set": "kitchen",
+   "actors": [
+    {
+     "id": "boss",
+     "face": "cry",
+     "pose": "phone",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:boss>push2",
+   "speaker": "boss",
+   "pause": 0.5,
+   "sfx": [
+    "boom@0.75"
+   ],
+   "autoCut": false
+  },
+  {
+   "line": "You get home at midnight. You're nine pounds heavier, and you own four scarves.",
+   "set": "bedroom",
+   "actors": [
+    {
+     "id": "fat",
+     "face": "dead",
+     "pose": "idle",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:fat",
+    "wide"
+   ],
+   "time": "night"
+  },
+  {
+   "line": "Next day, your boss goes, who wants house forty two?",
+   "set": "kitchen",
+   "actors": [
+    {
+     "id": "boss",
+     "face": "worried",
+     "pose": "shrug",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "wide>push2",
+   "speaker": "boss",
+   "label": "THE NEXT DAY",
+   "autoCut": false
+  },
+  {
+   "line": "You're already in the car.",
+   "set": "road",
+   "actors": [
+    {
+     "id": "fat",
+     "face": "determined",
+     "pose": "drive",
+     "pos": [
+      0,
+      0
+     ],
+     "y": 0.55
+    }
+   ],
+   "cam": "wide>crash",
+   "props": [
+    {
+     "type": "car",
+     "x": 0,
+     "z": -0.25,
+     "color": "#c9253a",
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "speed"
+   ],
+   "autoCut": false,
+   "pause": 0.15
+  },
+  {
+   "line": "Kevin better not be in your {F***ING} chair.",
+   "set": "dining",
+   "actors": [
+    {
+     "id": "kevin",
+     "face": "smirk",
+     "pose": "sit",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "low:kevin>push2",
+   "sfx": [
+    "boom@0.8"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "style": "lowpoly",
+ "module": "volcano",
+ "title": "His kid said the project was due tomorrow. At 9 PM.",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "funny",
+ "bpm": 118,
+ "tail": 1.4,
+ "post": {
+  "caption": "Every parent knows this feeling 🌋",
+  "hashtags": "#funny #storytime #dad #school #parenting #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "This dad just blew up a school, and he still only got a C.",
+   "sfx": [
+    "boom@=school+0.3"
+   ]
+  },
+  {
+   "line": "It's nine o'clock at night. His son walks in, wearing pajamas, and says the five worst words in the world."
+  },
+  {
+   "line": "\"My science project's due tomorrow.\"",
+   "pause": 0.4,
+   "sfx": [
+    "boom@=tomorrow+0.3"
+   ]
+  },
+  {
+   "line": "He's known for six weeks. Six weeks!"
+  },
+  {
+   "line": "So now Dad's running around the supermarket, throwing shit in a cart.",
+   "sfx": [
+    "whoosh@=running",
+    "punch@=cart+0.2"
+   ]
+  },
+  {
+   "line": "By midnight, there's a volcano on the kitchen table. It's cute. It's got little trees!",
+   "sfx": [
+    "sparkle@=trees+0.2"
+   ]
+  },
+  {
+   "line": "The kid goes to bed. And that's when Dad should've stopped.",
+   "pause": 0.3
+  },
+  {
+   "line": "But he's had four coffees, and he's thinking, what if it was better?",
+   "sfx": [
+    "heartbeat@=thinking"
+   ]
+  },
+  {
+   "line": "Two in the morning. He's in the garage, in a welding mask.",
+   "sfx": [
+    "punch@=mask+0.3"
+   ]
+  },
+  {
+   "line": "Four in the morning. He's laughing. He's all alone.",
+   "sfx": [
+    "laugh_man@=laughing+0.3"
+   ]
+  },
+  {
+   "line": "The next day, they need a truck to get it to school.",
+   "sfx": [
+    "crash@=truck+0.3"
+   ]
+  },
+  {
+   "line": "The teacher looks up at it, and goes, \"Did you get any help with this?\""
+  },
+  {
+   "line": "And the kid says, \"No.\" The kid is eating glue.",
+   "sfx": [
+    "pop@=glue+0.2"
+   ]
+  },
+  {
+   "line": "So they switch it on.",
+   "sfx": [
+    "ding@=on+0.2"
+   ]
+  },
+  {
+   "line": "Nothing. Just one sad little bubble.",
+   "pause": 0.3,
+   "sfx": [
+    "pop@=bubble+0.2"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "And Dad's at the back, going, \"Wait for it.\"",
+   "pause": 0.4,
+   "sfx": [
+    "heartbeat@0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "Oh, fuck.",
+   "pause": 0.3,
+   "sfx": [
+    "boom@=fuck+0.3"
+   ]
+  },
+  {
+   "line": "The roof comes off! There's lava in the library! They have to close the airport!",
+   "sfx": [
+    "crash@=roof+0.4",
+    "crash@=library+0.3"
+   ]
+  },
+  {
+   "line": "Everybody's fine. But the teacher's got no eyebrows left. And she takes out her little red pen.",
+   "sfx": [
+    "pencil@=pen+0.2"
+   ]
+  },
+  {
+   "line": "And she writes, \"C. Should've been a poster.\"",
+   "sfx": [
+    "fail@=poster+0.2"
+   ]
+  },
+  {
+   "line": "So Dad's walking home, covered in ash, and the kid tugs on his sleeve."
+  },
+  {
+   "line": "And he goes, \"Dad? I've got another one due Friday.\"",
+   "sfx": [
+    "boom@=friday+0.3"
+   ]
+  }
+ ]
+}

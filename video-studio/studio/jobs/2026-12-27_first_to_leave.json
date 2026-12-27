@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-27_first_to_leave",
+ "slug": "first_to_leave",
+ "title": "Nobody wants to be the first one to leave the office",
+ "state": "done",
+ "true_story": false,
+ "idea": null,
+ "request": null,
+ "created": "2026-12-27T10:03:04+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 0,
+   "tokens": 30681,
+   "measured": {
+    "lines": 26,
+    "words": 333,
+    "swears": 7,
+    "you": 28,
+    "first_line_words": 16
+   },
+   "note": "written by the script agent as one of five drafts",
+   "why": []
+  },
+  "voice": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 2878,
+   "tokens": 151622,
+   "measured": {
+    "seconds": 85.323,
+    "words_per_second": 3.97,
+    "silence": 0.152,
+    "melody": 4.2,
+    "misheard": [],
+    "extra_words": 0
+   },
+   "why": []
+  },
+  "build": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 5375,
+   "tokens": 949428,
+   "measured": {
+    "scenes": 26,
+    "pictures_checked": 171,
+    "seconds_per_shot": 0.6,
+    "brightness": 130
+   },
+   "why": []
+  },
+  "edit": {
+   "state": "passed",
+   "tries": 3,
+   "seconds": 2397,
+   "tokens": 0,
+   "measured": {
+    "seconds": 85.33,
+    "cuts": 92,
+    "shot_seconds": 0.92,
+    "loudness": -14.2,
+    "brightness": 129,
+    "megabytes": 89.3,
+    "web_mb": 28.3
+   },
+   "why": []
+  },
+  "qc": {
+   "state": "passed",
+   "tries": 3,
+   "seconds": 811,
+   "tokens": 308014,
+   "measured": {
+    "heard": 0.994,
+    "picture_matches_words": true,
+    "cuts": 92,
+    "words_per_second": 3.93,
+    "loudness": -14.2,
+    "small_things": [
+     "slight overlap of beard and collar in lines 21 and 22"
+    ]
+   },
+   "why": []
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  }
+ },
+ "notes": [
+  "back to animation: floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end",
+  "back to animation: Greg's beard breaks up through his coat at 1:18.4-1:19.4"
+ ],
+ "updated": "2026-12-27T16:21:17+00:00",
+ "sent_back": {
+  "qc": 2
+ },
+ "finished": "2026-12-27T16:21:17+00:00"
+}

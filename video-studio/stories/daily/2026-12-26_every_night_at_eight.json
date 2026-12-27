@@ -1,0 +1,960 @@
+{
+ "title": "An old lady ordered a pizza from me every night… then one night she didn't",
+ "hook": "She tipped me $50 every night. She never ate the pizza…",
+ "music": "mystery",
+ "true_story": false,
+ "school": {
+  "letter": "P",
+  "color": "#8a1f1f",
+  "name": "PAOLO'S PIZZA",
+  "trim": "#e8c25a"
+ },
+ "post": {
+  "caption": "Check on the people who live alone 🍕❤️ (Fictional story)",
+  "hashtags": "#story #storytime #plottwist #pizza #kindness #animation"
+ },
+ "cast": {
+  "theo": {
+   "hair": "buzz",
+   "hairColor": "#2a1a10",
+   "eyeColor": "#5a3a1e",
+   "skin": "#c98f5e",
+   "outfit": "hoodie",
+   "color": "#b8322a",
+   "hat": "cap",
+   "hatColor": "#b8322a"
+  },
+  "rose": {
+   "hair": "bun",
+   "hairColor": "#d8d8dc",
+   "eyeColor": "#4a7fb8",
+   "skin": "#f6dcc6",
+   "outfit": "dress",
+   "color": "#7a6ab0",
+   "glasses": true,
+   "height": 0.9,
+   "voice": "bf_emma"
+  },
+  "paolo": {
+   "hair": "bald",
+   "skin": "#e8b98f",
+   "outfit": "vest",
+   "color": "#3f5f4a",
+   "hat": "chef",
+   "voice": "am_onyx"
+  }
+ },
+ "beats": [
+  {
+   "line": "Every night at eight, the same old lady ordered one pizza. And tipped me fifty dollars.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "smile",
+     "pose": "hold",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "rose",
+     "face": "smile",
+     "pose": "present",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "two",
+    "close:theo"
+   ],
+   "props": [
+    {
+     "type": "pizza",
+     "at": "hand:theo",
+     "scale": 0.75
+    }
+   ],
+   "doorNumber": "42",
+   "popups": [
+    {
+     "text": "$50 TIP",
+     "target": "theo",
+     "color": "green",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "line": "But she never, ever let me see inside.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "rose",
+     "face": "worried",
+     "pose": "crossed",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:rose",
+   "doorNumber": "42",
+   "sfx": [
+    "heartbeat@0.3"
+   ]
+  },
+  {
+   "line": "I took this job to help my mom with the rent. So I didn't ask questions.",
+   "set": "bedroom",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "worried",
+     "pose": "counting",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "med:theo",
+    "close:theo"
+   ],
+   "props": [
+    {
+     "type": "cash",
+     "at": "hand:theo"
+    }
+   ],
+   "money": 50
+  },
+  {
+   "line": "House forty two was always dark. Always silent.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "worried",
+     "pose": "hold",
+     "pos": [
+      0,
+      1
+     ]
+    }
+   ],
+   "cam": [
+    "wide",
+    "low:theo"
+   ],
+   "props": [
+    {
+     "type": "pizza",
+     "at": "hand:theo",
+     "scale": 0.75
+    }
+   ],
+   "doorNumber": "42",
+   "label": "8:00 PM"
+  },
+  {
+   "line": "Right on time, dear. How was your day?",
+   "set": "street",
+   "actors": [
+    {
+     "id": "rose",
+     "face": "happy",
+     "pose": "present",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:rose",
+   "speaker": "rose",
+   "doorNumber": "42"
+  },
+  {
+   "line": "She'd take the box, listen to my whole day, and close the door.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "laugh",
+     "pose": "present",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "rose",
+     "face": "smile",
+     "pose": "hold",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": "two",
+   "props": [
+    {
+     "type": "pizza",
+     "at": "hand:rose",
+     "scale": 0.75
+    }
+   ],
+   "doorNumber": "42"
+  },
+  {
+   "line": "After two months, my boss had a theory.",
+   "set": "pawnshop",
+   "actors": [
+    {
+     "id": "paolo",
+     "face": "smirk",
+     "pose": "crossed",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:paolo",
+   "label": "2 MONTHS LATER",
+   "money": 3000
+  },
+  {
+   "line": "Nobody eats sixty pizzas, kid. She's hiding someone in there.",
+   "set": "pawnshop",
+   "actors": [
+    {
+     "id": "paolo",
+     "face": "worried",
+     "pose": "point",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:paolo",
+   "speaker": "paolo"
+  },
+  {
+   "line": "So that night, I looked through her window.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "worried",
+     "pose": "walk",
+     "pos": [
+      -1,
+      1
+     ],
+     "move": [
+      1.8,
+      -2
+     ]
+    }
+   ],
+   "cam": [
+    "wide",
+    "med:theo"
+   ],
+   "doorNumber": "42",
+   "sfx": [
+    "heartbeat@0.4"
+   ]
+  },
+  {
+   "line": "Pizza boxes. Stacked to the ceiling. And not one of them had been opened.",
+   "set": "bedroom",
+   "actors": [],
+   "cam": "wide",
+   "props": [
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -2.2,
+      0.0,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -2.2,
+      0.82,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -2.2,
+      1.64,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -2.2,
+      2.46,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -2.2,
+      3.28,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -2.2,
+      4.1,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -1.1,
+      0.0,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -1.1,
+      0.82,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -1.1,
+      1.64,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -1.1,
+      2.46,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -1.1,
+      3.28,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -1.1,
+      4.1,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      -1.1,
+      4.92,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      -1.1,
+      5.739999999999999,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      0,
+      0.0,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      0,
+      0.82,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      0,
+      1.64,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      0,
+      2.46,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      0,
+      3.28,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      0,
+      4.1,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      0,
+      4.92,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      1.1,
+      0.0,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      1.1,
+      0.82,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      1.1,
+      1.64,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      1.1,
+      2.46,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      1.1,
+      3.28,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      1.1,
+      4.1,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      1.1,
+      4.92,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      1.1,
+      5.739999999999999,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      1.1,
+      6.56,
+      -4.8999999999999995
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      2.2,
+      0.0,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      2.2,
+      0.82,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      2.2,
+      1.64,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      2.2,
+      2.46,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#f0ece0",
+     "at": [
+      2.2,
+      3.28,
+      -4.6
+     ],
+     "scale": 1
+    },
+    {
+     "type": "box",
+     "color": "#c0392b",
+     "at": [
+      2.2,
+      4.1,
+      -4.6
+     ],
+     "scale": 1
+    }
+   ],
+   "fx": [
+    "dark"
+   ],
+   "sfx": [
+    "boom@0.2"
+   ],
+   "push": true
+  },
+  {
+   "line": "Why would anyone buy sixty pizzas, and never take a bite?",
+   "set": "bedroom",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "shock",
+     "pose": "shocked",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:theo"
+  },
+  {
+   "line": "The next night, eight o'clock came. And the phone didn't ring.",
+   "set": "pawnshop",
+   "actors": [],
+   "cam": "prop:0",
+   "props": [
+    {
+     "type": "phone",
+     "at": "table"
+    }
+   ],
+   "label": "THE NEXT NIGHT",
+   "push": true,
+   "pause": 0.4
+  },
+  {
+   "line": "Forget her. One less stop.",
+   "set": "pawnshop",
+   "actors": [
+    {
+     "id": "paolo",
+     "face": "neutral",
+     "pose": "shrug",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:paolo",
+   "speaker": "paolo"
+  },
+  {
+   "line": "But in sixty nights, she had never missed one.",
+   "set": "pawnshop",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "worried",
+     "pose": "idle",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:theo",
+   "sfx": [
+    "heartbeat@0.2"
+   ]
+  },
+  {
+   "line": "I ran six blocks in the rain, and banged on her door.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "determined",
+     "pose": "run",
+     "pos": [
+      2.5,
+      3
+     ],
+     "move": [
+      -2.6,
+      -3.4
+     ]
+    }
+   ],
+   "cam": [
+    "wide",
+    "close:theo"
+   ],
+   "doorNumber": "42",
+   "fx": [
+    "shake"
+   ],
+   "sfx": [
+    "boom@0.7",
+    "boom@0.8"
+   ]
+  },
+  {
+   "line": "Nothing. And then, a tiny voice.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "shock",
+     "pose": "shocked",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:theo",
+   "doorNumber": "42",
+   "pause": 0.4
+  },
+  {
+   "line": "Right on time, dear.",
+   "set": "bedroom",
+   "actors": [
+    {
+     "id": "rose",
+     "face": "sad",
+     "pose": "kneel",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "high:rose",
+   "speaker": "rose",
+   "fx": [
+    "dark"
+   ],
+   "speed": 0.9
+  },
+  {
+   "line": "She had fallen that morning. She'd been on the floor for eleven hours.",
+   "set": "bedroom",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "worried",
+     "pose": "kneel",
+     "pos": [
+      -1.7,
+      0.2
+     ]
+    },
+    {
+     "id": "rose",
+     "face": "cry",
+     "pose": "kneel",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "two",
+    "med:rose"
+   ],
+   "popups": [],
+   "label": "11 HOURS ALONE"
+  },
+  {
+   "line": "The ambulance got there just in time.",
+   "set": "street",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "cry",
+     "pose": "sad",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:theo",
+   "fx": [
+    "redflash"
+   ],
+   "doorNumber": "42"
+  },
+  {
+   "line": "A week later, I finally asked her. Do you even like pizza?",
+   "set": "office",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "smile",
+     "pose": "shrug",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "rose",
+     "face": "shy",
+     "pose": "idle",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "two",
+    "close:theo"
+   ],
+   "label": "1 WEEK LATER",
+   "night": false
+  },
+  {
+   "line": "Oh, I can't stand it.",
+   "set": "office",
+   "actors": [
+    {
+     "id": "rose",
+     "face": "laugh",
+     "pose": "laugh",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "face:rose",
+   "speaker": "rose",
+   "night": false
+  },
+  {
+   "line": "But I live alone. I knew if I ordered every night, somebody would notice the night I didn't.",
+   "set": "office",
+   "actors": [
+    {
+     "id": "rose",
+     "face": "sad",
+     "pose": "present",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "close:rose",
+    "face:rose"
+   ],
+   "speaker": "rose",
+   "night": false,
+   "pause": 0.6
+  },
+  {
+   "line": "She was never paying for pizza. She was paying for someone to notice.",
+   "set": "office",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "cry",
+     "pose": "idle",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "cam": "close:theo",
+   "night": false,
+   "pause": 0.4
+  },
+  {
+   "line": "I still knock at eight, every single night. But now, I bring soup. And I stay for dinner.",
+   "set": "bedroom",
+   "actors": [
+    {
+     "id": "theo",
+     "face": "happy",
+     "pose": "hold",
+     "pos": [
+      -1.25,
+      0
+     ]
+    },
+    {
+     "id": "rose",
+     "face": "happy",
+     "pose": "cheer",
+     "pos": [
+      1.25,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    "two",
+    "close:rose"
+   ],
+   "props": [],
+   "label": "THE END"
+  }
+ ]
+}

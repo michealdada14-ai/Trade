@@ -1,0 +1,136 @@
+{
+ "style": "lowpoly",
+ "module": "cat_dog_show",
+ "title": "He entered his cat in a dog show",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "upbeat",
+ "bpm": 118,
+ "tail": 1.4,
+ "post": {
+  "caption": "Kevin deserved that medal 🐱🏅",
+  "hashtags": "#funny #storytime #cat #dog #catsoftiktok #animation #pets"
+ },
+ "beats": [
+  {
+   "line": "There's a cat in the final of a dog show, and nobody's brave enough to say it.",
+   "sfx": [
+    "boom@=cat+0.4"
+   ]
+  },
+  {
+   "line": "It starts with a bet. Mike tells his neighbor, \"My cat's smarter than your stupid dog.\""
+  },
+  {
+   "line": "And the neighbor goes, \"Fifty bucks. Prove it.\"",
+   "sfx": [
+    "cash@=bucks+0.2"
+   ]
+  },
+  {
+   "line": "So Mike signs up Kevin. Kevin is a cat.",
+   "sfx": [
+    "pop@=cat+0.2"
+   ]
+  },
+  {
+   "line": "The judge looks at Kevin. He looks at the form. And he goes, \"What breed is this?\""
+  },
+  {
+   "line": "And Mike says, \"Rare.\"",
+   "pause": 0.35,
+   "sfx": [
+    "ding@=rare+0.3"
+   ]
+  },
+  {
+   "line": "Round one. Sit."
+  },
+  {
+   "line": "Kevin's already sitting. Ten points!",
+   "sfx": [
+    "sparkle@=points+0.2"
+   ]
+  },
+  {
+   "line": "Round two. Stay. Most of the dogs last about a minute.",
+   "sfx": [
+    "whoosh@=minute"
+   ]
+  },
+  {
+   "line": "Kevin stays for four hours. They have to turn the damn lights off around him.",
+   "pause": 0.4,
+   "sfx": [
+    "boom@=off+0.3"
+   ]
+  },
+  {
+   "line": "Round three. Fetch!",
+   "sfx": [
+    "whoosh@=fetch+0.3"
+   ]
+  },
+  {
+   "line": "The judge throws the ball. Kevin looks at the ball. Then Kevin looks at the judge.",
+   "pause": 0.4,
+   "quiet": true
+  },
+  {
+   "line": "Nobody moves. It gets really fucking tense.",
+   "pause": 0.4,
+   "sfx": [
+    "heartbeat@0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "And the judge goes and gets it.",
+   "sfx": [
+    "fail@=gets+0.4"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "The crowd goes insane!",
+   "sfx": [
+    "laugh@=insane+0.3"
+   ]
+  },
+  {
+   "line": "Now the neighbor's losing his shit. He's screaming, \"That's a cat! It's a goddamn cat!\""
+  },
+  {
+   "line": "And the judge goes, \"Sir. That's a very hurtful thing to say about a dog.\"",
+   "pause": 0.3
+  },
+  {
+   "line": "Kevin wins. Gold medal. Fifty bucks!",
+   "sfx": [
+    "sparkle@=medal+0.2",
+    "cash@=bucks+0.2"
+   ]
+  },
+  {
+   "line": "Second place goes to a poodle. The poodle takes a bow, and its head falls off.",
+   "sfx": [
+    "pop@=off+0.2"
+   ]
+  },
+  {
+   "line": "It's two raccoons.",
+   "pause": 0.35,
+   "sfx": [
+    "fail@=raccoons+0.4"
+   ]
+  },
+  {
+   "line": "The only real dog in the whole show came third.",
+   "sfx": [
+    "ding@=third+0.3"
+   ]
+  }
+ ]
+}

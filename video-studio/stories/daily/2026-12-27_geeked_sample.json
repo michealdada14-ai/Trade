@@ -1,0 +1,140 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "lead": "east_asian",
+ "module": "geeked_sample",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "easy",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "You're so geeked at the supermarket that you're shaking hands with a mop",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to the mate who eats all the free samples \ud83e\uddc0",
+  "hashtags": "#funny #storytime #supermarket #freesample #ukhumour #animation #comedy"
+ },
+ "beats": [
+  {
+   "line": "You're so geeked at the shop that you're shaking hands with a fucking mop."
+  },
+  {
+   "line": "Lovely bloke. Bit damp."
+  },
+  {
+   "line": "All you want is one free sample of cheese.",
+   "sfx": [
+    "sparkle@=cheese"
+   ]
+  },
+  {
+   "line": "The sample lady's gone. So you stand behind her table. Just for a sec."
+  },
+  {
+   "line": "A man walks up. Is it any good? You eat one to check."
+  },
+  {
+   "line": "Still not sure. So you eat all of them. Very thorough, mate."
+  },
+  {
+   "line": "Now there's a queue, and you've got nothing left."
+  },
+  {
+   "line": "So you hand out garlic bread. Then frozen peas. One each."
+  },
+  {
+   "line": "A kid wants to try the fish. You look at the fish. You're not fucking doing that to him."
+  },
+  {
+   "line": "An old woman asks for a bit of trolley. You give her a wheel. The good one."
+  },
+  {
+   "line": "The queue's out the door. The automatic doors have given up."
+  },
+  {
+   "line": "People are leaving reviews. Five stars. Great peas. You're crying a bit.",
+   "sfx": [
+    "ding@=five*0.6"
+   ]
+  },
+  {
+   "line": "A woman in a blazer comes running over. What the hell are you doing to my shop?",
+   "sfx": [
+    "whoosh@0"
+   ]
+  },
+  {
+   "line": "You point at the mop. Ask my colleague."
+  },
+  {
+   "line": "She looks at the mop. The mop says nothing. Loyal as shit."
+  },
+  {
+   "line": "Then she picks up the hairnet off the table. It's got your name in it.",
+   "sfx": [
+    "sparkle@=name"
+   ]
+  },
+  {
+   "line": "Bro. You're the fucking sample lady.",
+   "sfx": [
+    "boom@=sample*0.7"
+   ]
+  },
+  {
+   "line": "You went on your break to find a free sample. From yourself."
+  },
+  {
+   "line": "You put the hairnet on. Very serious. Very professional."
+  },
+  {
+   "line": "The whole queue salutes you. So does the mop.",
+   "sfx": [
+    "pop@=mop"
+   ]
+  },
+  {
+   "line": "You turn to your boss. Can I at least try the cheese?"
+  },
+  {
+   "line": "She looks at the empty plate. Mate. You fucking ate it.",
+   "sfx": [
+    "fail@=ate*0.6"
+   ]
+  }
+ ],
+ "hot": [
+  "mop",
+  "damp",
+  "cheese",
+  "sample",
+  "lady",
+  "table",
+  "eat",
+  "all",
+  "queue",
+  "peas",
+  "fish",
+  "trolley",
+  "wheel",
+  "doors",
+  "stars",
+  "crying",
+  "blazer",
+  "colleague",
+  "loyal",
+  "hairnet",
+  "name",
+  "yourself",
+  "serious",
+  "salutes",
+  "plate",
+  "ate"
+ ],
+ "look": "dusk",
+ "song": "song.wav"
+}

@@ -1,0 +1,1006 @@
+{
+ "cast": {
+  "you": "bible",
+  "youB": {
+   "same_person_as": "you",
+   "spread": "REGULARS.you",
+   "beard": 1,
+   "note": "lines 16 to 26. Long dark beard from the beards asset; hair, shirt, jeans and shoes unchanged"
+  },
+  "greg": {
+   "dot": 1,
+   "skin": "#ecc6a6",
+   "hair": "#cf9f56",
+   "brow": "#9a7236",
+   "style": "curly",
+   "top": "#c3d4e2",
+   "long": 1,
+   "pants": "#4a4d5c",
+   "shoe": "#6a4630",
+   "note": "the only curly head in the video. Grey-lilac bags under both eyes (drawn on, like the marker in fake_nap), eyelids half down, brows tilted slightly sad. Lines 1 to 7"
+  },
+  "gregC": {
+   "dot": 1,
+   "skin": "#ecc6a6",
+   "hair": "#cf9f56",
+   "brow": "#9a7236",
+   "style": "curly",
+   "top": "#d13a2e",
+   "long": 1,
+   "pants": "#4a4d5c",
+   "shoe": "#6a4630",
+   "open": "#c3d4e2",
+   "same_person_as": "greg",
+   "note": "coat on: from line 7 he never takes it off. Collar up, coat hanging to mid thigh. Red belongs to Greg alone (coat, key tag, car): nothing else in the office, alley or crowd may be red except the boss's tie"
+  },
+  "gregB": {
+   "dot": 1,
+   "skin": "#ecc6a6",
+   "hair": "#cf9f56",
+   "brow": "#9a7236",
+   "style": "curly",
+   "top": "#d13a2e",
+   "long": 1,
+   "pants": "#4a4d5c",
+   "shoe": "#6a4630",
+   "open": "#c3d4e2",
+   "beard": 1,
+   "same_person_as": "greg",
+   "note": "lines 16 to 25, long straw beard"
+  },
+  "linda": {
+   "dot": 1,
+   "skin": "#c68a5e",
+   "hair": "#1d1518",
+   "style": "long",
+   "lips": "#c2406e",
+   "top": "#f07fb0",
+   "long": 1,
+   "skirt": "#6a3a5c",
+   "shoe": "#f7f3ea",
+   "note": "candy pink cardigan, straight black hair. The one who left first, and the only one who has a nice year"
+  },
+  "suit": "bible",
+  "mover1": {
+   "dot": 1,
+   "skin": "#8a5636",
+   "hair": "#17110f",
+   "style": "short",
+   "top": "#8b93a3",
+   "pants": "#2f4a6a",
+   "shoe": "#3a2a22",
+   "note": "navy cap and overalls"
+  },
+  "mover2": {
+   "dot": 1,
+   "skin": "#f3cfae",
+   "hair": "#6b3f1d",
+   "style": "short",
+   "stache": 1,
+   "top": "#8b93a3",
+   "pants": "#2f4a6a",
+   "shoe": "#3a2a22",
+   "note": "navy cap and overalls"
+  },
+  "x0-x8": {
+   "use": "extra(0..8) from cast.js",
+   "note": "nine coworkers. Override: no curly hair (Greg's), tops only blue, green, violet, cream or grey, so that mustard is you and red is Greg"
+  }
+ },
+ "running_jokes": [
+  "Linda's pot (label LINDA). Line 1: plant on her desk next to yours. 5: she waves it goodbye. 12: you eat it. 14: she looks into the empty pot. 16: it holds a tiny Christmas tree. 19: it stands beside her while she bowls straight at you. 20: it sticks out of the rubble with one new spotted leaf. 26: a leaf on your head is an orange one from the car park, not hers",
+  "Your fingers never stop typing nonsense, from line 4 until Greg's hands touch his knees in line 21",
+  "For the second watch: every time Greg moves he glances at the window behind him or shows you the keys. Never point at it"
+ ],
+ "geography": "One plan for office, alley and rubble. You sit at [0, 1.1] facing -z, Greg at [0, -1.1] facing +z, desks front to front. Window wall behind Greg at z -3.4, and the car park is under that window. Behind you: Linda at x 1.25 beside you, x0 at x -1.25, rows of coworkers at z 2.6, 4.0 and 5.4 facing the same way as you, then the back wall with the clock, the door and the boss's glass office. View A looks from the window at your face. View B looks past you at Greg and the window. View C is side on with you left and Greg right. In the rubble the two chairs stand in exactly the same places, so what was behind Greg all along is the car park.",
+ "rules": [
+  "No leak before line 25: after line 3 the car park and cars are never seen. The office window shows sky, weather and rooftops only. In lines 20 to 23 the camera looks towards the town. In 24 and the first shot of 25 a solid dust wall stands behind Greg",
+  "Line 3 is fair play: your car blocks only the end bay, since everybody else drives home",
+  "Nobody lies down. You leave your chair only in line 23. Greg leaves his only in lines 7, 11 and 22",
+  "Whenever the two of them sit still, something else in the picture moves: lights, snow, staff, paper, movers, ball, dust",
+  "Monitors are low and pushed to one side so they never cover a face, except where the plan hides you behind one",
+  "Captions sit at 0.615 of the height: keep faces, keys, phone, screen text and NOT LAZY above 0.56",
+  "No aircraft in line 10. The falling building is small, empty of other people and falls like a toy",
+  "The words screamed or mouthed are never written on screen; the only text is LINDA, NOT LAZY and the nonsense on screens"
+ ],
+ "new_assets": [
+  {
+   "name": "office",
+   "kind": "set",
+   "describe": "Room 7 m wide, 11 m deep, 2.9 m high. Pale mint walls with white trim, grey-blue carpet tiles, ceiling panels with four banks of strip lights that switch off one by one. Window wall (z -3.4) with three tall windows and white blinds, view of rooftops and sky in five versions: orange October evening, night, bright day, snow, spring. Back wall (z 7.2) with a big round clock, double door, and the boss's glass office with a huge brown leather chair on a small platform. Dress with water cooler, copier with a paper jam, coat stand, filing cabinets with binders, noticeboard with notes, whiteboard with a falling graph, bin full of paper, extinguisher in green not red, shelves, framed landscape prints, paper cups, ceiling vent with a ribbon. All furniture is separate props so line 18 can show the room stripped, with pale squares on the walls and dents in the carpet.",
+   "why": "18 lines happen here"
+  },
+  {
+   "name": "workstation",
+   "kind": "prop",
+   "describe": "Desk 1.2 m wide, low monitor to one side on a cable, big cream keyboard with chunky keys (also a loose version for knees, trophy and kiss, with two keys that fly off), desk lamp that switches on and off, swivel chair with arms and wheels (yours blue-grey, Greg's charcoal), mug, sticky notes, paper tray. Swappable big-letter screens: ASDF ASDF, JKL JKL, BLA BLA BLA, HHHHHH, LALALA. Twelve of them, no two dressed alike.",
+   "why": "the keyboard and two chairs last from the first shot to the last"
+  },
+  {
+   "name": "linda_pot",
+   "kind": "prop",
+   "describe": "White pot with a big hand-written LINDA label. Made-up plant: five fat paddle leaves, blue-green with pink dots, tips curled like question marks, one pink pompom on top. It must look like no real house plant. Four states: full, one leaf missing, bare stump, with a 30 cm Christmas tree. A loose leaf to eat, a small salt shaker, and one tiny new leaf for the rubble.",
+   "why": "the running joke"
+  },
+  {
+   "name": "coat_keys",
+   "kind": "prop",
+   "describe": "Greg's red winter coat hanging on a chair back; the same coat held open by the collar, wide enough to hide him while he changes into gregC; coat tails and raised collar to fix on gregC and gregB, standing and sitting, with a layer of grey dust that can fade. Ring of three keys with a big steel car key and a red tag the shape of a small car, drawn large.",
+   "why": "Greg's trademark, planted in the first frame"
+  },
+  {
+   "name": "cars",
+   "kind": "prop",
+   "describe": "Yours: mustard hatchback, dented door, blinking lights. Greg's: small, tidy, red. Each in two versions: clean, and after months: leaf drifts on roof and bonnet, dust, a bird's nest on the wiper. Traffic cone in two versions, standing and flat under your front tyre. Same dent and same flat cone at the end, so everybody knows it is the same car.",
+   "why": "the setup and the ending"
+  },
+  {
+   "name": "lot",
+   "kind": "set",
+   "describe": "Small car park under the office, about 16 by 12 m: dark asphalt with white bay lines, kerb with grass, orange maple trees dropping leaves, brick wall 1.2 m high. End bay with brick wall in front and on both sides, so the only way out is backwards. Three-floor cream office building with the entrance, awning and a first-floor window that can be lit with a person standing in it. Five other cars parked neatly (blue, white, green, silver, violet), lamp post, bike rack with a bike, bins, bench, ticket machine, hedge, street and townhouses behind (reuse places.js street() parts). Versions: October morning, October night.",
+   "why": "line 3 and the other side of the window in line 26"
+  },
+  {
+   "name": "small_things",
+   "kind": "prop",
+   "describe": "Takeaway coffee, coworker's bag with a zip, chunky headphones, cardboard box with mug, photo frame and laptop, stacks of paper cups and noodle boxes, loose sheets that can blow away, a drift of paper.",
+   "why": "one still with all of them laid out on a desk"
+  },
+  {
+   "name": "wife_phone",
+   "kind": "prop",
+   "describe": "Phone drawn a third too large. Screen: simple drawn face of a woman with a brown ponytail and a green top, crying with a wide open mouth, two pictures to swap so she sobs. Blue cartoon tears that fly out.",
+   "why": "line 13"
+  },
+  {
+   "name": "beards",
+   "kind": "prop",
+   "describe": "Two long soft beards fixed to the head with wear(), to mid chest, dark brown for you and straw for Greg, ends lying forward on the keyboard, with the mouth clearly visible. Christmas version: six baubles each in pink, blue, silver and gold, a strand of tinsel, blinking lights; everything swings. Plain version from March on. Dusty version.",
+   "why": "lines 16 to 26"
+  },
+  {
+   "name": "alley",
+   "kind": "set",
+   "describe": "The same room turned into a bowling alley: four shiny lanes running along z with arrows and gutters, pins with blue rings at the far end under a glowing violet and teal sunburst sign, ball return with coloured balls, rack of shoes, score screens with rows of X, snack counter with popcorn machine, plastic benches, disco ball, neon stars, stringed lamps, eight background bowlers (folks), the old office clock still on the wall. The two office chairs stand in the middle of one lane, exactly at the office positions. One pink ball. Bright enough that faces keep their colour.",
+   "why": "line 19, match cut from the stripped office"
+  },
+  {
+   "name": "wrecker",
+   "kind": "prop",
+   "describe": "Yellow crane arm with a dark ball on a cable that swings, and the office building from the car park as one toy-like block with a bowling pin sign on the roof, which can sink straight down while it shakes. Flying bricks.",
+   "why": "line 20"
+  },
+  {
+   "name": "rubble",
+   "kind": "set",
+   "describe": "The footprint of the building: low hills of broken concrete, bricks, bent pipes, carpet tiles, half a bowling lane, pins, a disco ball, the office clock stopped, a door standing in its frame, Linda's pot with one new leaf, a broken window frame between Greg and the car park, site fence with lamps, a parked digger. Town and trees with a wide sky on the +z side and both sides. On the -z side, 6 to 12 m behind Greg, the end of the car park from lot with only the two cars in it (months version), hidden until line 25. Late-morning light, warm.",
+   "why": "lines 20 to 26"
+  },
+  {
+   "name": "dust",
+   "kind": "prop",
+   "describe": "Soft pale cream puffs in three uses: a rolling cloud that fills the picture and thins from the middle, a solid wall 5 m wide and 3 m high behind Greg that sinks away from left to right in half a second, and small puffs for hands, keys and coat. Cream, not grey, so that pictures stay bright.",
+   "why": "hides the ending until the word, and keeps lines 20 to 25 moving"
+  },
+  {
+   "name": "not_lazy",
+   "kind": "prop",
+   "describe": "White undershirt front with NOT LAZY in thick hand-written black marker over two lines, with the mustard T-shirt torn into two flaps at the sides. Fits youB standing. Covers the whole chest and stomach.",
+   "why": "turns the shirt rip into a footballer's celebration, and stays readable in the last picture"
+  }
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "at": "",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "you",
+    "greg",
+    "linda",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "see": "View A, camera raised at the window, everybody facing us in rows, big wall clock on five above the door. In the very first frame all twelve slap their hands on their chair arms and half rise together, bums a hand's width off the seat, and stop dead. Greg's back is in the near corner with the red coat already hanging on his chair.",
+   "light": "evening"
+  },
+  {
+   "line": 1,
+   "at": "friday",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You, stuck half risen. Only your eyes move: left, right, left. Flat mouth, one drop of sweat.",
+   "light": "evening"
+  },
+  {
+   "line": 1,
+   "at": "nobody",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "you",
+    "linda",
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "see": "All of them sink back down in a wave from the back row to the front, very slowly, and start typing as if nothing happened. You go down last.",
+   "light": "evening"
+  },
+  {
+   "line": 2,
+   "at": "",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "x3"
+   ],
+   "see": "A man in the second row slides his bag out from under his desk with one finger and starts to pull the zip. Hopeful little smile.",
+   "light": "evening"
+  },
+  {
+   "line": 2,
+   "at": "lazy",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "you",
+    "greg",
+    "linda",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "see": "Every head in the room snaps round to him on the word, yours too. His hand freezes on the zip.",
+   "light": "evening"
+  },
+  {
+   "line": 2,
+   "at": "everybody",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "x1",
+    "x2"
+   ],
+   "see": "Two coworkers lean together, one whispers behind a hand, both looking sideways at him with squinted eyes. Behind them he pushes the bag back under the desk with his foot.",
+   "light": "evening"
+  },
+  {
+   "line": 3,
+   "at": "",
+   "set": "lot",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "Low by the kerb: your mustard car swings in much too fast, slides sideways, bounces one wheel up the kerb and flattens a traffic cone. A burst of orange leaves flies up.",
+   "light": "day"
+  },
+  {
+   "line": 3,
+   "at": "parked",
+   "set": "lot",
+   "frame": "wide",
+   "who": [
+    "you"
+   ],
+   "see": "The clear one, held at least 1.2 seconds. Your car fills the middle of the picture, sideways across the end bay and the painted lines, wheel up on the kerb, cone flat under the tyre. You stroll towards us with a coffee and lock it over your shoulder without looking; the lights blink. The other cars are parked neatly. Behind yours only a strip of a red roof shows, no more noticeable than the blue and white roofs beside it. Nobody looks at it and the camera does not go near it.",
+   "light": "day"
+  },
+  {
+   "line": 3,
+   "at": "so",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "you",
+    "linda",
+    "x0"
+   ],
+   "see": "Linda and the man on your other side turn and look at you. You slide down in your chair until only your hair and eyes are above the monitor, still typing.",
+   "light": "evening"
+  },
+  {
+   "line": 4,
+   "at": "",
+   "set": "office",
+   "frame": "top",
+   "who": [
+    "you"
+   ],
+   "see": "From above: your flat palms slap the keyboard like bongos, elbows out. Coffee cup trembles beside it.",
+   "light": "evening"
+  },
+  {
+   "line": 4,
+   "at": "not",
+   "set": "office",
+   "frame": "over",
+   "who": [
+    "you"
+   ],
+   "see": "Over your shoulder at the screen filling with ASDF ASDF JKL JKL in huge letters. You nod, press one key with a finger as if finishing an important report.",
+   "light": "evening"
+  },
+  {
+   "line": 5,
+   "at": "",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "linda"
+   ],
+   "see": "Linda, bag hugged to her chest, creeps down the aisle on tiptoe with giant slow steps. She gives her plant (pot marked LINDA) a tiny goodbye wave as she passes it.",
+   "light": "evening"
+  },
+  {
+   "line": 5,
+   "at": "eleven",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "you",
+    "greg",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "see": "Exactly eleven heads, everyone who is left, shake no in perfect time, eyes following her out of the door. The door shuts and all heads stop at once.",
+   "light": "evening"
+  },
+  {
+   "line": 6,
+   "at": "",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "you",
+    "greg"
+   ],
+   "see": "View C, side on. The lamps on the empty desks behind go out one, two, three. Two lit desks are left, facing each other, you on the left and Greg on the right, both typing. Dark blue window.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "you",
+   "set": "office",
+   "frame": "over",
+   "who": [
+    "you",
+    "greg"
+   ],
+   "see": "Over your shoulder, pushing in on Greg. First proper look at him: straw curls, grey bags under his eyes, pale blue shirt. He looks up over his monitor straight at you, sighs through his nose and does not blink.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "greg"
+   ],
+   "see": "Greg stands at the window in profile, parts the blinds with two fingers, puts his forehead on the glass and looks DOWN. We see only his face, night sky and rooftops, never what he is looking at. First watch: is it safe to go. Second watch: is that car still there.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "he",
+   "nth": 1,
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "greg"
+   ],
+   "see": "He turns only his head and looks at you over his shoulder, for too long. Same tired eyes.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "then",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "greg",
+    "gregC"
+   ],
+   "see": "He lifts the red coat off his chair, swings it round behind him like a bullfighter (swap greg for gregC while the coat covers him), and does up one button at a time, really slowly, eyes on you throughout.",
+   "light": "night"
+  },
+  {
+   "line": 8,
+   "at": "",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You lace your fingers, push your palms at the lens until the knuckles crack, then put them back on the keys without breaking eye contact.",
+   "light": "night"
+  },
+  {
+   "line": 8,
+   "at": "so",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "gregC"
+   ],
+   "see": "Greg's shoulders drop. He lowers himself into the chair a centimetre at a time; the seat sinks and hisses under him.",
+   "light": "night"
+  },
+  {
+   "line": 8,
+   "at": "in",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "gregC"
+   ],
+   "see": "He is typing again, red coat buttoned to the chin, collar up round his ears. Flat face.",
+   "light": "night"
+  },
+  {
+   "line": 9,
+   "at": "",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "gregC"
+   ],
+   "see": "Greg holds his car keys up beside his face and jingles them at you, eyebrows up, head tipped a hair towards the window. Taunting on first watch, begging on the second.",
+   "light": "night"
+  },
+  {
+   "line": 9,
+   "at": "oh",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your eyes narrow over the top of the monitor. One slow nod of respect.",
+   "light": "night"
+  },
+  {
+   "line": 9,
+   "at": "this",
+   "set": "office",
+   "frame": "over",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "Over your shoulder: he is still holding them up, the jingle gets slower, the arm sinks. You wag one finger at him: no, no.",
+   "light": "night"
+  },
+  {
+   "line": 10,
+   "at": "",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "View C. The ceiling lights clunk off bank by bank until the room is moonlit blue and two faces glow in the light of two screens. Neither of them stops typing.",
+   "light": "night"
+  },
+  {
+   "line": 10,
+   "at": "every",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "In the dark both roll their eyes up at the ceiling. On the word wave, still sitting, they throw both arms up and flap like mad. The lights flicker, think about it, and come back on.",
+   "light": "night"
+  },
+  {
+   "line": 10,
+   "at": "landing",
+   "set": "office",
+   "frame": "low",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "Low, looking up past the desks: in perfect time they do the slow crossed-arm signals of airport ground crew, faces dead serious, lights fully on. Then both drop their arms and type. No plane anywhere in the picture or the window.",
+   "light": "night"
+  },
+  {
+   "line": 11,
+   "at": "",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "Greg gets up, walks round the desks to your side in his coat and stops with a small polite bow. You do not look up.",
+   "light": "night"
+  },
+  {
+   "line": 11,
+   "at": "hey",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "gregC"
+   ],
+   "see": "He leans in, one finger raised, apologetic half smile, keys in his other hand. He really is just asking.",
+   "light": "night"
+  },
+  {
+   "line": 11,
+   "at": "nice",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "Eyes on the screen, you put your flat palm in front of his face. His mouth closes and the raised finger folds down.",
+   "light": "night"
+  },
+  {
+   "line": 12,
+   "at": "",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "Bright empty office. You reach over to Linda's desk, tear a fat spotted leaf off the plant and shake a little salt on it.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "linda's",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You chew very slowly, deadpan, the curly stalk being pulled in like spaghetti. Beside your face, the bare pot with the LINDA label and one stump.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "",
+   "set": "office",
+   "frame": "over",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "Over your shoulder: Greg stretches across both desks, holding his phone out to you at arm's length with both hands. Sad eyebrows.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "speaker",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "gregC"
+   ],
+   "see": "The phone fills the middle of the picture, Greg's tired face behind it. On its screen a drawn woman; on the word she's, she starts to sob with her mouth wide open. It shakes with every sob and cartoon tears spray out of the speaker.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "what",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You shake your head, impressed and disgusted, lower a big pair of headphones over your hair and go back to typing. A tear drops on your keyboard; you wipe it off.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "linda",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6"
+   ],
+   "see": "The door opens, the staff come in chatting with coffees and stop dead, bumping into each other's backs. Linda in front picks up her pot, turns it upside down and looks inside.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "you're",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "you",
+    "gregC"
+   ],
+   "see": "What they see, side on: you and Greg still typing at each other in a sea of paper cups, hair wild, a paper stuck to your cheek. Neither looks round.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "boss",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "suit"
+   ],
+   "see": "The boss, arms folded, tips his head at the glass office behind him, where a huge leather chair turns slowly in a sunbeam. He points at it with his thumb on the word job. Calm face.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "",
+   "set": "office",
+   "frame": "close",
+   "who": [
+    "gregC"
+   ],
+   "see": "Greg stares at the boss, then at you, and very slowly puts his face in his hands. His shoulders start to rise.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "and",
+   "set": "office",
+   "frame": "low",
+   "who": [
+    "gregC"
+   ],
+   "see": "Greg throws his head back and screams at the ceiling, hands still dragging his cheeks down.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "so",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "you",
+    "gregC",
+    "linda",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "Side on: you lean over the desk and scream straight at him, mouth enormous, eyes completely calm, one hand still typing. His curls, coat collar and all the paper blow back. The staff shuffle backwards out of the door.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "",
+   "set": "office",
+   "frame": "close",
+   "who": [],
+   "see": "Snow falling past the window, fairy lights along the monitors, and Linda's pot with a tiny Christmas tree in it. Slow push. We hear typing.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "both",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "View C: you both have long beards lying across the keyboards, yours dark, his straw, hung with baubles, tinsel and lights that swing with every key. Still staring at each other.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "somebody's",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "youB",
+    "linda"
+   ],
+   "see": "Linda hangs one last pink bauble on your beard, steps back, tilts her head, moves it a centimetre. You never look up.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "",
+   "set": "office",
+   "frame": "full",
+   "who": [
+    "suit",
+    "youB",
+    "gregB"
+   ],
+   "see": "The boss walks out past us, cardboard box in his arms with his mug, a framed photo and an open laptop sticking out. Behind him you two are still typing.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "turns",
+   "set": "office",
+   "frame": "over",
+   "who": [
+    "suit"
+   ],
+   "see": "The camera slides along the row of screens behind him: ASDF ASDF, BLA BLA BLA, HHHHHH, LALALA. It ends on the laptop in the boss's own box: JKL JKL. He shuts the lid.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "",
+   "set": "office",
+   "frame": "waist",
+   "who": [
+    "youB",
+    "mover1",
+    "mover2"
+   ],
+   "see": "Two movers lift your desk straight up and walk it out of the picture. Your keyboard stays behind in the air on your hands, fingers never stopping.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "so",
+   "set": "office",
+   "frame": "wide",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "View C, stripped room: pale squares where pictures hung, two office chairs facing each other, two bearded men with keyboards on their knees. The unplugged cables lie on the floor. Remember this frame exactly for the next cut.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "",
+   "set": "alley",
+   "frame": "wide",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "Match cut: the same two men, same chairs, same size, same place in the picture, still typing, and all round them a neon bowling alley full of people. A pin falls over at the back.",
+   "light": "indoor"
+  },
+  {
+   "line": 19,
+   "at": "every",
+   "set": "alley",
+   "frame": "low",
+   "who": [
+    "linda",
+    "youB",
+    "gregB"
+   ],
+   "see": "Low on the lane: Linda, empty pot on the table beside her, looks at you, narrows her eyes and bowls straight at you. The pink ball rolls towards the lens under the chairs.",
+   "light": "indoor"
+  },
+  {
+   "line": 19,
+   "at": "you",
+   "set": "alley",
+   "frame": "full",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "Side on: Greg's feet go up, the ball rolls under, then yours go up, it rolls under, all four feet land together. Typing never stops. Pins crash and the lamps flash.",
+   "light": "indoor"
+  },
+  {
+   "line": 20,
+   "at": "",
+   "set": "rubble",
+   "frame": "low",
+   "who": [],
+   "see": "Outside, the camera on the town side, so the car park is never in view: a wrecking ball swings into the three-floor building with a bowling pin sign on top. It drops straight down into its own dust like a lift.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "it's",
+   "set": "rubble",
+   "frame": "wide",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "Dust fills the picture and thins from the middle outwards: two chairs on a heap of broken concrete, two grey shapes facing each other. We hear typing before we see them. Behind them only sky and town.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "in",
+   "set": "rubble",
+   "frame": "close",
+   "who": [
+    "youB"
+   ],
+   "see": "You are the colour of concrete. You blink twice: two clean eyes. A small dust cloud jumps off the keyboard with every key.",
+   "light": "day"
+  },
+  {
+   "line": 21,
+   "at": "",
+   "set": "rubble",
+   "frame": "close",
+   "who": [
+    "gregB"
+   ],
+   "see": "Only his hands and the red coat: they stop typing, lift, and land on his knees on the word hands. Dust jumps.",
+   "light": "day"
+  },
+  {
+   "line": 21,
+   "at": "on",
+   "set": "rubble",
+   "frame": "close",
+   "who": [
+    "youB"
+   ],
+   "see": "Your eyes open wide. For the first time in the whole video your fingers stop.",
+   "light": "day"
+  },
+  {
+   "line": 22,
+   "at": "",
+   "set": "rubble",
+   "frame": "low",
+   "who": [
+    "gregB"
+   ],
+   "see": "From the ground, nothing behind him but sky: Greg rises, dust pouring off the coat so it turns bright red again. His empty chair rolls away. Hold still for the silence.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "",
+   "set": "rubble",
+   "frame": "full",
+   "who": [
+    "youB"
+   ],
+   "see": "The one big reaction of the video. You jump up on your chair, keyboard over your head like a cup, mouth wide open. Town side behind you.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "rip",
+   "set": "rubble",
+   "frame": "waist",
+   "who": [
+    "youB"
+   ],
+   "see": "Footballer celebration: you pull the mustard T-shirt open with both hands and there is a white undershirt with NOT LAZY written on it in marker pen.",
+   "light": "day"
+  },
+  {
+   "line": 23,
+   "at": "kiss",
+   "set": "rubble",
+   "frame": "close",
+   "who": [
+    "youB"
+   ],
+   "see": "You press a long kiss on the keyboard with your eyes shut. Two keys and a puff of dust fly off.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "",
+   "set": "rubble",
+   "frame": "full",
+   "who": [
+    "gregB"
+   ],
+   "see": "View B: Greg comes slowly out of a solid wall of pale dust towards us, red coat, shoulders hanging. Nothing at all can be seen behind him.",
+   "light": "day"
+  },
+  {
+   "line": 24,
+   "at": "with",
+   "set": "rubble",
+   "frame": "close",
+   "who": [
+    "gregB"
+   ],
+   "see": "His hand at his side with the car keys, swinging with each step. The little red key tag turns in the light.",
+   "light": "day"
+  },
+  {
+   "line": 25,
+   "at": "",
+   "set": "rubble",
+   "frame": "over",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "Over your shoulder: you hold out your hand for him to shake, winner's grin. He does not take it. Tired, very polite face, keys held up. Still only dust behind him.",
+   "light": "day"
+  },
+  {
+   "line": 25,
+   "at": "move",
+   "set": "rubble",
+   "frame": "wide",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "THE REVEAL. He steps aside and points behind him, and the dust drops away from left to right so both cars are clear on the word car: an empty car park with exactly two cars. His red one in the end bay, nose to a brick wall, walls on both sides. Your mustard one sideways hard against its back bumper, wheel up on the kerb, cone still flat under the tyre. Bright sun on the cars, the two of you small at the edges.",
+   "light": "day"
+  },
+  {
+   "line": 26,
+   "at": "",
+   "set": "rubble",
+   "frame": "wide",
+   "who": [
+    "youB",
+    "gregB"
+   ],
+   "see": "No cut: hold the reveal half a second longer, so that everyone has time to see how the red car is boxed in. Greg's arm drops.",
+   "light": "day"
+  },
+  {
+   "line": 26,
+   "at": "trying",
+   "set": "lot",
+   "frame": "full",
+   "who": [
+    "gregC"
+   ],
+   "see": "October again, seen from the car park: the two cars in front in fallen leaves, his boxed in by yours, and above them one lit office window with Greg in his red coat, forehead on the glass, looking down at them. It is the other side of the shot in line 7.",
+   "light": "night"
+  },
+  {
+   "line": 26,
+   "at": "october",
+   "set": "rubble",
+   "frame": "close",
+   "who": [
+    "youB"
+   ],
+   "see": "Your grin goes out. Your eyes slide past him to the car, then back to him. During the last second and a half you slowly raise the keyboard until only your eyes and hair show above it. NOT LAZY is still readable underneath. Hold; one orange leaf lands on your head.",
+   "light": "day"
+  }
+ ]
+}

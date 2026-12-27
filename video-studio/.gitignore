@@ -1,0 +1,5 @@
+node_modules/
+models/
+build/
+output/
+stories/.queue_done

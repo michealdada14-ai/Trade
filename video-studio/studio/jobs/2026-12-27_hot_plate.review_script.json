@@ -1,0 +1,21 @@
+{
+ "sha": "f1e41bcc7464a1ba",
+ "scores": {
+  "hook": 9,
+  "story": 8,
+  "jokes": 8,
+  "freshness": 8,
+  "can_be_shown": 8,
+  "ending": 9
+ },
+ "issues": [
+  {
+   "at": "line 9",
+   "problem": "Two lines in a row now open with 'The waiter', and the sign doesn't sound like his answer to line 8.",
+   "fix": "Replace line 9 with: So he puts up a sign. Do not touch.",
+   "stage": "script",
+   "must_fix": false
+  }
+ ],
+ "summary": "Good enough to make: the sign now backfires on one man and then sixty, and you cause the court case yourself, so the story follows on one hearing. The middle still leans on people touching a plate, but each touch has its own joke and the ending is the strongest part."
+}

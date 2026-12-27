@@ -1,0 +1,170 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "called_her_mom",
+ "title": "You called your teacher Mom",
+ "music": "funny",
+ "bpm": 116,
+ "pace": "fast",
+ "speed": 1.24,
+ "tail": 1.3,
+ "true_story": false,
+ "post": {
+  "caption": "It's always Tyler 😭 Tag your Tyler",
+  "hashtags": "#funny #pov #school #relatable #teacher #mom #animation"
+ },
+ "cast": {},
+ "beats": [
+  {
+   "line": "You're eight years old, you're in math class, and you're stuck on number four."
+  },
+  {
+   "line": "So you put your hand up, and you go, Mom?",
+   "pause": 0.35
+  },
+  {
+   "line": "The whole {F***ING} room goes silent.",
+   "quiet": true,
+   "pause": 0.4
+  },
+  {
+   "line": "Somewhere in the back, a pencil hits the floor.",
+   "quiet": true,
+   "sfx": [
+    "pencil@=pencil+0.32"
+   ],
+   "pause": 0.5
+  },
+  {
+   "line": "It's fine. Maybe nobody heard.",
+   "quiet": true,
+   "sfx": [
+    "heartbeat@0.1"
+   ]
+  },
+  {
+   "line": "Tyler heard.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "Tyler is standing on his {F***ING} desk.",
+   "sfx": [
+    "laugh@0.1"
+   ],
+   "pause": 0.05
+  },
+  {
+   "line": "So you panic, and you say, sorry, I meant Dad.",
+   "pause": 0.15
+  },
+  {
+   "line": "That's worse. That is so much worse.",
+   "sfx": [],
+   "pause": 0.05
+  },
+  {
+   "line": "Even the hamster's looking at you.",
+   "pause": 0.3
+  },
+  {
+   "line": "Then the loudspeaker goes, attention everybody, he called her Mom.",
+   "sfx": [
+    "chime@=loudspeaker",
+    "laugh@=mom+0.1"
+   ]
+  },
+  {
+   "line": "Kids start showing up from other classes. One of them brought popcorn."
+  },
+  {
+   "line": "Then the door flies open, and it's your actual mom.",
+   "sfx": [
+    "crash@=flies+0.02",
+    "boom@=flies+0.05"
+   ],
+   "pause": 0.3
+  },
+  {
+   "line": "She was at work. Nobody called her. She just {F***ING} felt it.",
+   "pause": 0.1
+  },
+  {
+   "line": "She looks at your teacher. Your teacher looks at her.",
+   "sfx": [
+    "heartbeat@=looks",
+    "heartbeat@=your"
+   ]
+  },
+  {
+   "line": "Your teacher goes, he likes his sandwiches cut into triangles."
+  },
+  {
+   "line": "And your mom goes, I know how he likes his sandwiches!",
+   "sfx": [
+    "boom@=know"
+   ],
+   "pause": 0.1
+  },
+  {
+   "line": "They take off their earrings.",
+   "quiet": true,
+   "sfx": [
+    "ding@=earrings+0.2"
+   ],
+   "pause": 0.45
+  },
+  {
+   "line": "Now there's desks flying, and Tyler gets hit with a {F***ING} globe.",
+   "sfx": [
+    "crash@0",
+    "punch@=desks",
+    "punch@=desks+0.18",
+    "punch@=desks+0.36",
+    "crash@=flying",
+    "punch@=flying+0.2",
+    "punch@=and",
+    "whoosh@=tyler",
+    "punch@=globe+0.05",
+    "boom@=globe+0.05",
+    "crash@=globe+0.5"
+   ],
+   "pause": 0.4
+  },
+  {
+   "line": "So you change schools. You change your name. You grow a beard.",
+   "sfx": [
+    "pop@=name",
+    "sparkle@=beard"
+   ]
+  },
+  {
+   "line": "Twenty years go by, and you're at your own wedding. Everybody's forgotten."
+  },
+  {
+   "line": "The priest says, do you take this woman?"
+  },
+  {
+   "line": "And you go, yes, Mom.",
+   "sfx": [
+    "fail@=mom+0.42"
+   ],
+   "pause": 1.1
+  },
+  {
+   "line": "The whole church goes silent. And in the back row, a pencil hits the floor.",
+   "quiet": true,
+   "sfx": [
+    "pencil@=pencil+0.32"
+   ],
+   "pause": 0.45
+  },
+  {
+   "line": "It's {F***ING} Tyler.",
+   "sfx": [
+    "laugh_man@=tyler+0.15",
+    "boom@=tyler"
+   ]
+  }
+ ]
+}

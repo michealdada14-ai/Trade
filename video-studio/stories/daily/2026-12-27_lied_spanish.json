@@ -1,0 +1,135 @@
+{
+ "style": "lowpoly",
+ "module": "lied_spanish",
+ "title": "He put 'Spanish' on his CV. He doesn't speak Spanish.",
+ "true_story": false,
+ "narration": "natural",
+ "engine": "chat",
+ "takes": 3,
+ "music": "funny",
+ "bpm": 112,
+ "tail": 1.4,
+ "post": {
+  "caption": "What's the biggest lie on your CV? 😅",
+  "hashtags": "#funny #storytime #work #office #job #animation #relatable"
+ },
+ "beats": [
+  {
+   "line": "This guy's about to ruin a ten million dollar deal, because he put \"Spanish\" on his CV.",
+   "sfx": [
+    "boom@=ruin+0.3"
+   ]
+  },
+  {
+   "line": "He doesn't speak Spanish. He speaks menu.",
+   "sfx": [
+    "pop@=menu+0.2"
+   ]
+  },
+  {
+   "line": "Taco. Nacho. That's the whole fucking list.",
+   "pause": 0.3,
+   "sfx": [
+    "fail@=list+0.2"
+   ]
+  },
+  {
+   "line": "For three years, nobody checks."
+  },
+  {
+   "line": "Then on Monday, his boss walks in, and goes, \"The investors from Madrid are here. You're translating.\"",
+   "sfx": [
+    "heartbeat@=translating+0.3"
+   ]
+  },
+  {
+   "line": "And Dave, instead of telling the truth, says, \"No problem.\"",
+   "pause": 0.3
+  },
+  {
+   "line": "So he sits down. Across the table, there's a very serious lady, and her own translator."
+  },
+  {
+   "line": "The lady talks for a full minute. It's beautiful. It's passionate. She slams the table!",
+   "sfx": [
+    "punch@=slams+0.3"
+   ]
+  },
+  {
+   "line": "Everybody looks at Dave.",
+   "pause": 0.4,
+   "sfx": [
+    "heartbeat@0.3"
+   ],
+   "quiet": true
+  },
+  {
+   "line": "And Dave goes, \"She says, hello.\"",
+   "pause": 0.3,
+   "sfx": [
+    "ding@=hello+0.3"
+   ]
+  },
+  {
+   "line": "His boss goes, \"That took a minute!\" And Dave says, \"It's a very polite language.\""
+  },
+  {
+   "line": "Now the boss does his big speech. Numbers. Percentages. And Dave has to say all of that in Spanish.",
+   "sfx": [
+    "whoosh@=numbers"
+   ]
+  },
+  {
+   "line": "So he looks her dead in the eye, and says, \"Burrito.\"",
+   "pause": 0.6,
+   "sfx": [
+    "boom@=burrito+0.35"
+   ]
+  },
+  {
+   "line": "Silence. He's sweating through his damn jacket.",
+   "quiet": true
+  },
+  {
+   "line": "Then her translator leans over, and whispers in her ear. For ages."
+  },
+  {
+   "line": "And the lady smiles. She stands up. She shakes the boss's hand!",
+   "sfx": [
+    "sparkle@=hand+0.3"
+   ]
+  },
+  {
+   "line": "Ten million dollars. Signed!",
+   "pause": 0.3,
+   "sfx": [
+    "cash@=signed+0.2"
+   ]
+  },
+  {
+   "line": "And Dave's thinking, what the hell did I just say?"
+  },
+  {
+   "line": "So he catches the other translator in the hallway, and goes, \"What did you tell her?\""
+  },
+  {
+   "line": "The guy looks left. He looks right. And he whispers, \"Please don't tell anyone. I lied on my CV.\"",
+   "pause": 0.35,
+   "sfx": [
+    "boom@=lied+0.8"
+   ]
+  },
+  {
+   "line": "They both got promoted.",
+   "sfx": [
+    "cash@=promoted+0.3"
+   ]
+  },
+  {
+   "line": "Next week, they're doing it again. In Japanese.",
+   "sfx": [
+    "fail@=japanese+0.5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "2026-12-27_dads_breath",
+ "slug": "dads_breath",
+ "title": "Dad won't turn the heating on",
+ "state": "making",
+ "true_story": false,
+ "idea": "dads_breath",
+ "request": null,
+ "created": "2026-12-27T11:40:11+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 289,
+   "tokens": 111047,
+   "measured": {
+    "lines": 24,
+    "words": 239,
+    "swears": 5,
+    "you": 19,
+    "first_line_words": 12
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "passed",
+   "tries": 1,
+   "why": [],
+   "seconds": 477,
+   "tokens": 0,
+   "measured": {
+    "seconds": 65.78,
+    "words_per_second": 3.71,
+    "silence": 0.133,
+    "melody": 3.8,
+    "misheard": [],
+    "extra_words": 0
+   }
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0,
+   "why": [],
+   "seconds": 14747,
+   "tokens": 66983
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  }
+ },
+ "notes": [
+  "back to script: show that he hides his breath in line 5, reword 6 12 21 23, cut the explorer"
+ ],
+ "updated": "2026-12-27T17:00:29+00:00",
+ "sent_back": {
+  "review_script": 1
+ }
+}

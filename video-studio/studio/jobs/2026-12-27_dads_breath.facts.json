@@ -1,0 +1,33 @@
+{
+ "script_sha": "03020a5b107b8139",
+ "searches": [
+  "comedy sketch dad visible breath cold garage kid thinks smoking funny video",
+  "\"if you can't see your breath\" it's not cold dad refuses to turn heating on meme TikTok thermostat skit",
+  "animated story dad won't turn heating on hides his breath in garage penguin moves into freezing house",
+  "dad won't turn on air conditioning \"not hot\" sweating after winter no heating joke comedy sketch house so cold ice skating indoors",
+  "local: stories/used_titles.txt and the tt_ entries in studio/intel/trends.json"
+ ],
+ "nearest_existing": "A UK dad's viral 2022 sticky note on the heating, which asks 'can you see your breath?' and says to put on clothes: https://www.joe.co.uk/social-media/dad-uses-brutal-post-it-note-to-stop-kids-turning-up-heating-320891 . The see-your-breath test and the stingy dad are shared themes. In ours Dad hides his own breath in a garage with no car, bribes a penguin, and ends on sweat in May; no match was found for that plot or ending. Judged from search results; the linked page was not opened. TikTok itself was not searched. Not one of the tt_ stories.",
+ "claims": [],
+ "safety": {
+  "real_person": false,
+  "brand": false,
+  "slur": false,
+  "sexual": false,
+  "dangerous_to_copy": false,
+  "cruelty_to_children": false,
+  "copied_story": false
+ },
+ "safety_notes": [
+  "Garage: no car, engine, exhaust pipe, fuel can or tyre tracks in any shot. Show an empty floor when 'you don't have a car' lands.",
+  "Fog: clean cool white, puffing from Dad's mouth in time with his breaths. Never grey, brown or black, never from floor level or a pipe, no coughing or fainting.",
+  "Neighbor walks out upright, awake and unhurt: lost and annoyed, not ill or gasping.",
+  "Candles: on the cake only, away from hair, curtains and hands. The slipper comes down on the cake; no spreading fire, no child near the flames.",
+  "Mom's saw cuts only the frozen soup, with hands clear of the blade and no blood.",
+  "The penguin's flipper covers Dad's mouth only, as a quick comic slap; nose clear, no choking.",
+  "Draw 'you' and the sister as adults or older teens: cold and fed up, never blue, sick or in distress.",
+  "No logos on the tea, thermostat, fan, fridge or balloon.",
+  "Swearing (3 'fucking', 2 'shit') contains no slurs."
+ ],
+ "lines_to_fix": []
+}

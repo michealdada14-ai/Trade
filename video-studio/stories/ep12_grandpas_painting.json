@@ -1,0 +1,40 @@
+{
+  "title": "My rich cousins laughed at the 'ugly' painting grandpa left me… it sold for $8 million",
+  "hook": "My cousins got grandpa's mansion. I got his 'ugly' painting…",
+  "music": "mystery",
+  "school": { "letter": "W", "color": "#14523f", "name": "WESTBROOK ACADEMY", "trim": "#e8c25a" },
+  "cast": {
+    "me":      { "hair": "spiky", "hairColor": "#5a3518", "eyeColor": "#3f7a4a", "skin": "#f1cfae", "outfit": "hoodie", "color": "#4a5a7a" },
+    "chase":   { "hair": "slick", "hairColor": "#d9b25f", "eyeColor": "#3b6aa8", "skin": "#f3d2b3", "outfit": "suit", "color": "#1d2a4a", "voice": "am_liam" },
+    "vivian":  { "hair": "long", "hairColor": "#141414", "eyeColor": "#3f8a5a", "skin": "#f7dcc6", "outfit": "dress", "color": "#8a1a3a", "lashes": true },
+    "lawyer":  { "hair": "slick", "hairColor": "#5a5a5a", "skin": "#c68a5f", "outfit": "suit", "color": "#22252e", "glasses": true, "voice": "bm_george" },
+    "auction": { "hair": "bald", "skin": "#e8b98f", "outfit": "suit", "color": "#0f1424", "tie": "#c9a23c", "watchChain": true, "voice": "bm_lewis" }
+  },
+  "beats": [
+    { "line": "When my grandpa died, the whole family showed up for the will.", "set": "office", "actors": ["chase:smirk:crossed", "vivian:smirk:idle", "me:sad:sad"], "cam": ["group", "face:me"], "fx": ["dark"] },
+    { "line": "Most of them hadn't visited him in ten years.", "set": "office", "actors": ["chase:smirk:phone"], "props": [{"type": "phone", "at": "hand:chase"}], "cam": "close:chase" },
+    { "line": "I visited every Sunday. We painted together.", "set": "bedroom", "actors": ["me:happy:present"], "props": [{"type": "painting", "at": [0, 1.6, -5.9], "seed": 9}], "cam": ["close:me", "prop:0"], "label": "EVERY SUNDAY" },
+    { "line": "My cousin Chase got the mansion.", "set": "office", "actors": ["chase:excited:cheer"], "cam": "close:chase", "popups": [{"text": "$4,000,000 MANSION", "target": "chase", "color": "gold", "size": 74, "at": 0.4}] },
+    { "line": "My aunt Vivian got the cars and the yacht.", "set": "office", "actors": ["vivian:excited:cheer"], "cam": "close:vivian" },
+    { "line": "And to my grandson, I leave my favorite painting.", "set": "office", "speaker": "lawyer", "actors": [{"id": "lawyer", "face": "neutral", "pose": "hold", "pos": "desk"}], "props": [{"type": "envelope", "at": "hand:lawyer"}], "cam": "close:lawyer" },
+    { "line": "It was a little painting of a lighthouse. Kind of ugly, honestly.", "set": "office", "actors": [], "props": [{"type": "painting", "at": "table", "seed": 4, "scale": 1.2}], "cam": "prop:0", "push": true },
+    { "line": "The whole room burst out laughing.", "set": "office", "actors": ["chase:laugh:laugh", "vivian:laugh:laugh"], "cam": ["two", "face:chase"] },
+    { "line": "Enjoy your finger painting, little cousin.", "set": "office", "speaker": "chase", "actors": ["chase:laugh:point"], "cam": "face:chase", "sfx": ["fail@0.6"] },
+    { "line": "I didn't care. It was grandpa's. I hung it above my bed.", "set": "bedroom", "actors": ["me:smile:idle"], "cam": "close:me", "money": 0 },
+    { "line": "Three months later, it fell off the wall.", "set": "bedroom", "actors": ["me:shock:shocked"], "cam": "face:me", "fx": ["shake"], "sfx": ["boom@0.2"], "label": "3 MONTHS LATER" },
+    { "line": "The frame cracked. And behind the lighthouse, there was another painting.", "set": "bedroom", "actors": [], "props": [{"type": "painting", "at": "table", "seed": 21, "scale": 1.2}], "cam": "prop:0", "push": true, "fx": ["flash"], "sfx": ["sparkle@0.4"] },
+    { "line": "Older. Much older. With a signature in the corner.", "set": "bedroom", "actors": ["me:worried:hold"], "cam": "face:me", "pause": 0.35 },
+    { "line": "I took it to an art expert. He went completely silent.", "set": "pawnshop", "actors": [{"id": "auction", "face": "shock", "pose": "shocked", "pos": "counter"}], "props": [{"type": "painting", "at": "table", "seed": 21}], "cam": ["prop:0", "face:auction"] },
+    { "line": "This is a lost masterpiece. It's been missing for ninety years.", "set": "pawnshop", "speaker": "auction", "actors": [{"id": "auction", "face": "excited", "pose": "point", "pos": "counter"}], "cam": "close:auction" },
+    { "line": "Grandpa hid it there on purpose. So only someone who loved it would ever find it.", "set": "bedroom", "actors": ["me:cry:sad"], "cam": "face:me", "pause": 0.4 },
+    { "line": "Two weeks later, it went to auction.", "set": "gala", "actors": ["auction:smile:present"], "props": [{"type": "painting", "at": [0, 2.5, -1.5], "seed": 21, "scale": 1.4}], "crowd": {"n": 14, "mood": "neutral"}, "cam": ["wide", "prop:0"], "label": "AUCTION NIGHT" },
+    { "line": "Guess who was sitting in the front row.", "set": "gala", "actors": ["chase:smirk:crossed", "vivian:smirk"], "cam": "two" },
+    { "line": "The bidding started at one million.", "set": "gala", "actors": ["auction:excited:point"], "crowd": {"n": 14, "mood": "shock"}, "cam": "close:auction", "popups": [{"text": "$1,000,000", "target": "auction", "at": 0.4}] },
+    { "line": "Then three million. Then six.", "set": "gala", "actors": ["chase:shock:shocked"], "crowd": {"n": 14, "mood": "shock"}, "cam": ["face:chase", "wide"], "popups": [{"text": "$6,000,000", "target": "chase", "color": "green", "at": 0.6}] },
+    { "line": "Sold, for eight point two million dollars!", "set": "gala", "actors": ["auction:excited:point"], "cam": "close:auction", "money": 8200000, "fx": ["confetti", "flash"], "popups": [{"text": "$8,200,000", "target": "auction", "color": "green", "at": 0.5}] },
+    { "line": "Chase turned so pale, I thought he'd faint.", "set": "gala", "actors": ["chase:worried:facepalm"], "cam": "face:chase" },
+    { "line": "Turns out, the mansion had a mortgage. Three point nine million. He inherited the debt too.", "set": "gala", "actors": ["chase:cry:sad"], "cam": "face:chase", "fx": ["redflash"], "popups": [{"text": "-$3,900,000 DEBT", "target": "chase", "color": "red", "size": 76, "at": 0.6}] },
+    { "line": "Grandpa always said, the most valuable things don't look valuable.", "set": "bedroom", "actors": ["me:smile:idle"], "props": [{"type": "painting", "at": [0, 3.2, -5.9], "seed": 4}], "cam": ["close:me", "prop:0"] },
+    { "line": "I kept the lighthouse. It's still above my bed.", "set": "bedroom", "actors": ["me:happy"], "cam": "face:me", "label": "THE END" }
+  ]
+}

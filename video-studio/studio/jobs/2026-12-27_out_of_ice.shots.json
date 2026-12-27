@@ -1,0 +1,1023 @@
+{
+ "cast": {
+  "you": "bible",
+  "mom": "bible",
+  "dad": "bible",
+  "suit": {
+   "same_person_as": "suit",
+   "spread": "REGULARS.suit",
+   "note": "The mayor, lines 18 and 19 only: the bible's man in the dark suit, plus a big gold chain across the shoulders (small_things). Must not resemble any real politician"
+  },
+  "hugh": {
+   "dot": 1,
+   "skin": "#e2ad80",
+   "hair": "#9a9aa2",
+   "brow": "#77757e",
+   "style": "short",
+   "stache": 1,
+   "top": "#ff7a1f",
+   "long": 1,
+   "pants": "#4a4d5c",
+   "shoe": "#3a2a22",
+   "note": "The neighbor. The script calls him he, so the regular nei (a woman) cannot play him. Bright orange winter jacket all year: nobody else in the street or the house wears orange, so he can be found in a second in every sky"
+  },
+  "aunt": {
+   "dot": 1,
+   "skin": "#eebb94",
+   "hair": "#5a2f1c",
+   "style": "curly",
+   "lips": "#a8386a",
+   "top": "#7b3fd1",
+   "long": 1,
+   "skirt": "#7b3fd1",
+   "shoe": "#f7f3ea",
+   "note": "Violet party dress, big round brown curls, mom's skin tone. The only violet"
+  },
+  "grape": {
+   "dot": 1,
+   "skin": "#eab68c",
+   "hair": "#6b3f1d",
+   "style": "short",
+   "top": "#1f5fd6",
+   "pants": "#3b3f55",
+   "shoe": "#f4f1ea",
+   "note": "The grape guy. Cobalt blue polo and plain cobalt cap (cap() from stage.js), no logo. An ordinary delivery man: no moustache, no costume, no national look. The only cobalt"
+  },
+  "priest": {
+   "dot": 1,
+   "skin": "#8a5636",
+   "hair": "#d8d4da",
+   "brow": "#8a8690",
+   "style": "ring",
+   "top": "#1d1b24",
+   "long": 1,
+   "pants": "#1d1b24",
+   "shoe": "#17131a",
+   "open": "#ffffff",
+   "note": "Black shirt, white collar, small book. Lines 14 and 15 only"
+  },
+  "guy1": {
+   "dot": 1,
+   "skin": "#8a5636",
+   "hair": "#17110f",
+   "style": "short",
+   "top": "#ffffff",
+   "long": 1,
+   "pants": "#23222b",
+   "shoe": "#17131a",
+   "note": "Couch carrier: white shirt, black bow tie, blank professional face. All four the same height and in step"
+  },
+  "guy2": {
+   "dot": 1,
+   "skin": "#f3cfae",
+   "hair": "#c9964a",
+   "style": "short",
+   "top": "#ffffff",
+   "long": 1,
+   "pants": "#23222b",
+   "shoe": "#17131a",
+   "note": "Couch carrier: white shirt, black bow tie, blank professional face. All four the same height and in step"
+  },
+  "guy3": {
+   "dot": 1,
+   "skin": "#e2ad80",
+   "hair": "#3b2414",
+   "style": "curly",
+   "top": "#ffffff",
+   "long": 1,
+   "pants": "#23222b",
+   "shoe": "#17131a",
+   "note": "Couch carrier: white shirt, black bow tie, blank professional face. All four the same height and in step"
+  },
+  "guy4": {
+   "dot": 1,
+   "skin": "#5f3a26",
+   "hair": "#120d0b",
+   "style": "short",
+   "top": "#ffffff",
+   "long": 1,
+   "pants": "#23222b",
+   "shoe": "#17131a",
+   "note": "Couch carrier: white shirt, black bow tie, blank professional face. All four the same height and in step"
+  },
+  "x0-x7": {
+   "use": "extra(0..7) from cast.js",
+   "note": "Party guests and people in the street. Override tops to cream, sage, grey or pale blue, so mustard, raspberry, orange, violet and cobalt each belong to one person. Adults only. The long queue in line 18 is folks() from places.js behind the first five"
+  }
+ },
+ "running_jokes": [
+  "The neighbor hangs in the air at exactly the same height in every street picture from line 6 to line 24, gaining one thing per season: snow and a mug, a bird's nest, sunglasses, a party hat. People use his shade, walk under him and pass him on a couch. Nobody ever looks at him or comments, except you in line 6. In the last picture he is up there again, small, in the window.",
+  "For the second watch: Mom plans it. Line 1 she plumps the cushion and sets the footstool while sending you out; from midnight to the next New Year's Eve her feet never touch the floor; line 25 she plumps the same cushion in the background; line 27 her feet go up. Never point at it.",
+  "The snowman: whole in winter, a puddle with hat and carrot in August, back in the last winter"
+ ],
+ "geography": "HOME: couch at [0, -1.15] facing +z, window behind it, clock left of the window, footstool in front. Party table at [-1.15, 2.45], bathroom door in the left wall beside its end. Beach chair on the rug at [0.5, 0.7]. The front door is never seen inside: Mom points past the camera. OUT: our house at x 0, front path at x 0.1, gate at z 2. The neighbor hangs over the path at z 0.2; the living room window is the one at x -1.8 and the bag lands at [-1.5, 0.6]. The couch travels along the pavement at z 2.95.",
+ "rules": [
+  "You carry the bag in every shot from line 3 until line 20, throw, and wear the slippers until line 21. In line 11 the cake stands on the bag",
+  "No leaks: no neighbor in the air before line 6, no aunt under the table before 12, no carriers before the word guys in 16, no mayor before his word in 18. Until then Mom is simply on the couch in the background",
+  "Dad is never seen inside the bathroom: only the arm in 11, and in 22 he is already on the living room side. Behind the door is plain white light",
+  "Grapes: one at a time, slow, mouth closed, nobody gags, no race, no children at the table",
+  "Mayor: only his cheek touches the outside of a closed bag. Nose, mouth and eyes stay clear. No pain and no pulling free",
+  "Line 20: nobody below the window, and the bag keeps well away from the neighbor",
+  "Words that may be read: the HAPPY NEW YEAR banner only. No labels on ice, drinks or crates",
+  "Captions sit at 0.615 of the height: keep faces, feet on the stool, clock, ring and hero cube above 0.56",
+  "Lines 2, 22 and 26 share one clock camera, lines 4 and 24 one shoe camera, lines 1 and 28 one wide camera: build once, use again",
+  "End on the picture, not on black"
+ ],
+ "new_assets": [
+  {
+   "name": "party_home",
+   "kind": "prop",
+   "describe": "A dressing laid over home(), no new room. Bathroom door in the left wall at z 2.45 in place of the two children's drawings: cream, 0.95 x 2.1 m, brass knob, opens; behind it only a flat white glow, strip of light and two foot shadows under it. The clock enlarged to 0.3 m radius and moved to the back wall at [-1.35, 1.95], in place of the framed print, so couch, window and clock share a picture. Coffee table swapped for a round cream footstool at [0, -0.35]. HAPPY NEW YEAR banner in gold on red, balloons, paper streamers, string lights, confetti on the floor, drinks tray. Swappable window pictures: snowy night without neighbor, the same with him hanging small in orange, the same with fireworks, June day; plus an open state with the sashes swung out. Bed for line 7 is bed() from stage.js with two pillows.",
+   "why": "15 or more lines happen here; the couch, footstool and clock carry the ending"
+  },
+  {
+   "name": "party_table",
+   "kind": "prop",
+   "describe": "Table 1.7 x 1.0 m at [-1.15, 2.45], so its end is one step from the bathroom door. White cloth to the floor with a front flap that lifts. On top: big shrimp plate (the same one both years), grape bowl, glasses, cheese, paper hats. A second, taller inside version, about 2.2 m wide and 1.2 m high, for looking in under the cloth: cushions, bow tie, string lights, grape garland. Eight wooden crates of grapes, no writing.",
+   "why": "aunt, wedding, shrimp and ring"
+  },
+  {
+   "name": "seasons",
+   "kind": "prop",
+   "describe": "Four dressings for street(). Snow, night and day: white ground and path edges, caps on roofs, fence, mailbox and bushes, snowman by the gate, flakes(). Spring: pink blossom on the trees, tulips. August: yellowed grass, strong sun, paddling pool, deckchairs, dropped ice cream, puddle with the snowman's hat and carrot. Next winter: as the first. One white ice chest with a lid and a painted snowflake, no words, on the pavement at x 6. Lit windows. Six fireworks that open and fade over the houses opposite.",
+   "why": "one street has to carry a whole year"
+  },
+  {
+   "name": "ice_bag",
+   "kind": "prop",
+   "describe": "Clear pale-blue plastic bag 0.45 m tall, neck tied tight with a red band, 25 or so chunky cubes visible, NO label. Carried low against the chest so it never covers your face. States: full, half melted and dripping, frosty with mist, burst with 20 loose cubes. One extra-bright hero cube for lines 4 and 24.",
+   "why": "the returning object, in nearly every shot from 3 to 20"
+  },
+  {
+   "name": "slippers",
+   "kind": "prop",
+   "describe": "Fluffy candy-pink rabbit slippers fixed over your shoes, a third too large, floppy ears. Versions: clean, grey and matted with one bent ear, and an empty pair to stand on the floor. Yellow socks for line 21.",
+   "why": "in the script from line 3 to 8, worn until line 21"
+  },
+  {
+   "name": "mom_couch",
+   "kind": "prop",
+   "describe": "The couch from home() taken out as its own object, same teal and same cream cushion, with two long poles underneath for four shoulders, seat about 1.75 m above the ground when carried. Mom sits with her feet on the footstool, which is fixed to the same frame. The home couch is hidden whenever it is used.",
+   "why": "lines 16 and 19"
+  },
+  {
+   "name": "neighbor_kit",
+   "kind": "prop",
+   "describe": "The floating pose, flat on his back, arms and legs out, plus one thing per season: steaming mug and pile of snow; bird's nest; sunglasses; party hat. Fixed point: body centre at [0.1, 2.3, 0.2] over the front path, lying along x, head at +x. One shared function so the height can never change.",
+   "why": "the running joke"
+  },
+  {
+   "name": "throne",
+   "kind": "prop",
+   "describe": "Red and white striped beach chair, gold paper crown (wear), T-bone steak on a big fork.",
+   "why": "lines 21 to 28"
+  },
+  {
+   "name": "small_things",
+   "kind": "prop",
+   "describe": "Mayor's gold chain, medal on a red ribbon (in the hand and round Mom's neck), passport page with a cut-out photo window that you and the bag stand behind, birthday cake with candles, wedding ring drawn large, empty glass, shopping list, magazine, tally sheet, sleep mask, tiny book.",
+   "why": "one still with all of them laid out"
+  }
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "mom",
+    "dad",
+    "aunt",
+    "x0",
+    "x1"
+   ],
+   "see": "FRAME ONE, which the last shot repeats. Party in full swing, clock above the couch at 11:50. Mom stands by the couch, arm already straight out, pointing past the camera at the front door. You in the foreground right with party hat and big pink slippers, turning to look. Behind: Dad at the table with a shrimp halfway to his mouth, aunt dropping grapes one by one into a bowl. The window shows only the quiet snowy street.",
+   "light": "night"
+  },
+  {
+   "line": 1,
+   "at": "mom",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "mom"
+   ],
+   "see": "Still pointing with one hand, Mom plumps the cream cushion with the other and nudges the footstool into place with her foot, not looking at you. Sweet, busy smile. An empty glass stands on the couch arm.",
+   "light": "night"
+  },
+  {
+   "line": 1,
+   "at": "ice",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You look down: party hat slides, slippers wiggle at the bottom of the frame. You look back up with a small okay-then nod.",
+   "light": "night"
+  },
+  {
+   "line": 2,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [],
+   "see": "The clock fills the frame, the minute hand jerks one notch. A paper streamer trembles.",
+   "light": "night"
+  },
+  {
+   "line": 2,
+   "at": "whatever",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "mom",
+    "dad",
+    "aunt",
+    "x0",
+    "x1"
+   ],
+   "see": "The whole family faces you in a row and nods once, slowly, together, like a jury. Dad is still chewing.",
+   "light": "night"
+  },
+  {
+   "line": 2,
+   "at": "all",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "dad",
+    "aunt",
+    "mom"
+   ],
+   "see": "They break up behind the solemn moment: Dad tucks a magazine under his arm and strolls towards the bathroom door, aunt hugs her grape bowl and lifts a corner of the tablecloth to peek, Mom lowers herself onto the couch. All three busy, none of it stressed by the camera.",
+   "light": "night"
+  },
+  {
+   "line": 3,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "Heavy snow. You heave the lid of the ice chest up, cold mist rolls out, and you haul one big bag up to your chest. Lid bangs shut.",
+   "light": "night"
+  },
+  {
+   "line": 3,
+   "at": "haul",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "you"
+   ],
+   "see": "You run at the camera along the snowy pavement, bag hugged to your chest, legs going like mad, skidding sideways round the gate post. Snowman and lamp post slide past. Empty street, no neighbor yet.",
+   "light": "night"
+  },
+  {
+   "line": 3,
+   "at": "slippers",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "Ground level: the two pink slippers slap past the lens, ears flapping, kicking snow at us.",
+   "light": "night"
+  },
+  {
+   "line": 4,
+   "at": "",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "From the ground: one cube squeezes out of the neck of the bag, drops past your slippers, bounces twice on the path stones and spins to a stop, glinting, in the middle of the frame.",
+   "light": "night"
+  },
+  {
+   "line": 4,
+   "at": "neighbor",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "hugh"
+   ],
+   "see": "Close on the cube. A brown shoe and an orange jacket hem step into the frame, the sole comes down on it on the word steps, the cube shoots out and the shoe leaves the frame UPWARDS. Never see him fall. The camera stays on the empty path for a moment.",
+   "light": "night"
+  },
+  {
+   "line": 5,
+   "at": "",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your fingers close on the round gold door knob. Snowflakes land on them. It starts to turn.",
+   "light": "night"
+  },
+  {
+   "line": 5,
+   "at": "whole",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "Camera at the gate looking across the road, away from our house: every window lights up, people lean out cheering with arms up, and on happy three huge fireworks open over the roofs. The neighbor is behind the camera and is not seen.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "",
+   "set": "out",
+   "frame": "over",
+   "who": [
+    "you",
+    "hugh"
+   ],
+   "see": "From beside the front door. You in the foreground, bag in your arms, turn round from the door into profile, only your eyes going up. Behind you over the path the neighbor hangs flat on his back in mid-air, arms and legs out, completely still, lit pink and gold by the fireworks. Hold it. The snow keeps falling past him.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "",
+   "set": "home",
+   "frame": "top",
+   "who": [
+    "you"
+   ],
+   "see": "Straight down on a bed: you and the bag side by side, each with a head on its own pillow, blanket up to both chins. The bag wears your sleep mask. You lie awake and flat-mouthed; one drop runs down your cheek.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "passport",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "The open passport fills the frame. In the photo window you and the bag stand cheek to cheek against pale grey, both dead straight to the front. A white flash, you blink, the bag does not.",
+   "light": "day"
+  },
+  {
+   "line": 8,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "The bag has sunk to a floppy sack of water in your arms and drips. You lift it to your eye and sigh through your nose.",
+   "light": "day"
+  },
+  {
+   "line": 8,
+   "at": "slippers",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "Snowy morning, ground level: slippers, now grey and matted with one ear bent, shuffle up the path through the slush.",
+   "light": "day"
+  },
+  {
+   "line": 8,
+   "at": "right",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "you",
+    "hugh"
+   ],
+   "see": "You carry a fresh bag up the path straight towards us and pass under two hanging legs. A shoe knocks your party hat crooked. You do not look up.",
+   "light": "day"
+  },
+  {
+   "line": 9,
+   "at": "",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "hugh"
+   ],
+   "see": "Wide and still. White street, blue sky, the neighbor hanging at exactly the same height, a neat pile of snow on his stomach. A curtain of light snow is all that moves.",
+   "light": "day"
+  },
+  {
+   "line": 9,
+   "at": "landed",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "hugh"
+   ],
+   "see": "His face from the side, calm. He raises a steaming mug to his mustache and takes one small sip, lying down. No glance at the camera.",
+   "light": "day"
+  },
+  {
+   "line": 10,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [],
+   "see": "Only the closed bathroom door, a strip of warm light under it and the shadow of two feet in the strip. The feet cross at the ankles.",
+   "light": "evening"
+  },
+  {
+   "line": 10,
+   "at": "won't",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You, ice in your arms, facing the closed door, knuckles raised to knock. You think about it and lower them. A paper party blower in your mouth unrolls with a sad little wag.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "mom",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "Party hats. You all sway and sing at the closed bathroom door; you balance a cake with candles on top of the ice bag. In the background Mom sings along from the couch, feet on the stool.",
+   "light": "evening"
+  },
+  {
+   "line": 11,
+   "at": "hand",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "The door opens a hand's width onto plain white light. One bare forearm with a green striped cuff comes out, feels about in the air, finds the cake, pulls it in level, and the door clicks shut. The candle smoke stays outside. Nothing inside can be seen.",
+   "light": "evening"
+  },
+  {
+   "line": 12,
+   "at": "",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "aunt"
+   ],
+   "see": "Floor level at the party table. The long white cloth rises like a stage curtain: aunt cross-legged underneath with her bowl, perfectly upright, looking straight ahead.",
+   "light": "night"
+  },
+  {
+   "line": 12,
+   "at": "grapes",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "aunt"
+   ],
+   "see": "She lifts ONE grape, inspects it, puts it in her mouth and chews slowly and seriously, mouth closed. No hurry, no full cheeks.",
+   "light": "night"
+  },
+  {
+   "line": 12,
+   "at": "husband",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "aunt"
+   ],
+   "see": "Without looking she pats the empty cushion beside her, where a black bow tie is laid out ready.",
+   "light": "night"
+  },
+  {
+   "line": 13,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "aunt"
+   ],
+   "see": "Sunny June light. Wooden crates of grapes are stacked round the table to chest height with a gap at the front. Aunt sits in the gap chewing one grape. You pass behind with the ice and add a mark to a wall of tally marks on a sheet of paper.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "works",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "aunt",
+    "grape"
+   ],
+   "see": "A cobalt cap ducks in under the cloth: the grape guy on his knees, handing in one more crate. Their eyes meet across it. Both stop. She even stops chewing.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "marries",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "grape",
+    "aunt"
+   ],
+   "see": "He takes off his cap, picks up the bow tie from the cushion and clips it on. She slides one grape across to him.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "aunt",
+    "grape",
+    "priest"
+   ],
+   "see": "Inside the table: bride with a scrap of tablecloth as veil, groom in cap and bow tie, priest between them, all three with heads bent sideways under the tabletop. Small string lights, grape garland.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "priest",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "priest"
+   ],
+   "see": "The priest, cheek pressed to the underside of the table, looks up from his tiny book and lets his eyes travel left, then right.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "anybody",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "you",
+    "mom",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "Reverse from under the table: guests in good clothes lie on their stomachs on the rug, chins in hands, you among them with the ice as a pillow. Mom on the couch behind, feet up. Nobody breathes. Hold through the pause.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [],
+   "see": "The closed bathroom door, strip of light, two feet. Quiet. The feet shift.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "flushes",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "aunt",
+    "grape",
+    "priest",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "see": "On the flush every head, those on the floor and the three poking out from under the cloth, snaps to the bathroom door in the same instant. The grape garland shivers. Then nobody moves.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "mom"
+   ],
+   "see": "Back at that midnight: Mom's crossed feet on the footstool in the foreground, her contented face beyond them, fireworks blinking in the window.",
+   "light": "night"
+  },
+  {
+   "line": 16,
+   "at": "so",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "mom"
+   ],
+   "see": "Spring blossom. Mom in the same pose glides smoothly along above the garden fence with a drink, reading a shopping list. We see couch and fence, not what is under it.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "guys",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "mom",
+    "guy1",
+    "guy2",
+    "guy3",
+    "guy4",
+    "hugh"
+   ],
+   "see": "The whole couch goes by on the shoulders of four men in white shirts and bow ties, in step. It passes behind the neighbor in the air, a bird's nest now on his stomach, his head level with hers. Neither takes any notice.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "hugh"
+   ],
+   "see": "August glare, yellow grass, shimmering air. People hang limp over steps, fence and mailbox like wet laundry. An ice cream slides off its cone. The snowman is a puddle with a hat and a carrot. The neighbor hangs where he always does, now in sunglasses.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "only",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "Hero shot from the ground: slippers, jeans, then you with a full frosty bag, cold mist pouring off it and a private little snowfall round your head.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "bastard",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "see": "All the limp heads come up one after another and turn to the camera, eyes wide.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "you",
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "hugh"
+   ],
+   "see": "You come down the path with an endless queue shuffling behind you, all leaning in to the cold. A few stop to stand in the neat strip of shade under the neighbor. Your left side is cut off by the frame, so the mayor is not given away.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "mayor's",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "suit",
+    "you"
+   ],
+   "see": "The mayor's CHEEK rests frozen flat against the OUTSIDE of the closed, tied bag. His nose, mouth and both eyes are clear of it and fully visible, turned to us. He is comfortable, dignified, blinks once. No pain, no pulling.",
+   "light": "day"
+  },
+  {
+   "line": 18,
+   "at": "stuck",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "you",
+    "suit",
+    "x0",
+    "x1"
+   ],
+   "see": "You walk on; he keeps step bent over sideways, gold chain swinging, lifting one hand to greet voters. You look straight ahead.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you",
+    "suit"
+   ],
+   "see": "Still attached by the cheek, he holds up a gold medal on a red ribbon with great ceremony. You raise the bag an inch, his head going up with it: no hand free.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "mom",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "mom",
+    "you",
+    "suit",
+    "guy1",
+    "guy2",
+    "guy3",
+    "guy4"
+   ],
+   "see": "The couch slides in from the side, four men bend their knees in perfect time, and Mom's arm comes down and lifts the medal out of his fingers.",
+   "light": "day"
+  },
+  {
+   "line": 19,
+   "at": "doesn't",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "mom",
+    "guy1",
+    "guy2",
+    "guy3",
+    "guy4",
+    "you",
+    "suit",
+    "hugh"
+   ],
+   "see": "The men straighten up and carry her off. Medal round her neck, feet up, drink in hand, back to her shopping list. You and the attached mayor turn your heads together to watch her go.",
+   "light": "day"
+  },
+  {
+   "line": 20,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "mom",
+    "x0"
+   ],
+   "see": "Same party, same banner, one year on. You kneel on the couch at the wide-open window and swing the bag back with both arms, jaw set. Mom beside you, feet up, medal on, tips her head aside to make room without looking.",
+   "light": "night"
+  },
+  {
+   "line": 20,
+   "at": "throw",
+   "set": "home",
+   "frame": "over",
+   "who": [
+    "you"
+   ],
+   "see": "Behind your shoulder: the bag flies out into the dark, turning. Your arms stay stretched out, empty for the first time in a year. Your fingers wiggle.",
+   "light": "night"
+  },
+  {
+   "line": 20,
+   "at": "window",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "hugh"
+   ],
+   "see": "From the garden: the bag sails out of the lit window, lands on the empty snowy lawn a good metre and a half to the side of the neighbor and bursts. Cubes skid over the path beneath him. He hangs there in a party hat.",
+   "light": "night"
+  },
+  {
+   "line": 21,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "grape"
+   ],
+   "see": "Slow push on the throne: striped beach chair in the middle of the rug, you leaning back in a gold crown, a steak on a fork held up like a sceptre. Grape guy sits at your feet.",
+   "light": "night"
+  },
+  {
+   "line": 21,
+   "at": "steak",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You breathe in the steak with closed eyes. You do not bite it. That is for midnight.",
+   "light": "night"
+  },
+  {
+   "line": 21,
+   "at": "grape",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "grape",
+    "you"
+   ],
+   "see": "Your two feet in clean yellow socks, large in front, being rubbed by the grape guy in cap and wedding ring, as concentrated as a watchmaker. The tired slippers are parked beside the chair.",
+   "light": "night"
+  },
+  {
+   "line": 22,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [],
+   "see": "Same picture of the clock as in line 2: one minute to twelve.",
+   "light": "night"
+  },
+  {
+   "line": 22,
+   "at": "dad",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad"
+   ],
+   "see": "The bathroom door swings open on a flood of plain white light. Dad already stands on the living room side in last spring's birthday hat, shading his eyes, and shuffles to the end of the table.",
+   "light": "night"
+  },
+  {
+   "line": 22,
+   "at": "eats",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "dad"
+   ],
+   "see": "He takes one shrimp from the same plate, chews, looks over the party, gives a small nod of enough, turns round and walks out of frame. White light narrows across the wall and is gone: door shut.",
+   "light": "night"
+  },
+  {
+   "line": 23,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "aunt",
+    "grape"
+   ],
+   "see": "Aunt shows a guest her ring with a flourish; it flies off her finger. She and the grape guy watch it go down.",
+   "light": "night"
+  },
+  {
+   "line": 23,
+   "at": "rolls",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "aunt"
+   ],
+   "see": "Floor level: the ring rolls the length of the frame, wobbles and slips under the tablecloth. Aunt dives in after it on hands and knees. Two white shoes disappear, the cloth drops.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "hugh"
+   ],
+   "see": "The neighbor in his usual place over the path. On lands he drops like a plank into the snow in a big white puff. The first time all year that spot in the air is empty.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "gets",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "hugh"
+   ],
+   "see": "He stands up, brushes the snow from his orange jacket, puts his party hat straight and sets off, pleased.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "steps",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "hugh"
+   ],
+   "see": "Exactly the picture of line 4: brown shoe, orange hem, one glinting cube. Sole down, cube shoots out, shoe leaves the frame upwards.",
+   "light": "night"
+  },
+  {
+   "line": 25,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You settle deeper into the beach chair, steak held in both hands under your chin like a teddy bear. Blissful.",
+   "light": "night"
+  },
+  {
+   "line": 25,
+   "at": "best",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "mom"
+   ],
+   "see": "You serene in the middle. Behind you, small and unstressed: strip of light under the bathroom door, a pair of white shoes sticking out from under the tablecloth, and Mom on her feet for once, plumping the cream cushion as in line 1.",
+   "light": "night"
+  },
+  {
+   "line": 26,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [],
+   "see": "The clock again, second hand clicking up to the last two marks. Fast push in on each word.",
+   "light": "night"
+  },
+  {
+   "line": 26,
+   "at": "two",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "The steak travels to your wide-open mouth in slow motion. It stops an inch short.",
+   "light": "night"
+  },
+  {
+   "line": 27,
+   "at": "",
+   "set": "home",
+   "frame": "low",
+   "who": [
+    "mom"
+   ],
+   "see": "The footstool, close to the floor. One cream shoe lands on it. A beat. Then the other. Ankles cross. Same cushion, same stool as line 1. Hold through the pause.",
+   "light": "night"
+  },
+  {
+   "line": 28,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "mom"
+   ],
+   "see": "Mom deep in the cushion, medal on her chest, tilts an empty glass at you and gives it a little shake. A tiny, very kind smile.",
+   "light": "night"
+  },
+  {
+   "line": 28,
+   "at": "we're",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You, mouth still open round nothing, steak in mid-air. Only your eyes slide to her. The crown slips over one eyebrow.",
+   "light": "night"
+  },
+  {
+   "line": 28,
+   "at": "ice",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "mom",
+    "you"
+   ],
+   "see": "FRAME ONE again, same camera, same places: you foreground right turning to look, Mom's arm straight out, pointing past us at the front door, but this time her feet are already up. The clock clicks to twelve, fireworks open, and in the window the neighbor hangs in the air again. The steak drops off the fork. Hold to the end, no black, so it loops into line 1.",
+   "light": "night"
+  }
+ ]
+}

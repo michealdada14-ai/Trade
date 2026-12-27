@@ -1,0 +1,74 @@
+{
+  "title": "I bought the locker nobody wanted for $1",
+  "voice": "am_puck",
+  "speed": 1.12,
+  "music": "tense",
+  "bpm": 100,
+  "school": { "letter": "W", "color": "#14523f", "name": "WESTBROOK ACADEMY", "trim": "#e8c25a" },
+  "cast": {
+    "leo":     { "hair": "spiky", "hairColor": "#3b2414", "eyeColor": "#d9a62e", "skin": "#f1cfae" },
+    "sloane":  { "hair": "long", "hairColor": "#1e1410", "eyeColor": "#3f8a5a", "skin": "#f6dcc8", "skirt": true, "voice": "af_bella" },
+    "graves":  { "hair": "slick", "hairColor": "#9a9a9a", "eyeColor": "#3b6aa8", "skin": "#e8b98f", "outfit": "suit", "color": "#23232a", "glasses": true, "watchChain": true, "voice": "bm_george" },
+    "gus":     { "hair": "buzz", "hairColor": "#e0e0e0", "eyeColor": "#5a3b1c", "skin": "#9a6440", "outfit": "vest", "color": "#6f7078", "pants": "#3a3a40", "voice": "am_onyx" },
+    "lawyer1": { "hair": "slick", "hairColor": "#141414", "skin": "#e8b98f", "outfit": "suit", "color": "#141418", "glasses": true },
+    "lawyer2": { "hair": "buzz", "hairColor": "#2b1b12", "skin": "#6e4428", "outfit": "suit", "color": "#141418" }
+  },
+  "beats": [
+    { "line": "At Westbrook Academy, rich kids buy old lockers for fun.", "set": "hallway", "actors": ["leo:neutral", "sloane:smirk:crossed"], "crowd": {"n": 10, "mood": "neutral"}, "cam": ["wide", "close:sloane"], "money": 3 },
+    { "line": "I had three dollars. That was my bus money.", "set": "hallway", "actors": ["leo:worried"], "props": [{"type": "bill", "at": "hand:leo"}], "cam": "close:leo", "popups": [{"text": "$3", "target": "leo", "color": "green", "at": 0.35}] },
+    { "line": "Sloane Vance had a black card, and her dad's lawyer on speed dial.", "set": "hallway", "actors": ["sloane:smirk:hold"], "props": [{"type": "card", "at": "hand:sloane"}], "crowd": 6, "cam": ["close:sloane", "face:sloane"] },
+    { "line": "Every June, the school auctions off the lockers nobody cleaned out.", "set": "hallway", "actors": [{"id": "graves", "face": "smile", "pose": "present"}], "crowd": {"n": 10, "mood": "happy"}, "cam": ["wide", "med:graves"], "label": "LOCKER AUCTION" },
+    { "line": "Sloane bid five thousand dollars on the shiny one by the trophy case.", "set": "hallway", "actors": ["sloane:excited:cheer"], "props": [{"type": "locker", "rusty": false, "number": "101", "x": 2.4, "z": -1.5}], "crowd": {"n": 8, "mood": "happy"}, "cam": ["med:sloane", "close:sloane"], "popups": [{"text": "$5,000", "target": "sloane", "at": 0.45}] },
+    { "line": "Then the principal pointed at locker four oh four.", "set": "hallway", "actors": [{"id": "graves", "face": "smirk", "pose": "point", "rot": 35}], "crowd": 8, "cam": "close:graves" },
+    { "line": "Rusted shut. Dented. Nobody had opened it in thirty years.", "set": "hallway", "actors": [], "props": [{"type": "locker", "number": "404", "x": 0, "z": 0}], "cam": "prop:0", "push": true, "sfx": ["heartbeat@0.1"] },
+    { "line": "Nobody bid. Everybody laughed.", "set": "hallway", "actors": ["sloane:laugh:laugh"], "crowd": {"n": 12, "mood": "laugh"}, "cam": ["wide", "close:sloane"] },
+    { "line": "So I raised my hand, and said, one dollar.", "set": "hallway", "actors": ["leo:determined:wave"], "crowd": {"n": 8, "mood": "shock"}, "cam": ["med:leo", "face:leo"], "push": true },
+    { "line": "Sloane laughed so hard she dropped her phone.", "set": "hallway", "actors": ["sloane:laugh:laugh"], "props": [{"type": "phone", "x": 0.6, "z": 1.4, "rot": 30}], "cam": ["close:sloane", "prop:0"] },
+    { "line": "Sold, to the scholarship kid, for one dollar.", "set": "hallway", "speaker": "graves", "actors": ["graves:smirk:point"], "crowd": {"n": 8, "mood": "laugh"}, "cam": "close:graves", "money": 2, "popups": [{"text": "-$1", "target": "graves", "color": "red", "at": 0.7}] },
+
+    { "line": "It took me an hour and a screwdriver to get it open.", "set": "hallway", "night": true, "actors": [{"id": "leo", "face": "angry", "pose": "hold", "pos": [1.6, 1.3], "rot": 200}], "props": [{"type": "locker", "number": "404", "x": 0, "z": -0.6}], "cam": "prop:0", "label": "AFTER SCHOOL" },
+    { "line": "Inside was a dusty wooden box.", "set": "hallway", "night": true, "actors": ["leo:shock:shocked"], "props": [{"type": "chest", "at": "table", "scale": 0.7}], "cam": ["prop:0", "close:leo"] },
+    { "line": "And inside the box, a gold pocket watch, and a letter.", "set": "hallway", "night": true, "actors": ["leo:shock"], "props": [{"type": "watch", "at": "table", "x": -0.5, "spin": 0.6}, {"type": "envelope", "at": "table", "x": 0.6}], "cam": "prop:0", "push": true, "fx": ["flash"], "sfx": ["sparkle@0.4"] },
+    { "line": "The letter said, whoever opens this, it is worth more than it looks.", "set": "hallway", "night": true, "actors": ["leo:worried:hold"], "props": [{"type": "envelope", "at": "hand:leo"}], "cam": ["face:leo", "close:leo"] },
+
+    { "line": "So I took it to Gus's pawn shop.", "set": "pawnshop", "actors": [{"id": "leo", "face": "determined", "pos": [-2, 3], "move": [0, 0.5]}, {"id": "gus", "face": "neutral", "pos": "counter"}], "cam": "wide" },
+    { "line": "Gus looked at it for two seconds.", "set": "pawnshop", "actors": [{"id": "gus", "face": "neutral", "pose": "hold", "pos": "counter"}, {"id": "leo", "face": "neutral", "pos": [0, 0], "facing": "gus"}], "props": [{"type": "watch", "at": "hand:gus"}], "cam": "ots:leo>gus" },
+    { "line": "Then he took off his glasses, and locked the door.", "set": "pawnshop", "actors": [{"id": "gus", "face": "shock", "pose": "shocked", "pos": "counter"}], "cam": "close:gus", "push": true, "sfx": ["boom@0.8"] },
+    { "line": "Kid, this is a nineteen twenty Hartwell. They only made twelve.", "set": "pawnshop", "speaker": "gus", "actors": [{"id": "gus", "face": "excited", "pose": "hold", "pos": "counter"}], "props": [{"type": "watch", "at": "hand:gus"}], "cam": ["close:gus", "face:gus"] },
+    { "line": "He offered me four thousand dollars.", "set": "pawnshop", "actors": [{"id": "gus", "face": "smile", "pose": "present", "pos": "counter"}, {"id": "leo", "face": "shock", "pose": "shocked", "pos": [0, 0], "facing": "gus"}], "props": [{"type": "cash", "at": "table", "n": 4}], "cam": ["prop:0", "close:leo"], "popups": [{"text": "$4,000", "target": "prop0", "at": 0.3}] },
+    { "line": "Something told me to say no.", "set": "pawnshop", "actors": [{"id": "leo", "face": "determined", "pose": "crossed"}], "cam": "close:leo" },
+    { "line": "He went to eight thousand. I said no again.", "set": "pawnshop", "actors": [{"id": "gus", "face": "worried", "pose": "present", "pos": "counter"}, {"id": "leo", "face": "smirk", "pose": "crossed", "pos": [0, 0], "facing": "gus"}], "props": [{"type": "cash", "at": "table", "n": 8}], "cam": ["ots:leo>gus", "close:leo"], "popups": [{"text": "$8,000", "target": "prop0", "at": 0.1}] },
+    { "line": "Fifteen thousand. Final offer.", "set": "pawnshop", "speaker": "gus", "actors": [{"id": "gus", "face": "angry", "pose": "point", "pos": "counter"}], "cam": "close:gus", "popups": [{"text": "$15,000", "target": "gus", "at": 0.15}] },
+    { "line": "I shook his hand so fast I almost broke it.", "set": "pawnshop", "actors": ["leo:excited:celebrate"], "props": [{"type": "cash", "at": "hand:leo", "n": 10}], "cam": "close:leo", "money": 15002, "fx": ["coins"] },
+
+    { "line": "The next morning, the whole school knew.", "set": "hallway", "actors": ["leo:smile"], "crowd": {"n": 12, "mood": "shock"}, "cam": ["wide", "close:leo"], "label": "NEXT MORNING" },
+    { "line": "Sloane was waiting at my locker, with two lawyers.", "set": "hallway", "actors": ["lawyer1:angry:crossed", "sloane:angry:crossed", "lawyer2:angry:crossed"], "cam": ["group", "close:sloane"], "fx": ["shake"] },
+    { "line": "That locker belonged to my grandfather. So does that watch.", "set": "hallway", "speaker": "sloane", "actors": ["sloane:angry:point"], "cam": ["close:sloane", "face:sloane"] },
+    { "line": "I want every dollar back. Plus interest.", "set": "hallway", "speaker": "sloane", "actors": ["sloane:smirk:crossed"], "cam": "face:sloane", "popups": [{"text": "-$15,000", "target": "sloane", "color": "red", "at": 0.3}], "fx": ["redflash"] },
+    { "line": "Then I remembered the letter.", "set": "hallway", "actors": ["leo:think:think"], "cam": "face:leo", "push": true },
+    { "line": "On the back, there was one more line I had missed.", "set": "hallway", "actors": ["leo:shock:hold"], "props": [{"type": "envelope", "at": "table"}], "cam": "prop:0" },
+    { "line": "The founder's portrait hides the rest.", "set": "hallway", "actors": ["leo:determined"], "cam": "face:leo", "fx": ["dark"], "sfx": ["heartbeat@0.2"] },
+
+    { "line": "There is only one portrait of the founder. It hangs in the principal's office.", "set": "office", "actors": [{"id": "graves", "face": "neutral", "pos": "desk"}], "props": [{"type": "painting", "at": [-1.0, 3.6, -8.85]}], "cam": ["wide", "prop:0"] },
+    { "line": "I asked Principal Graves if I could look behind it.", "set": "office", "actors": [{"id": "graves", "face": "smirk", "pose": "crossed", "pos": "desk"}, {"id": "leo", "face": "worried", "pos": [-1, 0], "facing": "graves"}], "cam": ["ots:leo>graves", "close:leo"] },
+    { "line": "He laughed. Until he read the letter.", "set": "office", "actors": [{"id": "graves", "face": "shock", "pose": "hold", "pos": "desk"}], "props": [{"type": "envelope", "at": "hand:graves"}], "cam": "close:graves", "push": true },
+    { "line": "Behind the painting was a tiny safe.", "set": "office", "actors": [], "props": [{"type": "safe", "at": [-1.0, 3.2, -8.3]}], "cam": "prop:0", "push": true, "fx": ["flash"] },
+    { "line": "And the watch had a little key hidden in its back.", "set": "office", "actors": ["leo:excited"], "props": [{"type": "key", "at": "table", "spin": 1.5}], "cam": ["prop:0", "close:leo"], "sfx": ["sparkle@0.5"] },
+    { "line": "Inside the safe was the founder's original will.", "set": "office", "actors": ["leo:shock", "graves:shock:shocked"], "props": [{"type": "envelope", "at": "table", "color": "#e8d9a8"}], "cam": ["prop:0", "two"] },
+    { "line": "Whoever opens locker four oh four inherits the Hartwell gold reserve.", "set": "office", "speaker": "graves", "actors": ["graves:shock:hold"], "props": [{"type": "envelope", "at": "hand:graves", "color": "#e8d9a8"}], "cam": ["close:graves", "face:graves"], "fx": ["shake"] },
+
+    { "line": "Sloane's lawyers showed up ten minutes later.", "set": "office", "actors": ["lawyer1:angry:crossed", "sloane:smirk:crossed", "lawyer2:angry:crossed"], "cam": "group" },
+    { "line": "But turns out, her grandfather never owned that locker.", "set": "office", "actors": ["graves:smirk:hold", "sloane:worried"], "props": [{"type": "envelope", "at": "hand:graves"}], "cam": ["two", "close:sloane"] },
+    { "line": "He got expelled, for trying to break into it.", "set": "office", "actors": ["sloane:shock:shocked"], "cam": "face:sloane", "push": true, "fx": ["redflash"], "sfx": ["fail@0.4"] },
+
+    { "line": "Three days later, they opened the reserve in the courtyard.", "set": "courtyard", "actors": ["leo:neutral", "graves:smile:present"], "crowd": {"n": 14, "mood": "neutral"}, "cam": ["wide", "two"], "label": "3 DAYS LATER" },
+    { "line": "Forty bars of solid gold.", "set": "courtyard", "actors": ["leo:shock:shocked"], "props": [{"type": "goldpile", "at": "table"}], "crowd": {"n": 10, "mood": "shock"}, "cam": "prop:0", "push": true, "fx": ["flash"] },
+    { "line": "Worth three point two million dollars.", "set": "courtyard", "actors": ["leo:excited:cheer"], "props": [{"type": "goldpile", "at": "table"}], "crowd": {"n": 14, "mood": "happy"}, "cam": ["prop:0", "close:leo"], "money": 3200002, "fx": ["confetti"], "popups": [{"text": "$3,200,000", "target": "prop0", "at": 0.1}] },
+    { "line": "I gave half to a scholarship fund, so the next kid with three dollars gets a shot.", "set": "courtyard", "actors": ["leo:smile", "graves:happy"], "crowd": {"n": 12, "mood": "happy"}, "cam": ["two", "close:leo"], "money": 1600002, "moneySfx": "sparkle", "popups": [{"text": "SCHOLARSHIP FUND", "target": "graves", "color": "green", "size": 70, "at": 0.2}] },
+    { "line": "The other half? Mine.", "set": "courtyard", "actors": ["leo:smirk"], "cam": "face:leo", "push": true },
+
+    { "line": "And Sloane? She bid fifty thousand dollars on next year's shiny locker.", "set": "hallway", "actors": ["sloane:excited:cheer"], "props": [{"type": "locker", "rusty": false, "number": "101", "x": 2.4, "z": -1.5}], "crowd": 8, "cam": ["med:sloane", "prop:0"], "popups": [{"text": "$50,000", "target": "prop0", "at": 0.5}] },
+    { "line": "It was empty.", "set": "hallway", "actors": ["sloane:cry:sad"], "crowd": {"n": 12, "mood": "laugh"}, "cam": "face:sloane", "push": true, "sfx": ["fail@0.1"] },
+    { "line": "Me? I'm bidding on locker four oh five.", "set": "hallway", "actors": [{"id": "leo", "face": "smirk", "pose": "point"}], "props": [{"type": "locker", "number": "405", "x": 2.6, "z": -1.2}], "cam": ["close:leo", "prop:0"], "push": true, "label": "PART 2?" }
+  ]
+}

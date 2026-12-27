@@ -1,0 +1,43 @@
+{
+  "title": "Everyone mocked me for being the janitor's son… until my dad bought the school",
+  "hook": "Everyone mocked me for being the janitor's son… until my dad bought the school",
+  "music": "tense",
+  "school": { "letter": "H", "color": "#6b1f2a", "name": "HAWTHORNE PREP", "trim": "#e3c26b" },
+  "cast": {
+    "me":    { "hair": "curly", "hairColor": "#1e140e", "eyeColor": "#5a3b1c", "skin": "#9a6440" },
+    "dad":   { "hair": "buzz", "hairColor": "#2a2a2a", "eyeColor": "#5a3b1c", "skin": "#8a5634", "outfit": "coverall", "color": "#2f4a6e", "patch": "MARCUS", "height": 1.08 },
+    "tyler": { "hair": "slick", "hairColor": "#d9b25f", "eyeColor": "#3b6aa8", "skin": "#f3d2b3" },
+    "dean":  { "hair": "slick", "hairColor": "#8a8a8a", "eyeColor": "#3f7a4a", "skin": "#e8b98f", "outfit": "suit", "color": "#22252e", "glasses": true }
+  },
+  "beats": [
+    { "line": "At Hawthorne Prep, my dad mopped the floors.", "set": "hallway", "actors": ["dad:smile:hold"], "props": [{"type": "box", "at": "hand:dad", "color": "#6a8ab0"}], "crowd": {"n": 8, "mood": "neutral"}, "cam": ["wide", "close:dad"], "money": 0 },
+    { "line": "And every single day, Tyler made sure everyone knew it.", "set": "hallway", "actors": ["tyler:laugh:point", "me:sad:sad"], "crowd": {"n": 10, "mood": "laugh"}, "cam": ["two", "close:tyler"] },
+    { "line": "Hey janitor boy! Missed a spot!", "set": "hallway", "speaker": "tyler", "actors": ["tyler:laugh:laugh"], "cam": "face:tyler", "sfx": ["fail@0.6"] },
+    { "line": "He'd spill his drink on purpose, just so my dad would have to clean it.", "set": "hallway", "actors": ["tyler:smirk:crossed", "dad:worried:sad"], "crowd": {"n": 8, "mood": "laugh"}, "cam": ["two", "face:dad"] },
+    { "line": "My dad never said a word. He just smiled, and kept working.", "set": "hallway", "actors": ["dad:smile:idle"], "cam": "close:dad" },
+    { "line": "One night, I asked him why he let them treat him like that.", "set": "bedroom", "actors": ["me:angry:crossed", "dad:smile"], "cam": ["two", "close:me"], "label": "THAT NIGHT" },
+    { "line": "He just said, patience, son. Watch carefully.", "set": "bedroom", "speaker": "dad", "actors": ["dad:smirk:point"], "cam": "face:dad", "push": true },
+    { "line": "Then he opened an old laptop I had never seen before.", "set": "bedroom", "actors": ["dad:determined", "me:shock"], "props": [{"type": "laptop", "at": "table"}], "cam": ["prop:0", "face:me"], "sfx": ["heartbeat@0.4"] },
+    { "line": "For fifteen years, he had invested every spare dollar from his paycheck.", "set": "bedroom", "actors": ["dad:smile:present"], "props": [{"type": "cash", "at": "table", "n": 8}], "cam": ["close:dad", "prop:0"] },
+    { "line": "The account said forty-two million dollars.", "set": "bedroom", "actors": ["me:shock:shocked"], "cam": "face:me", "money": 42000000, "fx": ["flash", "coins"], "push": true },
+    { "line": "I couldn't breathe.", "set": "bedroom", "actors": ["me:shock:shocked"], "cam": "face:me" },
+    { "line": "Then he told me the real reason he took the janitor job.", "set": "bedroom", "actors": ["dad:determined:idle"], "cam": "close:dad", "pause": 0.4 },
+    { "line": "The school was going bankrupt, and the board was about to sell it.", "set": "office", "actors": [{"id": "dean", "face": "worried", "pose": "facepalm", "pos": "desk"}], "props": [{"type": "envelope", "at": "table", "color": "#f4d0d0"}], "cam": ["wide", "close:dean"], "popups": [{"text": "BANKRUPT", "target": "dean", "color": "red", "at": 0.4}] },
+    { "line": "To Tyler's father.", "set": "office", "actors": ["tyler:smirk:crossed"], "cam": "face:tyler", "fx": ["redflash"] },
+    { "line": "Tyler's dad wanted to tear it down, and build luxury apartments.", "set": "office", "actors": ["tyler:laugh:laugh"], "cam": "close:tyler", "sfx": ["fail@0.7"] },
+    { "line": "My dad had been watching the finances for years. Waiting for the right moment.", "set": "hallway", "night": true, "actors": ["dad:determined:hold"], "props": [{"type": "envelope", "at": "hand:dad"}], "cam": ["med:dad", "face:dad"] },
+    { "line": "The auction was on Friday.", "set": "gala", "actors": ["dean:neutral:present"], "crowd": {"n": 12, "mood": "neutral"}, "cam": "wide", "label": "FRIDAY" },
+    { "line": "Tyler's father bid twenty million.", "set": "gala", "actors": ["tyler:smirk:cheer"], "crowd": {"n": 10, "mood": "shock"}, "cam": "close:tyler", "popups": [{"text": "$20,000,000", "target": "tyler", "at": 0.4}] },
+    { "line": "Everyone clapped. It was over.", "set": "gala", "actors": ["tyler:laugh:laugh"], "crowd": {"n": 14, "mood": "happy"}, "cam": "wide" },
+    { "line": "Until a man in a janitor's uniform raised his hand.", "set": "gala", "actors": [{"id": "dad", "face": "determined", "pose": "wave", "pos": [0, 2]}], "crowd": {"n": 14, "mood": "shock"}, "cam": ["wide", "low:dad"], "fx": ["flash"], "sfx": ["gasp@0.6"] },
+    { "line": "Twenty five million.", "set": "gala", "speaker": "dad", "actors": ["dad:smirk:point"], "cam": "face:dad", "push": true, "popups": [{"text": "$25,000,000", "target": "dad", "color": "green", "at": 0.3}], "pause": 0.4 },
+    { "line": "The whole room went silent.", "set": "gala", "actors": ["tyler:shock:shocked"], "crowd": {"n": 14, "mood": "shock"}, "cam": ["face:tyler", "wide"], "sfx": ["heartbeat@0.2"] },
+    { "line": "Tyler's dad didn't bid again.", "set": "gala", "actors": ["tyler:worried:sad"], "cam": "close:tyler" },
+    { "line": "Sold, to the janitor.", "set": "gala", "actors": ["dean:shock:point", "dad:smile:idle"], "crowd": {"n": 14, "mood": "happy"}, "cam": ["two", "close:dad"], "money": 17000000, "moneySfx": "cash", "fx": ["confetti"] },
+    { "line": "On Monday, my dad walked into Hawthorne Prep in the same uniform.", "set": "hallway", "actors": [{"id": "dad", "face": "smile", "pos": [0, 3], "move": [0, 0.5]}], "crowd": {"n": 12, "mood": "shock"}, "cam": "wide", "label": "MONDAY" },
+    { "line": "But this time, as the owner.", "set": "hallway", "actors": ["dad:smirk:crossed"], "cam": "low:dad", "push": true },
+    { "line": "His first rule? Every student cleans up their own mess.", "set": "hallway", "speaker": "dad", "actors": ["dad:smile:point"], "crowd": {"n": 10, "mood": "laugh"}, "cam": "close:dad" },
+    { "line": "Guess who got mop duty first.", "set": "hallway", "actors": ["tyler:cry:hold"], "props": [{"type": "box", "at": "hand:tyler", "color": "#6a8ab0"}], "crowd": {"n": 12, "mood": "laugh"}, "cam": ["med:tyler", "face:tyler"] },
+    { "line": "Missed a spot, Tyler.", "set": "hallway", "actors": ["me:smirk:point"], "cam": "face:me", "push": true, "label": "PART 2?" }
+  ]
+}
