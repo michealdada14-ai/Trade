@@ -24,3 +24,4 @@
 {"at": "2026-12-27T11:08:59+00:00", "job": "2026-12-27_hot_plate", "stage": "review_script", "agent": "quality-control", "attempt": 3, "seconds": 20, "tokens": 36167, "ok": true, "why": []}
 {"at": "2026-12-27T11:11:14+00:00", "job": "2026-12-27_hot_plate", "stage": "direction", "agent": "creative-director", "attempt": 1, "seconds": 135, "tokens": 60337, "ok": true, "why": []}
 {"at": "2026-12-27T11:16:08+00:00", "job": "2026-12-27_first_to_leave", "stage": "animation", "agent": "animator", "attempt": 1, "seconds": 928, "tokens": 261274, "ok": true, "why": []}
+{"at": "2026-12-27T11:23:23+00:00", "job": "2026-12-27_out_of_ice", "stage": "art", "agent": "scene-artist", "attempt": 1, "seconds": 1363, "tokens": 0, "ok": true, "why": []}

@@ -1,0 +1,56 @@
+--- /dev/null
++++ b/video-studio/studio/catalog.py
+@@ -0,0 +1,31 @@
++#!/usr/bin/env python3
++"""What already exists to build with, on one page: python3 studio/catalog.py [story ...]
++Names and arguments of everything the shared files export, then of the named stories. Read this instead of the whole files, then open only what you will use."""
++import os, re, sys
++R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'renderer', 'lowpoly')
++
++
++def args(s):
++    """the text inside the first pair of brackets, or '' when it is not a function"""
++    if not s.startswith('('): return ''
++    d = 0
++    for i, ch in enumerate(s):
++        d += ch in '([{'; d -= ch in ')]}'
++        if not d: break
++    return re.sub(r'\s+', ' ', s[:i + 1]) if s[i + 1:].lstrip().startswith(('=>', '{')) else ''
++
++
++def names(f):
++    out = []
++    for l in open(f):
++        m = re.match(r'(?:let \w+; )?export (?:function|const|class) (\w+)(?: = )?(.*)', l)
++        if m and m[1] not in ('cast', 'stills', 'beats', 'build'): out.append(m[1] + args(m[2].lstrip()))
++    return out
++
++
++def places(f): return sorted(set(re.findall(r"addSet\(['\"]([\w-]+)['\"]", open(f).read())))
++
++
++if __name__ == '__main__':
++    for f in ['kit', 'stage', 'places', 'people', 'cast']: print(f'{f}.js: ' + ', '.join(names(f'{R}/{f}.js')))
++    for s in sys.argv[1:]: f = f'{R}/stories/{s}.js'; print(f'stories/{s}.js: ' + ', '.join(names(f)) + '\n  places: ' + ', '.join(places(f)))
+--- a/.claude/agents/scene-artist.md
++++ b/.claude/agents/scene-artist.md
+@@ -5,7 +5,7 @@
+ ---
+ You make everything that appears on screen. There is no AI picture service here on purpose: such pictures drift from scene to scene. We model things in code (three.js), so a character looks identical in every shot and every video.
+ 
+-**Read:** `video-studio/studio/jobs/<N>.shots.json`, `studio/bible.json`, `renderer/lowpoly/cast.js`, `places.js` (study how dense `home()` and `street()` are), `stage.js`, `people.js`, `kit.js`, and the top half of `stories/fake_nap.js`.
++**Read:** `video-studio/studio/jobs/<N>.shots.json`, `studio/bible.json`, `renderer/lowpoly/cast.js`, and `home()` in `places.js` (study how dense it is). For everything else run `python3 studio/catalog.py [story ...]`: it lists on one page what the shared files and older stories already offer. Then open only the functions you will use (`grep -n 'export const NAME'`), never a whole file.
+ **Do:** write `video-studio/renderer/lowpoly/stories/<slug>.js` with `export const cast = pick(...)`, `export function build(k)` (every set and prop), `export const stills = [` with one line per item, exactly `  ['name', c => { ... }],` and closed by `];`, and `export const beats = [];` for the animator. One still for every set used and every new asset, named exactly as in the plan, with people standing where they will act.
+ - Dress each new place like `home()`: walls with trim, floor pattern, window or sky, and 15 or more ordinary things. Bare rooms are the main reason a video looks cheap.
+ - Regulars come from `cast.js`. Everyone has `dot: 1`.
+--- a/.claude/agents/animator.md
++++ b/.claude/agents/animator.md
+@@ -5,7 +5,7 @@
+ ---
+ You turn still scenes into a performance. The voice is already recorded, so every pose, cut and reaction lands on a real word.
+ 
+-**Read:** the shot plan `video-studio/studio/jobs/<N>.shots.json`, `build/<N>/timeline.json` (word times), the scene file `renderer/lowpoly/stories/<slug>.js`, `renderer/lowpoly/stories/fake_nap.js` from `export const beats` (the standard), `people.js` (poses, faces), `stage.js` (cameras) and the helpers in `main.js`.
++**Read:** the shot plan `video-studio/studio/jobs/<N>.shots.json`, `build/<N>/timeline.json` (word times), `python3 studio/catalog.py <slug>` (every pose, camera and helper you can call), the scene file `renderer/lowpoly/stories/<slug>.js` from `export const stills` on, `renderer/lowpoly/stories/fake_nap.js` from `export const beats` (the standard), `POSE` and `FACE` in `people.js`, and the helpers in `main.js`. Open other parts of a file only when you use them.
+ **Do:** replace `export const beats = [];` with one function per script line, each starting on its own line as `  c => {`, in order. Keep `stills` and `build` as they are, apart from small fixes.
+ - Cut with `c.at('word')`. Captions censor swearing, so look for `f*cking` and `sh*t`, never the real word. `c.at('word', 1)` is the second time it is said.
+ - Something moves in every shot: a gesture, a walk, a prop, a slow push of the camera. Springs smooth the pose changes, so set target poses.

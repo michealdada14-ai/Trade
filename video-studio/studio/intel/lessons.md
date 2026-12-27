@@ -4,3 +4,4 @@
 - **scene-artist:** reuse `home`, `out` and saved places. The office story needed 14 new things and about 45 minutes; most of a video's time goes here.
 - **script-writer:** nothing dangerous to copy, even as a joke (a head in a plastic bag was sent back on 27 Dec).
 - **voice-audio:** settle punctuation before recording. Changing it afterwards meant recording again.
+- **every agent:** keep temporary files in `<scratchpad>/<N>_<stage>/`, never in the shared scratch folder: two agents overwrote each other there on 27 Dec.

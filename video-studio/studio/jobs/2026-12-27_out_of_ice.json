@@ -63,11 +63,47 @@
    "t0": 1798368054.0432227
   },
   "art": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T11:00:40+00:00",
-   "t0": 1798369240.3007588
+   "seconds": 1363,
+   "tokens": 0,
+   "measured": {
+    "stills": 30,
+    "things_drawn": 30,
+    "brightness": [
+     122,
+     151,
+     124,
+     131,
+     110,
+     142,
+     146,
+     130,
+     130,
+     164,
+     145,
+     147,
+     176,
+     104,
+     180,
+     124,
+     130,
+     133,
+     120,
+     114,
+     124,
+     179,
+     147,
+     121,
+     172,
+     116,
+     104,
+     126,
+     169,
+     137
+    ]
+   }
   },
   "animation": {
    "state": "waiting",
@@ -95,12 +131,14 @@
    "note": "made before this review existed"
   },
   "review_art": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:23:23+00:00",
+   "t0": 1798370603.5864654
   }
  },
  "notes": [
   "back to script: line 18: a head in a plastic bag is dangerous to copy"
  ],
- "updated": "2026-12-27T11:00:40+00:00"
+ "updated": "2026-12-27T11:23:23+00:00"
 }
