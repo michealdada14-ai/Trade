@@ -10,4 +10,4 @@
 {"at": "2026-12-27T10:40:37+00:00", "job": "2026-12-27_out_of_ice", "stage": "facts", "agent": "fact-checker", "attempt": 2, "seconds": 1316, "tokens": 66792, "ok": true, "why": []}
 {"at": "2026-12-27T10:44:32+00:00", "job": "2026-12-27_out_of_ice", "stage": "direction", "agent": "creative-director", "attempt": 1, "seconds": 218, "tokens": 97177, "ok": true, "why": []}
 {"at": "2026-12-27T10:54:42+00:00", "job": "2026-12-27_first_to_leave", "stage": "voice", "agent": "voice-audio", "attempt": 1, "seconds": 2878, "tokens": 151622, "ok": true, "why": []}
-{"at": "2026-12-27T11:00:16+00:00", "job": "2026-12-27_first_to_leave", "stage": "art", "agent": "scene-artist", "attempt": 1, "seconds": 2855, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T11:00:16+00:00", "job": "2026-12-27_first_to_leave", "stage": "art", "agent": "scene-artist", "attempt": 1, "seconds": 2855, "tokens": 55487, "ok": true, "why": []}

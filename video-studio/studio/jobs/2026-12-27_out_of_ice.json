@@ -63,9 +63,11 @@
    "t0": 1798368054.0432227
   },
   "art": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "state": "working",
+   "tries": 1,
+   "why": [],
+   "since": "2026-12-27T11:00:40+00:00",
+   "t0": 1798369240.3007588
   },
   "animation": {
    "state": "waiting",
@@ -91,5 +93,5 @@
  "notes": [
   "back to script: line 18: a head in a plastic bag is dangerous to copy"
  ],
- "updated": "2026-12-27T10:44:37+00:00"
+ "updated": "2026-12-27T11:00:40+00:00"
 }

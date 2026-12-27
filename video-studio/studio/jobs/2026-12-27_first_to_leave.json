@@ -74,7 +74,7 @@
    "state": "passed",
    "tries": 1,
    "seconds": 2855,
-   "tokens": 0,
+   "tokens": 55487,
    "measured": {
     "stills": 39,
     "things_drawn": 39,
@@ -123,8 +123,10 @@
    "why": []
   },
   "animation": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T11:00:40+00:00",
+   "t0": 1798369240.259841
   },
   "edit": {
    "state": "waiting",
@@ -140,5 +142,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T11:00:16+00:00"
+ "updated": "2026-12-27T11:00:40+00:00"
 }
