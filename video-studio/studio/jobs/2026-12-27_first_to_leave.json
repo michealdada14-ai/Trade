@@ -159,7 +159,7 @@
    "state": "waiting",
    "tries": 2,
    "seconds": 730,
-   "tokens": 138391,
+   "tokens": 308014,
    "measured": {
     "heard": 0.994,
     "scores": {
@@ -200,7 +200,7 @@
   "back to animation: floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end",
   "back to animation: Greg's beard breaks up through his coat at 1:18.4-1:19.4"
  ],
- "updated": "2026-12-27T15:59:14+00:00",
+ "updated": "2026-12-27T15:59:20+00:00",
  "sent_back": {
   "qc": 2
  }

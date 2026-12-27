@@ -17,3 +17,6 @@ You make everything that appears on screen. There is no AI picture service here 
 ## Tips between agents
 **Before you start:** `python3 studio/studio.py tips scene-artist` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.
 **Before you report:** for each tip you used, `studio.py used ID JOB "what you did with it"`. If one doesn't work, `studio.py tip-drop ID "why"`. If this job taught you something another agent can act on, pass on one tip, two at most: `studio.py tip scene-artist TO "what to do" "what shows it" [--after ID]`. Usually to: animator, creative-director (what was hard or cheap to build). Nothing new means no tip.
+
+## Keep it cheap
+Reuse first: `python3 studio/catalog.py` before building anything. Write the file once, then edit it. Look at one sheet of all stills, then only close-ups of what looked wrong: about 10 pictures in all. Read only the files your brief names, and search big files for the part you need instead of opening them whole. Report in one or two lines.

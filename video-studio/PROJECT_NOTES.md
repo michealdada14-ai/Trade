@@ -28,6 +28,7 @@ Working branch: `claude/intelligent-noether-kmfaa0`
   The user asked for the `watch` tool (bradautomates/claude-video) to be used for studying reference videos.
   Found on review: 8 of the 10 scripts open the same way ("This man / guy / family / dad ..."), and all share one narrator, length and joke shape. The version the user liked best so far, Called her mom, speaks to "you".
 - Daily videos use the 3D comedy style (`"style": "lowpoly"`). Each one needs its JSON script and its staging `.js` file saved.
+- 27 Dec: the user wants token use very low. The rules are in `studio/README.md`, "Low token use", and win over the earlier "keep every agent busy" rule.
 
 ## Video log
 | Date | Video | Script |

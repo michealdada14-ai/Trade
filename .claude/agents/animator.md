@@ -17,3 +17,6 @@ You turn still scenes into a performance. The voice is already recorded, so ever
 ## Tips between agents
 **Before you start:** `python3 studio/studio.py tips animator` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.
 **Before you report:** for each tip you used, `studio.py used ID JOB "what you did with it"`. If one doesn't work, `studio.py tip-drop ID "why"`. If this job taught you something another agent can act on, pass on one tip, two at most: `studio.py tip animator TO "what to do" "what shows it" [--after ID]`. Usually to: video-editor, scene-artist, creative-director. Nothing new means no tip.
+
+## Keep it cheap
+Write a third of the lines at a time and look at one sheet per third, then only close-ups of what looked wrong: about 15 pictures in all. Never open another story file whole. Read only the files your brief names, and search big files for the part you need instead of opening them whole. Report in one or two lines.

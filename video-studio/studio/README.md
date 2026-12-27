@@ -63,3 +63,15 @@ Recording and final renders go one at a time, so while they run, the free agents
 
 ## Research and tips, all the time
 `trend-researcher` does one TikTok round every 6 hours (its brief holds the budget rule) and sends tips to the agents that can act on them. They use the tips in their next job and pass on what they learned to the next agent. When quality control scores the final video, its scores are added to every tip used in it, so agents can see which tips paid off. `intel/tips.json` holds them (`studio.py tip`, `tips`, `used`, `tip-drop`), at most four open per agent. Tips never change the voice or the look.
+
+## Low token use (the user's decision, 27 December; wins over anything above that disagrees)
+A video cost 1.1 to 1.9 million tokens, two thirds of it building and animating new things. So:
+1. **Reuse places.** At most one new place and about five new props per video. New stories are chosen to fit the places we have.
+2. **Two videos in progress, not three or more.** Finish what is started before starting an idea.
+3. **Programs do the program work.** Recording, rendering, mixing and checks run as commands, with no agent.
+4. **One agent for script review and fact check.** It writes both files.
+5. **Cheaper model** for checking facts, trends, results, editing, voice and speed. Script, scenes, animation and final review keep the strongest one, because the user judges those.
+6. **Small repairs go to a new agent** with the fault, the line numbers and the file. Don't wake one that carries a whole video in its memory.
+7. **TikTok round once a day**, 2 hashtags x 6 results. Results once a day. Speed notes after every third video.
+8. **Shifts every 4 hours.** An agent finishing wakes the project manager anyway. Update the dashboard when a video changes hands or is finished, not at every step.
+9. **Measure it.** `studio.py costs` after each video. Goal: under 500,000 tokens. Quality marks stay at 8.

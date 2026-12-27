@@ -25,3 +25,6 @@ Read every picture in `build/<N>/stills/` against the shot plan, and against `bu
 ## Tips between agents
 **Before you start:** `python3 studio/studio.py tips quality-control` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.
 **Before you report:** for each tip you used, `studio.py used ID JOB "what you did with it"`. If one doesn't work, `studio.py tip-drop ID "why"`. If this job taught you something another agent can act on, pass on one tip, two at most: `studio.py tip quality-control TO "what to do" "what shows it" [--after ID]`. Usually to: the agent whose work decided the lowest score, and trend-researcher (what we are weak at, so it looks for videos that do it well). Nothing new means no tip.
+
+## Keep it cheap
+Look at contact sheets (every 0.5 seconds) first, then full-size frames only where something looks wrong: about 12 pictures in all. On a second review, check the old faults and the changed lines closely and the rest on the sheets. When the brief asks for it, do the script review and the fact check in one go and write both files. Read only the files your brief names, and search big files for the part you need instead of opening them whole. Report in one or two lines.
