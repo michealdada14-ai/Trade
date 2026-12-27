@@ -22,10 +22,10 @@
    "line": "Your neighbor brings you four cookies, and now you've got her fucking plate."
   },
   {
-   "line": "You can't give a plate back empty. That's the law."
+   "line": "You can't give a plate back empty. You're not an animal."
   },
   {
-   "line": "So you put six cookies on it, run over, and ring her bell.",
+   "line": "So you put six cookies on it, and ring her bell.",
    "sfx": [
     "ding@=bell"
    ]
@@ -40,7 +40,7 @@
    "line": "It's the plate. With a whole fucking pie on it."
   },
   {
-   "line": "So you send a roast chicken.",
+   "line": "So you send a roast chicken, and lock the door.",
    "sfx": [
     "whoosh@=send"
    ]
@@ -55,13 +55,7 @@
    "line": "Your mom ties your apron like you're going to war. \"Bury her.\""
   },
   {
-   "line": "By day three, your sister's cracking eggs with a hammer.",
-   "sfx": [
-    "crash@=hammer"
-   ]
-  },
-  {
-   "line": "Your dad falls asleep in the dough."
+   "line": "By day three, your dad's asleep in the dough."
   },
   {
    "line": "So you stick a fucking cherry on him, and send him over.",
@@ -76,13 +70,10 @@
    "line": "So you send a wedding cake, taller than her house."
   },
   {
-   "line": "She sends one with a real bride and groom on it."
+   "line": "She sends one with a real bride and groom, asking where the fuck to sit."
   },
   {
-   "line": "The guests want to know where the fuck to sit."
-  },
-  {
-   "line": "By day eight, it takes a forklift to move that little plate."
+   "line": "By day eight, she needs a forklift to move that little plate."
   },
   {
    "line": "The turkey's driving.",
@@ -107,21 +98,21 @@
    "pause": 0.35
   },
   {
-   "line": "The whole street shuts up. The turkey turns off the forklift.",
+   "line": "The turkey turns off the forklift.",
    "quiet": true
   },
   {
-   "line": "She takes the keys, flips the plate over, and goes, \"This isn't my plate.\"",
+   "line": "She takes the keys, flips the plate over, and your name's on the bottom.",
    "pause": 0.35,
-   "quiet": true
+   "quiet": true,
+   "sfx": [
+    "boom@=bottom+0.1"
+   ]
   },
   {
-   "line": "\"It's yours. I was just giving it back.\"",
+   "line": "\"It's your plate. I just couldn't give it back empty.\"",
    "calm": true,
-   "pause": 0.3,
-   "sfx": [
-    "boom@=back+0.1"
-   ]
+   "pause": 0.3
   },
   {
    "line": "Then she walks into your house, and you're in the yard with an empty fucking plate."
@@ -129,7 +120,7 @@
  ],
  "hot": [
   "cookies",
-  "law",
+  "animal",
   "six",
   "doorbell",
   "pie",
@@ -137,7 +128,6 @@
   "turkey",
   "remote",
   "war",
-  "hammer",
   "dough",
   "cherry",
   "sweater",
@@ -150,8 +140,7 @@
   "light",
   "gravy",
   "keys",
-  "street",
-  "yours",
+  "bottom",
   "empty"
  ]
 }

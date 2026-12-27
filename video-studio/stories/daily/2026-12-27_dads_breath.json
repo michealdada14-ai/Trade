@@ -1,0 +1,152 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "dads_breath",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Dad won't turn the heating on",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to your dad. He's checking on the car 🥶",
+  "hashtags": "#funny #storytime #dad #winter #relatable #animation #family"
+ },
+ "beats": [
+  {
+   "line": "It's January, you're freezing, and your dad won't turn the heating on."
+  },
+  {
+   "line": "He goes, \"If you can't see my breath, it's not cold.\""
+  },
+  {
+   "line": "So you stare at his mouth. It's shut."
+  },
+  {
+   "line": "You breathe out a cloud the size of a sheep."
+  },
+  {
+   "line": "He puts on his slippers, and goes to check on the car."
+  },
+  {
+   "line": "Then from the garage, he yells, \"That's just your tea!\""
+  },
+  {
+   "line": "By Tuesday the dog's skating, and your mom's cutting soup with a fucking saw."
+  },
+  {
+   "line": "Your dad sees the saw, and goes to check on the car."
+  },
+  {
+   "line": "Thursday, you remember you don't have a car.",
+   "pause": 0.3
+  },
+  {
+   "line": "So you open the garage, and holy shit, it's solid fog.",
+   "sfx": [
+    "whoosh@=open"
+   ]
+  },
+  {
+   "line": "Your neighbor walks out. She's been lost since Monday."
+  },
+  {
+   "line": "And somewhere in there, your dad goes, \"Which bit's mine?\""
+  },
+  {
+   "line": "So you throw him a birthday party. Fifty candles."
+  },
+  {
+   "line": "He puts them out with a slipper.",
+   "sfx": [
+    "punch@=slipper"
+   ]
+  },
+  {
+   "line": "Your sister hands him a balloon. He hands it to the penguin."
+  },
+  {
+   "line": "Yeah, there's a fucking penguin now."
+  },
+  {
+   "line": "An explorer climbs in, and sticks a flag in your couch.",
+   "sfx": [
+    "pop@=flag"
+   ]
+  },
+  {
+   "line": "He's crying. His tears bounce."
+  },
+  {
+   "line": "Your dad yells, \"Put a damn sweater on!\""
+  },
+  {
+   "line": "At midnight he sneaks in for cheese. You hit the lights.",
+   "sfx": [
+    "boom@=lights"
+   ]
+  },
+  {
+   "line": "His mouth opens, and the penguin holds up a newspaper."
+  },
+  {
+   "line": "He's been paying that little shit in fish."
+  },
+  {
+   "line": "Then one morning, he walks right up, and breathes out in your face.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "Nothing. \"See? Not cold.\"",
+   "calm": true,
+   "pause": 0.3
+  },
+  {
+   "line": "It's fucking May."
+  },
+  {
+   "line": "You reach for the fan."
+  },
+  {
+   "line": "And he goes, \"If you can't see me sweat, it's not hot.\""
+  },
+  {
+   "line": "Then he goes to check on the car."
+  }
+ ],
+ "hot": [
+  "freezing",
+  "heating",
+  "breath",
+  "mouth",
+  "sheep",
+  "car",
+  "tea",
+  "skating",
+  "saw",
+  "thursday",
+  "garage",
+  "fog",
+  "monday",
+  "mine",
+  "candles",
+  "slipper",
+  "balloon",
+  "penguin",
+  "flag",
+  "bounce",
+  "sweater",
+  "cheese",
+  "newspaper",
+  "fish",
+  "nothing",
+  "may",
+  "sweat"
+ ]
+}

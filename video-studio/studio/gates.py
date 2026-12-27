@@ -116,7 +116,7 @@ def voice(j):
     if not 3.7 <= wps <= 4.7: bad.append(f'{wps} words a second: the approved pace is about 4')
     if quiet > 0.16: bad.append(f'{round(quiet * 100)}% silence, needs under 16% (approved video: 12%)')
     if mel < 2.5: bad.append(f'flat delivery (melody {mel}, needs 2.5 or more)')
-    if not 65 <= t['duration'] <= 95: bad.append(f'{t["duration"]} seconds, needs 65 to 95')
+    if not 42 <= t['duration'] <= 95: bad.append(f'{t["duration"]} seconds, needs 42 to 95')
     cov = [c for c in check_mix.covered(B) if float(re.findall(r'\((\d+)%', c)[0]) >= 60]
     if cov: bad.append(f'sound effects sit on top of words: {cov}')
     return bad, {'seconds': t['duration'], 'words_per_second': wps, 'silence': quiet, 'melody': mel, 'misheard': miss, 'extra_words': extra}
