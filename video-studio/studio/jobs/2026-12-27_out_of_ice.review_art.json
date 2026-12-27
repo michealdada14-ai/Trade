@@ -1,111 +1,111 @@
 {
- "sha": "95ddeff512eb14b2",
+ "sha": "68804127b9cfd3e5",
  "scores": {
   "richness": 8,
-  "same_look": 7,
+  "same_look": 8,
   "characters": 7,
-  "readable": 7,
+  "readable": 8,
   "light": 8
  },
  "issues": [
   {
-   "at": "01_home, 28_frame_end",
-   "problem": "Mom does not read as pointing at the door. Her arm comes straight at the lens, so it shrinks to a loose hand in front of her chest. This is the first picture, the last picture and the loop.",
-   "fix": "Swing the raised arm 35 to 45 degrees out to one side, on whichever side is clear of you and Dad, elbow straight, hand at shoulder height, index finger out. The whole arm must show against the window or wall. Use the same arm angle in both stills.",
+   "at": "24_bed_ice",
+   "problem": "Your neck shows as a thin stick between chin and collar, because the rest of it is sunk in the pillow. It looks like a head on a skewer, in the middle of a still, straight-down joke. The first review called this a thin white gap and rated it too mildly.",
+   "fix": "Pull the white blanket edge up to your chin so neck and collar are covered (about 0.12 towards the pillow), or raise the body until the full neck clears the pillow. The plan asks for the blanket up to the chin.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "21_grape_guy",
+   "problem": "The grape guy's forearm goes through the top slat of the crate and ends in a skin-coloured spike on the wood. His hands are inside the crate. It is in the centre of the picture where the two of them meet and freeze. The first review missed this.",
+   "fix": "Move the crate forward or his arms outward so the hands hold the two short ends from outside, or put both palms flat under the bottom. No skin may cross a slat.",
    "stage": "art",
    "must_fix": true
   },
   {
    "at": "06_ice_bag, 22_hand, 26_hang_night",
-   "problem": "The white shine strip on the ice bag is drawn over your wrist and looks like a stick or a plaster. You carry the bag for most of the video, so it keeps coming back.",
-   "fix": "In the bag prop, move the long shine strip to the upper shoulder of the bag, above where the arms go round, or hide it whenever the bag is held in HUG.",
-   "stage": "art",
-   "must_fix": true
-  },
-  {
-   "at": "14_throne, 19_wedding",
-   "problem": "The grape guy's hair comes through his blue cap: a brown lump above the peak in the throne still, brown on top in the wedding still.",
-   "fix": "Hide or flatten the front hair tuft when 'cap' is on, or make the cap crown large enough to cover it. Check from the side and the front.",
-   "stage": "art",
-   "must_fix": true
-  },
-  {
-   "at": "12_neighbor_august",
-   "problem": "The August people do not read as people. The one in the middle is an orange ball with two arms, the others are cut off at the frame edges. The joke that the whole street is melting is lost, and line 17 needs these same heads to come up and look at us.",
-   "fix": "Turn each head 60 to 90 degrees to the side so an eye, nose and open mouth show, cheek on the fence. Bring two whole people inside the frame: one over the fence left of the path, one over the mailbox or sitting slumped on the step.",
-   "stage": "art",
-   "must_fix": true
-  },
-  {
-   "at": "20_guests",
-   "problem": "The hands float as fists beside the chins instead of holding them up. A viewer would notice it a little, because the shot is held through the pause.",
-   "fix": "Bring both forearms in until the palms touch the jaw, elbows on the rug. If that cuts into the face, fold the arms flat on the rug with the chin on top.",
+   "problem": "The white strip is gone. What is left is a pale jagged patch on your wrist where the clear bag film cuts through the forearm. Small, but clear in 22 and 26 at full size.",
+   "fix": "Move the HUG forearms about 0.03 outward, or make the film narrower at arm height, so it stays behind the arm.",
    "stage": "art",
    "must_fix": false
   },
   {
-   "at": "20_guests",
-   "problem": "The guest on the right is cut in half and covers Mom's arm.",
-   "fix": "Move the camera back, or move that guest about 0.2 to the right, so the whole face shows and Mom is clear.",
+   "at": "01_home, 28_frame_end",
+   "problem": "Mom now clearly points, the same way in both. The hand is a fist, with no finger out.",
+   "fix": "If the hand allows it, stretch the index finger. Otherwise give the arm a small jab on her line.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "24_bed_ice",
+   "problem": "The bag lies on top of the blanket instead of being tucked in.",
+   "fix": "Pull the blanket over the lower third of the bag.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "19_wedding",
+   "problem": "The priest's and the groom's dark legs still overlap in a tangle.",
+   "fix": "Pull the priest's feet in under him, or move him 0.15 towards the bride.",
+   "stage": "art",
+   "must_fix": false
+  },
+  {
+   "at": "19_wedding",
+   "problem": "The heads stop just short of the table top.",
+   "fix": "Raise the three until hair and cap touch the wood, above all in the priest's close-up.",
    "stage": "animation",
    "must_fix": false
   },
   {
-   "at": "19_wedding",
-   "problem": "The heads stop just short of the table top. Few viewers would notice, because the tilted heads explain it, but touching is funnier.",
-   "fix": "Raise the three people, or lower the table edge, until hair and cap press against the wood. The priest's close-up in line 14 must show contact.",
-   "stage": "art",
+   "at": "20_guests",
+   "problem": "The folded arms work. The guests on both sides are cut by the frame, and the right one covers part of Mom.",
+   "fix": "Pull the camera back, or move the right guest 0.2 outward.",
+   "stage": "animation",
    "must_fix": false
   },
   {
-   "at": "19_wedding",
-   "problem": "The priest's and the groom's legs overlap in a dark tangle.",
-   "fix": "Cross the priest's legs under him, or move him 0.15 towards the bride and pull his feet in.",
-   "stage": "art",
-   "must_fix": false
-  },
-  {
-   "at": "18_medal",
-   "problem": "A little crowded at the right edge (mailbox, fence, raised arm), but the medal is clear against the house and the joke reads. Most viewers would not notice.",
-   "fix": "Move the camera so the mailbox is out of the frame and you are not touching the left edge.",
+   "at": "12_neighbor_august",
+   "problem": "Fixed: two whole people with faces. The mailbox covers the woman's chin.",
+   "fix": "Move the camera or her 0.15 to the left so the whole face is clear.",
    "stage": "animation",
    "must_fix": false
   },
   {
    "at": "26_hang_night",
-   "problem": "The neighbor's head is hidden behind your party hat in the first picture of him in the air.",
-   "fix": "Move the camera or him to the right until his whole face is clear of the hat.",
+   "problem": "The neighbor's head is still hidden behind your party hat in the first picture of him in the air.",
+   "fix": "Move the camera or him to the right until his whole face is clear. This has to be right in the finished shot, because it is his reveal.",
    "stage": "animation",
    "must_fix": false
   },
   {
    "at": "09_mom_couch",
-   "problem": "The neighbor's hanging hand covers Mom's face.",
-   "fix": "Shift the camera sideways, or let the couch pass 0.4 further along, so her face is clear when the shot settles.",
+   "problem": "The neighbor's hand covers half of Mom's face.",
+   "fix": "Shift the camera sideways, or let the couch pass 0.4 further along.",
    "stage": "animation",
    "must_fix": false
   },
   {
    "at": "11_neighbor_sip",
-   "problem": "The mug sits in front of his eye, not at his mustache.",
+   "problem": "The mug is in front of his eye, not at his mustache.",
    "fix": "End the sip with the rim at the mustache and both eyes clear.",
    "stage": "animation",
    "must_fix": false
   },
   {
    "at": "14_throne",
-   "problem": "The steak covers half your face, and the hands rub the air above the socks.",
-   "fix": "Hold the steak beside the crown, and lower his hands until they touch the yellow socks.",
+   "problem": "The cap is fixed. The steak covers part of your face, and the hands rub the air above the socks.",
+   "fix": "Hold the steak beside the crown and lower his hands onto the yellow socks.",
    "stage": "animation",
    "must_fix": false
   },
   {
-   "at": "24_bed_ice",
-   "problem": "The bag lies on top of the blanket and a thin white gap shows at your neck.",
-   "fix": "Pull the blanket up over the lower third of the bag and up to your chin.",
-   "stage": "art",
+   "at": "18_medal",
+   "problem": "A little crowded at the right edge.",
+   "fix": "Move the camera so the mailbox is out of the frame.",
+   "stage": "animation",
    "must_fix": false
   }
  ],
- "summary": "The places, props and light are close to the approved video, and the mayor, the bed, the passport and the birthday hand are clear at once. Four things a viewer would notice need fixing before animating: Mom's pointing arm, the white strip across the wrist, hair through the grape guy's cap, and the August people with no faces."
+ "summary": "All four must-fix items from the first review are fixed: Mom points, the strip is gone, the cap covers the hair, and the August people have faces. Not ready yet: in the bed picture your head sits on a stick-thin neck, and the grape guy's arm goes through the crate; both are small corrections."
 }
