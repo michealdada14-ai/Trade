@@ -149,11 +149,27 @@ def tempo(a, sr, by):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={by}', '-f', 'f32le', '-'], input=a.tobytes(), capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
 
 
-def record(models, build, passages, takes, seed0):
+def brisk(a, sr, words, target=4.3):
+    """The pace the user chose: gaps cut to a quick breath, then a little faster with the pitch and tone of the voice unchanged."""
+    import subprocess
+    h = sr // 100; e = np.array([np.sqrt((a[i:i + h] ** 2).mean()) for i in range(0, len(a) - h, h)]); q = e < np.percentile(e, 95) * 0.05; keep = np.ones(len(a), bool); i, B = 0, 11
+    while i < len(q):
+        j = i
+        while j < len(q) and q[j]: j += 1
+        if j - i > B: keep[(i + B // 2) * h:(j - (B - B // 2)) * h] = False
+        i = max(j, i + 1)
+    b = a[keep].copy(); pos = np.cumsum(keep); f = sr // 200
+    for c in np.where(np.diff(keep.astype(int)) == -1)[0]:
+        p = pos[c]; b[max(0, p - f):p] *= np.linspace(1, 0, min(f, p)); b[p:p + f] *= np.linspace(0, 1, len(b[p:p + f]))
+    by = max(1, min(1.35, target / (words / (len(b) / sr))))
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={by}:formant=preserved', '-f', 'f32le', '-'], input=b.astype(np.float32).tobytes(), capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def record(models, build, passages, takes, seed0, engine='chat'):
     """several takes of every passage from the voice engine, best one each: {first beat: (score, audio, word times, misheard, melody, extra words)}"""
     import hashlib, json, subprocess, soundfile as sf
-    py = os.path.join(models, 'cbenv', 'bin', 'python')
-    if not os.path.exists(os.path.join(models, 'chatterbox', 'ready')): raise SystemExit('voice engine missing: run ./setup.sh (needs huggingface.co allowed)')
+    qwen = engine == 'qwen'; py = os.path.join(models, 'qwenenv' if qwen else 'cbenv', 'bin', 'python')
+    if not os.path.exists(os.path.join(models, 'qwen/CustomVoice/ready' if qwen else 'chatterbox/ready')): raise SystemExit('voice engine missing: run ./setup.sh (needs huggingface.co allowed)')
     d = os.path.join(build, 'takes'); os.makedirs(d, exist_ok=True); name = lambda ws, k: f'{d}/{hashlib.md5(" ".join(ws).encode()).hexdigest()[:10]}_{k + seed0}.wav'   # unchanged lines keep their takes
     here = os.path.dirname(os.path.abspath(__file__)); st, best, never, bad, done = Studio(models), {}, {}, passages, 0
     base = min(takes, 2)
@@ -161,11 +177,11 @@ def record(models, build, passages, takes, seed0):
         ks = range(done, done + (base if not done else 2)); done = ks[-1] + 1
         jobs = [[' '.join(ws), 1000 + k + seed0, name(ws, k)] for k in ks for g, ws in bad if not os.path.exists(name(ws, k))]
         json.dump(jobs, open(d + '/jobs.json', 'w'))
-        ps = [] if not jobs else [subprocess.Popen([py, '-W', 'ignore', here + '/chatterbox_say.py', d + '/jobs.json', str(k), '2'], stdout=subprocess.DEVNULL, stderr=open(f'{d}/err{k}.txt', 'w')) for k in range(2)]
+        ps = [] if not jobs else [subprocess.Popen([py, '-W', 'ignore', here + ('/qwen_say.py' if qwen else '/chatterbox_say.py'), d + '/jobs.json', str(k), '2'], stdout=subprocess.DEVNULL, stderr=open(f'{d}/err{k}.txt', 'w')) for k in range(2)]
         if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
         for g, ws in bad:
             for k in ks:
-                a, sr = sf.read(name(ws, k), dtype='float32'); a = tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
+                a, sr = sf.read(name(ws, k), dtype='float32'); a = brisk(a, sr, len(ws)) if qwen else tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
                 if g not in best or r[0] > best[g][0]: best[g] = r
                 never[g] = set(miss) & never.get(g, set(miss))
         bad = [(g, ws) for g, ws in bad if best[g][5] or (best[g][3] and not (done >= 4 and set(best[g][3]) <= never[g]))]   # a word missed in every take is one the recogniser does not know, so more takes will not help
@@ -183,14 +199,14 @@ def melody(a):
 
 
 def narrate(story, models, build='build'):
-    st = Studio(models); chat = story.get('engine') == 'chat'; sid, speed = story.get('sid', 5), story.get('speed', 1.35); groups, cur = [], []
+    st = Studio(models); qwen = story.get('engine') == 'qwen'; chat = qwen or story.get('engine') == 'chat'; sid, speed = story.get('sid', 5), story.get('speed', 1.35); groups, cur = [], []
     for i, b in enumerate(story['beats']):
         cur.append(i)
-        if b.get('pause', 0) >= 0.3 or sum(len(story['beats'][j]['line']) for j in cur) >  (170 if chat else 185): groups.append(cur); cur = []
+        if b.get('pause', 0) >= 0.3 or sum(len(story['beats'][j]['line']) for j in cur) >  (330 if qwen else 170 if chat else 185): groups.append(cur); cur = []
     if cur: groups.append(cur)
     text_of = lambda g: [w for i in g for w in story['beats'][i]['line'].split()]
     if chat:
-        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0))
+        ready = record(models, build, [(g[0], text_of(g)) for g in groups], story.get('takes', 3), story.get('take_seed', 0), story['engine'])
         bad = [text_of(g) for g in groups if ready[g[0]][5] > 1]
         if bad: raise SystemExit(f'narrator keeps repeating or adding words, reword these lines: {[" ".join(b) for b in bad]}')
     t = 0.1; out = [np.zeros(int(t * SR), np.float32)]; B, W = [None] * len(story['beats']), []
@@ -200,7 +216,7 @@ def narrate(story, models, build='build'):
             a = tighten(st.say(text, sid, speed * story['beats'][g[0]].get('rate', 1))); tm, miss = st.align(a, say); m = melody(a); score = -len(miss) * 3 - abs(m - 3.8)
             if best is None or score > best[0]: best = (score, a, tm, miss, m)
         if chat: best = ready[g[0]]; say = text.split()
-        _, a, tm, miss, m = best[:5]; print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.3 if chat else 0.4
+        _, a, tm, miss, m = best[:5]; print(f'{len(a)/SR:5.1f}s melody {m:.1f} extra {best[5] if chat else "-"} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = (a, tm) if qwen else settle(a, say, tm) if chat else breathe(a, ws, tm, story.get('rest', 1)); quiet = (lambda n: tone(a, n)) if chat else (lambda n: np.zeros(n, np.float32)); gap = 0.08 if qwen else 0.3 if chat else 0.4
         q = 0; s0 = 0.0
         for x, i in enumerate(g):
             n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0) + (gap if x == len(g) - 1 and i < len(story['beats']) - 1 else 0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR

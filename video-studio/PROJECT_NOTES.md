@@ -14,8 +14,9 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 - 27 Dec: asked for as many different videos as possible, so a 10-story batch was made in the same style and voice.
 - 27 Dec: the user stopped the 10-story batch after 4 videos because quality was dropping. Do not resume it or render the other 6 (wrong_escape, forgot_name, dad_directions, the_beep, volcano, cat_dog_show) unless asked. The user confirmed the reason: the voice (slow, long silences) and the jokes.
   27 Dec: the user sent a reference video for voice, animation and story. What it does is measured in the `daily-videos` skill under "The standard to hit". Next step: one new video to that standard, for approval.
-  Voice: `pipeline/narrator.wav`, which the Chatterbox engine imitates, is itself computer-made, which is probably why it sounds robotic. Replacement being tested: Qwen3-TTS 1.7B (Apache 2.0, runs here without a GPU, about 5 s of work per second of speech), files in `pipeline/voice_test/`.
-  Samples sent 27 Dec: 1 = Ryan, 2 = Aiden, 3 = designed warm voice. Waiting for the user's choice. Ryan measures closest to the reference. Next script: `stories/drafts/fake_nap.md`.
+  Voice: `pipeline/narrator.wav`, which the Chatterbox engine imitates, is itself computer-made, which is probably why it sounds robotic. Replacement: Qwen3-TTS 1.7B (Apache 2.0, runs here without a GPU, about 5 s of work per second of speech).
+  27 Dec: the user chose voice 1 (Ryan). In a story: `"engine": "qwen"`. Settings live in `pipeline/qwen_say.py` and `brisk()` in `pipeline/natural.py`; `setup.sh` installs it.
+  First video in the new style: `stories/daily/2026-12-27_fake_nap.json`, being built, to be approved by the user before any more are made.
   The user asked for the `watch` tool (bradautomates/claude-video) to be used for studying reference videos.
   Found on review: 8 of the 10 scripts open the same way ("This man / guy / family / dad ..."), and all share one narrator, length and joke shape. The version the user liked best so far, Called her mom, speaks to "you".
 - Daily videos use the 3D comedy style (`"style": "lowpoly"`). Each one needs its JSON script and its staging `.js` file saved.

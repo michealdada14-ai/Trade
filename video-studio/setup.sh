@@ -20,5 +20,10 @@ if [ ! -s models/chatterbox/ready ]; then (
   python3 -m venv models/cbenv && models/cbenv/bin/pip install -q chatterbox-tts==0.1.7 "setuptools<81" &&
   models/cbenv/bin/python -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox-turbo', revision='749d1c1a46eb10492095d68fbcf55691ccf137cd', local_dir='models/chatterbox', token=False, allow_patterns=['t3_turbo_v1.safetensors', 's3gen_meanflow.safetensors', 've.safetensors', '*.json', '*.txt', 'conds.pt'])" &&
   echo ok > models/chatterbox/ready ) || echo "WARNING: voice engine not installed"; fi
+# the narrator the user chose on 27 Dec: Qwen3-TTS, voice "Ryan" (Apache 2.0, about 11 GB with its own Python). Needs huggingface.co allowed. Never stops the rest of the setup.
+if [ ! -s models/qwen/CustomVoice/ready ]; then (
+  python3 -m venv models/qwenenv && models/qwenenv/bin/python -m pip install -q qwen-tts==0.1.1 &&
+  models/qwenenv/bin/python -c "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice', revision='0c0e3051f131929182e2c023b9537f8b1c68adfe', local_dir='models/qwen/CustomVoice', token=False)" &&
+  echo ok > models/qwen/CustomVoice/ready ) || echo "WARNING: narrator engine not installed"; fi
 command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq ffmpeg)
 echo "studio ready"

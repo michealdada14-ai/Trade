@@ -1,0 +1,137 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "fake_nap",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "He pretended to be asleep to get out of the dishes",
+ "takes": 2,
+ "post": {
+  "caption": "How long would you last? 😴",
+  "hashtags": "#funny #storytime #mom #dishes #relatable #animation #family"
+ },
+ "beats": [
+  {
+   "line": "It's your turn to do the dishes, so you pretend to be asleep."
+  },
+  {
+   "line": "If you never open your eyes, nobody can make you do shit."
+  },
+  {
+   "line": "So you lie on the couch, mouth open, one arm hanging off like you got fucking shot."
+  },
+  {
+   "line": "Your mom walks in. \"Honey? Dishes.\" You don't move."
+  },
+  {
+   "line": "You even throw in a little snore, because you're a fucking professional."
+  },
+  {
+   "line": "She stares at you for a whole minute. Then she smiles, and she goes, \"Aw. He's asleep.\""
+  },
+  {
+   "line": "Easiest win of your life."
+  },
+  {
+   "line": "Then your dad sits on you.",
+   "sfx": [
+    "boom@=sits+0.15"
+   ]
+  },
+  {
+   "line": "He watches the whole fucking game on your ribs, and you can't say shit, because you're asleep."
+  },
+  {
+   "line": "He puts his beer on your forehead.",
+   "sfx": [
+    "pop@=forehead"
+   ]
+  },
+  {
+   "line": "Your little sister does your makeup with a permanent fucking marker."
+  },
+  {
+   "line": "Then your mom yells, \"Who wants pizza?\" And your stomach growls so loud, the dog leaves the room."
+  },
+  {
+   "line": "Nobody says a word. They know. They all fucking know.",
+   "quiet": true
+  },
+  {
+   "line": "So they eat the whole pizza off your chest."
+  },
+  {
+   "line": "But you've come way too far now, so you keep your eyes shut."
+  },
+  {
+   "line": "At midnight your mom needs to vacuum, so they put you out in the yard.",
+   "sfx": [
+    "whoosh@=put"
+   ]
+  },
+  {
+   "line": "It rains. A bird moves into your fucking mouth."
+  },
+  {
+   "line": "In the morning the neighbor walks past and goes, \"How much for the statue?\""
+  },
+  {
+   "line": "And your dad says, \"Ten bucks.\" Ten fucking bucks!",
+   "sfx": [
+    "cash@=bucks"
+   ]
+  },
+  {
+   "line": "So now you're standing in the neighbor's garden, holding a lantern."
+  },
+  {
+   "line": "By day four there's a line down the whole street. Your mom's selling tickets. Your sister charges two bucks to poke you.",
+   "sfx": [
+    "cash@=tickets"
+   ]
+  },
+  {
+   "line": "Then a guy in a suit shows up with a stopwatch."
+  },
+  {
+   "line": "He says one more minute, and it's the longest nap in human history, and you win a million fucking dollars.",
+   "sfx": [
+    "ding@=dollars"
+   ]
+  },
+  {
+   "line": "The whole town shuts up. Ten. Nine. Eight.",
+   "quiet": true,
+   "sfx": [
+    "heartbeat@=ten"
+   ]
+  },
+  {
+   "line": "And your mom leans in, real close, and whispers, \"There's one slice left.\"",
+   "quiet": true,
+   "pause": 0.45
+  },
+  {
+   "line": "You open one eye.",
+   "quiet": true,
+   "pause": 0.5
+  },
+  {
+   "line": "She's holding a sponge.",
+   "pause": 0.35,
+   "sfx": [
+    "boom@=sponge+0.1"
+   ]
+  },
+  {
+   "line": "Your mom just threw away a million dollars. But holy shit, you're doing those dishes."
+  }
+ ]
+}
