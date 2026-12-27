@@ -138,7 +138,7 @@
    "state": "waiting",
    "tries": 2,
    "seconds": 177,
-   "tokens": 71791,
+   "tokens": 147930,
    "measured": {
     "scores": {
      "richness": 8,
@@ -156,7 +156,7 @@
   "back to art: arms, ice bag shine, cap hair, August faces",
   "back to art: thin neck in 24, forearm through crate in 21"
  ],
- "updated": "2026-12-27T11:29:58+00:00",
+ "updated": "2026-12-27T11:30:04+00:00",
  "sent_back": {
   "review_art": 2
  }
