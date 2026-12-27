@@ -1,0 +1,141 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "geeked_new_year",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "easy",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Midnight in aisle four",
+ "takes": 2,
+ "post": {
+  "caption": "Send this to the mate who starts the countdown early \ud83c\udf89",
+  "hashtags": "#funny #newyearseve #storytime #supermarket #ukhumour #animation #comedy"
+ },
+ "beats": [
+  {
+   "line": "New Year's Eve, and you're so fucking geeked you're wishing frozen peas all the best."
+  },
+  {
+   "line": "Not one of them says it back. Rude."
+  },
+  {
+   "line": "All you want is one bag of crisps before midnight.",
+   "sfx": [
+    "sparkle@=crisps"
+   ]
+  },
+  {
+   "line": "You check the time on your phone. It's a TV remote."
+  },
+  {
+   "line": "So you try to pause the clock. The clock doesn't give a shit.",
+   "sfx": [
+    "tick@0*0.6"
+   ]
+  },
+  {
+   "line": "You need a party hat. You find a wet floor cone. Classy."
+  },
+  {
+   "line": "You see a lad in the freezer door. Nice hat, mate. He says it at the same time. Copycat."
+  },
+  {
+   "line": "You pass the fish counter. He's still there. You do him a little countdown."
+  },
+  {
+   "line": "He doesn't even join in. Miserable fucker."
+  },
+  {
+   "line": "You find the last bag of crisps. An old man grabs the other end."
+  },
+  {
+   "line": "You stare at him. He stares at you. Nobody's blinking till next year."
+  },
+  {
+   "line": "The bag goes bang. Crisps everywhere. Everyone thinks it's midnight.",
+   "sfx": [
+    "boom@=bang*0.7"
+   ]
+  },
+  {
+   "line": "They all start kissing. It's eleven fifty eight."
+  },
+  {
+   "line": "Oh shit. You get on the floor and start eating the evidence."
+  },
+  {
+   "line": "Your manager sprints over. You absolute melon. You've started it early.",
+   "sfx": [
+    "whoosh@0"
+   ]
+  },
+  {
+   "line": "You point at the old man. The old man points at the fish."
+  },
+  {
+   "line": "He hands you a microphone. You're the countdown. You've been the countdown since six o'clock.",
+   "sfx": [
+    "ding@=microphone*0.6"
+   ]
+  },
+  {
+   "line": "The whole shop turns round. Party poppers up. No pressure, then."
+  },
+  {
+   "line": "Ten. Nine. Eight. Frozen peas. Six."
+  },
+  {
+   "line": "They all fucking count with you."
+  },
+  {
+   "line": "Happy New Year. The doors open by themselves. You hold them anyway.",
+   "sfx": [
+    "sparkle@=happy"
+   ]
+  },
+  {
+   "line": "So can you keep the crisps, or what?"
+  },
+  {
+   "line": "He looks at the floor. Mate, they're all yours. Here's a fucking broom.",
+   "sfx": [
+    "pop@=broom"
+   ]
+  }
+ ],
+ "hot": [
+  "peas",
+  "rude",
+  "crisps",
+  "remote",
+  "clock",
+  "cone",
+  "hat",
+  "copycat",
+  "fish",
+  "countdown",
+  "miserable",
+  "old",
+  "man",
+  "bang",
+  "midnight",
+  "kissing",
+  "evidence",
+  "melon",
+  "microphone",
+  "poppers",
+  "pressure",
+  "happy",
+  "doors",
+  "broom",
+  "yours"
+ ],
+ "look": "dusk",
+ "song": "song.wav"
+}
