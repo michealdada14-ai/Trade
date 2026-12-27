@@ -9,10 +9,10 @@
  "created": "2026-12-27T11:02:35+00:00",
  "stages": {
   "script": {
-   "state": "passed",
+   "state": "working",
    "tries": 1,
    "seconds": 128,
-   "tokens": 0,
+   "tokens": 47926,
    "measured": {
     "lines": 28,
     "words": 342,
@@ -20,57 +20,93 @@
     "you": 17,
     "first_line_words": 15
    },
-   "why": []
+   "why": [
+    "story 6, jokes 7: the middle is a queue. Fixes in review_script.json"
+   ],
+   "since": "2026-12-27T11:06:03+00:00",
+   "t0": 1798369563.3200228
   },
   "facts": {
-   "state": "working",
+   "state": "waiting",
    "tries": 1,
-   "since": "2026-12-27T11:04:43+00:00",
-   "t0": 1798369483.790803
+   "seconds": 57,
+   "tokens": 38357,
+   "measured": {
+    "claims": 0,
+    "searches": 10,
+    "nearest_existing": "Imgflip meme, https://imgflip.com/i/2bk0de : \"Why do I feel the need to touch the plate after my waiter tells me it's hot?\" Same starting observation as our lines 1-2, which is a common joke and not o",
+    "words_checked": 342
+   },
+   "why": []
   },
   "review_script": {
-   "state": "working",
+   "state": "waiting",
    "tries": 1,
-   "since": "2026-12-27T11:04:43+00:00",
-   "t0": 1798369483.8348253
+   "seconds": 79,
+   "tokens": 0,
+   "measured": {
+    "scores": {
+     "hook": 9,
+     "story": 6,
+     "jokes": 7,
+     "freshness": 8,
+     "can_be_shown": 8,
+     "ending": 9
+    }
+   },
+   "why": []
   },
   "approval": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "direction": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "voice": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "art": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "review_art": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "animation": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "edit": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "qc": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "release": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   }
  },
- "notes": [],
- "updated": "2026-12-27T11:04:43+00:00"
+ "notes": [
+  "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json"
+ ],
+ "updated": "2026-12-27T11:06:03+00:00",
+ "sent_back": {
+  "review_script": 1
+ }
 }

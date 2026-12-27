@@ -1,0 +1,70 @@
+{
+ "sha": "5602857cc8cae492",
+ "scores": {
+  "hook": 9,
+  "story": 6,
+  "jokes": 7,
+  "freshness": 8,
+  "can_be_shown": 8,
+  "ending": 9
+ },
+ "issues": [
+  {
+   "at": "line 8",
+   "problem": "The waiter never gets a clear want. 'Ever listened' is about people touching the plate, but what frees him later is somebody admitting it was hot, so on one hearing the big moment in line 24 is not set up.",
+   "fix": "Replace line 8 with: The waiter stands there, with his little oven glove. Thirty years, and not one asshole's ever said he was right.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 13",
+   "problem": "The seventh toucher, and the second crowd in a row straight after the bus. It is a good gag on its own, but it repeats the last picture, moves nothing forward, and is why the middle feels like a queue. The other fixes also need its words: with them the script would be 358 words, over the 345 limit.",
+   "fix": "Delete line 13 completely, so the sign and the bus run straight into 'By Sunday the damn thing's glowing'. In the drafts file, swap the firefighters in lines 16, 22 and 25 for bus passengers and the judge, and drop 'firefighters' and 'gloves' from the hot words.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 14",
+   "problem": "'You' touch the plate in line 3 and then vanish until court. The middle is dad, grandma, corner guy, bus, firefighters, each touching it in turn, and nothing it costs you is said. It also never says you haven't eaten, which the last line depends on.",
+   "fix": "Replace line 14 with: By Sunday the damn thing's glowing. Your grandma's sunbathing next to it. And you still haven't had a bite. Picture: you at the table behind her, clean fork in hand, lasagna whole.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 15",
+   "problem": "The cause is missing. We saw crowds touch the plate but never heard them deny it, so 'calling the waiter a liar' and the jump to court come from nowhere. This is where the queue has to turn into trouble.",
+   "fix": "Replace line 15 with: And everybody still says it's fine. They call the waiter a liar. So he takes your ass to court.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 16",
+   "problem": "By ear, 'you carry it' is said to the judge, because he is the last person named. The dare has to land on you and the other liars or line 17 loses its laugh.",
+   "fix": "Replace line 16 with: The judge wants to see the plate. So the waiter tells you, \"It's not hot? You carry it.\"",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 20",
+   "problem": "The jury is one more crowd touching it with steam coming out: the same picture as lines 3, 4, 12 and 13, and nothing changes. It needs a step up, where the man in charge breaks his own rule.",
+   "fix": "Replace line 20 with: The judge says nobody touches the evidence. Then he touches the evidence. Picture: breadstick in one hand, finger on the rim, steam lifts his wig, straight face. Keep the jury as background. Move the whoosh cue from 'whistling' to the second 'touches', and swap 'kettles' for 'evidence' in the hot words.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 25",
+   "problem": "'Holy shit' opens the victory line, as it does in first_to_leave, and fake_nap also uses it at the finish. It is starting to sound like a formula. The firefighters also go once line 13 is cut.",
+   "fix": "Replace line 25 with: The place goes fucking nuts! The judge is crying. The guy in the corner gets a yes.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 27",
+   "problem": "Doesn't tell the ear how long the food has sat there, which is what makes 'This is cold' fair as well as rude.",
+   "fix": "Replace line 27 with: You finally take a bite. Keep the pause.",
+   "stage": "script",
+   "must_fix": false
+  }
+ ],
+ "summary": "The opening is instantly recognisable and 'This is cold' is a great last line, but the middle is mostly people taking turns to touch a plate, and the jump to court isn't explained. Not ready yet: one cut and seven line changes (line numbers are from the current script; the result is 345 words, right at the limit) should give the waiter a clear want, bring you back into the story, and make the ending hit harder."
+}

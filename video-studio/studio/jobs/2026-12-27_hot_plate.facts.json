@@ -1,0 +1,47 @@
+{
+ "script_sha": "5602857cc8cae492",
+ "searches": [
+  "sketch comedy waiter \"plate is hot\" customer touches it anyway skit",
+  "animated short waiter warns hot plate man touches it escalates fire brigade court trial judge touches plate",
+  "\"careful the plate is hot\" meme touches plate immediately TikTok viral cartoon",
+  "joke sketch customer touches hot plate after waiter's warning then complains food is cold punchline",
+  "stand-up comedian bit \"hot plate\" waiter warns \"don't touch\" everyone has to touch it dad \"that's not hot\"",
+  "comedy skit whole town queues to touch hot plate restaurant \"do not touch\" sign waiter sues customers nobody admits it is hot",
+  "\"hot plate\" waiter skit TikTok OR YouTube Foil Arms and Hog / Key & Peele / Studio C / Mr Bean customer has to touch the plate",
+  "comic strip OR cartoon \"plate is hot\" waiter customer touches plate ending twist food cold \"send it back\"",
+  "TikTok community guidelines dangerous activities, burns, animated fictional content, profanity, For You feed",
+  "TikTok community guidelines fictional / artistic exception, dangerous activity likely to be imitated, explicit language"
+ ],
+ "nearest_existing": "Imgflip meme, https://imgflip.com/i/2bk0de : \"Why do I feel the need to touch the plate after my waiter tells me it's hot?\" Same starting observation as our lines 1-2, which is a common joke and not ours. It is one caption with no story and no ending. Ours differs in the rule that nobody admits it was hot, the crowd, the trial, the confession that frees the waiter, and the \"This is cold\" ending. Nothing found has the same premise with the same ending.",
+ "also_checked": [
+  "Harrison Online column, https://harrisonline.com/?p=39459 : the writer admits touching the plate every time. Same observation, no story.",
+  "Waiter's stock line, https://www.upworthy.com/bartenders-and-waiters-share-their-best-jokes/ : \"This plate is super hot... this one has a great personality\". Different joke.",
+  "The Trial of Donald Duck (1948), https://en.wikipedia.org/wiki/The_Trial_of_Donald_Duck : a restaurant takes a diner to court, over an unpaid bill. No hot plate."
+ ],
+ "limits": "Judged from search results and summaries; the pages themselves were not opened. Web search can't look inside TikTok or YouTube videos that nobody has written about, and because the opening observation is so common, short skits of it very likely exist there. TikTok's current wording on swearing was not found, so no claim is made about it.",
+ "claims": [],
+ "safety": {
+  "real_person": false,
+  "brand": false,
+  "slur": false,
+  "sexual": false,
+  "dangerous_to_copy": false,
+  "cruelty_to_children": false,
+  "copied_story": false
+ },
+ "safety_reasons": {
+  "dangerous_to_copy": "Clear, on condition that the art notes are kept. The results are impossible cartoon ones (steam from ears, curling mustache), there is no dare to the viewer, no child touches the plate, and the girl who listens is the one who is right. TikTok restricts activity likely to be imitated that may cause harm, so a realistic burn would change this answer.",
+  "emergency_services_and_court": "Clear. Firefighters and judge are silly but not insulted, harmed or obstructed; no false emergency call is shown; no real service or court is named."
+ },
+ "notes_for_art": [
+  "Lines 1, 3, 5, 7, 12, 13, 20: no red skin, blisters, smoke from skin, sizzling sound or cries of pain. Steam from ears only.",
+  "Line 14: the plate glows here, so nobody touches it in this shot. By line 20 the glow should be gone or faint, so the jury isn't pressing fingers on glowing metal.",
+  "Line 19: the hand stays out of sight in the ice bucket. No injury shown.",
+  "Line 21: the girl stays at a far table, never near the plate. No child in the bus line, window crowd or jury.",
+  "Line 13: generic firefighter uniforms with no real department's badge."
+ ],
+ "notes_for_release": [
+  "The #family hashtag sits on a script with strong swearing. Not a safety failure and other scripts use it too, but #dad would aim it better."
+ ],
+ "lines_to_fix": []
+}
