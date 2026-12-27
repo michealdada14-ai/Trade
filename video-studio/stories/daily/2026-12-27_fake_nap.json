@@ -73,7 +73,7 @@
   {
    "line": "At midnight your mom needs to vacuum, so they put you out in the yard.",
    "sfx": [
-    "whoosh@=put"
+    "whoosh@=they*0.35"
    ]
   },
   {
@@ -94,7 +94,7 @@
   {
    "line": "By day four there's a line down the whole street. Your mom's selling tickets. Your sister charges two bucks to poke you.",
    "sfx": [
-    "cash@=tickets"
+    "cash@=tickets*0.5"
    ]
   },
   {

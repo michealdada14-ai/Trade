@@ -264,16 +264,16 @@ def main(story_path, out_dir):
         if b.get('label'):
             put('ding', st, 0.6)
         for s in b.get('sfx', []):
-            name, _, frac = s.partition('@')
+            s, _, v = s.partition('*'); v = float(v or 1); name, _, frac = s.partition('@')   # "cash@=tickets*0.5": half as loud
             if frac.startswith('='):   # "boom@=globe+0.1": on a spoken word, plus seconds
                 word, _, off = frac[1:].partition('+'); hit = [w for w in tl['words'] if st - 0.01 <= w['s'] < en and ''.join(c for c in w['w'].lower() if c.isalpha()) == word]
                 assert hit, f'sfx word "{word}" not in beat'; at = hit[0]['s'] + float(off or 0)
                 if name in HIGH:   # high sounds cover speech, so they wait until the word being said has really ended, then step back when the next one starts
                     for w in tl['words']:
                         if w['s'] - 0.05 <= at < w['e']: at = max(at, spoken_end(w))
-                    nxt = [w['s'] for w in tl['words'] if w['s'] - 0.05 > at]; put(name, at, until=max(at + 0.02, nxt[0] - 0.05) if nxt else None); continue
-                put(name, at); continue
-            put(name, st + (float(frac) if frac else 0.0) * d)
+                    nxt = [w['s'] for w in tl['words'] if w['s'] - 0.05 > at]; put(name, at, v, until=max(at + 0.02, nxt[0] - 0.05) if nxt else None); continue
+                put(name, at, v); continue
+            put(name, st + (float(frac) if frac else 0.0) * d, v)
         if 'rain' in fx or (story.get('style') not in ('cartoon', 'lowpoly') and b.get('set') == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
             rain = bp(rng.standard_normal(n1 - n0), 1500, 8000) * 0.06
