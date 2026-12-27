@@ -59,5 +59,6 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 | 27 Dec | The waiter said the plate was hot, so you touched it | sent |
 | 27 Dec | A seagull took one fry, and you couldn't let it go | sent |
 | 27 Dec | You can't give your neighbor back an empty plate | sent |
+| 27 Dec | You're so geeked at the supermarket (first in the new style) | sent |
 
 The 20+ earlier blocky 3D videos are in `stories/ep*.json`.

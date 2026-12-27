@@ -2,7 +2,7 @@
  "id": "2026-12-27_geeked_supermarket",
  "slug": "geeked_supermarket",
  "title": "You're so geeked at the supermarket",
- "state": "making",
+ "state": "done",
  "true_story": false,
  "idea": null,
  "request": "New style",
@@ -55,14 +55,35 @@
    "why": []
   },
   "edit": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T17:30:42+00:00",
-   "t0": 1798392642.3187854
+   "seconds": 408,
+   "tokens": 0,
+   "measured": {
+    "seconds": 76.9,
+    "cuts": 67,
+    "shot_seconds": 1.13,
+    "loudness": -14.3,
+    "brightness": 95,
+    "megabytes": 55.7,
+    "web_mb": 28.4
+   },
+   "why": []
   },
   "qc": {
-   "state": "waiting",
-   "tries": 0
+   "state": "passed",
+   "tries": 1,
+   "seconds": 16,
+   "tokens": 0,
+   "measured": {
+    "heard": 0.977,
+    "picture_matches_words": true,
+    "cuts": 67,
+    "words_per_second": 3.33,
+    "loudness": -14.3,
+    "small_things": []
+   },
+   "why": []
   },
   "release": {
    "state": "waiting",
@@ -70,5 +91,6 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T17:30:42+00:00"
+ "updated": "2026-12-27T17:38:07+00:00",
+ "finished": "2026-12-27T17:38:07+00:00"
 }

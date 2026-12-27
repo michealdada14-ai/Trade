@@ -29,18 +29,18 @@ A private Claude artifact called "Video studio". It shows finished videos with D
 
 ## Works
 - The full line from script to finished video; `empty_plate` was sent today, the last in the old look.
-- The new look, in test stills only.
+- The new style: `geeked_supermarket` is finished and is the example to copy.
 - Metricool (read-only results) and the "Apify tiktok new" connector, when last used.
 - The four-hourly production task, now switched off.
 
 ## Broken or unproven
-- No video in the new style has been finished. Its pace, captions in motion and song level are untested.
+- The user has not yet given an opinion on the new style's first video.
 - Dragging videos to TikTok does not work; removed.
 - `build/` is not in git: recordings, renders and `build/song.wav` vanish with the machine. Without the song file, our own music plays; ask the user for the clip again.
 
 ## Next
-**The user paused everything except `geeked_supermarket`. Start nothing else until they say so.**
-1. `geeked_supermarket`: voice recording, scenes being built. Then render, check the song level, look once and send.
+**The user paused all production. Start nothing until they say so.**
+1. Wait for the user's opinion on `geeked_supermarket` (sent 27 Dec), the first video in the new style.
 2. Paused: `not_new_year_yet` (only useful before 31 December), `shotgun`, `guest_towel` need recording; `dads_breath` needs scenes; seven `wanted` ideas need scripts. Use the new style for new scripts.
 
 ## Mistakes to avoid
