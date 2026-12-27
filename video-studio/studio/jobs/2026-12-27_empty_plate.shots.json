@@ -1,0 +1,730 @@
+{
+ "cast": {
+  "you": "bible",
+  "mom": "bible",
+  "dad": "bible",
+  "nei": "bible",
+  "dad2": {
+   "same_person_as": "dad",
+   "spread": "REGULARS.dad",
+   "top": "#6fc0b8",
+   "stripe": null,
+   "long": 1,
+   "note": "Dad from line 12 on: chunky knitted sweater in the neighbor's exact teal, no stripes, sleeves too long. Remove the stripe key"
+  },
+  "bride": {
+   "dot": 1,
+   "skin": "#8a5636",
+   "hair": "#17110f",
+   "style": "bun",
+   "lips": "#b0484a",
+   "top": "#ffffff",
+   "long": 1,
+   "skirt": "#ffffff",
+   "shoe": "#ffffff",
+   "note": "The only all-white figure: long dress, short veil, small bouquet. Invented adult"
+  },
+  "groom": {
+   "dot": 1,
+   "skin": "#f3cfae",
+   "hair": "#c9964a",
+   "style": "short",
+   "top": "#17131a",
+   "long": 1,
+   "open": "#ffffff",
+   "pants": "#17131a",
+   "shoe": "#17131a",
+   "note": "The only all-black figure: dinner jacket, white shirt, black bow tie. Invented adult"
+  }
+ },
+ "running_jokes": [
+  "The plate never changes size: whatever is sent, from a cookie to a seven-metre cake, balances on the same 28 cm plate.",
+  "The turkey rises: guest, owner of the couch, driver for the other side, tenant. It keeps the remote from line 8 to the end. It is always calm.",
+  "Dad changes sides: teal sweater from line 12 to the end, never explained.",
+  "Letter-slot eyes: you in line 6, the neighbor in line 24."
+ ],
+ "geography": "OUT: your house at x 0, orange door at [0.1, -3.5]; hers at x 7, green door at [7.1, -3.5]. Fence between the yards at x 3.6, so everyone crosses by the pavement at z 2.95. Finale line: you at [0.1, -1.2], she at [0.1, 0.6], forklift behind her at [1.9, 1.0] with headlights towards your door; the living room window is the one at x -1.8. Cakes about 7.6 m tall (roof tip 7.3), hers at [5.6, 0.4], yours at [-1.6, 0.4]. HOME: couch at [0, -1.15], kitchen through the doorway at z below -2, fridge at [0.75, -4.15]. Your front door is only ever seen from outside.",
+ "rules": [
+  "THE UNDERSIDE: before 'name's' in line 22 no shot may show it, not even at an angle or in a mirror, glass or preview still. Leave the name off the model until then and swap it in, so it cannot leak",
+  "One plate model in every shot, never recoloured or resized: only what lies on it changes. Rim and chip visible wherever it appears",
+  "Every held object touches a hand: plate gripped at the rim with thumbs on top, keys by the ring, remote inside the wing",
+  "One empty plate state: clean top, crumbs only in line 1",
+  "Turkey alive, well and in charge in every shot; never near an oven or knife, and never beside the roast chicken",
+  "Dad in the dough: face clear, chest moving, no oven or heat. Cherry on top of his head, never near his mouth",
+  "Forklift: walking pace, nobody under or on the forks, no maker's name. The driver stays hidden until line 16",
+  "Gravy thick, shiny and brown, never red. 'Bury her' is only about food: no weapons",
+  "The only words to be read are PROPERTY OF YOU on the plate. No logos or labels; seating plan is squiggles",
+  "Captions sit at 0.615 of the height: plate, keys and faces above 0.56",
+  "Home windows always show night: keep them out of frame in line 14",
+  "Night shots stay bright: porch light, warm windows, fill 0.7 or more on faces",
+  "Same cameras twice: doorstep side view (lines 1 and 22), letter slot (6 and 24), cake climb (13 and 14)"
+ ],
+ "new_assets": [
+  {
+   "name": "plate",
+   "kind": "prop",
+   "describe": "THE hero prop. 28 cm across, white, thick cobalt blue rim 3 cm wide, one small half-moon chip in the rim at the front right. Origin at its centre so it sits in a hand, on a mat, on the cart or on the forks. Two versions: plain underside (lines 1 to 22) and named underside with PROPERTY OF small and YOU at least 14 cm high in hand-painted cobalt.",
+   "why": "the returning object and the ending"
+  },
+  {
+   "name": "front_doors",
+   "kind": "prop",
+   "describe": "Working doors in the two existing doorways of street(): yours orange, the neighbor's green, 0.98 x 2.12 m, hinged on the left, covering the painted ones. Each with round brass knob, brass bell button at the right, letter slot with a flap at eye height for the joke, lock with keyhole, doormat. Behind each a simple warm hallway: wallpaper, floor, coat hooks, lamp, picture, umbrella stand.",
+   "why": "about half the shots; no new place needed"
+  },
+  {
+   "name": "turkey",
+   "kind": "prop",
+   "describe": "Live turkey 0.85 m tall: round dark-brown body, wide fan tail with cream and rust tips, bare blue-grey head, red wattle, small calm dot eyes with heavy brows, orange legs. Poses: stand, walk, sit on couch, lie, drive. Wings that bend round a remote, steering wheel and key. Removable plain yellow hard hat.",
+   "why": "second star of the video"
+  },
+  {
+   "name": "food",
+   "kind": "prop",
+   "describe": "Plate toppings with one shared origin: four, two and no cookies plus crumbs; six cookies; tall lattice pie with steam; golden roast chicken; glazed ham; the mountain, about 3 m high, built from copies of all of these plus cake tiers. Two wedding cakes 7.6 m tall, white and pink-and-white, eight tiers each, icing swags, flowers, columns, the last with a flat top strong enough for two people. One giant cherry.",
+   "why": "the ladder of the joke"
+  },
+  {
+   "name": "forklift",
+   "kind": "prop",
+   "describe": "Small mustard-free grey-blue forklift, 2.1 m tall: open cab with roll bars, black seat, steering wheel, ignition key, side mirror, two steel forks that lift, two headlights that switch off, small shake when running. No writing.",
+   "why": "lines 15 to 24"
+  },
+  {
+   "name": "kitchen_war",
+   "kind": "prop",
+   "describe": "Dressing over the kitchen of home(): flour on counter and floor, towers of pans, loaves, pies, bowls, rolling pins, sacks without writing. Dough pillow and dough blanket for Dad that rises with his breath. Red-and-white striped apron for you, flour streaks for the cheek.",
+   "why": "lines 9 to 11"
+  },
+  {
+   "name": "open_fridge",
+   "kind": "prop",
+   "describe": "The cream fridge from home() with a door that opens: pale inside, four bare glass shelves, empty drawer, one bulb with its own light; open at the back so the camera can look out from inside.",
+   "why": "line 17"
+  },
+  {
+   "name": "small_things",
+   "kind": "prop",
+   "describe": "Key ring with two brass keys and a red house-shaped tag 6 cm wide; garden cart with handle, flat wooden bed; TV remote; gravy boat; gravy coat with drips over the neighbor's hair, glasses and dress, one lens clear; veil and bouquet; folded seating plan; two breadsticks; wooden spoon.",
+   "why": "one still with all of them laid out"
+  }
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "nei",
+    "you"
+   ],
+   "see": "FRAME ONE, already moving. Side view on your doorstep, orange door open behind you. The neighbor, on the path side, pushes the plate right under your nose with both hands: white, thick blue rim, exactly four big cookies. Plate centre frame, above the caption. Your eyes go huge, both your hands already closing on the rim. Her smile is a little too wide.",
+   "light": "evening"
+  },
+  {
+   "line": 1,
+   "at": "cookies",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "You hold the plate at chest height, tilted to the lens so its top and the four cookies are seen. One hand stuffs a cookie in, then the next; two are gone, cheeks round, blissful eyes.",
+   "light": "evening"
+  },
+  {
+   "line": 1,
+   "at": "now",
+   "set": "out",
+   "frame": "over",
+   "who": [
+    "you",
+    "nei"
+   ],
+   "see": "Over your shoulder: only crumbs on the plate in your two hands. Beyond it the neighbor walks away backwards down the path, empty hands raised, still smiling at you. You stop chewing.",
+   "light": "evening"
+  },
+  {
+   "line": 2,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "dad"
+   ],
+   "see": "Kitchen. You hold the empty plate flat out with both hands, walk one step towards the kitchen doorway, stop, walk back. Dad at the counter slowly shakes his head at you.",
+   "light": "indoor"
+  },
+  {
+   "line": 2,
+   "at": "animal",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your face, cheeks still full, one crumb on your chin. You swallow, wipe the crumb, and stand up very straight. Deadpan dignity.",
+   "light": "indoor"
+  },
+  {
+   "line": 3,
+   "at": "",
+   "set": "home",
+   "frame": "top",
+   "who": [
+    "you"
+   ],
+   "see": "Straight down on the counter: the same plate, five cookies in a ring, your hand sets the sixth in the middle and turns it a few degrees so it sits perfectly. A smug little pat.",
+   "light": "indoor"
+  },
+  {
+   "line": 3,
+   "at": "ring",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "At the neighbor's GREEN door. Plate of six in your left hand, your right finger presses her brass bell on the word bell. You give the closed door a winner's smile.",
+   "light": "evening"
+  },
+  {
+   "line": 4,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "You drop onto the teal couch, feet leave the floor, arms spread along the back, long happy breath out. No plate, nothing in your hands.",
+   "light": "indoor"
+  },
+  {
+   "line": 4,
+   "at": "doorbell",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Hold your blissful face with eyes shut. On rings one eye opens. Nothing else moves.",
+   "light": "indoor"
+  },
+  {
+   "line": 5,
+   "at": "",
+   "set": "out",
+   "frame": "low",
+   "who": [],
+   "see": "Ground level on your doormat: the plate, blue rim and small chip facing us, under a towering golden lattice pie four times too high. Steam curls. Start on the rim, tip up to the top of the pie on whole.",
+   "light": "night"
+  },
+  {
+   "line": 5,
+   "at": "pie",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You in the orange doorway, plate and pie now held in both hands, sagging under the weight. Your eyes travel slowly from the pie to the green door next door. Its curtain twitches shut.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "you"
+   ],
+   "see": "You sprint across both front paths from your house to hers, a golden roast chicken bouncing on the plate, both hands on the rim. You set it on her mat, slap the bell on chicken and sprint back empty-handed. Never drop it.",
+   "light": "night"
+  },
+  {
+   "line": 6,
+   "at": "lock",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "PLANT THE KEYS. Outside of your orange door: your key ring with its big red house-shaped tag hangs from the lock. Your hand comes round the edge, pulls the keys out, the door slams, the bolt clicks. Your two eyes appear in the letter slot, look left, look right.",
+   "light": "night"
+  },
+  {
+   "line": 7,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "nei"
+   ],
+   "see": "Bright morning. The neighbor walks away from your doorstep towards us, dusting off her hands, calm, one satisfied nod. She blocks what stands behind her.",
+   "light": "day"
+  },
+  {
+   "line": 7,
+   "at": "turkey",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "Your doorway from the ground: a big live turkey stands with both feet on the plate, chest out. You in the doorway in the same clothes, looking straight down at it.",
+   "light": "day"
+  },
+  {
+   "line": 7,
+   "at": "walking",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "The turkey steps off the plate and walks past your legs into your house as if it lives there. You are left bending to pick the plate up, head turning after it.",
+   "light": "day"
+  },
+  {
+   "line": 8,
+   "at": "",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad"
+   ],
+   "see": "The turkey hops up, turns round once and settles into the middle couch cushion next to Dad. Dad moves over politely, eyes on the television, no surprise at all. The empty plate waits on the coffee table.",
+   "light": "indoor"
+  },
+  {
+   "line": 8,
+   "at": "dad",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "The remote goes from Dad's hand to the tip of the turkey's wing. The wing closes on it. Dad nods, one gentleman to another; television colours flicker over both faces.",
+   "light": "indoor"
+  },
+  {
+   "line": 9,
+   "at": "",
+   "set": "home",
+   "frame": "waist",
+   "who": [
+    "you",
+    "mom"
+   ],
+   "see": "Kitchen, facing you. Mom behind you yanks the red-and-white striped apron strings tight: your whole body jerks back on ties. She turns you to face her and streaks flour across your cheek with one thumb, like war paint. You hold a wooden spoon upright.",
+   "light": "indoor"
+  },
+  {
+   "line": 9,
+   "at": "bury",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "mom"
+   ],
+   "see": "Mom's face half lit, dead calm, chin down, lips barely moving on 'Bury her.' Behind her, soft, the turkey peers round the kitchen doorway and slowly pulls its head back.",
+   "light": "indoor"
+  },
+  {
+   "line": 10,
+   "at": "",
+   "set": "home",
+   "frame": "wide",
+   "who": [
+    "you",
+    "mom",
+    "dad"
+   ],
+   "see": "The kitchen as a bakery at the end of a war: flour on every surface, towers of pans, loaves, pies, bowls. You and Mom roll dough at the counter in step with dead eyes. Dad is only a green striped back at the end of the counter.",
+   "light": "indoor"
+  },
+  {
+   "line": 10,
+   "at": "dad's",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "dad"
+   ],
+   "see": "Dad asleep, head sideways on a fat pillow of dough, face completely clear, moustache floury. Dough blanket up to his shoulders like a pastry. He snores and the dough rises and sinks with him. No oven in the picture.",
+   "light": "indoor"
+  },
+  {
+   "line": 11,
+   "at": "",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you",
+    "dad"
+   ],
+   "see": "Your fingers lower one enormous red cherry onto the top of Dad's bald head. On cherry it lands with a small bounce and stays. Dad smiles in his sleep.",
+   "light": "indoor"
+  },
+  {
+   "line": 11,
+   "at": "send",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "you",
+    "dad"
+   ],
+   "see": "You pull a small wooden garden cart along the pavement towards her house. On it Dad sits asleep in his dough blanket, cherry on his head, on the tiny plate: the blue rim sticks out under him. You check the pavement both ways like a smuggler.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "dad2",
+    "nei"
+   ],
+   "see": "The same cart comes back up YOUR path, now pulled by the neighbor. Dad steps down awake and rested in a chunky knitted sweater in exactly her teal, too long in the arms. She pats his shoulder and leaves.",
+   "light": "day"
+  },
+  {
+   "line": 12,
+   "at": "holding",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "dad2",
+    "you"
+   ],
+   "see": "In your doorway Dad presents a huge glazed ham on the plate, both hands on the rim, cherry now on top of the ham. He looks prouder than on his wedding day. You take in the sweater, then him. Betrayal.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you",
+    "mom"
+   ],
+   "see": "You and Mom, foreheads streaked with icing, lean on the bottom tier of something white and push it past the lens, shoes slipping. Only the lowest tier fits in the picture, with the little blue-rimmed plate squashed under its middle.",
+   "light": "day"
+  },
+  {
+   "line": 13,
+   "at": "taller",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "nei"
+   ],
+   "see": "From the pavement in front of her house, camera climbing: tier after tier after tier of wedding cake, past her windows, past the gutter, past the roof tip. The neighbor in her green doorway tips her head further and further back until her glasses slide.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "",
+   "set": "out",
+   "frame": "low",
+   "who": [
+    "you"
+   ],
+   "see": "The same climb in YOUR yard: an even finer pink-and-white cake stands on the plate by your path. You look up from the bottom. The camera rises only to the tier below the top; two pairs of shoes at the edge on real.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "bride",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "bride",
+    "groom"
+   ],
+   "see": "Top tier, sky and roofs behind: a real, full-size bride and groom standing ankle-deep in icing, arm in arm, stiff as cake figures. Then both blink.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "asking",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "bride",
+    "groom"
+   ],
+   "see": "The groom unfolds a seating plan and turns it round, the bride leans over the edge and calls down at us, one palm up: where? Her words fall on the swear and sit.",
+   "light": "day"
+  },
+  {
+   "line": 14,
+   "at": "sit",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "dad2"
+   ],
+   "see": "The answer: the couch is full. The turkey lies stretched across two cushions with the remote on its belly, Dad in the teal sweater squeezed at the end. The turkey looks at the lens, then slowly shakes its head. Low enough that the window is out of frame.",
+   "light": "indoor"
+  },
+  {
+   "line": 15,
+   "at": "",
+   "set": "out",
+   "frame": "low",
+   "who": [],
+   "see": "Pavement level, very close: two steel forks slide in from the left carrying nothing but the tiny plate, blue rim, chip. The wood creaks. The camera starts to tip up.",
+   "light": "day"
+  },
+  {
+   "line": 15,
+   "at": "forklift",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "nei"
+   ],
+   "see": "Pull back: on that one plate rides a swaying mountain of all the food so far, pies, chickens, hams, cookies, both cakes' tiers, higher than the forklift. The neighbor walks well ahead and to the side, beckoning it in like an airport marshal with two breadsticks. The mountain hides the driver completely.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "",
+   "set": "out",
+   "frame": "close",
+   "who": [],
+   "see": "The cab: the turkey at the wheel in a small yellow hard hat, one wing on the wheel, remote tucked under the other, eyes on the road. It checks its side mirror. Traitor.",
+   "light": "day"
+  },
+  {
+   "line": 16,
+   "at": "driving",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You on your path, mouth slightly open, watching it pass from left to right. Without thinking you lift one hand and wave it in politely.",
+   "light": "day"
+  },
+  {
+   "line": 17,
+   "at": "",
+   "set": "home",
+   "frame": "over",
+   "who": [
+    "you"
+   ],
+   "see": "Dark kitchen. From behind your shoulder you pull the fridge door open with one hand, the empty plate held flat in the other. Cold light spills over your arm.",
+   "light": "night"
+  },
+  {
+   "line": 17,
+   "at": "nothing",
+   "set": "home",
+   "frame": "full",
+   "who": [
+    "you",
+    "mom",
+    "dad2"
+   ],
+   "see": "From INSIDE the fridge between completely bare shelves: you in the middle, Mom and Dad lean in on either side, three tired faces lit white. Dad runs a finger along a shelf and licks it: nothing.",
+   "light": "night"
+  },
+  {
+   "line": 17,
+   "at": "light",
+   "set": "home",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "The little bulb glows in the foreground, your face behind it. You look at the bulb. You look down at the plate. Your fingers start to unscrew the bulb; Mom's hand comes in and lowers yours.",
+   "light": "night"
+  },
+  {
+   "line": 18,
+   "at": "",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "nei"
+   ],
+   "see": "Through your open orange doorway: the front lawn at night, white forklift headlights from behind, and one short figure with a grey bob standing dead still, long shadow reaching your doorstep. The turkey sits in the cab beside her. Engine shakes.",
+   "light": "night"
+  },
+  {
+   "line": 18,
+   "at": "covered",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "nei"
+   ],
+   "see": "Her face: thick, shiny BROWN gravy over bob, glasses and dress, a gravy boat in her hand. One lens has been wiped clear with a finger and the eye behind it is fixed on you. One slow drip from her chin on waiting.",
+   "light": "night"
+  },
+  {
+   "line": 19,
+   "at": "",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "you"
+   ],
+   "see": "Porch light behind you. You come down the step, empty plate flat in your left hand, stop two metres from her. Right hand sinks slowly into your jeans pocket.",
+   "light": "night"
+  },
+  {
+   "line": 19,
+   "at": "keys",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "you"
+   ],
+   "see": "Your raised hand: the key ring with the red house-shaped tag swings into the porch light, turning once on the heartbeat. Your face soft behind it, swallowing.",
+   "light": "night"
+  },
+  {
+   "line": 20,
+   "at": "",
+   "set": "out",
+   "frame": "top",
+   "who": [
+    "you",
+    "nei"
+   ],
+   "see": "Straight down on the plate between the two of you: white, blue rim, chip, held in your left hand. Your right hand lays the keys and red tag in the exact middle, where the sixth cookie lay, and lets go. Two pairs of shoes at the edges. Stillness.",
+   "light": "night"
+  },
+  {
+   "line": 21,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [],
+   "see": "The turkey in the cab, hard hat on, eyes wide, not blinking. One wing reaches down and turns the ignition key off.",
+   "light": "night"
+  },
+  {
+   "line": 21,
+   "at": "forklift",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "you",
+    "nei"
+   ],
+   "see": "The whole yard: the forklift stops shaking and its headlights go out. Only warm porch light and lit windows are left on you and her, the plate between you. The turkey takes its hard hat off and holds it to its chest.",
+   "light": "night"
+  },
+  {
+   "line": 22,
+   "at": "",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "nei",
+    "you"
+   ],
+   "see": "Side view like frame one, roles swapped: her gravy fingers lift the keys off the plate and drop them in her pocket. Then she takes the plate from you with both hands. Top of the plate to the lens.",
+   "light": "night"
+  },
+  {
+   "line": 22,
+   "at": "flips",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "nei",
+    "you"
+   ],
+   "see": "She turns it over in both hands, slowly, tilted towards herself: we see only the blue edge, her forearms, and your eyes following it down. The underside is NOT visible yet.",
+   "light": "night"
+  },
+  {
+   "line": 22,
+   "at": "name's",
+   "set": "out",
+   "frame": "close",
+   "who": [],
+   "see": "THE REVEAL. The underside fills the width of the frame, held at the edges by her thumbs, square to the lens, evenly lit. Hand-painted in thick blue on white: YOU, huge, above the caption, with a small PROPERTY OF over it. Same rim, same chip. Hold still to the end of the pause, no other movement.",
+   "light": "night"
+  },
+  {
+   "line": 23,
+   "at": "",
+   "set": "out",
+   "frame": "close",
+   "who": [
+    "nei"
+   ],
+   "see": "Her face, gravy and all, suddenly gentle, almost sorry. She speaks: a small shrug on plate.",
+   "light": "night"
+  },
+  {
+   "line": 23,
+   "at": "just",
+   "set": "out",
+   "frame": "over",
+   "who": [
+    "you",
+    "nei"
+   ],
+   "see": "Over her shoulder: she holds the plate upright between you, YOU still readable at the lower edge of the shot, and your face above it. THE ONE BIG REACTION: eyes from the name to her to the lens, brows up, jaw falls on empty.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "",
+   "set": "out",
+   "frame": "full",
+   "who": [
+    "nei",
+    "mom",
+    "dad2",
+    "you"
+   ],
+   "see": "She presses the plate into your hands, face up, and walks past you up the step into your lit doorway, twirling the keys. Mom holds the door open and Dad in his matching teal sweater takes her gravy boat. The turkey marches in last, remote under its wing.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "house",
+   "set": "out",
+   "frame": "close",
+   "who": [],
+   "see": "The orange door shuts in our face. Bolt clicks. Two dot eyes and glasses look out through the letter slot, left, right, exactly as you did.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "you're",
+   "set": "out",
+   "frame": "wide",
+   "who": [
+    "you"
+   ],
+   "see": "You alone on the dark lawn beside the parked forklift, small, plate in both hands, facing your own warm house. In the living room window behind you Mom, Dad, the neighbor and the turkey sit in a row in television light.",
+   "light": "night"
+  },
+  {
+   "line": 24,
+   "at": "empty",
+   "set": "out",
+   "frame": "waist",
+   "who": [
+    "you"
+   ],
+   "see": "You turn to the lens, plate flat on both hands like a waiter, perfectly empty. You look at it. You look at the green door next door. Tiny hopeful raise of one eyebrow. Hold through the tail, no black.",
+   "light": "night"
+  }
+ ]
+}
