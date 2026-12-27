@@ -27,7 +27,7 @@
    "tries": 1,
    "why": [],
    "seconds": 48,
-   "tokens": 0,
+   "tokens": 33891,
    "measured": {
     "claims": 0,
     "searches": 6,
@@ -104,7 +104,7 @@
  "notes": [
   "back to script: twist unclear at first hearing, line 2 repeats the seagull story, line 17 unclear"
  ],
- "updated": "2026-12-27T11:45:22+00:00",
+ "updated": "2026-12-27T11:45:30+00:00",
  "sent_back": {
   "review_script": 1
  }
