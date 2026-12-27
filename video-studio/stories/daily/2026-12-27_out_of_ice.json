@@ -41,7 +41,7 @@
    "line": "Shit.",
    "quiet": true,
    "sfx": [
-    "boom@=shit"
+    "boom@0"
    ],
    "pause": 0.2
   },
@@ -83,9 +83,9 @@
    "line": "And your dad flushes.",
    "quiet": true,
    "sfx": [
-    "flush@=flushes+0.45"
+    "flush@=flushes+0.53"
    ],
-   "pause": 1.1
+   "pause": 1.5
   },
   {
    "line": "Your mom was on the couch, feet up. So now four guys carry her ass everywhere."
@@ -127,7 +127,7 @@
   {
    "line": "Three. Two.",
    "quiet": true,
-   "pause": 0.35,
+   "pause": 0.6,
    "sfx": [
     "heartbeat@=three",
     "heartbeat@=two"

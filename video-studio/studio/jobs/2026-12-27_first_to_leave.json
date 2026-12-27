@@ -123,7 +123,7 @@
    "why": []
   },
   "animation": {
-   "state": "passed",
+   "state": "working",
    "tries": 1,
    "seconds": 928,
    "tokens": 261274,
@@ -133,10 +133,14 @@
     "seconds_per_shot": 0.6,
     "brightness": 131
    },
-   "why": []
+   "why": [
+    "floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end"
+   ],
+   "since": "2026-12-27T11:39:07+00:00",
+   "t0": 1798371547.5518544
   },
   "edit": {
-   "state": "passed",
+   "state": "waiting",
    "tries": 1,
    "seconds": 1068,
    "tokens": 0,
@@ -152,14 +156,34 @@
    "why": []
   },
   "qc": {
-   "state": "working",
+   "state": "waiting",
    "tries": 1,
-   "since": "2026-12-27T11:34:04+00:00",
-   "t0": 1798371244.6471128
+   "seconds": 303,
+   "tokens": 138391,
+   "measured": {
+    "heard": 0.994,
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "jokes": 8,
+     "pace": 8,
+     "pictures": 6,
+     "same_look": 8,
+     "sound": 7,
+     "ending": 8
+    },
+    "cuts": 93,
+    "words_per_second": 3.93,
+    "loudness": -14.1,
+    "must_fix": 7,
+    "small_things": 4
+   },
+   "why": []
   },
   "release": {
    "state": "waiting",
-   "tries": 0
+   "tries": 0,
+   "why": []
   },
   "review_script": {
    "state": "passed",
@@ -172,6 +196,11 @@
    "note": "made before this review existed"
   }
  },
- "notes": [],
- "updated": "2026-12-27T11:34:04+00:00"
+ "notes": [
+  "back to animation: floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end"
+ ],
+ "updated": "2026-12-27T11:39:07+00:00",
+ "sent_back": {
+  "qc": 1
+ }
 }

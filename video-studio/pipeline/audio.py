@@ -229,6 +229,8 @@ def main(story_path, out_dir):
     gain = np.ones(len(m))   # "quiet": true on a beat cuts the music, for awkward silences
     for b, tb in zip(story['beats'], tl['beats']):
         if b.get('quiet'): gain[int(tb['start'] * SR):int(tb['end'] * SR)] = 0
+    if story['beats'][-1].get('quiet') and story.get('tail', 0) >= .8:   # never end on dead silence: the music comes back after the last word and rings out
+        n = int((story['tail'] - .25) * SR); gain[-n:] = np.linspace(1, 0, n) ** .7
     k = int(.06 * SR); m = m * np.convolve(gain, np.ones(k) / k, 'same')
     sf.write(os.path.join(out_dir, 'music.wav'), m.astype(np.float32), SR)
 
