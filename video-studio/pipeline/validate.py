@@ -20,7 +20,7 @@ for path in sys.argv[1:]:
     if s.get('style') == 'lowpoly':   # staging lives in renderer/lowpoly/stories/<module>.js, one function per beat
         import os, re
         js = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'renderer', 'lowpoly', 'stories', s['module'] + '.js')
-        n = len(re.findall(r'^  // beat ', open(js).read(), re.M)) if os.path.exists(js) else 0
+        src = open(js).read() if os.path.exists(js) else ''; n = len(re.findall(r'^  (?:c|\(c\)) => ', src[src.find('export const beats'):], re.M)) or len(re.findall(r'^  // beat ', src, re.M))   # one top-level function per beat
         ok = n == len(s['beats']); bad += not ok
         print(f'{path}: {"OK" if ok else "staging has %d beats" % n}  ({len(s["beats"])} beats, lowpoly)'); continue
     cast = set(s['cast'])
