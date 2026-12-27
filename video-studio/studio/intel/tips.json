@@ -97,5 +97,16 @@
   "after": null,
   "state": "open",
   "used": []
+ },
+ {
+  "id": "t8",
+  "at": "2026-12-27T16:11:55+00:00",
+  "from": "scene-artist",
+  "to": "animator",
+  "do": "For seagull_fry, birds and chicks have no springs: ease head, wings and beak numbers yourself, and use the CAM presets as start frames",
+  "why": "gull() and chick() set angles directly each frame; people still go through put() springs",
+  "after": null,
+  "state": "open",
+  "used": []
  }
 ]
