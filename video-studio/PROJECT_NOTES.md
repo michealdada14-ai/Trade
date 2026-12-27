@@ -30,5 +30,6 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 | 27 Dec | Darwin almost missed his voyage because of his nose | saved |
 | 27 Dec | Everyone got a $5,000 bonus, my envelope was empty | saved |
 | 27 Dec | He killed off his grandma to get a Friday off, third version with the stronger voice engine | saved |
+| 27 Dec | He put "Spanish" on his CV. He doesn't speak Spanish | saved |
 
 The 20+ earlier blocky 3D videos are in `stories/ep*.json`.
