@@ -128,7 +128,7 @@
    "tries": 1,
    "why": [],
    "seconds": 70,
-   "tokens": 0,
+   "tokens": 74835,
    "measured": {
     "scores": {
      "richness": 8,
@@ -165,7 +165,7 @@
   "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person",
   "back to art: photos, coat, window hands, grandma's skirt"
  ],
- "updated": "2026-12-27T11:26:40+00:00",
+ "updated": "2026-12-27T11:27:33+00:00",
  "sent_back": {
   "review_script": 2,
   "review_art": 1

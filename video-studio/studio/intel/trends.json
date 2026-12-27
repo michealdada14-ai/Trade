@@ -3,6 +3,50 @@
  "topic": null,
  "trends": [
   {
+   "id": "tt_send_to",
+   "what": "Captions that tell viewers who to send it to",
+   "kind": "hook",
+   "source": "https://www.tiktok.com/@short_videos521/video/7708530427539033362",
+   "seen_on": "2026-11-15",
+   "evidence": "33-second upstairs-neighbour story captioned as one to send to your neighbour: 8.8M views and about 397K shares when checked on 27 Dec 2026.",
+   "how_we_could_use_it": "Pick problems that involve a person viewers know, and write a send-this-to caption when it fits.",
+   "fit": 10,
+   "expires": null
+  },
+  {
+   "id": "tt_circle_back",
+   "what": "The ending returns to the first problem in one short deadpan line",
+   "kind": "format",
+   "source": "https://www.tiktok.com/@goofytheory/video/7723594178470546689",
+   "seen_on": "2026-12-26",
+   "evidence": "46-second pretending-to-sleep story ends with Mom asking for the bags from line one: 1.1M views in about a day when checked on 27 Dec 2026.",
+   "how_we_could_use_it": "End on the opening problem. Do not make another pretending-to-sleep story: ours already exists and this one is close.",
+   "fit": 10,
+   "expires": null
+  },
+  {
+   "id": "tt_small_problem",
+   "what": "One tiny everyday problem treated as a war, growing every few seconds",
+   "kind": "hook",
+   "source": "https://www.tiktok.com/@goofytheory/video/7722345037618564372",
+   "seen_on": "2026-12-23",
+   "evidence": "45-second story about liking an old photo by accident: 1.8M views and 72K shares when checked on 27 Dec 2026.",
+   "how_we_could_use_it": "Name the place, the time and the problem in the first sentence, then a new event about every two seconds.",
+   "fit": 10,
+   "expires": null
+  },
+  {
+   "id": "tt_you_short",
+   "what": "Second-person ('you') animated stories with swearing, 33 to 64 seconds long",
+   "kind": "format",
+   "source": "https://www.tiktok.com/@animatedengineering/video/7718188997436099871",
+   "seen_on": "2026-12-11",
+   "evidence": "44-second story about making popcorn at 3am: 3.7M views and about 187K shares when checked on 27 Dec 2026, from an account with about 50K followers.",
+   "how_we_could_use_it": "Same voice and form as ours but about half the length. Try the next new script at 45 to 60 seconds.",
+   "fit": 10,
+   "expires": null
+  },
+  {
    "id": "storytime_and_animation_lead",
    "what": "Storytime and animation are both among the most-watched TikTok tags of the week",
    "kind": "format",

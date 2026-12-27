@@ -52,3 +52,6 @@ Only the project manager writes to it. View counts stay there and never go into 
 3. The user's requests, corrections and picks come first, then the best unused idea.
 4. Run the line (`.claude/agents/project-manager.md`) until the video is finished. Three videos in progress at different stages, with one recording and one final render at a time.
 5. Send the MP4 in the chat with its scores, have `production-optimiser` update `studio/intel/lessons.md`, add it to the dashboard, add one line to `stories/used_titles.txt` and the log in `PROJECT_NOTES.md`, commit and push.
+
+## TikTok hits (project manager, at most twice a week)
+Run the Apify TikTok hashtag scraper: 4 hashtags, 10 results each, `DOWNLOAD_SUBTITLES`, no video downloads. Read results with only the fields needed, then the subtitles of the best matches in our style. Never go past the free monthly credit. Add what they share to `studio/intel/trends.json`. Patterns only, never someone's story.

@@ -63,18 +63,16 @@
    "t0": 1798368054.0432227
   },
   "art": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "why": [
-    "arms, ice bag shine, cap hair, August faces"
-   ],
-   "seconds": 1363,
-   "tokens": 297584,
+   "why": [],
+   "seconds": 1581,
+   "tokens": 621791,
    "measured": {
     "stills": 30,
     "things_drawn": 30,
     "brightness": [
-     122,
+     121,
      151,
      124,
      131,
@@ -85,7 +83,7 @@
      130,
      164,
      145,
-     147,
+     145,
      176,
      104,
      180,
@@ -93,7 +91,7 @@
      130,
      133,
      120,
-     114,
+     115,
      124,
      179,
      147,
@@ -105,9 +103,7 @@
      169,
      137
     ]
-   },
-   "since": "2026-12-27T11:25:19+00:00",
-   "t0": 1798370719.4176986
+   }
   },
   "animation": {
    "state": "waiting",
@@ -135,8 +131,8 @@
    "note": "made before this review existed"
   },
   "review_art": {
-   "state": "waiting",
-   "tries": 1,
+   "state": "working",
+   "tries": 2,
    "seconds": 116,
    "tokens": 71791,
    "measured": {
@@ -148,14 +144,16 @@
      "light": 8
     }
    },
-   "why": []
+   "why": [],
+   "since": "2026-12-27T11:28:57+00:00",
+   "t0": 1798370937.9022987
   }
  },
  "notes": [
   "back to script: line 18: a head in a plastic bag is dangerous to copy",
   "back to art: arms, ice bag shine, cap hair, August faces"
  ],
- "updated": "2026-12-27T11:25:19+00:00",
+ "updated": "2026-12-27T11:28:57+00:00",
  "sent_back": {
   "review_art": 1
  }
