@@ -62,7 +62,7 @@ Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/s
   Read the log: "misheard" should be near empty and "extra" 0-1. The run stops if the narrator repeats itself; echoing phrases ("a few words, and it is not a few words") cause that, so reword.
   Recording takes about 3 minutes, so run it in the background.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
-- Sound effects land on words: `"boom@=globe+0.1"`.
+- Sound effects land on words: `"boom@=globe+0.1"`. Put loud or long ones (sparkle, crash) just after the word, not on it, or they cover the voice. Before delivery run speech recognition on the final mix, line by line; a line that comes back blank is buried.
 - Look and motion: soft vinyl-toy characters. Springs in `main.js` smooth every pose and face change, lips follow the voice (`o.talk`), so staging only sets target poses: change
   the pose or face ON a word (`c.after("hand")`) and the engine adds the swing. Raised arms: positive third-axis for the right arm, or the hand vanishes behind the head.
 - Before the full render, look at motion strips (8 frames, 70 ms apart, `render.js --preview`) of the 4 most physical moments as well as the contact sheet.

@@ -87,10 +87,8 @@
    "cue": "building, then outraged",
    "rate": 1.06,
    "sfx": [
-    "pop@=flowers",
-    "sparkle@=choir",
     "punch@=floor",
-    "punch@=bawling"
+    "punch@=bawling+0.25"
    ]
   },
   {
