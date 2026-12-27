@@ -15,7 +15,7 @@
  "takes": 2,
  "post": {
   "caption": "Be honest, you touch it every time 🍽️",
-  "hashtags": "#funny #storytime #restaurant #waiter #relatable #animation #family"
+  "hashtags": "#funny #storytime #restaurant #waiter #relatable #animation #dad"
  },
  "beats": [
   {
@@ -37,10 +37,10 @@
    "line": "Nobody in the history of restaurants has ever admitted it was hot."
   },
   {
-   "line": "Now your dad's got to check. He uses two fingers, because he's a fucking man."
+   "line": "Now your dad's got to check. Two fingers, because he's a fucking man."
   },
   {
-   "line": "His mustache curls up like a party blower. \"That's nothing,\" he says.",
+   "line": "His mustache curls up like a party blower. \"That's nothing.\"",
    "sfx": [
     "pop@=curls"
    ]
@@ -49,14 +49,14 @@
    "line": "Your grandma puts her whole hand on it, and asks if the heating's on."
   },
   {
-   "line": "The waiter stands there, with his little oven glove. Thirty years, and not one asshole's ever listened.",
+   "line": "The waiter stands there, with his little oven glove. Thirty years, and not one asshole's ever said he was right.",
    "quiet": true
   },
   {
-   "line": "A guy in the corner's down on one knee. He goes, \"Hold that thought,\" and comes over."
+   "line": "A guy in the corner's proposing. He goes, \"Hold that thought,\" and comes over."
   },
   {
-   "line": "So the waiter puts up a sign. Do not touch.",
+   "line": "The waiter puts up a sign. Do not touch.",
    "sfx": [
     "punch@=sign*0.5"
    ]
@@ -67,29 +67,22 @@
    "pause": 0.3
   },
   {
-   "line": "A bus pulls over. Sixty people get off, touch it, and get back on.",
+   "line": "A bus pulls over. Sixty people touch it, and leave one star. \"Not hot.\"",
    "sfx": [
     "whoosh@=bus*0.5"
    ]
   },
   {
-   "line": "The smoke alarm goes off. Nine firefighters run in, and take off nine gloves.",
-   "sfx": [
-    "chime@=alarm",
-    "crash@=run*0.3"
-   ]
+   "line": "By Sunday the damn thing's glowing. Your grandma's sunbathing next to it. You still haven't had a bite."
   },
   {
-   "line": "By Sunday the damn thing's glowing, and your grandma's sunbathing next to it."
-  },
-  {
-   "line": "The whole town's calling the waiter a liar. So he takes your ass to court.",
+   "line": "The newspaper calls the waiter a liar, next to your stupid face. So he takes your ass to court.",
    "sfx": [
     "boom@=court"
    ]
   },
   {
-   "line": "The judge wants to see the plate. The waiter goes, \"If it's not hot, you carry it.\""
+   "line": "The judge wants to see the plate. The waiter tells you, \"It's not hot? You carry it.\""
   },
   {
    "line": "Nobody fucking moves.",
@@ -106,9 +99,9 @@
    "line": "Your dad swears it's not hot, with his hand in the ice bucket."
   },
   {
-   "line": "The jury has to check. Twelve people, whistling like kettles.",
+   "line": "The judge says nobody touches the evidence. Then he touches the evidence.",
    "sfx": [
-    "whoosh@=whistling*0.7"
+    "whoosh@=then+0.9*0.7"
    ]
   },
   {
@@ -133,7 +126,7 @@
    "pause": 0.35
   },
   {
-   "line": "Holy shit, the place goes nuts! Firefighters are crying. The guy in the corner gets a yes.",
+   "line": "The place goes fucking nuts! The judge is crying. The guy in the corner gets a yes.",
    "sfx": [
     "sparkle@=nuts*0.6"
    ]
@@ -143,7 +136,7 @@
    "pause": 0.3
   },
   {
-   "line": "You take one bite.",
+   "line": "You finally take a bite.",
    "quiet": true,
    "pause": 0.4
   },
@@ -168,14 +161,13 @@
   "grandma",
   "heating",
   "glove",
-  "listened",
-  "knee",
+  "right",
+  "proposing",
   "thought",
   "sign",
   "bus",
   "sixty",
-  "firefighters",
-  "gloves",
+  "star",
   "glowing",
   "sunbathing",
   "liar",
@@ -184,7 +176,7 @@
   "moves",
   "breadstick",
   "bucket",
-  "kettles",
+  "evidence",
   "girl",
   "planet",
   "menu",
