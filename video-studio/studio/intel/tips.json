@@ -1,0 +1,35 @@
+[
+ {
+  "id": "t1",
+  "at": "2026-12-27T11:32:20+00:00",
+  "from": "trend-researcher",
+  "to": "script-writer",
+  "do": "Aim for 190 to 260 words (45 to 60 seconds) and a new event about every two seconds. Fake nap ran 331 words, 83 seconds. Keep its circle-back ending: that matches the hits.",
+  "why": "Popcorn at 3am: 44 s, 3.7M views, 187K shares, 50K followers. Old photo like: 45 s, 1.8M views. Few hits, all winners, so a test, not proof.",
+  "after": null,
+  "state": "open",
+  "used": []
+ },
+ {
+  "id": "t2",
+  "at": "2026-12-27T11:32:20+00:00",
+  "from": "trend-researcher",
+  "to": "idea-developer",
+  "do": "Favour tiny problems that involve one person every viewer has, such as a neighbour, a boss or a mom, so there is someone to send it to. No second pretending-to-sleep story.",
+  "why": "Upstairs-neighbour story: 33 s, 8.8M views, about 397K shares. A 46 s pretending-to-sleep story hit 1.1M in a day, and ours already exists.",
+  "after": null,
+  "state": "open",
+  "used": []
+ },
+ {
+  "id": "t3",
+  "at": "2026-12-27T11:32:20+00:00",
+  "from": "trend-researcher",
+  "to": "video-editor",
+  "do": "When the story is about a person viewers know, write a caption saying who to send it to, in our own words. Fake nap asked a question instead ('How long would you last?').",
+  "why": "The upstairs-neighbour story was captioned as one to send to your neighbour: 8.8M views, about 397K shares. One video, so test it.",
+  "after": null,
+  "state": "open",
+  "used": []
+ }
+]
