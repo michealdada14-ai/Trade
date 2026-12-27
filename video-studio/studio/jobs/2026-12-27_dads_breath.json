@@ -22,75 +22,17 @@
    },
    "why": []
   },
-  "facts": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 44,
-   "tokens": 0,
-   "measured": {
-    "claims": 0,
-    "searches": 5,
-    "nearest_existing": "A UK dad's viral 2022 sticky note on the heating, which asks 'can you see your breath?' and says to put on clothes: https://www.joe.co.uk/social-media/dad-uses-brutal-post-it-note-to-stop-kids-turning",
-    "words_checked": 239
-   }
-  },
-  "review_script": {
-   "state": "passed",
-   "tries": 2,
-   "seconds": 79,
-   "tokens": 76731,
-   "measured": {
-    "scores": {
-     "hook": 8,
-     "story": 8,
-     "jokes": 8,
-     "freshness": 8,
-     "can_be_shown": 8,
-     "ending": 8
-    }
-   },
-   "why": []
-  },
-  "approval": {
-   "state": "passed",
-   "tries": 0,
-   "why": [],
-   "by": "auto"
-  },
-  "direction": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 14747,
-   "tokens": 66983,
-   "measured": {
-    "shots": 53,
-    "places": 2,
-    "cast": 7,
-    "new_things": 5,
-    "reused_from_bible": 5
-   }
-  },
   "voice": {
    "state": "waiting",
    "tries": 0,
    "why": []
   },
-  "art": {
+  "build": {
    "state": "waiting",
    "tries": 0,
-   "why": []
-  },
-  "review_art": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
-  },
-  "animation": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "why": [],
+   "seconds": 14747,
+   "tokens": 66983
   },
   "edit": {
    "state": "waiting",

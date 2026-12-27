@@ -22,75 +22,17 @@
    },
    "why": []
   },
-  "facts": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 48,
-   "tokens": 33891,
-   "measured": {
-    "claims": 0,
-    "searches": 6,
-    "nearest_existing": "Real TikTok story of a woman whose 98-year-old neighbor brought a cake and who answered with a lemon pie: https://www.goodgoodgood.co/articles/tiktok-neighbor-surprise . Ours is an invented comedy: th",
-    "words_checked": 244
-   }
-  },
-  "review_script": {
-   "state": "passed",
-   "tries": 2,
-   "seconds": 79,
-   "tokens": 84585,
-   "measured": {
-    "scores": {
-     "hook": 8,
-     "story": 8,
-     "jokes": 8,
-     "freshness": 8,
-     "can_be_shown": 8,
-     "ending": 8
-    }
-   },
-   "why": []
-  },
-  "approval": {
-   "state": "passed",
-   "tries": 0,
-   "why": [],
-   "by": "auto"
-  },
-  "direction": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 134,
-   "tokens": 74985,
-   "measured": {
-    "shots": 55,
-    "places": 2,
-    "cast": 7,
-    "new_things": 8,
-    "reused_from_bible": 4
-   }
-  },
   "voice": {
    "state": "waiting",
    "tries": 0,
    "why": []
   },
-  "art": {
+  "build": {
    "state": "waiting",
    "tries": 0,
-   "why": []
-  },
-  "review_art": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
-  },
-  "animation": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "why": [],
+   "seconds": 134,
+   "tokens": 74985
   },
   "edit": {
    "state": "waiting",

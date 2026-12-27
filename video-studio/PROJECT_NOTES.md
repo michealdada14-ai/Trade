@@ -19,17 +19,15 @@ Working branch: `claude/intelligent-noether-kmfaa0`
   First video in the new style: `stories/daily/2026-12-27_fake_nap.json`, **approved by the user on 27 Dec ("perfect, keep at it")**. This is the standard for voice, jokes and look. The daily run stays on.
   27 Dec: the user asked for an agent that generates good scripts: `.claude/agents/script-writer.md`. Use it for every batch, then edit its scripts critically before recording.
 - **27 Dec, the studio (latest direction):** no longer a daily batch. The user wants videos made constantly and delivered as soon as each is done, by a team of 13 agents with separate roles, outputs and checks, run from one instruction ("Create three viral TikTok videos about X"). Finished videos are reviewed as files, and failed ones go back to the right agent. One dashboard for ideas, script approval, production, previews, finished videos, posted or not posted, and results. **Most important: keep the voice and style of `fake_nap`.** How it works: `studio/README.md`; locked look and voice: `studio/bible.json`.
-  27 Dec, how the user wants it run: 3 videos in progress at different stages; subagents in parallel with full briefs; quality control scores script, scenes and final video, under 8 goes back with fixes at most twice; lessons after each video (`studio/intel/lessons.md`); "Working" only when really running; agents never overwrite each other. Don't ask the user for input: assume approval for production decisions. The user marked fake_nap as posted and set the waiting limit to 30.
   27 Dec: the user wants videos made faster and fewer tokens used. No step-by-step messages: a short gist only when a video is finished or something needs the user. No extra work beyond producing videos. `production-optimiser` owns speed.
   27 Dec: the user connected Metricool (TikTok linked) for reading results. It had no videos yet minutes after connecting.
-  27 Dec: the user connected Apify and wants the trend agent to research TikTok constantly and pass findings to the other agents, which pass theirs on in turn (`studio/README.md`, "Research and tips"). Only within Apify's free 5 dollars a month. New stories aim for 45 to 60 seconds
-  27 Dec: the user doesn't want agents standing idle. Free agents prepare the next videos (`studio/README.md`, "Nobody waits"). The user wants a balance: finished videos fastest, and as many agents busy as that allows
   TikTok's rules do not accept a private tool that posts to your own accounts, so the user posts from the dashboard, or through an approved service (Buffer or Metricool connector) if they choose to connect one.
   The user asked for the `watch` tool (bradautomates/claude-video) to be used for studying reference videos.
   Found on review: 8 of the 10 scripts open the same way ("This man / guy / family / dad ..."), and all share one narrator, length and joke shape. The version the user liked best so far, Called her mom, speaks to "you".
 - Daily videos use the 3D comedy style (`"style": "lowpoly"`). Each one needs its JSON script and its staging `.js` file saved.
-- 27 Dec: the user wants token use very low. The rules are in `studio/README.md`, "Low token use", and win over the earlier "keep every agent busy" rule.
 - 27 Dec: videos don't need to be perfect. If the audio sounds good and the picture matches the words, send it. Posting often matters more than small flaws.
+
+- **27 Dec, the newest decision, wins over everything above about agents and reviews:** the user asked for a full audit and a cheap, fast line. Two agents (`script-writer`, `video-maker`), programs for the rest, one quick look, then send. As many good videos as possible per token, no perfecting. `studio/README.md` is the whole workflow. The earlier 13 agents, tips, reviews and research rounds are gone (in git history before this commit).
 
 ## Video log
 | Date | Video | Script |

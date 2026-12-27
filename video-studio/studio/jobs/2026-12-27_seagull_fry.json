@@ -22,56 +22,6 @@
    },
    "why": []
   },
-  "facts": {
-   "state": "passed",
-   "tries": 2,
-   "seconds": 53,
-   "tokens": 65929,
-   "measured": {
-    "claims": 0,
-    "searches": 6,
-    "nearest_existing": "Birdy Man, 2-minute student short (Ringling), https://inthepalace.com/en/movie-programs/mp/2025-best-short-student-animation : a man teases a gull with fries, they hit glass and magically swap bodies,",
-    "words_checked": 249
-   },
-   "why": []
-  },
-  "review_script": {
-   "state": "passed",
-   "tries": 2,
-   "seconds": 89,
-   "tokens": 78448,
-   "measured": {
-    "scores": {
-     "hook": 8,
-     "story": 8,
-     "jokes": 8,
-     "freshness": 9,
-     "can_be_shown": 8,
-     "ending": 8
-    }
-   },
-   "why": []
-  },
-  "approval": {
-   "state": "passed",
-   "tries": 0,
-   "why": [],
-   "by": "auto"
-  },
-  "direction": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 139,
-   "tokens": 69464,
-   "measured": {
-    "shots": 52,
-    "places": 3,
-    "cast": 11,
-    "new_things": 7,
-    "reused_from_bible": 5
-   }
-  },
   "voice": {
    "state": "working",
    "tries": 1,
@@ -79,80 +29,12 @@
    "since": "2026-12-27T15:52:20+00:00",
    "t0": 1798386740.5249407
   },
-  "art": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 15842,
-   "tokens": 324769,
-   "measured": {
-    "stills": 41,
-    "things_drawn": 41,
-    "brightness": [
-     171,
-     167,
-     154,
-     170,
-     159,
-     168,
-     159,
-     157,
-     165,
-     164,
-     149,
-     166,
-     159,
-     158,
-     169,
-     161,
-     148,
-     159,
-     150,
-     180,
-     153,
-     116,
-     147,
-     164,
-     126,
-     90,
-     115,
-     139,
-     153,
-     155,
-     144,
-     143,
-     113,
-     117,
-     125,
-     98,
-     140,
-     120,
-     114,
-     164,
-     161
-    ]
-   }
-  },
-  "review_art": {
-   "state": "passed",
-   "tries": 2,
-   "why": [],
-   "seconds": 141,
-   "tokens": 68934,
-   "measured": {
-    "scores": {
-     "richness": 8,
-     "same_look": 8,
-     "characters": 8,
-     "readable": 8,
-     "light": 8
-    }
-   }
-  },
-  "animation": {
+  "build": {
    "state": "waiting",
    "tries": 0,
-   "why": []
+   "why": [],
+   "seconds": 15981,
+   "tokens": 394233
   },
   "edit": {
    "state": "waiting",

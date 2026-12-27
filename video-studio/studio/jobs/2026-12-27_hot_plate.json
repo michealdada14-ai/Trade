@@ -22,56 +22,6 @@
    },
    "why": []
   },
-  "facts": {
-   "state": "passed",
-   "tries": 3,
-   "seconds": 82,
-   "tokens": 129961,
-   "measured": {
-    "claims": 0,
-    "searches": 10,
-    "nearest_existing": "Imgflip meme, https://imgflip.com/i/2bk0de : \"Why do I feel the need to touch the plate after my waiter tells me it's hot?\" Same starting observation as our lines 1-2, which is a common joke and not o",
-    "words_checked": 337
-   },
-   "why": []
-  },
-  "review_script": {
-   "state": "passed",
-   "tries": 3,
-   "seconds": 156,
-   "tokens": 108041,
-   "measured": {
-    "scores": {
-     "hook": 9,
-     "story": 8,
-     "jokes": 8,
-     "freshness": 8,
-     "can_be_shown": 8,
-     "ending": 9
-    }
-   },
-   "why": []
-  },
-  "approval": {
-   "state": "passed",
-   "tries": 0,
-   "why": [],
-   "by": "auto"
-  },
-  "direction": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 135,
-   "tokens": 60337,
-   "measured": {
-    "shots": 66,
-    "places": 1,
-    "cast": 9,
-    "new_things": 6,
-    "reused_from_bible": 2
-   }
-  },
   "voice": {
    "state": "passed",
    "tries": 1,
@@ -90,70 +40,12 @@
     "extra_words": 0
    }
   },
-  "art": {
+  "build": {
    "state": "passed",
    "tries": 1,
    "why": [],
-   "seconds": 1028,
-   "tokens": 516552,
-   "measured": {
-    "stills": 29,
-    "things_drawn": 29,
-    "brightness": [
-     122,
-     141,
-     116,
-     143,
-     128,
-     134,
-     146,
-     153,
-     142,
-     135,
-     123,
-     100,
-     94,
-     124,
-     125,
-     128,
-     111,
-     90,
-     108,
-     119,
-     129,
-     155,
-     124,
-     156,
-     129,
-     142,
-     116,
-     120,
-     164
-    ]
-   }
-  },
-  "review_art": {
-   "state": "passed",
-   "tries": 2,
-   "why": [],
-   "seconds": 111,
-   "tokens": 74835,
-   "measured": {
-    "scores": {
-     "richness": 8,
-     "same_look": 8,
-     "characters": 8,
-     "readable": 8,
-     "light": 8
-    }
-   }
-  },
-  "animation": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 1254,
-   "tokens": 311260,
+   "seconds": 2417,
+   "tokens": 888149,
    "measured": {
     "scenes": 27,
     "pictures_checked": 170,

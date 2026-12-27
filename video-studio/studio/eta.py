@@ -4,7 +4,7 @@ Minutes per stage are the middle value of what passed before (studio/ledger.json
 import datetime, os, statistics, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import studio as st
-GUESS = {'script': 4, 'facts': 3, 'review_script': 3, 'approval': 0, 'direction': 6, 'voice': 25, 'art': 40, 'review_art': 5, 'animation': 45, 'edit': 15, 'qc': 12, 'release': 3}
+GUESS = {'script': 3, 'voice': 25, 'build': 20, 'edit': 14, 'qc': 2, 'release': 0}
 ONE_AT_A_TIME = ('voice', 'edit')
 SPARE = 1.15   # some work always comes back for corrections
 
@@ -12,7 +12,7 @@ SPARE = 1.15   # some work always comes back for corrections
 def minutes(L=None):
     L = st.read_ledger() if L is None else L; out = {}
     for s, g in GUESS.items():
-        m = [r['seconds'] / 60 for r in L if r.get('stage') == s and r.get('ok') and r.get('seconds', 0) > 20]; out[s] = statistics.median(m[-9:] + ([g] if len(m) < 5 else [])) if s != 'approval' else 0
+        m = [r['seconds'] / 60 for r in L if r.get('stage') == s and r.get('ok') and r.get('seconds', 0) > 20]; out[s] = statistics.median(m[-9:] + ([g] if len(m) < 5 else [])) if g else 0
     return out
 
 

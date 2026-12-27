@@ -22,39 +22,6 @@
    },
    "why": []
   },
-  "facts": {
-   "state": "passed",
-   "tries": 2,
-   "seconds": 1443,
-   "tokens": 129623,
-   "measured": {
-    "claims": 3,
-    "searches": 16,
-    "nearest_existing": "A 2012 e-card joke, https://www.someecards.com/usercards/viewcard/MjAxMi0yNWM1NGQ1YTNjYTY0NGY2/ : whatever you're doing at midnight is what you'll do all year, so \"here's to another 365 days of being ",
-    "words_checked": 335
-   },
-   "why": []
-  },
-  "approval": {
-   "state": "passed",
-   "tries": 0,
-   "why": [],
-   "by": "auto"
-  },
-  "direction": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 218,
-   "tokens": 97177,
-   "measured": {
-    "shots": 70,
-    "places": 2,
-    "cast": 13,
-    "new_things": 9,
-    "reused_from_bible": 3
-   }
-  },
   "voice": {
    "state": "passed",
    "tries": 1,
@@ -70,55 +37,12 @@
     "extra_words": 0
    }
   },
-  "art": {
+  "build": {
    "state": "passed",
    "tries": 1,
    "why": [],
-   "seconds": 1690,
-   "tokens": 960989,
-   "measured": {
-    "stills": 30,
-    "things_drawn": 30,
-    "brightness": [
-     121,
-     151,
-     124,
-     131,
-     110,
-     142,
-     146,
-     130,
-     130,
-     164,
-     145,
-     145,
-     176,
-     104,
-     180,
-     124,
-     130,
-     133,
-     120,
-     115,
-     125,
-     179,
-     147,
-     120,
-     172,
-     116,
-     104,
-     126,
-     169,
-     137
-    ]
-   }
-  },
-  "animation": {
-   "state": "passed",
-   "tries": 1,
-   "why": [],
-   "seconds": 15448,
-   "tokens": 312983,
+   "seconds": 17356,
+   "tokens": 1371149,
    "measured": {
     "scenes": 28,
     "pictures_checked": 180,
@@ -163,27 +87,6 @@
   "release": {
    "state": "waiting",
    "tries": 0,
-   "why": []
-  },
-  "review_script": {
-   "state": "passed",
-   "tries": 0,
-   "note": "made before this review existed"
-  },
-  "review_art": {
-   "state": "passed",
-   "tries": 3,
-   "seconds": 314,
-   "tokens": 236408,
-   "measured": {
-    "scores": {
-     "richness": 8,
-     "same_look": 8,
-     "characters": 8,
-     "readable": 8,
-     "light": 8
-    }
-   },
    "why": []
   }
  },

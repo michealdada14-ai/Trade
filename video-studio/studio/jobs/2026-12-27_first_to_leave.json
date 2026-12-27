@@ -23,38 +23,6 @@
    "note": "written by the script agent as one of five drafts",
    "why": []
   },
-  "facts": {
-   "state": "passed",
-   "tries": 1,
-   "seconds": 184,
-   "tokens": 106928,
-   "measured": {
-    "claims": 0,
-    "searches": 18,
-    "nearest_existing": "Dr. Seuss, \"The Zax\" (1961), https://www.wikiwand.com/en/articles/The_Zax : two stubborn creatures meet, neither will step aside, and a highway gets built around them. It shares our middle (the world ",
-    "words_checked": 333
-   },
-   "why": []
-  },
-  "approval": {
-   "state": "passed",
-   "tries": 0,
-   "by": "auto"
-  },
-  "direction": {
-   "state": "passed",
-   "tries": 1,
-   "seconds": 357,
-   "tokens": 171452,
-   "measured": {
-    "shots": 67,
-    "places": 4,
-    "cast": 10,
-    "new_things": 14,
-    "reused_from_bible": 2
-   },
-   "why": []
-  },
   "voice": {
    "state": "passed",
    "tries": 1,
@@ -70,63 +38,11 @@
    },
    "why": []
   },
-  "art": {
+  "build": {
    "state": "passed",
    "tries": 1,
-   "seconds": 2855,
-   "tokens": 55487,
-   "measured": {
-    "stills": 39,
-    "things_drawn": 39,
-    "brightness": [
-     136,
-     144,
-     133,
-     133,
-     65,
-     122,
-     148,
-     110,
-     137,
-     135,
-     140,
-     146,
-     122,
-     132,
-     120,
-     121,
-     127,
-     129,
-     104,
-     108,
-     136,
-     161,
-     112,
-     130,
-     139,
-     124,
-     129,
-     134,
-     123,
-     107,
-     98,
-     94,
-     168,
-     158,
-     156,
-     172,
-     189,
-     132,
-     132
-    ]
-   },
-   "why": []
-  },
-  "animation": {
-   "state": "passed",
-   "tries": 1,
-   "seconds": 2163,
-   "tokens": 722489,
+   "seconds": 5375,
+   "tokens": 949428,
    "measured": {
     "scenes": 26,
     "pictures_checked": 171,
@@ -172,16 +88,6 @@
    "state": "waiting",
    "tries": 0,
    "why": []
-  },
-  "review_script": {
-   "state": "passed",
-   "tries": 0,
-   "note": "made before this review existed"
-  },
-  "review_art": {
-   "state": "passed",
-   "tries": 0,
-   "note": "made before this review existed"
   }
  },
  "notes": [
