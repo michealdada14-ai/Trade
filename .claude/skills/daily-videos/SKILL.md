@@ -48,10 +48,11 @@ If one video cannot be made, deliver the others and say plainly which failed and
 The user called the flat inked cartoon versions "terrible". Make low-poly 3D comedies instead: `"style": "lowpoly"`.
 Example: `stories/daily/2026-12-26_called_her_mom.json` (lines, pauses, sfx) + `renderer/lowpoly/stories/called_her_mom.js` (staging, one function per beat).
 - Story: an everyday embarrassment everyone has lived through (school, parents, shops), second person, present tense. Original, never another creator's story. No history lessons.
-- 22-25 beats, about 60 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
+- 20-25 beats, about 75 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
 - People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
 - `"quiet": true` cuts the music for awkward silences. About 5 `{F***ING}` bleeps; the word is never spoken.
-- Voice: always `"narration": "natural"`, `"speed": 1.44` (`pipeline/natural.py`). Never force pitch or stretch words: the user rejected both line-by-line narration ("static")
+- Voice: always `"narration": "natural"`, `"speed": 1.24` (`pipeline/natural.py`).
+  The user asked for unhurried speech: a full stop gets about 0.5 s, a comma 0.2 s (`breathe()` does this from the punctuation, so punctuate the way it should be said). Never squeeze pauses to save time; cut words instead. About 75-85 s is fine. Never force pitch or stretch words: the user rejected both line-by-line narration ("static")
   and hand-directed pitch (unnatural). Let the writing and punctuation carry it. `pause` 0.3+ only for real silences; keep a punchline in the same passage as its set-up.
   Read the "misheard" list in the log: rewrite any line that keeps failing.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.

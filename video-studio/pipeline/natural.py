@@ -75,6 +75,24 @@ def tighten(a, breath=0.15):
     return out
 
 
+REST = {'.': 0.46, '!': 0.46, '?': 0.55, ',': 0.2, ':': 0.3}   # seconds of quiet a relaxed speaker leaves
+
+
+def breathe(a, words, tm):
+    """Give every punctuation mark its own rest. A long sentence earns a longer one, a quick list a shorter one, and no two are identical."""
+    e = np.sqrt(np.convolve(a ** 2, np.ones(480) / 480, 'same')); q = e < np.percentile(e, 95) * 0.05; r = np.random.default_rng(len(a)); out, shift, prev, since = [], 0.0, 0, 0; new = []
+    for i, w in enumerate(words):
+        new.append((tm[i][0] + shift, tm[i][1] + shift)); since += 1
+        if i == len(words) - 1 or w[-1] not in REST: continue
+        lo, hi = int(max(tm[i][0] + 0.08, tm[i + 1][0] - 0.3) * SR), int(min(len(a) / SR, tm[i + 1][0] + 0.08) * SR); run = best = (0, lo + int(np.argmin(e[lo:hi]))); c = 0
+        for k in range(lo, hi):   # longest quiet stretch at this boundary
+            c = c + 1 if q[k] else 0
+            if c > best[0]: best = (c, k - c // 2)
+        n, mid = best; rest = REST[w[-1]] * (1 if w[-1] == ',' else 0.86 + 0.028 * min(since, 10)) * r.uniform(0.92, 1.1); add = max(0, rest - n / SR); since = 0 if w[-1] != ',' else since
+        seg = a[prev:mid].copy(); f = min(120, len(seg)); seg[-f:] *= np.linspace(1, 0, f); out += [seg, np.zeros(int(add * SR), np.float32)]; prev = mid; shift += int(add * SR) / SR
+    seg = a[prev:].copy(); f = min(120, len(seg)); seg[:f] *= np.linspace(0, 1, f) if prev else 1; return np.concatenate(out + [seg]), new
+
+
 def melody(a):
     x = rs(a, SR, 16000); v = []
     for i in range(0, len(x) - 640, 320):
@@ -97,12 +115,12 @@ def narrate(story, models):
         for take in range(story.get('takes', 6)):
             a = tighten(st.say(text, sid, speed)); tm, miss = st.align(a, say); m = melody(a); score = -len(miss) * 3 - abs(m - 3.8)
             if best is None or score > best[0]: best = (score, a, tm, miss, m)
-        _, a, tm, miss, m = best; print(f'{len(a)/SR:5.1f}s melody {m:.1f} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12
+        _, a, tm, miss, m = best; print(f'{len(a)/SR:5.1f}s melody {m:.1f} misheard {miss}  {text[:50]}'); a = a / np.sqrt((a ** 2).mean()) * 0.12; a, tm = breathe(a, ws, tm)
         q = 0; s0 = 0.0
         for x, i in enumerate(g):
-            n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR
+            n = len(story['beats'][i]['line'].split()); pause = story['beats'][i].get('pause', 0.0) + (0.4 if x == len(g) - 1 and i < len(story['beats']) - 1 else 0); s1 = tm[q + n][0] if x < len(g) - 1 else len(a) / SR
             if x < len(g) - 1:   # cut in the quietest spot next to the boundary
-                lo = int(max(tm[q + n - 1][0] + 0.06, s1 - 0.16) * SR); hi = int((s1 + 0.05) * SR); e = np.convolve(a[lo:hi] ** 2, np.ones(240), 'same'); s1 = (lo + int(e.argmin())) / SR
+                lo = int(max(tm[q + n - 1][0] + 0.06, s1 - 0.12) * SR); hi = int((s1 + 0.02) * SR); e = np.convolve(a[lo:hi] ** 2, np.ones(240), 'same'); s1 = (lo + int(e.argmin())) / SR
             seg = a[int(s0 * SR):int(s1 * SR)].copy()
             for j in range(n):
                 w = ws[q + j]; u, v = tm[q + j][0] - s0, min(tm[q + j][1], s1) - s0; u = max(0, u)
