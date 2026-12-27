@@ -2,7 +2,7 @@
  "id": "2026-12-27_first_to_leave",
  "slug": "first_to_leave",
  "title": "Nobody wants to be the first one to leave the office",
- "state": "making",
+ "state": "done",
  "true_story": false,
  "idea": null,
  "request": null,
@@ -152,31 +152,21 @@
    "why": []
   },
   "qc": {
-   "state": "working",
+   "state": "passed",
    "tries": 3,
-   "seconds": 730,
+   "seconds": 811,
    "tokens": 308014,
    "measured": {
     "heard": 0.994,
-    "scores": {
-     "hook": 8,
-     "clarity": 8,
-     "jokes": 8,
-     "pace": 8,
-     "pictures": 7,
-     "same_look": 8,
-     "sound": 8,
-     "ending": 8
-    },
+    "picture_matches_words": true,
     "cuts": 92,
     "words_per_second": 3.93,
     "loudness": -14.2,
-    "must_fix": 1,
-    "small_things": 5
+    "small_things": [
+     "slight overlap of beard and collar in lines 21 and 22"
+    ]
    },
-   "why": [],
-   "since": "2026-12-27T16:19:56+00:00",
-   "t0": 1798388396.1153033
+   "why": []
   },
   "release": {
    "state": "waiting",
@@ -198,8 +188,9 @@
   "back to animation: floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end",
   "back to animation: Greg's beard breaks up through his coat at 1:18.4-1:19.4"
  ],
- "updated": "2026-12-27T16:19:56+00:00",
+ "updated": "2026-12-27T16:21:17+00:00",
  "sent_back": {
   "qc": 2
- }
+ },
+ "finished": "2026-12-27T16:21:17+00:00"
 }

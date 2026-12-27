@@ -84,3 +84,4 @@
 {"at": "2026-12-27T16:16:42+00:00", "job": "2026-12-27_seagull_fry", "stage": "review_art", "agent": "quality-control", "attempt": 2, "seconds": 42, "tokens": 6523, "ok": true, "why": []}
 {"at": "2026-12-27T16:18:17+00:00", "job": "2026-12-27_first_to_leave", "stage": "edit", "agent": "video-editor", "attempt": 3, "seconds": 454, "tokens": 0, "ok": true, "why": []}
 {"at": "2026-12-27T16:19:55+00:00", "job": "2026-12-27_out_of_ice", "stage": "qc", "agent": "quality-control", "attempt": 1, "seconds": 95, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T16:21:17+00:00", "job": "2026-12-27_first_to_leave", "stage": "qc", "agent": "quality-control", "attempt": 3, "seconds": 81, "tokens": 0, "ok": true, "why": []}
