@@ -42,11 +42,18 @@
    "by": "auto"
   },
   "direction": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T10:40:54+00:00",
-   "t0": 1798368054.3438287
+   "seconds": 218,
+   "tokens": 0,
+   "measured": {
+    "shots": 70,
+    "places": 2,
+    "cast": 13,
+    "new_things": 9,
+    "reused_from_bible": 3
+   }
   },
   "voice": {
    "state": "working",
@@ -84,5 +91,5 @@
  "notes": [
   "back to script: line 18: a head in a plastic bag is dangerous to copy"
  ],
- "updated": "2026-12-27T10:40:54+00:00"
+ "updated": "2026-12-27T10:44:32+00:00"
 }

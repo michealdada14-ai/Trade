@@ -25,10 +25,7 @@
    "line": "And the rule is, whatever you're doing at midnight, you do all fucking year."
   },
   {
-   "line": "So you grab a bag, and haul ass home, in your slippers.",
-   "sfx": [
-    "whoosh@=haul*0.5"
-   ]
+   "line": "So you grab a bag, and haul ass home, in your slippers."
   },
   {
    "line": "One ice cube falls out. Your neighbor steps on it.",
@@ -38,25 +35,22 @@
   },
   {
    "line": "Your hand's on the front door when the whole street yells, \"Happy New Year!\"",
-   "sfx": [
-    "sparkle@=year*0.5"
-   ]
+   "pause": 0.2
   },
   {
    "line": "Shit.",
    "quiet": true,
    "sfx": [
     "boom@=shit"
-   ]
+   ],
+   "pause": 0.2
   },
   {
-   "line": "So now you sleep with the ice. It's in your passport photo.",
-   "sfx": [
-    "pop@=passport"
-   ]
+   "line": "So now you sleep with the ice. It's in your passport photo."
   },
   {
-   "line": "When it melts, you go get more. In your slippers. Right under your neighbor."
+   "line": "When it melts, you go get more. In your slippers. Right under your neighbor.",
+   "pause": 0.15
   },
   {
    "line": "He still hasn't landed.",
@@ -89,8 +83,9 @@
    "line": "And your dad flushes.",
    "quiet": true,
    "sfx": [
-    "flush@=flushes+0.1"
-   ]
+    "flush@=flushes+0.45"
+   ],
+   "pause": 1.1
   },
   {
    "line": "Your mom was on the couch, feet up. So now four guys carry her ass everywhere."
@@ -102,15 +97,11 @@
    "line": "So the whole town follows you around. The mayor's face is stuck to the bag."
   },
   {
-   "line": "He gives you a medal. Your hands are full, so your mom takes it. She doesn't even get up.",
-   "sfx": [
-    "ding@=medal"
-   ]
+   "line": "He gives you a medal. Your hands are full, so your mom takes it. She doesn't even get up."
   },
   {
    "line": "But this New Year's Eve, you're ready. You throw the whole damn bag out the window.",
    "sfx": [
-    "whoosh@=throw",
     "crash@=window+0.35*0.5"
    ]
   },
@@ -121,20 +112,17 @@
    "line": "One minute to go. Your dad comes out, eats one shrimp, and goes back in."
   },
   {
-   "line": "Your aunt drops her ring. It rolls under the table.",
-   "sfx": [
-    "ding@=drops*0.6"
-   ]
+   "line": "Your aunt drops her ring. It rolls under the table."
   },
   {
    "line": "Your neighbor finally lands, gets up, and steps on your ice.",
    "sfx": [
-    "boom@=lands",
-    "whoosh@=ice"
+    "boom@=lands"
    ]
   },
   {
-   "line": "But you've still got your steak. Best fucking year of your life."
+   "line": "But you've still got your steak. Best fucking year of your life.",
+   "pause": 0.3
   },
   {
    "line": "Three. Two.",
@@ -153,9 +141,7 @@
   {
    "line": "And she goes, \"Honey? We're out of ice.\"",
    "calm": true,
-   "sfx": [
-    "boom@=ice+0.2"
-   ]
+   "quiet": true
   }
  ],
  "hot": [
