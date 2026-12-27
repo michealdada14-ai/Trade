@@ -223,6 +223,13 @@ def main(story_path, out_dir):
 
     out = np.zeros(int((dur + 2) * SR))
 
+    HIGH = ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'); vp = os.path.join(out_dir, 'voice.wav'); V, VR = sf.read(vp, dtype='float32') if os.path.exists(vp) else (None, 1)
+
+    def spoken_end(w):   # word times run on into the pause after them; the recording says where the sound stops
+        if V is None: return w['e']
+        x = np.abs(V[int(w['s'] * VR):int(w['e'] * VR)]); n = VR // 100; e = np.array([x[k:k + n].max() for k in range(0, max(1, len(x) - n), n)]); loud = np.nonzero(e > e.max() * 0.08)[0]
+        return w['s'] + (loud[-1] + 1) / 100 if len(loud) else w['e']
+
     def put(name, at, g=1.0, until=None):
         s = SFX[name]()
         if until is not None and 0 < until - at < len(s) / SR:   # the next word is starting: step back, fast
@@ -261,8 +268,11 @@ def main(story_path, out_dir):
             if frac.startswith('='):   # "boom@=globe+0.1": on a spoken word, plus seconds
                 word, _, off = frac[1:].partition('+'); hit = [w for w in tl['words'] if st - 0.01 <= w['s'] < en and ''.join(c for c in w['w'].lower() if c.isalpha()) == word]
                 assert hit, f'sfx word "{word}" not in beat'; at = hit[0]['s'] + float(off or 0)
-                if name in ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'): at = max(at, hit[0]['e'] - 0.03)   # high sounds wait for the end of the word, or they cover it
-                nxt = [w['s'] for w in tl['words'] if w['s'] > hit[0]['s'] + 0.01]; high = name in ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'); put(name, at, until=max(at + 0.02, nxt[0] - 0.05) if high and nxt else None); continue
+                if name in HIGH:   # high sounds cover speech, so they wait until the word being said has really ended, then step back when the next one starts
+                    for w in tl['words']:
+                        if w['s'] - 0.05 <= at < w['e']: at = max(at, spoken_end(w))
+                    nxt = [w['s'] for w in tl['words'] if w['s'] - 0.05 > at]; put(name, at, until=max(at + 0.02, nxt[0] - 0.05) if nxt else None); continue
+                put(name, at); continue
             put(name, st + (float(frac) if frac else 0.0) * d)
         if 'rain' in fx or (story.get('style') not in ('cartoon', 'lowpoly') and b.get('set') == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)

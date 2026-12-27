@@ -25,8 +25,12 @@ def covered(B):
     def speech(x):   # keep 300 Hz to 5 kHz, where words live: a deep boom does not hide them
         F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); F[(f < 300) | (f > 5000)] = 0; return np.fft.irfft(F, len(x))
     fx, vo = speech(fx), speech(v); out = []
+    n = SR // 50; top = np.percentile(np.abs(vo), 99)
     for w in t['words']:
-        a, b = int(w['s'] * SR), int(w['e'] * SR); d = r(vo[a:b] * 2.2) - r(fx[a:b])
-        if d < 3 and r(vo[a:b] * 2.2) > -45: out.append(f"{w['w']} at {w['s']:.1f}s (voice {d:+.0f} dB over the effect)")
+        a, b = int(w['s'] * SR), int(w['e'] * SR); m = max(1, (b - a) // n); V, X = [np.array([np.sqrt((y[a + k * n:a + (k + 1) * n] ** 2).mean() + 1e-12) for k in range(m)]) for y in (vo * 2.2, fx)]
+        on = V > max(V.max() * 0.15, top * 0.1)   # only while the word is sounding, not the pause after it
+        if on.sum() < 2: continue
+        hid = (X[on] > V[on]).mean()
+        if hid > 0.4: out.append(f"{w['w']} at {w['s']:.1f}s ({hid * 100:.0f}% of it)")
     return out
 print('covered words:', covered(B) or 'none')
