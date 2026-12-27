@@ -31,16 +31,13 @@
    "line": "You breathe out a cloud the size of a sheep."
   },
   {
-   "line": "He puts on his slippers, and goes to check on the car."
+   "line": "He puts a hand over his mouth, and goes to check on the car."
   },
   {
-   "line": "Then from the garage, he yells, \"That's just your tea!\""
+   "line": "The garage door shuts, a little cloud puffs out, and he yells, \"That's just your tea!\""
   },
   {
    "line": "By Tuesday the dog's skating, and your mom's cutting soup with a fucking saw."
-  },
-  {
-   "line": "Your dad sees the saw, and goes to check on the car."
   },
   {
    "line": "Thursday, you remember you don't have a car.",
@@ -56,7 +53,7 @@
    "line": "Your neighbor walks out. She's been lost since Monday."
   },
   {
-   "line": "And somewhere in there, your dad goes, \"Which bit's mine?\""
+   "line": "And from inside, your dad yells, \"That's just my tea!\""
   },
   {
    "line": "So you throw him a birthday party. Fifty candles."
@@ -74,31 +71,22 @@
    "line": "Yeah, there's a fucking penguin now."
   },
   {
-   "line": "An explorer climbs in, and sticks a flag in your couch.",
-   "sfx": [
-    "pop@=flag"
-   ]
-  },
-  {
-   "line": "He's crying. His tears bounce."
-  },
-  {
-   "line": "Your dad yells, \"Put a damn sweater on!\""
-  },
-  {
    "line": "At midnight he sneaks in for cheese. You hit the lights.",
    "sfx": [
     "boom@=lights"
    ]
   },
   {
-   "line": "His mouth opens, and the penguin holds up a newspaper."
+   "line": "His mouth opens, and the penguin slaps a flipper over it.",
+   "sfx": [
+    "punch@=slaps"
+   ]
   },
   {
    "line": "He's been paying that little shit in fish."
   },
   {
-   "line": "Then one morning, he walks right up, and breathes out in your face.",
+   "line": "Then one morning, your dad walks right up, and breathes out in your face.",
    "quiet": true,
    "pause": 0.35
   },
@@ -117,7 +105,7 @@
    "line": "And he goes, \"If you can't see me sweat, it's not hot.\""
   },
   {
-   "line": "Then he goes to check on the car."
+   "line": "A drop rolls down his nose. So he goes to check on the car."
   }
  ],
  "hot": [
@@ -139,14 +127,13 @@
   "slipper",
   "balloon",
   "penguin",
-  "flag",
-  "bounce",
-  "sweater",
   "cheese",
-  "newspaper",
+  "flipper",
   "fish",
   "nothing",
   "may",
-  "sweat"
+  "sweat",
+  "cloud",
+  "nose"
  ]
 }

@@ -63,7 +63,7 @@
    "tries": 1,
    "why": [],
    "seconds": 139,
-   "tokens": 0,
+   "tokens": 69464,
    "measured": {
     "shots": 52,
     "places": 3,
@@ -78,9 +78,11 @@
    "why": []
   },
   "art": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "state": "working",
+   "tries": 1,
+   "why": [],
+   "since": "2026-12-27T11:45:56+00:00",
+   "t0": 1798371956.9899638
   },
   "review_art": {
    "state": "waiting",
@@ -111,7 +113,7 @@
  "notes": [
   "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds"
  ],
- "updated": "2026-12-27T11:45:46+00:00",
+ "updated": "2026-12-27T11:45:56+00:00",
  "sent_back": {
   "review_script": 1
  }
