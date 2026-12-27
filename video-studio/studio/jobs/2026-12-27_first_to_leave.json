@@ -123,9 +123,9 @@
    "why": []
   },
   "animation": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "seconds": 1474,
+   "seconds": 2163,
    "tokens": 452077,
    "measured": {
     "scenes": 26,
@@ -133,15 +133,11 @@
     "seconds_per_shot": 0.6,
     "brightness": 130
    },
-   "why": [
-    "Greg's beard breaks up through his coat at 1:18.4-1:19.4"
-   ],
-   "since": "2026-12-27T15:59:14+00:00",
-   "t0": 1798387154.8036065
+   "why": []
   },
   "edit": {
-   "state": "waiting",
-   "tries": 2,
+   "state": "working",
+   "tries": 3,
    "seconds": 1943,
    "tokens": 0,
    "measured": {
@@ -153,7 +149,9 @@
     "megabytes": 89.4,
     "web_mb": 28.3
    },
-   "why": []
+   "why": [],
+   "since": "2026-12-27T16:10:43+00:00",
+   "t0": 1798387843.8406518
   },
   "qc": {
    "state": "waiting",
@@ -200,7 +198,7 @@
   "back to animation: floating bag, phone and headphones, hands through coat, clock, wife picture, hidden half-rise, silent end",
   "back to animation: Greg's beard breaks up through his coat at 1:18.4-1:19.4"
  ],
- "updated": "2026-12-27T15:59:20+00:00",
+ "updated": "2026-12-27T16:10:43+00:00",
  "sent_back": {
   "qc": 2
  }
