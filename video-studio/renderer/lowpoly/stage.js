@@ -14,7 +14,7 @@ export function on(c, [x, z, ry = 0, y = 0], { h = 1.62, d = [1.5, 1.25], side =
   const p = q => [x + S(ry) * q + C(ry) * side, y + h + up, z + C(ry) * q - S(ry) * side]; c.push(p(d[0]), p(d[1]), [x, y + h - drop, z], undefined, fov, k, roll);
 }
 export const close = (c, a, h = 1.62, o = {}) => on(c, a, { h, d: [1.25, 1.02], ...o });
-export const tight = (c, a, h = 1.62, o = {}) => on(c, a, { h, d: [0.86, 0.68], drop: 0.05, ...o });
+export const tight = (c, a, h = 1.62, o = {}) => on(c, a, { h, d: [1.02, 0.88], drop: 0.06, ...o });
 export const waist = (c, a, h = 1.62, o = {}) => on(c, a, { h, d: [2.1, 1.85], drop: 0.28, fov: 46, ...o });
 export const full = (c, a, h = 1.62, o = {}) => on(c, a, { h, d: [3.7, 3.35], drop: 0.62, fov: 48, up: 0.1, ...o });
 // a stretch of the scene w metres wide, seen from direction ry, heads at height h
@@ -33,6 +33,9 @@ export const addTears = (k, n = 6) => { for (let i = 0; i < n; i++) k.addProp('t
 export const addShards = (k, n, c, name = 'bit') => { for (let i = 0; i < n; i++) k.addProp(name + i, box(0.12 + (i % 3) * 0.06, 0.09, 0.03, [].concat(c)[i % [].concat(c).length], 0, 0, 0)); };
 // debris thrown from a point, v = seconds since the blow
 export const burst = (c, n, x, y, z, v, name = 'bit', pow = 1) => { if (v < 0) return; for (let i = 0; i < n; i++) { const a = i * 2.4, q = (0.6 + (i % 4) * 0.35) * pow; c.show(name + i, x + C(a) * q * v, Math.max(0.03, y + (1.4 + (i % 3) * 0.7) * pow * v - 4.9 * v * v), z + S(a) * q * v, v * 6 + i, i, v * 5); } };
+
+// waving: one arm, or both (arms that go above the head swing outwards with the opposite sign)
+export const WAVE = (c, f = 9, o = {}) => tweak(P.stand, { aR: [-2.85, 0.32 + Math.sin(c.t * f) * 0.28, -0.3], hR: 0, ...o }), WAVE2 = (c, f = 9, o = {}) => tweak(P.stand, { aR: [-2.85, 0.38 + Math.sin(c.t * f) * 0.28, -0.25], aL: [-2.85, -0.38 - Math.sin(c.t * f) * 0.28, -0.25], hL: 0, hR: 0, hip: Math.abs(Math.sin(c.t * f)) * 0.03, ...o });
 
 // ---- faces used a lot
 export const FF = { fakeSmile: { ...F.smile, sweat: 1, eye: 1.16, pupil: 0.62, brow: 0.03 }, cry: { ...F.sad, mouth: [0.055, 0.045], squint: 0.2 }, asleep: { squint: 0, low: 1, mouth: [0.036, 0], curve: 0.4, nb: 1 }, unsure: { ...F.calm, brow: 0.035, skew: 0.5, eye: 1.08 }, talk: { ...F.calm, brow: 0.02 }, side: { ...F.stare, look: [0.9, 0] } };
@@ -92,3 +95,16 @@ export function animal({ c = '#8a8a92', belly = '#f4efe4', ears = 'point', s = 0
   if (spots) b.add(ball(0.13, spots, 0.13, 0.4, -0.1, 0.8, 1, 1)); if (collar) { const r = mesh(new THREE.TorusGeometry(0.15, 0.024, 8, 20), collar, 0, hy - 0.17, sitting ? 0.03 : 0.18); r.rotation.x = PI / 2; g.add(r, ball(0.035, '#ffd34d', 0, hy - 0.2, sitting ? 0.19 : 0.34)); }
   const o = group(); g.scale.setScalar(s); o.add(g); o.userData = { head: hd, tail: tl }; return o;
 }
+// something fixed to a person's head (hat, wild haircut, beard), built once. Head centre is 0,0,0, about 0.17 wide each way, face towards +z
+export const wear = (who, key, make) => { if (!who.hh.userData[key]) { const g = make(); who.hh.userData[key] = g; who.hh.add(g); } return who.hh.userData[key]; };
+export const cap = (c = '#4c9ed9', logo) => () => group(at(mesh(new THREE.SphereGeometry(0.187, 20, 12, 0, PI * 2, 0, PI * 0.46), c), 0, 0.045, -0.008), at(box(0.24, 0.02, 0.17, c, 0, 0, 0), 0, 0.075, 0.21), ...(logo ? [ball(0.035, logo, 0, 0.13, 0.165, 1, 1, 0.4)] : []));
+export const beanie = (c = '#c9503f', pom = '#ffffff') => () => group(at(mesh(new THREE.SphereGeometry(0.192, 20, 12, 0, PI * 2, 0, PI * 0.5), c), 0, 0.04, -0.01), at(mesh(new THREE.TorusGeometry(0.182, 0.028, 8, 24), pom), 0, 0.055, -0.01, 0, PI / 2), ball(0.06, pom, 0, 0.25, -0.01));
+export const topHat = (c = '#23222b') => () => group(cyl(0.26, 0.02, c, 0, 0.13, 0), cyl(0.15, 0.24, c, 0, 0.25, 0, 0.165), cyl(0.157, 0.05, '#c9253a', 0, 0.16, 0));
+// inside of a car, looking in through the windscreen. Seats: front [0.4, 0] and [-0.4, 0], back the same x with z -0.95. Nose towards +z
+export const cabin = (c = '#e2574c', seat = '#5a4a44', seatDk = '#4a3b36', skip = 0) => { const g = group(box(1.75, 0.12, 2.6, '#3b3f4a', 0, 0.18, -0.4), box(1.66, 0.34, 0.3, '#3b3f4a', 0, 0.72, 0.78), box(1.8, 0.08, 2.0, c, 0, 1.72, -0.55), box(0.1, 0.62, 2.7, c, 0.87, 0.52, -0.4), box(0.1, 0.62, 2.7, c, -0.87, 0.52, -0.4), box(1.8, 0.7, 0.1, c, 0, 0.55, -1.72)); for (const x of [0.86, -0.86]) { for (const z of [0.42, -0.5, -1.62]) g.add(box(0.07, 0.95, 0.08, c, x, 1.26, z)); } for (const z of [0, -0.95]) for (const x of [0.4, -0.4]) { if (skip && !z && x < 0) continue; g.add(box(0.62, 0.2, 0.55, seat, x, 0.37, z), box(0.6, 0.72, 0.14, seatDk, x, 0.8, z - 0.27)); if (!z) g.add(box(0.26, 0.16, 0.1, seatDk, x, 1.22, z - 0.29)); } const w = mesh(new THREE.TorusGeometry(0.19, 0.02, 8, 26), '#23222b', 0.4, 0.93, 0.48); w.rotation.x = -0.45; g.add(w); return g; };
+export const DRIVE = tweak(SIT, { aL: [-1.15, 0.05, -0.35], aR: [-1.15, -0.05, -0.35], hL: 0.9, hR: 0.9 });
+// scenery sliding past the car windows
+export const addPassing = (k, make, n = 10) => { for (let i = 0; i < n; i++) k.addProp('pass' + i, make(i)); };
+export const passing = (c, v = 5, n = 10, x = 4.2, L = 26) => { for (let i = 0; i < n; i++) c.show('pass' + i, (i % 2 ? 1 : -1) * (x + (i % 3) * 0.9), 0, 6 - ((c.t * v + i * L / n) % L) , 0, i % 2 ? -PI / 2 : PI / 2); };
+export const fjord = (seaZ = -3) => { const g = outside({ sky: ['#8fb8d6', '#e6eff4'], ground: '#eef4f7', road: 0 }); const w = new THREE.Mesh(new THREE.PlaneGeometry(76, 40), new THREE.MeshStandardMaterial({ color: '#3f7f9a', roughness: 0.35 })); w.rotation.x = -PI / 2; w.position.set(0, 0.03, seaZ - 20); w.receiveShadow = true; g.add(w); for (let i = 0; i < 9; i++) { const h = 6 + (i * 5) % 7, x = -20 + i * 5; g.add(mesh(new THREE.ConeGeometry(h * 0.62, h, 6), '#6f8794', x, h / 2 - 0.4, -27 - (i % 3) * 2), mesh(new THREE.ConeGeometry(h * 0.262, h * 0.42, 6), '#ffffff', x, h * 0.79 - 0.38, -27 - (i % 3) * 2)); } return g; };
+export const boat = (c = '#c9503f', trim = '#ffffff') => { const g = group(), hull = new THREE.Shape(); hull.moveTo(-1.5, 0.62); hull.quadraticCurveTo(-1.45, 0, -1.0, 0); hull.lineTo(1.0, 0); hull.quadraticCurveTo(1.6, 0.1, 1.95, 0.78); hull.lineTo(1.5, 0.62); hull.lineTo(-1.5, 0.62); const m = mesh(new THREE.ExtrudeGeometry(hull, { depth: 0.9, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.1, bevelSegments: 2 }), c, 0, 0, -0.45); g.add(m, box(3.0, 0.07, 1.12, trim, -0.02, 0.63, 0), box(0.9, 0.75, 0.8, '#ffffff', -0.85, 1.0, 0), box(1.05, 0.07, 0.95, c, -0.85, 1.4, 0), at(glow(0.55, 0.35, '#9fd8f5'), -0.85, 1.08, 0.41), cyl(0.03, 1.3, '#8a5a34', -0.5, 2.0, 0)); return g; };

@@ -154,15 +154,19 @@ def record(models, build, passages, takes, seed0):
     py = os.path.join(models, 'cbenv', 'bin', 'python')
     if not os.path.exists(os.path.join(models, 'chatterbox', 'ready')): raise SystemExit('voice engine missing: run ./setup.sh (needs huggingface.co allowed)')
     d = os.path.join(build, 'takes'); os.makedirs(d, exist_ok=True); name = lambda ws, k: f'{d}/{hashlib.md5(" ".join(ws).encode()).hexdigest()[:10]}_{k + seed0}.wav'   # unchanged lines keep their takes
-    jobs = [[' '.join(ws), 1000 + k + seed0, name(ws, k)] for k in range(takes) for g, ws in passages if not os.path.exists(name(ws, k))]
-    json.dump(jobs, open(d + '/jobs.json', 'w')); here = os.path.dirname(os.path.abspath(__file__))
-    ps = [] if not jobs else [subprocess.Popen([py, '-W', 'ignore', here + '/chatterbox_say.py', d + '/jobs.json', str(k), '2'], stdout=subprocess.DEVNULL, stderr=open(f'{d}/err{k}.txt', 'w')) for k in range(2)]
-    if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
-    st, best = Studio(models), {}
-    for g, ws in passages:
-        for k in range(takes):
-            a, sr = sf.read(name(ws, k), dtype='float32'); a = tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
-            if g not in best or r[0] > best[g][0]: best[g] = r
+    here = os.path.dirname(os.path.abspath(__file__)); st, best, bad, done = Studio(models), {}, passages, 0
+    base = min(takes, 2)
+    while bad and done < max(takes, 6):   # two takes of everything, then two more at a time of any passage that did not come out word for word
+        ks = range(done, done + (base if not done else 2)); done = ks[-1] + 1
+        jobs = [[' '.join(ws), 1000 + k + seed0, name(ws, k)] for k in ks for g, ws in bad if not os.path.exists(name(ws, k))]
+        json.dump(jobs, open(d + '/jobs.json', 'w'))
+        ps = [] if not jobs else [subprocess.Popen([py, '-W', 'ignore', here + '/chatterbox_say.py', d + '/jobs.json', str(k), '2'], stdout=subprocess.DEVNULL, stderr=open(f'{d}/err{k}.txt', 'w')) for k in range(2)]
+        if any([p.wait() for p in ps]): raise SystemExit('voice engine failed: ' + open(d + '/err0.txt').read()[-800:] + open(d + '/err1.txt').read()[-800:])
+        for g, ws in bad:
+            for k in ks:
+                a, sr = sf.read(name(ws, k), dtype='float32'); a = tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
+                if g not in best or r[0] > best[g][0]: best[g] = r
+        bad = [(g, ws) for g, ws in bad if best[g][3] or best[g][5]]
     return best
 
 
