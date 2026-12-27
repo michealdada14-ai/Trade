@@ -54,7 +54,11 @@ def facts(j):
     return bad, {'claims': len(C), 'searches': len(d.get('searches', [])), 'nearest_existing': (d.get('nearest_existing') or '')[:200], 'words_checked': len(words(text))}
 
 
-def sha(f): return hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16]
+def sha(f):
+    """for a story: only the words people hear and read, so a change to a pause or a sound does not undo the fact check"""
+    b = open(f, 'rb').read()
+    if 'stories/' in f: d = json.loads(b); b = json.dumps([d['title'], d.get('post'), [x['line'] for x in d['beats']]], ensure_ascii=False).encode()
+    return hashlib.sha256(b).hexdigest()[:16]
 
 
 def direction(j):

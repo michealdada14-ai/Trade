@@ -48,6 +48,17 @@ def sfx_whoosh(d=0.45):
     return sweep * np.sin(np.pi * t) * 0.9
 
 
+def sfx_flush():
+    """a toilet flush: handle clunk, rush of water, then the bowl draining with a gurgle"""
+    d = 2.1; n = int(d * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); out = np.zeros(n)
+    k = int(0.05 * SR); out[:k] += bp(rng.standard_normal(k), 300, 1800) * env(k, 0.001, 0.012) * 1.6
+    rush = np.clip((t - 0.06) / 0.18, 0, 1) * np.exp(-np.clip(t - 0.5, 0, None) / 0.42)
+    out += (bp(x, 350, 1400) * 1.1 + bp(x, 1400, 4200) * 0.55) * rush * (1 + 0.25 * np.sin(2 * np.pi * 7 * t + 2 * np.sin(2 * np.pi * 1.7 * t)))
+    g = np.exp(-((t - 1.35) / 0.3) ** 2); f = 330 - 150 * np.clip((t - 0.9) / 0.9, 0, 1) + 45 * np.sin(2 * np.pi * 11 * t)
+    out += np.sin(2 * np.pi * np.cumsum(f) / SR) * g * (0.5 + 0.5 * np.sin(2 * np.pi * 12.5 * t)) ** 2 * 0.4
+    return out * 0.9
+
+
 def sfx_cash():
     out = np.zeros(int(0.9 * SR))
     click = hp(rng.standard_normal(int(0.04 * SR)), 2000) * env(int(0.04 * SR), 0.001, 0.01)
@@ -140,7 +151,7 @@ def recorded(name):
     return lambda: sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', name + '.ogg'))[0]
 
 
-SFX = {'pencil': sfx_pencil, 'chime': sfx_chime, 'crash': sfx_crash, 'punch': sfx_punch, 'laugh': recorded('laugh'), 'laugh_man': recorded('laugh_man'), 'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
+SFX = {'flush': sfx_flush, 'pencil': sfx_pencil, 'chime': sfx_chime, 'crash': sfx_crash, 'punch': sfx_punch, 'laugh': recorded('laugh'), 'laugh_man': recorded('laugh_man'), 'whoosh': sfx_whoosh, 'cash': sfx_cash, 'pop': sfx_pop, 'boom': sfx_boom, 'fail': sfx_fail,
        'sparkle': sfx_sparkle, 'ding': sfx_ding, 'gasp': sfx_gasp, 'heartbeat': sfx_heartbeat}
 
 

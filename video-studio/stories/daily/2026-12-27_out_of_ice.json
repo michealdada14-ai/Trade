@@ -1,0 +1,194 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "module": "out_of_ice",
+ "music": "funny",
+ "bpm": 120,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "Whatever you're doing at midnight, you do all year",
+ "takes": 2,
+ "post": {
+  "caption": "So where will you be at midnight? 🧊",
+  "hashtags": "#funny #newyearseve #storytime #mom #family #relatable #animation"
+ },
+ "beats": [
+  {
+   "line": "It's ten minutes to midnight on New Year's Eve, and your mom sends you out for ice."
+  },
+  {
+   "line": "And the rule is, whatever you're doing at midnight, you do all fucking year."
+  },
+  {
+   "line": "So you grab a bag, and haul ass home, in your slippers.",
+   "sfx": [
+    "whoosh@=haul*0.5"
+   ]
+  },
+  {
+   "line": "One ice cube falls out. Your neighbor steps on it.",
+   "sfx": [
+    "whoosh@=steps"
+   ]
+  },
+  {
+   "line": "Your hand's on the front door when the whole street yells, \"Happy New Year!\"",
+   "sfx": [
+    "sparkle@=year*0.5"
+   ]
+  },
+  {
+   "line": "Shit.",
+   "quiet": true,
+   "sfx": [
+    "boom@=shit"
+   ]
+  },
+  {
+   "line": "So now you sleep with the ice. It's in your passport photo.",
+   "sfx": [
+    "pop@=passport"
+   ]
+  },
+  {
+   "line": "When it melts, you go get more. In your slippers. Right under your neighbor."
+  },
+  {
+   "line": "He still hasn't landed.",
+   "quiet": true
+  },
+  {
+   "line": "Your dad was on the toilet. You won't be seeing your dad this year."
+  },
+  {
+   "line": "On his birthday you all sing to the bathroom door, and a hand takes the cake.",
+   "sfx": [
+    "pop@=takes"
+   ]
+  },
+  {
+   "line": "Your aunt was under the table, because twelve grapes down there gets you a husband."
+  },
+  {
+   "line": "By June she's on grape forty thousand. And it fucking works! She marries the grape guy.",
+   "sfx": [
+    "ding@=works"
+   ]
+  },
+  {
+   "line": "They do the wedding under the table. The priest goes, \"Does anybody object?\"",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "And your dad flushes.",
+   "quiet": true,
+   "sfx": [
+    "flush@=flushes+0.1"
+   ]
+  },
+  {
+   "line": "Your mom was on the couch, feet up. So now four guys carry her ass everywhere."
+  },
+  {
+   "line": "In August the whole street's melting, and you're the only bastard with ice."
+  },
+  {
+   "line": "So the whole town follows you around. The mayor's got his head in the bag."
+  },
+  {
+   "line": "He gives you a medal. Your hands are full, so your mom takes it. She doesn't even get up.",
+   "sfx": [
+    "ding@=medal"
+   ]
+  },
+  {
+   "line": "But this New Year's Eve, you're ready. You throw the whole damn bag out the window.",
+   "sfx": [
+    "whoosh@=throw",
+    "crash@=window+0.35*0.5"
+   ]
+  },
+  {
+   "line": "You've got a beach chair, a crown, a steak, and the grape guy rubbing your feet."
+  },
+  {
+   "line": "One minute to go. Your dad comes out, eats one shrimp, and goes back in."
+  },
+  {
+   "line": "Your aunt drops her ring. It rolls under the table.",
+   "sfx": [
+    "ding@=drops*0.6"
+   ]
+  },
+  {
+   "line": "Your neighbor finally lands, gets up, and steps on your ice.",
+   "sfx": [
+    "boom@=lands",
+    "whoosh@=ice"
+   ]
+  },
+  {
+   "line": "But you've still got your steak. Best fucking year of your life."
+  },
+  {
+   "line": "Three. Two.",
+   "quiet": true,
+   "pause": 0.35,
+   "sfx": [
+    "heartbeat@=three",
+    "heartbeat@=two"
+   ]
+  },
+  {
+   "line": "Your mom puts her feet up.",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "And she goes, \"Honey? We're out of ice.\"",
+   "calm": true,
+   "sfx": [
+    "boom@=ice+0.2"
+   ]
+  }
+ ],
+ "hot": [
+  "midnight",
+  "ice",
+  "year",
+  "slippers",
+  "ass",
+  "cube",
+  "door",
+  "shit",
+  "passport",
+  "neighbor",
+  "landed",
+  "toilet",
+  "cake",
+  "table",
+  "grapes",
+  "husband",
+  "works",
+  "object",
+  "flushes",
+  "everywhere",
+  "bastard",
+  "mayor",
+  "medal",
+  "window",
+  "crown",
+  "steak",
+  "shrimp",
+  "ring",
+  "lands",
+  "two",
+  "feet"
+ ]
+}

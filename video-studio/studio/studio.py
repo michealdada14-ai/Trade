@@ -5,6 +5,7 @@
   studio.py next [--json]                    what can be worked on now, by which agent, with which files
   studio.py start JOB STAGE                  an agent picks a stage up
   studio.py finish JOB STAGE [--tokens N]    hand in: runs that stage's checks, then passes it on or fails it
+  studio.py tokens JOB|- STAGE N             adds the token count when it arrives after the work
   studio.py back JOB STAGE "reason"          send a video back to an earlier stage (quality control does this)
   studio.py approve JOB script|release [--by user|auto]     studio.py drop JOB "reason"
   studio.py log STAGE SECONDS [--tokens N] [--ok 0|1] [--note ..]   work that belongs to no single video (trends, ideas, analytics)
@@ -97,6 +98,12 @@ def cmd_finish(a):
     save(j); print(json.dumps({'passed': not bad, 'problems': bad, 'measured': facts}, indent=1, ensure_ascii=False)); sys.exit(1 if bad else 0)
 
 
+def cmd_tokens(a):
+    """an agent's token count often arrives after its work was handed in: puts it on that stage's last entry"""
+    L = read_ledger(); r = [x for x in L if x['stage'] == a.stage and (x.get('job') or '-') == a.job][-1]; add = a.n - r['tokens']; r['tokens'] = a.n; open(LEDGER, 'w').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in L))
+    if a.job != '-': j = load(a.job); j['stages'][a.stage]['tokens'] = j['stages'][a.stage].get('tokens', 0) + add; save(j)
+
+
 def cmd_back(a):
     j = load(a.job); j['notes'].append(f'back to {a.stage}: {a.reason}'); j['state'] = 'making'
     if a.by == 'user': j['round'] = j.get('round', 1) + 1; j['stages'][a.stage]['tries'] = 0   # a new version of a finished video: the user judges it again
@@ -157,6 +164,7 @@ if __name__ == '__main__':
     x = q.add_parser('next'); x.add_argument('--json', action='store_true')
     x = q.add_parser('start'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES))
     x = q.add_parser('finish'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('--tokens', type=int, default=0); x.add_argument('--note')
+    x = q.add_parser('tokens'); x.add_argument('job'); x.add_argument('stage'); x.add_argument('n', type=int)
     x = q.add_parser('back'); x.add_argument('job'); x.add_argument('stage', choices=list(STAGES)); x.add_argument('reason'); x.add_argument('--by', default='qc', choices=['qc', 'user'])
     x = q.add_parser('approve'); x.add_argument('job'); x.add_argument('what', choices=['script', 'release']); x.add_argument('--by', default='auto')
     x = q.add_parser('drop'); x.add_argument('job'); x.add_argument('reason')

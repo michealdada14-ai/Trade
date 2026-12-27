@@ -9,14 +9,24 @@
  "created": "2026-12-27T10:12:12+00:00",
  "stages": {
   "script": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T10:12:12+00:00",
-   "t0": 1798366332.1968553
+   "seconds": 252,
+   "tokens": 72084,
+   "measured": {
+    "lines": 28,
+    "words": 335,
+    "swears": 8,
+    "you": 38,
+    "first_line_words": 17
+   },
+   "why": []
   },
   "facts": {
-   "state": "waiting",
-   "tries": 0
+   "state": "working",
+   "tries": 1,
+   "since": "2026-12-27T10:16:34+00:00",
+   "t0": 1798366594.03867
   },
   "approval": {
    "state": "waiting",
@@ -52,5 +62,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T10:12:12+00:00"
+ "updated": "2026-12-27T10:16:34+00:00"
 }
