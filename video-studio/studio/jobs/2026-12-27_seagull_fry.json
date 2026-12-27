@@ -42,7 +42,7 @@
    "tries": 1,
    "why": [],
    "seconds": 16319,
-   "tokens": 394233,
+   "tokens": 573129,
    "measured": {
     "scenes": 25,
     "code_kb": 120,
@@ -52,9 +52,11 @@
    }
   },
   "edit": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "state": "working",
+   "tries": 1,
+   "why": [],
+   "since": "2026-12-27T16:45:36+00:00",
+   "t0": 1798389936.4037843
   },
   "qc": {
    "state": "waiting",
@@ -71,7 +73,7 @@
   "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds",
   "back to art: boxers look like hollow rings when seated; bucket hidden in the family photo"
  ],
- "updated": "2026-12-27T16:45:28+00:00",
+ "updated": "2026-12-27T16:45:38+00:00",
  "sent_back": {
   "review_script": 1,
   "review_art": 1
