@@ -137,7 +137,8 @@ def extra(want, heard):
     """how many words were said that are not in the script: conversational engines sometimes repeat or add a phrase"""
     want = [norm(w) for w in want]; heard = [norm(h[0]) for h in heard]; sm = difflib.SequenceMatcher(None, want, heard, autojunk=False)
     ops = [(i1, i2, j1, j2) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal' and not (i1 == i2 == j1 == 0 and j2 == 1)]   # a lone word before the start is the recogniser's
-    return sum(max(0, (j2 - j1) - (i2 - i1) - sum(want[q] in SPLIT for q in range(i1, i2))) for i1, i2, j1, j2 in ops)
+    same = lambda i1, i2, j1, j2: i2 > i1 and difflib.SequenceMatcher(None, ''.join(want[i1:i2]), ''.join(heard[j1:j2]), autojunk=False).ratio() >= 0.75   # one word written as two: "to day", "could have"
+    return sum(max(0, (j2 - j1) - (i2 - i1) - sum(want[q] in SPLIT for q in range(i1, i2))) for i1, i2, j1, j2 in ops if not same(i1, i2, j1, j2))
 
 
 PACE = 1.08   # the engine is a touch slow for shorts; pitch is untouched
@@ -154,7 +155,7 @@ def record(models, build, passages, takes, seed0):
     py = os.path.join(models, 'cbenv', 'bin', 'python')
     if not os.path.exists(os.path.join(models, 'chatterbox', 'ready')): raise SystemExit('voice engine missing: run ./setup.sh (needs huggingface.co allowed)')
     d = os.path.join(build, 'takes'); os.makedirs(d, exist_ok=True); name = lambda ws, k: f'{d}/{hashlib.md5(" ".join(ws).encode()).hexdigest()[:10]}_{k + seed0}.wav'   # unchanged lines keep their takes
-    here = os.path.dirname(os.path.abspath(__file__)); st, best, bad, done = Studio(models), {}, passages, 0
+    here = os.path.dirname(os.path.abspath(__file__)); st, best, never, bad, done = Studio(models), {}, {}, passages, 0
     base = min(takes, 2)
     while bad and done < max(takes, 6):   # two takes of everything, then two more at a time of any passage that did not come out word for word
         ks = range(done, done + (base if not done else 2)); done = ks[-1] + 1
@@ -166,7 +167,8 @@ def record(models, build, passages, takes, seed0):
             for k in ks:
                 a, sr = sf.read(name(ws, k), dtype='float32'); a = tempo(a, sr, PACE); a = trim(rs(a, sr, SR) if sr != SR else a); tm, miss = st.align(a, ws); m = melody(a); x = extra(ws, st.hear(a)); r = (-len(miss) * 3 - x * 4 - max(0, 4.5 - m), a, tm, miss, m, x)
                 if g not in best or r[0] > best[g][0]: best[g] = r
-        bad = [(g, ws) for g, ws in bad if best[g][3] or best[g][5]]
+                never[g] = set(miss) & never.get(g, set(miss))
+        bad = [(g, ws) for g, ws in bad if best[g][5] or (best[g][3] and not (done >= 4 and set(best[g][3]) <= never[g]))]   # a word missed in every take is one the recogniser does not know, so more takes will not help
     return best
 
 
