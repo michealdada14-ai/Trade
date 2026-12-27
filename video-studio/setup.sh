@@ -5,9 +5,12 @@ cd "$(dirname "$0")"
 pip install -q kokoro-onnx sherpa-onnx soundfile numpy scipy pillow
 npm install --silent
 mkdir -p models
+# only for stories made before 27 Dec (about 9 GB that voice 1 does not need): OLD=1 ./setup.sh
+if [ "${OLD:-0}" = 1 ]; then
 BASE=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -s models/kokoro-v1.0.onnx ] || curl -sL -o models/kokoro-v1.0.onnx $BASE/kokoro-v1.0.onnx
 [ -s models/voices-v1.0.bin ]  || curl -sL -o models/voices-v1.0.bin  $BASE/voices-v1.0.bin
+fi
 # natural narrator (Supertonic) + speech recognition used to check takes and time the captions
 SH=https://github.com/k2-fsa/sherpa-onnx/releases/download
 if [ ! -s models/supertonic/voice.bin ]; then mkdir -p models/supertonic; curl -sL $SH/tts-models/sherpa-onnx-supertonic-tts-int8-2026-03-06.tar.bz2 | tar xj -C models/supertonic --strip-components=1; fi
@@ -16,7 +19,7 @@ if [ ! -s models/aligner/tokens.txt ]; then
   for x in encoder decoder joiner; do mv models/aligner/$x-epoch-99-avg-1.onnx models/aligner/$x.onnx; done; rm -rf models/aligner/test_wavs models/aligner/*int8*
 fi
 # the narrator's voice engine (Chatterbox Turbo, MIT licence, about 9 GB with its own Python). Needs huggingface.co allowed. Never stops the rest of the setup.
-if [ ! -s models/chatterbox/ready ]; then (
+if [ "${OLD:-0}" = 1 ] && [ ! -s models/chatterbox/ready ]; then (
   python3 -m venv models/cbenv && models/cbenv/bin/pip install -q chatterbox-tts==0.1.7 "setuptools<81" &&
   models/cbenv/bin/python -c "from huggingface_hub import snapshot_download as d; d('ResembleAI/chatterbox-turbo', revision='749d1c1a46eb10492095d68fbcf55691ccf137cd', local_dir='models/chatterbox', token=False, allow_patterns=['t3_turbo_v1.safetensors', 's3gen_meanflow.safetensors', 've.safetensors', '*.json', '*.txt', 'conds.pt'])" &&
   echo ok > models/chatterbox/ready ) || echo "WARNING: voice engine not installed"; fi
