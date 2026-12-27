@@ -23,18 +23,28 @@
    "why": []
   },
   "voice": {
+   "state": "passed",
+   "tries": 2,
+   "why": [],
+   "seconds": 2838,
+   "tokens": 0,
+   "measured": {
+    "seconds": 62.48,
+    "words_per_second": 4.08,
+    "silence": 0.142,
+    "melody": 3.9,
+    "misheard": [],
+    "extra_words": 0
+   }
+  },
+  "build": {
    "state": "working",
    "tries": 1,
    "why": [],
-   "since": "2026-12-27T15:52:20+00:00",
-   "t0": 1798386740.5249407
-  },
-  "build": {
-   "state": "waiting",
-   "tries": 0,
-   "why": [],
    "seconds": 15981,
-   "tokens": 394233
+   "tokens": 394233,
+   "since": "2026-12-27T16:39:50+00:00",
+   "t0": 1798389590.4636536
   },
   "edit": {
    "state": "waiting",
@@ -56,7 +66,7 @@
   "back to script: hide the seagull's reveal, clear up mom's table, trim to 60 seconds",
   "back to art: boxers look like hollow rings when seated; bucket hidden in the family photo"
  ],
- "updated": "2026-12-27T16:16:42+00:00",
+ "updated": "2026-12-27T16:39:50+00:00",
  "sent_back": {
   "review_script": 1,
   "review_art": 1
