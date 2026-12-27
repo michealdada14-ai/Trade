@@ -9,10 +9,10 @@
  "created": "2026-12-27T11:02:35+00:00",
  "stages": {
   "script": {
-   "state": "passed",
+   "state": "working",
    "tries": 1,
    "seconds": 196,
-   "tokens": 47926,
+   "tokens": 112211,
    "measured": {
     "lines": 27,
     "words": 335,
@@ -20,41 +20,41 @@
     "you": 20,
     "first_line_words": 15
    },
-   "why": []
+   "why": [
+    "story 7: lines 5 to 9 still queue; line 14 blames the wrong person"
+   ],
+   "since": "2026-12-27T11:08:08+00:00",
+   "t0": 1798369688.5922601
   },
   "facts": {
-   "state": "working",
+   "state": "waiting",
    "tries": 2,
-   "seconds": 57,
-   "tokens": 38357,
+   "seconds": 72,
+   "tokens": 82261,
    "measured": {
     "claims": 0,
     "searches": 10,
     "nearest_existing": "Imgflip meme, https://imgflip.com/i/2bk0de : \"Why do I feel the need to touch the plate after my waiter tells me it's hot?\" Same starting observation as our lines 1-2, which is a common joke and not o",
-    "words_checked": 342
+    "words_checked": 335
    },
-   "why": [],
-   "since": "2026-12-27T11:07:11+00:00",
-   "t0": 1798369631.621272
+   "why": []
   },
   "review_script": {
-   "state": "working",
+   "state": "waiting",
    "tries": 2,
-   "seconds": 79,
+   "seconds": 136,
    "tokens": 38201,
    "measured": {
     "scores": {
      "hook": 9,
-     "story": 6,
-     "jokes": 7,
+     "story": 7,
+     "jokes": 8,
      "freshness": 8,
      "can_be_shown": 8,
      "ending": 9
     }
    },
-   "why": [],
-   "since": "2026-12-27T11:07:11+00:00",
-   "t0": 1798369631.6535566
+   "why": []
   },
   "approval": {
    "state": "waiting",
@@ -103,10 +103,11 @@
   }
  },
  "notes": [
-  "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json"
+  "back to script: story 6, jokes 7: the middle is a queue. Fixes in review_script.json",
+  "back to script: story 7: lines 5 to 9 still queue; line 14 blames the wrong person"
  ],
- "updated": "2026-12-27T11:07:11+00:00",
+ "updated": "2026-12-27T11:08:08+00:00",
  "sent_back": {
-  "review_script": 1
+  "review_script": 2
  }
 }
