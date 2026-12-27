@@ -32,5 +32,6 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 | 27 Dec | He killed off his grandma to get a Friday off, third version with the stronger voice engine | saved |
 | 27 Dec | He put "Spanish" on his CV. He doesn't speak Spanish | saved |
 | 27 Dec | He waved at the wrong person. Now he lives in Norway | saved |
+| 27 Dec | He got stuck at the gym and was too embarrassed to say help | saved |
 
 The 20+ earlier blocky 3D videos are in `stories/ep*.json`.

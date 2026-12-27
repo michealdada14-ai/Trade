@@ -223,8 +223,10 @@ def main(story_path, out_dir):
 
     out = np.zeros(int((dur + 2) * SR))
 
-    def put(name, at, g=1.0):
+    def put(name, at, g=1.0, until=None):
         s = SFX[name]()
+        if until is not None and 0 < until - at < len(s) / SR:   # the next word is starting: step back, fast
+            j = int((until - at) * SR); k = np.arange(len(s) - j) / SR; s = s.copy(); s[j:] *= 0.2 + 0.8 * np.exp(-k / 0.03)
         i = max(0, int(at * SR)); k = min(len(s), len(out) - i)
         out[i:i + k] += s[:k] * g
 
@@ -260,7 +262,7 @@ def main(story_path, out_dir):
                 word, _, off = frac[1:].partition('+'); hit = [w for w in tl['words'] if st - 0.01 <= w['s'] < en and ''.join(c for c in w['w'].lower() if c.isalpha()) == word]
                 assert hit, f'sfx word "{word}" not in beat'; at = hit[0]['s'] + float(off or 0)
                 if name in ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'): at = max(at, hit[0]['e'] - 0.03)   # high sounds wait for the end of the word, or they cover it
-                put(name, at); continue
+                nxt = [w['s'] for w in tl['words'] if w['s'] > hit[0]['s'] + 0.01]; high = name in ('pop', 'ding', 'sparkle', 'cash', 'chime', 'fail'); put(name, at, until=max(at + 0.02, nxt[0] - 0.05) if high and nxt else None); continue
             put(name, st + (float(frac) if frac else 0.0) * d)
         if 'rain' in fx or (story.get('style') not in ('cartoon', 'lowpoly') and b.get('set') == 'street' and b.get('rain', True) is not False):
             n0, n1 = int(st * SR), int(en * SR)
