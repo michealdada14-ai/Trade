@@ -49,13 +49,14 @@ If one video cannot be made, deliver the others and say plainly which failed and
 ## Comedy style (requested by the user 2026-12-26; replaces the inked cartoons)
 
 The user called the flat inked cartoon versions "terrible". Make low-poly 3D comedies instead: `"style": "lowpoly"`.
-Example: `stories/daily/2026-12-26_called_her_mom.json` (lines, pauses, sfx) + `renderer/lowpoly/stories/called_her_mom.js` (staging, one function per beat).
-- Story: an everyday embarrassment everyone has lived through (school, parents, shops), second person, present tense. Original, never another creator's story. No history lessons.
-- 20-25 beats, about 75 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
+Examples: `stories/daily/2026-12-27_grandmas_funeral.json` + `renderer/lowpoly/stories/grandmas_funeral.js` (storyteller voice, the current standard) and
+`2026-12-26_called_her_mom.json` + `called_her_mom.js`. The JSON holds lines, pauses and sfx; the `.js` is the staging, one function per beat.
+- Story: an everyday embarrassment or a terrible decision (school, work, parents, shops), present tense, second or third person. Original, never another creator's story. No history lessons.
+- 20-25 beats, 60-70 seconds, `"pace":"fast"`. Every line makes it worse. Long line, then a tiny one ("Tyler heard."). Plant a detail early and end on it.
 - People must physically DO the joke: stand on desks, get hit, storm in. New camera nearly every line, extreme close-ups on reactions, one consistent room.
-- `"quiet": true` cuts the music for awkward silences. About 5 `{F***ING}` bleeps; the word is never spoken.
-- Voice: always `"narration": "natural"`, `"speed": 1.24` (`pipeline/natural.py`).
-  The user asked for unhurried speech: a full stop gets about 0.5 s, a comma 0.2 s (`breathe()` does this from the punctuation, so punctuate the way it should be said). Never squeeze pauses to save time; cut words instead. About 75-85 s is fine. Never force pitch or stretch words: the user rejected both line-by-line narration ("static")
+- `"quiet": true` cuts the music for awkward silences. Swearing is spoken aloud; captions soften it automatically.
+- Voice: always `"narration": "natural"`, `"speed": 1.4, "rest": 0.85` (`pipeline/natural.py`; `rest` scales every pause, `rate` on the first beat of a passage changes that passage's speed, `cue` is a performance note that is never read out).
+  The user asked for unhurried speech: a full stop gets about 0.5 s, a comma 0.2 s (`breathe()` does this from the punctuation, so punctuate the way it should be said). Cut words to save time; never take `rest` below 0.85. Never force pitch or stretch words: the user rejected both line-by-line narration ("static")
   and hand-directed pitch (unnatural). Let the writing and punctuation carry it. `pause` 0.3+ only for real silences; keep a punchline in the same passage as its set-up.
   Read the "misheard" list in the log: rewrite any line that keeps failing.
 - Laughs are real recordings (`laugh`, `laugh_man`). Never synthesize a human sound; the user found it scary. No `gasp`.
@@ -64,6 +65,19 @@ Example: `stories/daily/2026-12-26_called_her_mom.json` (lines, pauses, sfx) + `
   the pose or face ON a word (`c.after("hand")`) and the engine adds the swing. Raised arms: positive third-axis for the right arm, or the hand vanishes behind the head.
 - Before the full render, look at motion strips (8 frames, 70 ms apart, `render.js --preview`) of the 4 most physical moments as well as the contact sheet.
 - Shared code: `renderer/lowpoly/people.js` (poses, faces), `kit.js` (rooms, signs), `main.js` (the `c` helpers: put, show, hold, push, at("word")).
+
+## Storyteller script rules (the user's own guide, 2026-12-27; applies to every comedy script)
+
+Sound like a real person telling a friend the most ridiculous thing they've ever heard. Not a narrator, news reader or AI.
+- **Hook:** the first sentence is the strongest genuine moment of the story. No greeting, no intro, no character description. A different hook shape every video.
+- **Order:** hook, only the context needed, escalation, a narrator reaction, a new development, climax, ending. Every line advances, escalates, reveals or gets a reaction; delete the rest.
+- **Swearing:** fuck, shit, hell, dumbass, bullshit, asshole, bastard, damn. Natural and varied, for disbelief, anger or a reveal; strongest at the biggest moments. Not in every sentence, and never the same construction twice.
+- **Spoken rhythm:** short and medium sentences, contractions, fragments, the odd rhetorical question. Vary the openings. Quick through routine detail, slower just before a reveal, then straight back to pace. Don't shout every line.
+- **Open loops:** only ones the story pays off. No fake cliffhangers and no random twists.
+- **Pictures:** never say a reveal before it is on screen, don't describe what is already visible, and leave room for a reaction shot.
+- **Banned:** "But here's the thing", "Little did he know", motivational lines, constant outrage, stacked adjectives, explaining a joke, summaries.
+- True stories: no invented events, dialogue or outcomes. Made-up stories are fine but say so on delivery and set `true_story: false`.
+- **Last check:** instantly curious? sounds like a person? swearing natural? tension climbs? climax pays off the hook? every sentence worth keeping? Rewrite what fails.
 
 ## Cartoon format
 
