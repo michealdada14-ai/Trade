@@ -31,7 +31,7 @@ A private Claude artifact called "Video studio". It shows finished videos with D
 - The full line from script to finished video; `empty_plate` was sent today, the last in the old look.
 - The new look, in test stills only.
 - Metricool (read-only results) and the "Apify tiktok new" connector, when last used.
-- A scheduled task that continues production every four hours.
+- The four-hourly production task, now switched off.
 
 ## Broken or unproven
 - No video in the new style has been finished. Its pace, captions in motion and song level are untested.
@@ -39,10 +39,9 @@ A private Claude artifact called "Video studio". It shows finished videos with D
 - `build/` is not in git: recordings, renders and `build/song.wav` vanish with the machine. Without the song file, our own music plays; ask the user for the clip again.
 
 ## Next
-1. `geeked_supermarket`: at the time of writing, its voice was recording and its scenes were being built. Then render, listen to the song level, look once and send.
-2. `not_new_year_yet` must go out before 31 December. Its script, `shotgun` and `guest_towel` are written and queued for recording.
-3. `dads_breath` is recorded and needs scenes.
-4. Seven `wanted` ideas need scripts. Use the new style.
+**The user paused everything except `geeked_supermarket`. Start nothing else until they say so.**
+1. `geeked_supermarket`: voice recording, scenes being built. Then render, check the song level, look once and send.
+2. Paused: `not_new_year_yet` (only useful before 31 December), `shotgun`, `guest_towel` need recording; `dads_breath` needs scenes; seven `wanted` ideas need scripts. Use the new style for new scripts.
 
 ## Mistakes to avoid
 - Editing `studio/line.sh` while it runs: it broke the end of a render command today.
