@@ -3,7 +3,7 @@
 After the write: sync.py ack        (every write raises a record's version by one; if a write is refused, db_list gives the real versions: sync.py ack '{"videos/x": 3}')"""
 import glob, hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); os.chdir(ROOT); sys.path.insert(0, ROOT + '/studio')
-import studio as st
+import studio as st, eta
 B = ROOT + '/build/board'; os.makedirs(B, exist_ok=True); J = lambda f, d=None: json.load(open(f)) if os.path.exists(f) else d
 VER, LAST = J(B + '/versions.json', {}), J(B + '/last.json', {})
 VERB = {'script-writer': 'Writing', 'fact-checker': 'Checking', 'creative-director': 'Planning the shots of', 'voice-audio': 'Recording', 'scene-artist': 'Building the scenes of', 'animator': 'Animating', 'video-editor': 'Rendering', 'quality-control': 'Watching'}
@@ -13,10 +13,11 @@ SHARED = {'trends': 'Found new trends', 'ideas': 'Added new ideas', 'growth': 'R
 
 def records():
     jobs, L, out = st.jobs(), st.read_ledger(), {}; check = J(B + '/settings.json', {}).get('check')
+    E = eta.ready_at(jobs, L)
     for j in jobs:
         n = j['id']; d = J(f'stories/daily/{n}.json', {}); q = J(f'studio/jobs/{n}.qc.json', {}); c = st.totals([r for r in L if r.get('job') == n]); t = J(f'build/{n}/timeline.json', {})
         out['videos/' + n] = {'title': d.get('title') or j['title'], 'state': j['state'], 'round': j.get('round', 1), 'created': j['created'], 'finished': j.get('finished', ''), 'script': [b['line'] for b in d.get('beats', [])], 'caption': d.get('post', {}).get('caption', ''), 'hashtags': d.get('post', {}).get('hashtags', ''),
-            'wait_script': bool(check and j['state'] == 'making' and 'approval' in st.ready(j)), 'seconds': t.get('duration', 0), 'notes': j['notes'][-3:], 'cost': {k: c[k] for k in ('minutes', 'tokens', 'failures')},
+            'wait_script': bool(check and j['state'] == 'making' and 'approval' in st.ready(j)), 'seconds': t.get('duration', 0), 'notes': j['notes'][-3:], 'ready_at': E.get(n, ''), 'cost': {k: c[k] for k in ('minutes', 'tokens', 'failures')},
             'stages': {s: {'state': v['state'], 'tries': v['tries'], 'minutes': round(v.get('seconds', 0) / 60, 1)} for s, v in j['stages'].items() if s != 'release'}, 'qc': {k: q[k] for k in ('scores', 'summary') if k in q and j['state'] == 'done'}}
     team, busy = {}, J(B + '/busy.json', {})
     for r in L:
