@@ -54,5 +54,6 @@ Working branch: `claude/intelligent-noether-kmfaa0`
 | 27 Dec | Nobody wants to be the first one to leave the office | sent |
 | 27 Dec | Whatever you're doing at midnight, you do all year (post by 31 Dec) | sent |
 | 27 Dec | The waiter said the plate was hot, so you touched it | sent |
+| 27 Dec | A seagull took one fry, and you couldn't let it go | sent |
 
 The 20+ earlier blocky 3D videos are in `stories/ep*.json`.
