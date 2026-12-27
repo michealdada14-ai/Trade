@@ -60,7 +60,7 @@
   {
    "line": "You get to the self checkout. Unexpected item in the bagging area.",
    "sfx": [
-    "ding@0*0.7"
+    "ding@1.42*0.5"
    ]
   },
   {

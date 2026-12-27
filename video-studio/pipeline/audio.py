@@ -239,7 +239,7 @@ def main(story_path, out_dir):
     song = os.path.join(out_dir, '..', story['song']) if story.get('song') else ''   # a looped song kept on this machine only (never in the public repo); without it our own music plays
     if song and os.path.exists(song):
         import soundfile, scipy.signal as ss
-        x, r = soundfile.read(song); x = ss.resample_poly(x if x.ndim == 1 else x.mean(1), SR, r); n = int(dur * SR); m = np.tile(x, n // len(x) + 1)[:n] * 0.34   # far under the voice
+        x, r = soundfile.read(song); x = ss.resample_poly(x if x.ndim == 1 else x.mean(1), SR, r); n = int(dur * SR); m = np.tile(x, n // len(x) + 1)[:n] * 0.5   # about 17 dB under the voice
         f = int(1.2 * SR); m[-f:] *= np.linspace(1, 0, f)
     else:
         m = music(dur, story.get('music', 'tense'), story.get('bpm', 100),
