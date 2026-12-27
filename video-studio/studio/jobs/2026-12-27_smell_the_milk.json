@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-27_smell_the_milk",
+ "slug": "smell_the_milk",
+ "title": "Your mom said the milk was off, so you smelled it",
+ "state": "making",
+ "true_story": false,
+ "idea": null,
+ "request": null,
+ "created": "2026-12-27T18:05:56+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 0,
+   "tokens": 0,
+   "measured": {
+    "lines": 23,
+    "words": 235,
+    "swears": 7,
+    "you": 17,
+    "first_line_words": 13
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T18:06:22+00:00"
+}

@@ -113,3 +113,12 @@
 {"at": "2026-12-27T17:50:58+00:00", "job": "2026-12-27_geeked_new_year", "stage": "script", "agent": "script-writer", "attempt": 2, "seconds": 0, "tokens": 0, "ok": false, "why": ["2026-12-27_geeked_supermarket.json: shares 3 six-word phrases such as \"to your boss any chance of\""]}
 {"at": "2026-12-27T17:50:58+00:00", "job": "2026-12-27_geeked_sample", "stage": "script", "agent": "script-writer", "attempt": 2, "seconds": 0, "tokens": 0, "ok": true, "why": []}
 {"at": "2026-12-27T17:51:02+00:00", "job": "2026-12-27_geeked_new_year", "stage": "script", "agent": "script-writer", "attempt": 3, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:05:56+00:00", "job": "2026-12-27_dont_look_now", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:05:56+00:00", "job": "2026-12-27_wet_paint", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": false, "why": ["first line is too long to land in three seconds"]}
+{"at": "2026-12-27T18:05:56+00:00", "job": "2026-12-27_smell_the_milk", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": false, "why": ["2026-12-27_fake_nap.json: shares 3 six-word phrases such as \"a million fucking dollars the whole\""]}
+{"at": "2026-12-27T18:06:10+00:00", "job": "2026-12-27_dont_look_now", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:06:10+00:00", "job": "2026-12-27_wet_paint", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": false, "why": ["only 12 uses of \"you\": the story must happen to the viewer"]}
+{"at": "2026-12-27T18:06:10+00:00", "job": "2026-12-27_smell_the_milk", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:06:22+00:00", "job": "2026-12-27_wet_paint", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:06:22+00:00", "job": "2026-12-27_smell_the_milk", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}
+{"at": "2026-12-27T18:06:22+00:00", "job": "2026-12-27_dont_look_now", "stage": "script", "agent": "script-writer", "attempt": 1, "seconds": 0, "tokens": 0, "ok": true, "why": []}

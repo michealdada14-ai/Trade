@@ -1,0 +1,148 @@
+{
+ "narration": "natural",
+ "style": "lowpoly",
+ "lead": "south_asian",
+ "module": "wet_paint",
+ "music": "funny",
+ "bpm": 118,
+ "pace": "fast",
+ "speed": 1.4,
+ "tail": 1.4,
+ "true_story": false,
+ "cast": {},
+ "rest": 0.85,
+ "engine": "qwen",
+ "title": "The sign said wet paint, so you touched it",
+ "takes": 2,
+ "post": {
+  "caption": "Be honest, you check it with one finger \ud83d\udd90\ufe0f",
+  "hashtags": "#funny #storytime #wetpaint #relatable #animation #neighbors #family"
+ },
+ "beats": [
+  {
+   "line": "The sign on the bench says wet paint. So you touch it."
+  },
+  {
+   "line": "Because paint isn't wet till it's on your own damn finger."
+  },
+  {
+   "line": "It's wet as hell. You wipe it on your pants."
+  },
+  {
+   "line": "A painter pops out of your bush. \"Can you not read?\""
+  },
+  {
+   "line": "He fixes your mess, and turns around. Your mom touches it."
+  },
+  {
+   "line": "Your dad touches it twice, because he thinks your mom did it wrong."
+  },
+  {
+   "line": "Your grandma sits on it. All the way. Then she asks who the fuck painted her ass.",
+   "sfx": [
+    "pop@=sits"
+   ]
+  },
+  {
+   "line": "He adds ten signs. The signs are wet, so people touch those.",
+   "sfx": [
+    "punch@=ten*0.5"
+   ]
+  },
+  {
+   "line": "By lunch your whole fucking street has green fingers."
+  },
+  {
+   "line": "A plane lands early so the pilot can have a go.",
+   "sfx": [
+    "whoosh@=plane*0.4"
+   ]
+  },
+  {
+   "line": "So the painter builds a fence, gets a guard dog, and sits on your lawn all night."
+  },
+  {
+   "line": "By morning, you're petting a green dog.",
+   "quiet": true
+  },
+  {
+   "line": "Then a museum lady offers you a million dollars for one bench with no fingerprints.",
+   "sfx": [
+    "cash@=million"
+   ]
+  },
+  {
+   "line": "Nobody on earth has ever seen one.",
+   "quiet": true
+  },
+  {
+   "line": "So he tapes oven gloves on you, and paints it one last time."
+  },
+  {
+   "line": "Your dad's sweating like a bastard. You lean in, nose first, and get slapped.",
+   "sfx": [
+    "punch@=slaps"
+   ]
+  },
+  {
+   "line": "Ten. Nine. Eight.",
+   "quiet": true,
+   "sfx": [
+    "heartbeat@=ten"
+   ]
+  },
+  {
+   "line": "Three. Two. One. Not a single fucking mark.",
+   "quiet": true,
+   "sfx": [
+    "sparkle@=mark"
+   ]
+  },
+  {
+   "line": "The painter falls to his knees. Thirty years, and he finally did it.",
+   "quiet": true
+  },
+  {
+   "line": "The lady opens her checkbook, and goes, \"Is it dry?\"",
+   "quiet": true,
+   "pause": 0.35
+  },
+  {
+   "line": "And the painter goes, \"Let me just check.\"",
+   "quiet": true,
+   "calm": true,
+   "pause": 0.35,
+   "sfx": [
+    "boom@=check+0.2"
+   ]
+  }
+ ],
+ "hot": [
+  "wet",
+  "paint",
+  "touch",
+  "finger",
+  "pants",
+  "painter",
+  "read",
+  "mom",
+  "twice",
+  "grandma",
+  "ass",
+  "signs",
+  "green",
+  "pilot",
+  "fence",
+  "dog",
+  "museum",
+  "million",
+  "fingerprints",
+  "gloves",
+  "dry",
+  "nose",
+  "eight",
+  "mark",
+  "thirty",
+  "check"
+ ]
+}

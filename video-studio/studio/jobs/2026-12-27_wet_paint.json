@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-27_wet_paint",
+ "slug": "wet_paint",
+ "title": "The sign said wet paint, so you touched it",
+ "state": "making",
+ "true_story": false,
+ "idea": null,
+ "request": null,
+ "created": "2026-12-27T18:05:56+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 0,
+   "tokens": 0,
+   "measured": {
+    "lines": 21,
+    "words": 232,
+    "swears": 7,
+    "you": 18,
+    "first_line_words": 12
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T18:06:22+00:00"
+}

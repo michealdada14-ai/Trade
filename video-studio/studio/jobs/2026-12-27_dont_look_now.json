@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-27_dont_look_now",
+ "slug": "dont_look_now",
+ "title": "Your friend said don't look now, so you looked",
+ "state": "making",
+ "true_story": false,
+ "idea": null,
+ "request": null,
+ "created": "2026-12-27T18:05:56+00:00",
+ "stages": {
+  "script": {
+   "state": "passed",
+   "tries": 1,
+   "seconds": 0,
+   "tokens": 0,
+   "measured": {
+    "lines": 22,
+    "words": 229,
+    "swears": 6,
+    "you": 17,
+    "first_line_words": 14
+   },
+   "why": []
+  },
+  "voice": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "build": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "edit": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "qc": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  },
+  "release": {
+   "state": "waiting",
+   "tries": 0,
+   "why": []
+  }
+ },
+ "notes": [],
+ "updated": "2026-12-27T18:06:22+00:00"
+}
