@@ -1,0 +1,76 @@
+{
+ "sha": "ef150eb005394192",
+ "scores": {
+  "richness": 8,
+  "same_look": 8,
+  "characters": 7,
+  "readable": 7,
+  "light": 8
+ },
+ "issues": [
+  {
+   "at": "23_small_photos",
+   "problem": "The person in the old photo looks undressed: shirt, skin and hair come out in nearly the same beige. The same happens in all four frames and in 25_small_newspaper, and these pictures fill the screen in lines 4 and 14.",
+   "fix": "In photo(), give the sepia top its own dark brown (about #5a3d22) and the hair a mid to dark brown (about #6b4a2c), and keep the skin light. On the dark-skinned people use a mid brown skin instead of grey, with a cream top. Leave the steam the lightest thing in the picture. Check frames 0 to 3 and the paper at full size.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "20_costume_proposal",
+   "problem": "The coat on her arm looks like a sheet of corrugated metal, and her bare arm pokes through its folds as a row of ovals. This is the running joke and it is shown close up in line 24.",
+   "fix": "Rebuild coatA: smooth cloth with 2 or 3 soft folds, the top wide enough to wrap over the whole forearm (at least 0.14 deep, nothing poking through), two hanging sleeves and a collar, in a warm camel or brown instead of metal grey.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "28_bus_window",
+   "problem": "The hands are not on the glass. They are curled at chest height and each person's hands run into the neighbour's, so dark hands seem to sit on light arms.",
+   "fix": "Change palms(): open hands facing the camera, fingers up, flat on the pane beside the owner's own face, and at least 0.1 m from the next person's. If five people don't fit, give only three of them one or two raised hands and leave the others' arms down.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "01_restaurant",
+   "problem": "Grandma's skirt hangs straight down through the chair seat as a purple cone to the floor, while her bare legs stick out forward. This is the opening picture.",
+   "fix": "When she sits, swap the standing skirt for a seated one: over the thighs to the knee and then down the shins, with nothing below the seat. The short lap version from the lounger is enough. Check it from the front in 01_restaurant.",
+   "stage": "art",
+   "must_fix": true
+  },
+  {
+   "at": "28_bus_window",
+   "problem": "Nothing in the still says bus: only a dark teal strip and faces behind the window.",
+   "fix": "Let the cream side with its row of windows slide in and brake for at least 0.5 s before the faces come to the glass, from a camera a little further back.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "10_plate_glow",
+   "problem": "The board is cut off at the right edge and reads DO NO / TOUC.",
+   "fix": "Move the camera about 0.15 m to the right or pull back so the whole board is inside the frame.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "07_plate_kit",
+   "problem": "Your eyes are cut off at the top, and the lasagna hides most of the finger on the rim. This is the touch in the first line.",
+   "fix": "Film from lower and more to the side so the finger landing on the rim is clear, and frame either below the chin or with the whole face.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "05_restaurant_court",
+   "problem": "The lower half is empty floor and the judge, dad and the couple are small. 01_restaurant has the same empty floor.",
+   "fix": "Move closer and aim lower down the room's action, so people fill the picture from about 0.15 to 0.56 of the height. Let the jury's shoulders fill the bottom edge in the court.",
+   "stage": "animation",
+   "must_fix": false
+  },
+  {
+   "at": "26_small_girl",
+   "problem": "Her head is bent so far that her mouth is hidden, and her brows look angry.",
+   "fix": "For her line lift the head until the mouth shows, level the brows and raise the crayon.",
+   "stage": "animation",
+   "must_fix": false
+  }
+ ],
+ "summary": "The restaurant, light, food and most of the costumes match the approved video, and the glowing plate, the ten fingers, dad's moustache, the ice bucket and the lifting wig are clear at once. It is not ready to animate: the old photos look undressed, the coat looks like metal, the hands at the window run into each other, and grandma's skirt goes through her chair in the opening picture."
+}
