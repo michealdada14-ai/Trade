@@ -271,6 +271,106 @@
    "source": "agent",
    "status": "new",
    "expires": "2027-01-06"
+  },
+  {
+   "id": "shotgun",
+   "title": "Your best friend called shotgun",
+   "first_line": "You and your best friend walk up to the car, and he yells, \"Shotgun!\"",
+   "rule": "Whoever yells shotgun first gets the front seat, and nobody can argue with shotgun.",
+   "last_line": "And your best friend yells, \"Back seat!\"",
+   "place": "front yard and the street",
+   "engine": "a race to claim the same seat",
+   "returning_object": "the front seat, and a ticking noise nobody asks about",
+   "trend": "tt_one_missing_fact",
+   "how_it_grows": "You make him walk back to the door and start again. He yells it first. So you yell it for tomorrow, he yells it for Christmas, you yell it for the rest of your life. You sleep on the hood to be first. He sleeps in the glove box. The neighbor brings a whistle and referees. On day three you both dive through the window and get stuck in the front seat, cheek to cheek. All this time a man in a suit has sat at the wheel, saying nothing, and something keeps ticking. Hidden fact, second to last line: he's the cab driver, the meter says nine thousand dollars, and he goes, \"Whoever's in the front pays.\" Show him and the ticking from the first shot, never explain them.",
+   "needs": "Best friend: a new character, not in the cast yet. Make him easy to tell apart from 'you'. An ordinary car with no taxi sign, so the reveal holds.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "new"
+  },
+  {
+   "id": "keep_a_secret",
+   "title": "Your best friend asked if you can keep a secret",
+   "first_line": "Your best friend's over for dinner, and he leans in, and goes, \"Can you keep a secret?\"",
+   "rule": "If you say you can keep a secret, nobody gets it out of you, ever.",
+   "last_line": "And your mom leans in, and goes, \"Can you keep a secret? I bought it.\"",
+   "place": "kitchen and living room",
+   "engine": "an interrogation you refuse to lose",
+   "returning_object": "the lasagna, and the plant next to your best friend",
+   "trend": "tt_one_missing_fact",
+   "how_it_grows": "He whispers it, and we don't hear it. Your mom goes, \"What did he say?\" You say nothing. She gives your friend more lasagna, because he's a guest. Dad points the lamp at your face. Your sister goes through your pockets. A man in a suit wires you to the toaster as a lie detector. Every time we look back, your friend has a fresh plate, and the plant next to him looks worse. Your mom goes, \"Nobody leaves till this lasagna's gone.\" The plant falls over dead, and lasagna slides out of the pot. Hidden fact: the secret was that he hates your mom's lasagna. The whole room goes quiet, then the last line. Tell viewers early that they didn't hear the secret, and don't let anyone call the lasagna bad before the plant falls.",
+   "needs": "Best friend: a new character, not in the cast yet. Make him easy to tell apart from 'you'. A pot plant that wilts in three steps.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 9,
+    "can_be_shown": 8,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "new"
+  },
+  {
+   "id": "not_an_empty_plate",
+   "title": "You can't give your neighbor back an empty plate",
+   "first_line": "Your neighbor brought you four cookies, and now you've got her plate.",
+   "rule": "You never give a plate back empty, and neither does she.",
+   "last_line": "And she turns the plate over, and goes, \"This isn't my plate.\"",
+   "place": "kitchen and front yard",
+   "engine": "a politeness war",
+   "returning_object": "the plate",
+   "trend": "tt_send_to",
+   "how_it_grows": "You put six cookies on it and take it back. Ten minutes later it's on your step with a pie. You send a roast chicken. She sends a turkey, still walking. You haven't slept, there's flour on the ceiling, and Dad's asleep in the dough. You send a wedding cake, she sends one with a bride and groom, already married. It takes a forklift to get the plate across the yard. On day nine you've got nothing left to cook, so you put your own front door keys on it and hand her the house. You're both standing in the yard, covered in gravy. She looks at the plate for the first time.",
+   "needs": "Nothing new in the cast. One plate with a clear blue rim, so everybody recognises it each time.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 8,
+    "surprise": 8,
+    "can_be_shown": 9,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "new"
+  },
+  {
+   "id": "guest_towel",
+   "title": "Your mom has a towel nobody's allowed to use",
+   "first_line": "Your hands are wet, and your mom goes, \"Not that towel. That one's for guests.\"",
+   "rule": "Only guests can touch the good towel, so you're going to be a guest.",
+   "last_line": "And your mom hugs you, and goes, \"You're not a guest, honey. You're family.\"",
+   "place": "kitchen and front door",
+   "engine": "a loophole: becoming a stranger in your own house",
+   "returning_object": "the good towel, and your dripping hands",
+   "trend": "tt_small_problem",
+   "how_it_grows": "Your hands never get dry: they drip in every scene. Dad's been drying his on the dog for thirty years. You go out, ring the bell, and she tells you to take the trash out while you're there. You come back in a suit, with flowers. She goes, \"Shoes off.\" So you move out. You get your own place across the street, a new name and a moustache. You wait a whole year for an invitation, and it comes. She takes your coat. She calls you sir. She gives you the good chair and walks you to the towel. You reach out, one finger away, and she looks at your face, and starts to cry.",
+   "needs": "Nothing new in the cast. A white towel with a gold edge on the kitchen wall.",
+   "length_seconds": [
+    45,
+    60
+   ],
+   "scores": {
+    "everyone_knows_it": 9,
+    "surprise": 8,
+    "can_be_shown": 8,
+    "ending": 9
+   },
+   "source": "agent",
+   "status": "new"
   }
  ]
 }
