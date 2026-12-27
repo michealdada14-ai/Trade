@@ -1,4 +1,5 @@
 import type { Listing } from "@/lib/engine/search";
+import type { Raw } from "@/lib/engine/latest";
 import type { Happening } from "@/lib/engine/events";
 
 /** Every financial figure carries where it came from, so estimates can never pass as reported results. */
@@ -67,6 +68,8 @@ export interface DataProvider {
   candidates(market: "UK" | "US"): Promise<string[]>;
   /** Funds listed in London. */
   funds(): Promise<Listing[]>;
+  /** Figures for single periods, to summarise the latest results. */
+  latest(ticker: string): Promise<Raw>;
   /** null means there's no such ticker. A service failure throws instead, so the two are never confused. */
   quote(ticker: string): Promise<Quote | null>;
   details(ticker: string): Promise<Details>;

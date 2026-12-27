@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { merge } from "../engine/find";
 import type { DataProvider, Match, Screen } from "./types";
-import { FUND_QUERY, parseFunds, ANNUAL, parseDetails, parseFinancials, newsName, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
+import { FUND_QUERY, parseFunds, parseLatest, ANNUAL, parseDetails, parseFinancials, newsName, parseNews, parseQuote, parseScreen, parseSearch, parseSplits, screenQuery, SOURCE } from "./yahoo-parse";
 import { once } from "./direct";
 
 /** Free and unofficial, so it can be slow, wrong or briefly unavailable. Replies are saved to keep requests low. */
@@ -93,6 +93,14 @@ async function pages<T>(quoteType: string, sortField: string, query: unknown, pa
   return found;
 }
 
+const RESULTS = ["TotalRevenue", "OperatingRevenue", "NetIncome", "OperatingCashFlow", "OrdinarySharesNumber"];
+const latest = saved("latest", 3 * 60, async (ticker) => {
+  const series = await Promise.all(["quarterly", "trailing", "annual"].map((prefix) => again(() => get(`/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(ticker)}`, {
+    symbol: ticker, type: RESULTS.map((r) => prefix + r).join(","), period1: "1600000000", period2: String(Math.floor(Date.now() / 1000)),
+  }))));
+  return parseLatest(series, await withToken(`/v10/finance/quoteSummary/${encodeURIComponent(ticker)}`, { modules: "incomeStatementHistoryQuarterly,earningsHistory" }));
+});
+
 /** Every split since the share was listed, needed to compare old share counts with today's. */
 export const allSplits = saved("splits", 24 * 60, async (ticker) => parseSplits(await again(() => get(`/v8/finance/chart/${encodeURIComponent(ticker)}`, { period1: "0", period2: String(Math.floor(Date.now() / 1000)), interval: "3mo", events: "split" }))));
 
@@ -124,7 +132,7 @@ async function search(text: string): Promise<Match[]> {
 
 export const yahoo: Omit<DataProvider, "notices"> = {
   name: SOURCE,
-  quote, details, financials, search,
+  quote, details, financials, search, latest,
   candidates: async (market) => (await pages("EQUITY", "intradaymarketcap", screenQuery({ market, ...LOOSE }), parseScreen)).map((f) => f.ticker),
   funds: () => pages("ETF", "fundnetassets", FUND_QUERY, parseFunds),
   screen: (s) => screen(JSON.stringify(s)),

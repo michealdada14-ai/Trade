@@ -60,7 +60,7 @@ export default async function CheckIn() {
             {book === null ? <p role="alert" className="p-5 text-loss">These didn&apos;t load. Try again in a moment.</p> : results.length === 0 ? <p className="p-5 text-soft">None yet. When a company you own or watch reports, what changed will be here.</p>
               : <ul className="divide-y divide-line">{results.map((r) => { const [mark, color] = LOOK[r.verdict]; return (
                 <li key={r.ticker + r.date} className="px-5 py-4"><p className="font-medium"><Link href={`/analyse/${r.ticker}`} className="link">{r.name}</Link></p><p className={`text-sm ${color}`}><span aria-hidden="true">{mark} </span>{VERDICT[r.verdict].charAt(0).toUpperCase() + VERDICT[r.verdict].slice(1)}<span className="text-soft"> · {day(r.date)}</span></p>
-                  <ul className="mt-2 space-y-1 text-sm">{r.lines.map((l) => <li key={l}>{l}</li>)}</ul><p className="mt-2 text-sm"><span className="font-medium">What it means: </span>{MEANS[r.verdict]}</p></li>); })}</ul>}
+                  <ul className="mt-2 space-y-1 text-sm">{r.lines.map((l) => <li key={l}>{l}</li>)}</ul><p className="mt-2 text-sm"><span className="font-medium">What it means: </span>{MEANS[r.verdict]}</p><Link href={`/analyse/${r.ticker}/results`} className="link inline-flex min-h-11 items-center text-sm">Read the summary and what to do</Link></li>); })}</ul>}
           </div>
         </Panel>
         <Panel title="4. Where this month's money could go"><Suspense fallback={<Loading text="Checking what's worth buying today" className="p-5" />}><Money mine={mine} /></Suspense></Panel>

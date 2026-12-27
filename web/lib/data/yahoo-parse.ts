@@ -1,5 +1,6 @@
 import { day } from "../format";
 import type { Details, FinancialYear, Found, Kind, Line, Match, Quote, Screen, Split, Story } from "./types";
+import type { Period, Raw } from "@/lib/engine/latest";
 import type { Listing } from "@/lib/engine/search";
 
 /** Turns Yahoo Finance's replies into this site's types. No network calls here, so every rule can be tested. */
@@ -216,6 +217,41 @@ export function parseFinancials(json: Json, sharesNow: number | null): Financial
     };
     return { label, end, origin: { currency, period: `${label}, year to ${day(end)}`, source: SOURCE, updated: end, kind: "reported" }, lines };
   });
+}
+
+/** One, three and twelve month figures, for the summary of the latest results. `series` comes from three requests and `summary` holds the newest quarters. */
+export function parseLatest(series: Json[], summary: Json): Raw {
+  let currency = "USD";
+  const [quarters, trailing, annual] = (["quarterly", "trailing", "annual"] as const).map((prefix, i) => {
+    const periods = new Map<string, Period>();
+    const at_ = (end: string) => periods.get(end) ?? periods.set(end, { end, revenue: null, profit: null, cash: null, shares: null }).get(end)!;
+    for (const one of list(at(series[i], "timeseries", "result"))) {
+      const type = String(at(one, "meta", "type", 0));
+      const names: Record<string, "revenue" | "profit" | "cash" | "shares" | undefined> = { TotalRevenue: "revenue", OperatingRevenue: "revenue", NetIncome: "profit", OperatingCashFlow: "cash", OrdinarySharesNumber: "shares" };
+      const field = names[type.slice(prefix.length)];
+      for (const entry of list(at(one, type))) {
+        const [end, value] = [text(at(entry, "asOfDate")), num(at(entry, "reportedValue"))];
+        if (!end || value === null || !field) continue;
+        if (field !== "shares") currency = text(at(entry, "currencyCode")) ?? currency;
+        if (type.endsWith("OperatingRevenue") && at_(end).revenue !== null) continue; // the total is preferred
+        at_(end)[field] = value;
+      }
+    }
+    return periods;
+  }) as [Map<string, Period>, Map<string, Period>, Map<string, Period>];
+  const result = at(summary, "quoteSummary", "result", 0);
+  for (const q of list(at(result, "incomeStatementHistoryQuarterly", "incomeStatementHistory"))) {
+    const [end, revenue, profit] = [text(at(q, "endDate", "fmt")), num(at(q, "totalRevenue")), num(at(q, "netIncome")) || null]; // a missing profit arrives as nought
+    if (!end || !revenue) continue;
+    // The two sources can date the same quarter a few days apart.
+    const same = [...quarters.values()].find((p) => Math.abs(Date.parse(p.end) - Date.parse(end)) < 10 * 86_400_000);
+    if (same) { same.revenue ??= revenue; same.profit ??= profit; } else quarters.set(end, { end, revenue, profit, cash: null, shares: null });
+  }
+  const surprises = list(at(result, "earningsHistory", "history")).flatMap((h) => {
+    const [end, actual, estimate] = [text(at(h, "quarter", "fmt")), num(at(h, "epsActual")), num(at(h, "epsEstimate"))];
+    return end && actual !== null && estimate !== null ? [{ end, actual, estimate }] : [];
+  });
+  return { currency, quarters: [...quarters.values()], trailing: [...trailing.values()], annual: [...annual.values()], surprises };
 }
 
 /** Headlines that name the company. If there are only a few, ones Yahoo merely tags with it are added, though those can be loosely related. */
