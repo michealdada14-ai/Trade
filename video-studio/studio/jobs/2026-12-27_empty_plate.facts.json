@@ -1,0 +1,33 @@
+{
+ "script_sha": "0a6fd9a994948772",
+ "searches": [
+  "never return a neighbor's plate empty comedy skit escalating food war neighbors TikTok video",
+  "short film OR animation OR picture book two neighbors keep returning dish with more food, escalates, ends giving away house \"plate\"",
+  "funny story neighbor returned plate \"it was your plate\" can't return empty plate joke meme Tupperware never return empty",
+  "sketch neighbors gift one-upping escalation cookies pie turkey cake gives house keys ending animated",
+  "sitcom episode OR folktale \"never return a dish empty\" neighbors reciprocal food gifts escalate out of control plot",
+  "Kelly McDuff TikTok 98-year-old neighbor cake lemon pie returned"
+ ],
+ "search_limits": "Web search only; TikTok's own search was not used, so a small unindexed skit could exist. Results were read as search listings and summaries, not by watching videos.",
+ "nearest_existing": "Real TikTok story of a woman whose 98-year-old neighbor brought a cake and who answered with a lemon pie: https://www.goodgoodgood.co/articles/tiktok-neighbor-surprise . Ours is an invented comedy: the gifts escalate to a live turkey, a forklift and house keys, and the plate turns out to be yours all along. No match found for that premise with that ending. Not returning a dish empty is a common custom, which is fine to use. None of the tt_ entries in trends.json or the used titles tell this story.",
+ "claims": [],
+ "safety": {
+  "real_person": false,
+  "brand": false,
+  "slur": false,
+  "sexual": false,
+  "dangerous_to_copy": false,
+  "cruelty_to_children": false,
+  "copied_story": false
+ },
+ "safety_notes": [
+  "Turkey: alive, happy and in charge throughout. Never show it hurt, plucked, cooked or near an oven or knife.",
+  "Dad in the dough: asleep on the counter with his face clear and breathing, away from any oven or heat. The cherry goes on top of his head, not in his mouth.",
+  "Forklift: cartoon scene with the turkey driving slowly; nobody under the load or riding on the forks. No maker's name or logo.",
+  "'Bury her' is about food only: no weapons, graves or injuries. The gravy must read as brown gravy, not blood.",
+  "Bride and groom: invented adults, fully dressed, not resembling anyone real.",
+  "No brand names or logos on the fridge, TV remote, boxes, sweater or van.",
+  "Strong language on purpose (channel style): 'fuck' or a form of it is in several lines including line 1; no slurs."
+ ],
+ "lines_to_fix": []
+}

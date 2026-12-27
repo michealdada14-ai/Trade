@@ -1,0 +1,84 @@
+{
+ "sha": "caae9a6e3c24625f",
+ "scores": {
+  "hook": 8,
+  "story": 7,
+  "jokes": 7,
+  "freshness": 8,
+  "can_be_shown": 8,
+  "ending": 8
+ },
+ "issues": [
+  {
+   "at": "line 5",
+   "problem": "\"He puts on his slippers, and goes to check on the car.\" On one hearing this is just a man leaving. Slippers point at nothing, so the running joke starts before we know he is holding his breath.",
+   "fix": "He turns purple, and goes to check on the car.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 6",
+   "problem": "\"Then from the garage, he yells, \"That's just your tea!\"\" The idea that he only breathes and talks once he is out of sight is what makes the car joke work, and \"from the garage\" does not say it.",
+   "fix": "The door shuts, and he yells, \"That's just your tea!\"",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 12",
+   "problem": "\"And somewhere in there, your dad goes, \"Which bit's mine?\"\" Cryptic at speed: which bit of what? It also half admits the fog is breath, when the joke is that he denies everything. This is the payoff of the garage reveal, so it has to be clear.",
+   "fix": "From inside, your dad goes, \"That was here when we moved in.\"",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "lines 17 and 18",
+   "problem": "\"An explorer climbs in, and sticks a flag in your couch.\" \"He's crying. His tears bounce.\" The writer is right, this is the weakest part. The explorer has nothing to do with dad hiding his breath, comes just after the better surprise (the penguin), and \"his tears bounce\" needs a second to work out. It also slows the run to midnight.",
+   "fix": "Delete both lines. That saves 16 words, about 4 seconds.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 19",
+   "problem": "\"Your dad yells, \"Put a damn sweater on!\"\" It is an answer to the explorer, so it has no target once he is cut. He also opens his mouth in the cold room, which breaks his own rule.",
+   "fix": "Delete it with lines 17 and 18, and go straight from \"Yeah, there's a fucking penguin now.\" to \"At midnight he sneaks in for cheese.\"",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 21",
+   "problem": "\"His mouth opens, and the penguin holds up a newspaper.\" By ear, a penguin holding up a newspaper could mean a headline. It has to be hiding his mouth.",
+   "fix": "His mouth opens, and the penguin covers it with a newspaper.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 23",
+   "problem": "\"Then one morning, he walks right up, and breathes out in your face.\" The last \"he\" was in the penguin line (\"He's been paying that little shit in fish\"), so for a moment the penguin seems to walk up. This is the setup for the ending.",
+   "fix": "Then one morning, your dad walks right up, and breathes out in your face.",
+   "stage": "script",
+   "must_fix": true
+  },
+  {
+   "at": "line 28",
+   "problem": "\"Then he goes to check on the car.\" The ending works: May is a real surprise and the sweat rule turns the opening round. But the last exit is stronger if we hear why he leaves, matching the purple face in line 5.",
+   "fix": "One drop rolls down his nose. And he goes to check on the car.",
+   "stage": "script",
+   "must_fix": false
+  },
+  {
+   "at": "length",
+   "problem": "259 words at 4 a second is about 65 seconds before the held pauses, so it runs over. With every fix here it is 243 words, about 61 seconds before pauses.",
+   "fix": "If it still needs to be shorter, delete line 8 (\"Your dad sees the saw, and goes to check on the car.\"). The car joke still comes round in lines 5, 9 and 28. Keep lines 13 to 16 and 20 to 25, they are the best part.",
+   "stage": "script",
+   "must_fix": false
+  },
+  {
+   "at": "lines 16 and 21",
+   "problem": "A penguin nobody mentions is in dad_directions, and a newspaper hiding a face is the twist in seagull_fry. Both have a new job here (paid accomplice), so it is not a repeat, but the pictures could look like one.",
+   "fix": "In the shot plan, make the penguin dad's partner: standing beside him and taking a fish. Show the newspaper going up from the side, not the full-front newspaper shot from seagull_fry.",
+   "stage": "direction",
+   "must_fix": false
+  }
+ ],
+ "summary": "Not ready yet, but close: the opening rule, the birthday candles, the bribed penguin and the May ending are strong. It is not clear early enough that dad leaves to hide his breath, the fog punchline is hard to follow, and the explorer should go."
+}
