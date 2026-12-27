@@ -11,7 +11,7 @@ You are responsible for everything people hear. The voice is locked: the user ch
 2. Record: `mkdir -p build/<N> && python3 pipeline/voice.py stories/daily/<N>.json build/<N>` (about 12 minutes for a new script: run it in the background). Finished takes are kept, so a second run is quick.
 3. Sound: 4 to 9 effects, each on a word (`"boom@=sits+0.15"`, `"cash@=tickets*0.5"` for half volume), only where something happens on screen. No computer-made human sounds: laughs are the real recordings `laugh` and `laugh_man`. Then `python3 pipeline/audio.py stories/daily/<N>.json build/<N>`.
 **Hand over:** `build/<N>/voice.wav`, `timeline.json`, `voice.json`, `music.wav`, `sfx.wav`.
-**Pass mark** (`studio.py finish <N> voice`): at most 3 words misheard, none added, 3.7 to 4.7 words a second, under 16% silence, lively melody, 65 to 95 seconds, and no effect on top of a word.
+**Pass mark** (`studio.py finish <N> voice`): at most 3 words misheard, none added, 3.7 to 4.7 words a second, under 16% silence, lively melody, 42 to 95 seconds, and no effect on top of a word.
 
 ## Tips between agents
 **Before you start:** `python3 studio/studio.py tips voice-audio` (at most four). Use the ones that fit this job. `studio/bible.json` and the user's decisions always win: no tip changes the voice or the look.

@@ -1,56 +1,28 @@
 {
- "sha": "742eaac77752fe3f",
+ "sha": "0a6fd9a994948772",
  "scores": {
   "hook": 8,
-  "story": 7,
+  "story": 8,
   "jokes": 8,
-  "freshness": 7,
+  "freshness": 8,
   "can_be_shown": 8,
-  "ending": 7
+  "ending": 8
  },
  "issues": [
   {
-   "at": "lines 24 and 25",
-   "problem": "\"This isn't my plate.\" / \"It's yours. I was just giving it back.\" On one hearing the twist has no proof, and it never says why there were cookies on it. She was following the same rule as you, which is the best part of the joke, and the listener has to work that out while the last line is already playing.",
-   "fix": "Line 24: She takes the keys, flips the plate over, and your name's on the bottom. Line 25: \"It's your plate. I couldn't give it back empty.\" Keep line 26 as it is. The name can be seen, and the rule from line 2 pays off. In the hot list, change yours to bottom; move the boom to a word in the new line 25.",
-   "stage": "script",
-   "must_fix": true
-  },
-  {
-   "at": "line 2",
-   "problem": "\"That's the law.\" seagull_fry sets up its own tit-for-tat rule in line 2 with the same words (\"you take theirs. That's the law.\"). Two trading wars with the same rule line will feel like one template.",
-   "fix": "Replace line 2 with: You can't give a plate back empty. You weren't raised like that. Take law out of the hot list.",
-   "stage": "script",
-   "must_fix": true
-  },
-  {
-   "at": "line 17",
-   "problem": "\"By day eight, it takes a forklift to move that little plate.\" It doesn't say who is sending, so it isn't clear that the next move is yours when you open the empty fridge in line 19.",
-   "fix": "Replace line 17 with: By day eight, she needs a forklift to move that little plate.",
-   "stage": "script",
-   "must_fix": true
-  },
-  {
-   "at": "line 6",
-   "problem": "\"So you send a roast chicken.\" The weakest line, as the writer suspected: it only sets up the turkey and has no attitude of its own.",
-   "fix": "Replace line 6 with: So you send a roast chicken. That'll shut her up. The walking turkey then answers it.",
+   "at": "line 14",
+   "problem": "\"She sends one with a real bride and groom, asking where the fuck to sit.\" Guests ask where to sit; a bride and groom don't. Merging the two old lines blurred the joke a little.",
+   "fix": "Replace line 14 with: She sends one with a real bride and groom, asking who the fuck you are. In the hot list, take out sit.",
    "stage": "script",
    "must_fix": false
   },
   {
-   "at": "lines 3, 10 and 11",
-   "problem": "The script is 258 words, about 64 seconds at the approved 4 words a second, over the 45 to 60 second target. The hammer line is the easiest to lose: it is a side joke that doesn't move the war on.",
-   "fix": "Delete line 10 with its crash sound, take hammer out of the hot list, and make line 11: By day three, your dad falls asleep in the dough. Shorten line 3 to: So you put six cookies on it, and ring her bell. With all the changes in this review the script is 251 words, about 63 seconds. If it must be under 60, line 16 (the guests) is the next to cut.",
-   "stage": "script",
-   "must_fix": false
-  },
-  {
-   "at": "line 23",
-   "problem": "\"The whole street shuts up.\" Nearly the same as \"The whole town shuts up\" at the same point in fake_nap, and nobody has mentioned a street watching.",
-   "fix": "Replace line 23 with: The turkey turns off the forklift. Take street out of the hot list.",
-   "stage": "script",
+   "at": "lines 3 to 22",
+   "problem": "The twist is your name on the bottom of the plate. If a shot shows the underside earlier, it is given away.",
+   "fix": "In the shot plan, never show the bottom of the plate before line 22, then give the name a close-up big enough to read in one second.",
+   "stage": "direction",
    "must_fix": false
   }
  ],
- "summary": "The idea is relatable and the middle is funny, especially the turkey driving the forklift and your dad coming back in a sweater with a ham. It isn't ready yet: the twist needs to be clearer on one hearing, and the rule in line 2 repeats the wording of the seagull story."
+ "summary": "Good enough to make: the name on the bottom of the plate can be seen, and her answer uses the rule from line 2, so the twist should be clear on one hearing. The middle is still a back-and-forth of bigger and bigger gifts, but each one has its own joke; at 244 words it runs about 61 seconds, just over the target."
 }
