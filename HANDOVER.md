@@ -2,7 +2,7 @@
 
 **Goal: as many good videos as possible for as few tokens as possible.** This page is enough to start. Don't read other files until a step names them, and skip `PROJECT_HISTORY.md`.
 
-**Status (27 Dec 2026): paused by the user. Make nothing until they say go.** Last video sent: `geeked_supermarket`, the first in the new style; their opinion on it is not in yet.
+**Status (27 Dec 2026): paused by the user. Make nothing until they say go.** Last video sent: `geeked_supermarket`, the first in style A (below); their opinion on it is not in yet.
 
 ## Start
 1. Work on branch `claude/intelligent-noether-kmfaa0`. `main` is old: its setup lacks voice 1.
@@ -13,13 +13,13 @@
 ## Voice 1 (approved, never change it)
 - Qwen3-TTS 1.7B CustomVoice, speaker "Ryan". Free, runs on this machine, no key or account.
 - Exact voice, version and speaking style are fixed in `pipeline/qwen_say.py` and `setup.sh`. Don't edit the style text.
-- A story uses it with `"engine": "qwen"` and `"narration": "natural"`. Relaxed pace: `"pace": "easy"`.
+- A story uses it with `"engine": "qwen"` and `"narration": "natural"`.
 - Rejected as robotic: Chatterbox, Kokoro, `narrator.wav`. `setup.sh` now skips them. If disk is short, `models/chatterbox`, `models/cbenv` and the Kokoro files are not needed.
 
 ## Making a video (paths from `video-studio/`, N = date_name)
 | Step | How | Tokens |
 |---|---|---|
-| Script | write it yourself by copying the fields of `stories/daily/2026-12-27_geeked_supermarket.json`, or run `script-writer` for three at once | low |
+| Script | write it yourself by copying the fields of the style's example in `stories/daily/`, or run `script-writer` for three at once | low |
 | Register | `studio/studio.py new name "Title"`, then `start N script` and `finish N script` | 0 |
 | Voice | `studio/line.sh voice N` in the background | 0 |
 | Scenes | one `video-maker` agent, three-line brief | nearly all the cost |
@@ -30,7 +30,7 @@
 
 ## Spending less
 Measured agent tokens, main chat not included: `empty_plate` 453,000 in the old way; `geeked_supermarket` 186,000, all of it scenes.
-- **Reuse the place.** A second story in the supermarket needs no new set: it is exported at the top of `renderer/lowpoly/stories/geeked_supermarket.js`. Plan two or three stories per place, with new jokes each time.
+- **Reuse the place.** A second story in the supermarket needs no new set: it is exported at the top of `renderer/lowpoly/stories/geeked_supermarket.js`. Plan two or three stories per place, with new jokes each time, and alternate them with the other style.
 - Start the video-maker after the voice is recorded, so it checks its pictures once instead of twice.
 - One agent per job, no reviewers. Small flaws ship. Redo something only if the sound is bad or a picture contradicts the words.
 - While one video is being built, record the next. Recording and rendering are free but share one machine, so one render at a time.
@@ -38,14 +38,25 @@ Measured agent tokens, main chat not included: `empty_plate` 453,000 in the old 
 - Start a fresh chat every few videos: a long chat makes every step cost more.
 - Short messages: only when a video is ready or something needs the user.
 
-## The style the user wants
-- "You're so fucking geeked at [place] that [dumb thing]". One small want, silly mix-ups, someone in charge runs over, you were the important person all along, the last line answers the want. British, 190 to 260 words, 5 to 8 swears.
-- Big heads, heavy eyelids, evening light, blurred background, captions two or three words at a time (`"look": "dusk"`).
-- Voyage Voyage quietly behind (`"song": "song.wav"`), never too loud: about 17 dB under the voice.
-- Our own characters and jokes. Full rules: `.claude/agents/script-writer.md` and `video-maker.md`.
+## Art styles: switch every other video
+The user wants a mix, not one style. Look at the last line of the log in `PROJECT_NOTES.md` and use the other style next. If the user asks for one, use that.
+
+| | A: Evening | B: Bright |
+|---|---|---|
+| Look | big heads, heavy eyelids, dusk light, blurred background | normal proportions, dot eyes, sunny colours |
+| Story | "You're so fucking geeked at [place] that...", one small want, mix-ups, you were the important person all along; relaxed, British | a tiny everyday problem, a stupid rule, one size bigger every line; fast, deadpan |
+| Settings | `"look": "dusk"`, `"pace": "easy"`, `"song": "song.wav"` | leave out `look`, `song` and `pace: easy` |
+| Captions | two or three words at a time | one word at a time |
+| Copy from | `geeked_supermarket` | `fake_nap`, `hot_plate` |
+| Places ready | supermarket | house, street, office, restaurant, snowy street, beach |
+
+- Both use voice 1, 190 to 260 words, and our own characters and jokes.
+- Voyage Voyage goes with A, never too loud: about 17 dB under the voice.
+- Tell each agent which style in its brief. Add the style, A or B, to every log line.
+- A new style C is welcome if the user sends a reference: add it as another `look` in `renderer/lowpoly/`, show them one test picture first, then add a column here. Never change A or B to make it.
 
 ## Waiting for a go
-- Scripts written, old style: `not_new_year_yet` (post before 31 December), `shotgun`, `guest_towel`. `dads_breath` was recorded, but recordings don't survive a new machine. Rewriting them in the new style may suit the user better.
+- Scripts written, all style B: `not_new_year_yet` (post before 31 December), `shotgun`, `guest_towel`. `dads_breath` was recorded, but recordings don't survive a new machine.
 - Ideas the user picked, status `wanted` in `studio/intel/ideas.json`: `one_penny_over`, `steps_dog`, `towel_law`, `can_you`, `quiet_car`, `the_bouquet`, `mom_packed_it`.
 
 ## Dashboard

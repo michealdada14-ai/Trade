@@ -27,7 +27,7 @@ The user would rather post often than post perfect videos. Two agents write and 
 
 **Shift** (switched off 27 Dec at the user's request; was every 4 hours, only to restart what stopped): `studio.py next`; restart or `studio.py stop` anything marked working that isn't running; look at the dashboard's `studio/settings`, `requests`, `choices` and `decisions`; go on. Paused, or as many unwatched videos as `max` allows: start nothing new.
 
-**Always needs the user:** posting, spending money, connecting accounts, changing the voice (Qwen, voice 1) or the look (`geeked_supermarket`).
+**Always needs the user:** posting, spending money, connecting accounts, changing the voice (Qwen, voice 1) or adding an art style (A and B alternate, see `HANDOVER.md`).
 
 ## The dashboard
 Private page "Video studio" (`list_artifacts`). The live page is newer than `dashboard/index.html`: change it with `edit_version`. Update it when a video is finished or changes hands: `python3 studio/dashboard/sync.py` prints the files for `db_write_files`; after the write, `sync.py ack`. Finished videos: `upload_asset` for the MP4 and cover in `output/web/`, then put the two ids in `videos/<N>` as `video` and `cover`.
