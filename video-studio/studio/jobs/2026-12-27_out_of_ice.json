@@ -23,34 +23,37 @@
    "why": []
   },
   "facts": {
-   "state": "working",
+   "state": "passed",
    "tries": 2,
-   "seconds": 127,
-   "tokens": 62831,
+   "seconds": 1443,
+   "tokens": 129623,
    "measured": {
     "claims": 3,
     "searches": 16,
     "nearest_existing": "A 2012 e-card joke, https://www.someecards.com/usercards/viewcard/MjAxMi0yNWM1NGQ1YTNjYTY0NGY2/ : whatever you're doing at midnight is what you'll do all year, so \"here's to another 365 days of being ",
     "words_checked": 335
    },
-   "why": [],
-   "since": "2026-12-27T10:18:41+00:00",
-   "t0": 1798366721.5481412
+   "why": []
   },
   "approval": {
-   "state": "waiting",
+   "state": "passed",
    "tries": 0,
-   "why": []
+   "why": [],
+   "by": "auto"
   },
   "direction": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "state": "working",
+   "tries": 1,
+   "why": [],
+   "since": "2026-12-27T10:40:54+00:00",
+   "t0": 1798368054.3438287
   },
   "voice": {
-   "state": "waiting",
-   "tries": 0,
-   "why": []
+   "state": "working",
+   "tries": 1,
+   "why": [],
+   "since": "2026-12-27T10:40:54+00:00",
+   "t0": 1798368054.0432227
   },
   "art": {
    "state": "waiting",
@@ -81,5 +84,5 @@
  "notes": [
   "back to script: line 18: a head in a plastic bag is dangerous to copy"
  ],
- "updated": "2026-12-27T10:18:48+00:00"
+ "updated": "2026-12-27T10:40:54+00:00"
 }

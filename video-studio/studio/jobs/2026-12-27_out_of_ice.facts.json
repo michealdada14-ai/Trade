@@ -1,5 +1,5 @@
 {
- "script_sha": "2ed86c0b3eee6f99",
+ "script_sha": "7b0b3857544b1a97",
  "searches": [
   "comedy sketch \"whatever you're doing at midnight\" New Year's Eve you'll be doing all year stuck superstition comes true",
   "short film New Year's Eve superstition what you do at midnight you do all year literal comedy character carries bag all year",
@@ -31,13 +31,20 @@
    "claim": "There is a superstition that what you do at midnight on New Year's Eve is what you'll do all year",
    "line": 2,
    "verdict": "verified",
-   "sources": ["https://snopes.com/holidays/newyears/beliefs.asp", "https://www.blackenterprise.com/9-new-years-eve-superstitions/"]
+   "sources": [
+    "https://snopes.com/holidays/newyears/beliefs.asp",
+    "https://www.blackenterprise.com/9-new-years-eve-superstitions/"
+   ]
   },
   {
    "claim": "Eating twelve grapes under the table at New Year is said to bring you love or a partner",
    "line": 12,
    "verdict": "verified",
-   "sources": ["https://www.cbsnews.com/news/new-years-grapes-tradition-spain-under-table", "https://folklore.usc.edu/?p=86382", "https://knowyourmeme.com/memes/eating-12-grapes-under-a-table-on-new-years-eve"],
+   "sources": [
+    "https://www.cbsnews.com/news/new-years-grapes-tradition-spain-under-table",
+    "https://folklore.usc.edu/?p=86382",
+    "https://knowyourmeme.com/memes/eating-12-grapes-under-a-table-on-new-years-eve"
+   ],
    "note": "Most sources say love or a partner; marriage is mentioned less often. \"Gets you a husband\" is a fair short form, told as what the aunt believes. The under-the-table part is a recent twist, not the original Spanish custom, so the caption and comments should not call it an old Spanish tradition. The line names no country and the ritual works for her, so it does not mock anyone."
   },
   {
@@ -52,7 +59,7 @@
   "brand": false,
   "slur": false,
   "sexual": false,
-  "dangerous_to_copy": "Line 18, \"The mayor's got his head in the bag\": a head inside a plastic bag is a suffocation risk, and a child could copy it to cool down in hot weather. It is the only line that fails.",
+  "dangerous_to_copy": false,
   "cruelty_to_children": false,
   "copied_story": false
  },
@@ -62,14 +69,8 @@
   "\"You\" should clearly be an adult: sent out alone at night, with swearing.",
   "Line 20: ground-floor window, nobody on the street below. The neighbor hangs above that spot, so keep the bag well clear of him.",
   "No readable labels on the ice bag, the drinks or the grape crates. The mayor must not look like a real politician.",
-  "Dad stays behind the door, as the writer's notes say."
+  "Dad stays behind the door, as the writer's notes say.",
+  "Line 18 (rechecked after the rewrite): clear, as long as only his cheek touches the outside of the closed bag. Keep his nose and mouth visible, and show no pain and no pulling the skin free."
  ],
- "lines_to_fix": [
-  {
-   "line": 18,
-   "text": "So the whole town follows you around. The mayor's got his head in the bag.",
-   "why": "It puts a head inside a plastic bag (suffocation risk, easy to copy), and the picture would have to show it.",
-   "suggestion": "Keep his head out of the bag, for example: \"The mayor's got an ice cube under each armpit.\" or \"The mayor's got his face on the ice.\" Then draw his face resting on top, with nose and mouth clear."
-  }
- ]
+ "lines_to_fix": []
 }
