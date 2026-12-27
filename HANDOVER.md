@@ -2,7 +2,7 @@
 
 **Goal: as many good videos as possible for as few tokens as possible.** This page is enough to start. Don't read other files until a step names them, and skip `PROJECT_HISTORY.md`.
 
-**Status (27 Dec 2026): paused by the user. Make nothing until they say go.** Last video sent: `geeked_supermarket`, the first in style A (below); their opinion on it is not in yet.
+**Status (27 Dec 2026): a new chat has taken over production;** `studio/studio.py next` shows what it has started (two style A scripts so far: `geeked_new_year`, `geeked_sample`). Only one chat makes videos at a time. Last video sent by the old chat: `geeked_supermarket`, the first in style A (below); their opinion on it is not in yet.
 
 ## Start
 1. Work on branch `claude/intelligent-noether-kmfaa0`. `main` is old: its setup lacks voice 1.
@@ -55,7 +55,7 @@ The user wants a mix, not one style. Look at the last line of the log in `PROJEC
 - Tell each agent which style in its brief. Add the style, A or B, to every log line.
 - A new style C is welcome if the user sends a reference: add it as another `look` in `renderer/lowpoly/`, show them one test picture first, then add a column here. Never change A or B to make it.
 
-## Waiting for a go
+## Waiting
 - Scripts written, all style B: `not_new_year_yet` (post before 31 December), `shotgun`, `guest_towel`. `dads_breath` was recorded, but recordings don't survive a new machine.
 - Ideas the user picked, status `wanted` in `studio/intel/ideas.json`: `one_penny_over`, `steps_dog`, `towel_law`, `can_you`, `quiet_car`, `the_bouquet`, `mom_packed_it`.
 

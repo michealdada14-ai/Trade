@@ -9,7 +9,7 @@ Read `HANDOVER.md` in the main folder: it holds everything needed to make videos
 - Art styles alternate, every other video: A "Evening" (`geeked_supermarket`, with Voyage Voyage, never too loud) and B "Bright" (`fake_nap`). See `HANDOVER.md`. More styles may be added.
 - As many videos as possible for the fewest tokens; small flaws are fine; each video is sent as soon as it is done; short messages.
 - 1206x2622 at 30 fps. Laughs are real recordings only. Our own characters and jokes. The user posts, never us.
-- 27 Dec: everything is paused until the user says go. Do not resume the old 10-story batch.
+- 27 Dec: a new chat makes the videos from here. Do not resume the old 10-story batch.
 
 ## Video log (earlier ones are in the history)
 | Date | Video | Script |
