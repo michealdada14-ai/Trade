@@ -56,10 +56,19 @@
    "why": []
   },
   "voice": {
-   "state": "working",
+   "state": "passed",
    "tries": 1,
-   "since": "2026-12-27T10:06:44+00:00",
-   "t0": 1798366004.4571574
+   "seconds": 2878,
+   "tokens": 0,
+   "measured": {
+    "seconds": 85.323,
+    "words_per_second": 3.97,
+    "silence": 0.152,
+    "melody": 4.2,
+    "misheard": [],
+    "extra_words": 0
+   },
+   "why": []
   },
   "art": {
    "state": "working",
@@ -85,5 +94,5 @@
   }
  },
  "notes": [],
- "updated": "2026-12-27T10:12:54+00:00"
+ "updated": "2026-12-27T10:54:42+00:00"
 }

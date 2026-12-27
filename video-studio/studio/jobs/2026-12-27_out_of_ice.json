@@ -46,7 +46,7 @@
    "tries": 1,
    "why": [],
    "seconds": 218,
-   "tokens": 0,
+   "tokens": 97177,
    "measured": {
     "shots": 70,
     "places": 2,
@@ -91,5 +91,5 @@
  "notes": [
   "back to script: line 18: a head in a plastic bag is dangerous to copy"
  ],
- "updated": "2026-12-27T10:44:32+00:00"
+ "updated": "2026-12-27T10:44:37+00:00"
 }
